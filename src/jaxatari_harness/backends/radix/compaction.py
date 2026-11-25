@@ -8,9 +8,13 @@
   documents it. The server compacts within the response that crosses the threshold and emits an
   opaque `compaction` item. Codex 0.160 asks for this with a `compaction_trigger` item, which
   the route rejects.
-- `codex-summary`: Codex 0.160's local summary. The harness counts the context, asks the model
-  for a summary with Codex's prompt in a request without tools, and keeps the reply as a user
-  message.
+- `opencode` (the default of any other route): the model fills in a summary template, kept with
+  the newest items as text (`compaction_opencode.py`).
+- `codex-summary`: Codex 0.160's local summary, kept as a user message without any tail. No
+  route's default; selectable for comparison.
+
+For the two summary methods the harness counts the context and asks the model for the summary in
+a request without tools.
 
 Every method keeps the run's opening items, which hold all instructions and user messages of a
 run. An unusable summary fails the run instead of silently dropping what the learner knew
@@ -24,9 +28,10 @@ Contains code ported from OpenAI Codex 0.160.0 (`codex-rs`, Apache-2.0; see `LIC
 `build_compacted_history`), `core/src/responses_metadata.rs` (`CompactionTurnMetadata`) and
 `prompts/templates/compact/`.
 """
+from . import compaction_opencode as opencode
 from .context import CODEX_ROUTE
 
-SERVER, CODEX_SUMMARY = METHODS = ('server', 'codex-summary')
+SERVER, OPENCODE, CODEX_SUMMARY = METHODS = ('server', 'opencode', 'codex-summary')
 # Summary requests of one compaction: the first, and one more after an unusable reply.
 SUMMARY_TRIES = 2
 SUMMARIZATION_PROMPT = '''You are performing a CONTEXT CHECKPOINT COMPACTION. Create a handoff summary for another LLM that will resume the task.
@@ -48,7 +53,7 @@ SUMMARY_PREFIX = ('Another language model started to solve this problem and prod
 
 def default_method(route):
     """Compaction is a property of the endpoint: only the OpenAI route compacts server-side."""
-    return SERVER if route == CODEX_ROUTE else CODEX_SUMMARY
+    return SERVER if route == CODEX_ROUTE else OPENCODE
 
 
 def parse_method(value, route):
@@ -74,9 +79,12 @@ def user_message(text):
     return {'type': 'message', 'role': 'user', 'content': [{'type': 'input_text', 'text': text}]}
 
 
-def request_items(history):
-    """The input of a summary request."""
-    return [*history, user_message(SUMMARIZATION_PROMPT)]
+def request_items(method, history, *, update, repeat):
+    """The input of a summary request. `update`: the history holds an earlier summary; `repeat`:
+    the previous reply to this request was unusable."""
+    if method == CODEX_SUMMARY:
+        return [*history, user_message(SUMMARIZATION_PROMPT)]
+    return [*history, user_message(opencode.prompt(update)), *([user_message(opencode.NUDGE)] if repeat else [])]
 
 
 def summary(response):
@@ -91,12 +99,15 @@ def summary(response):
     return texts[-1] if texts else ''
 
 
-def usable(text):
-    return bool(text.strip())
+def usable(method, text):
+    return opencode.filled(text) if method == OPENCODE else bool(text.strip())
 
 
-def summary_replacement(opening, text):
-    """The history after a summary, which also covers any earlier summary."""
+def summary_replacement(method, opening, since, text):
+    """The history after a summary of the opening items and the items `since`, which include any
+    earlier summary."""
+    if method == OPENCODE:
+        return [*opening, user_message(opencode.checkpoint(text, opencode.recent(since)))]
     return [*opening, user_message(f'{SUMMARY_PREFIX}\n{text}')]
 
 

@@ -376,10 +376,11 @@ class Agent:
         for number in range(1, compaction.SUMMARY_TRIES + 1):
             label = f'compaction-{self.compactions + 1}.{number}'
             body = context.wire(context.request(
-                config, compaction.request_items(history), session, self.meta and self.meta['identity'],
+                config, compaction.request_items(config.compaction, history, update=self.compactions > 0,
+                                                 repeat=number > 1), session, self.meta and self.meta['identity'],
                 instructions=instructions, summarize=compaction.request_metadata()))
             reason, text, _ = self._model(body, session, label, transcript, caller, used_calls, summarize=True)
-            if reason is not None or compaction.usable(text):
+            if reason is not None or compaction.usable(config.compaction, text):
                 break
         else:
             reason = 'compaction_failed'
@@ -387,7 +388,8 @@ class Agent:
         if reason is not None:
             transcript.append('compaction_failed', failure=reason, **fields)
             return reason
-        self._replace(history, compaction.summary_replacement(history[:opening_items], text), fields, transcript)
+        self._replace(history, compaction.summary_replacement(
+            config.compaction, history[:opening_items], history[opening_items:], text), fields, transcript)
         return None
 
     def _server_compacted(self, history, items, opening_items, actions, index, limit, transcript):

@@ -338,6 +338,19 @@ class RadixLifecycle(unittest.TestCase):
         self.assertIn('state A', after[-1]['content'][0]['text'])
         self.assertEqual([row['method'] for row in rows], ['codex-summary'])
 
+        # The opencode checkpoint also holds the newest items; a later one updates it and drops it.
+        transport, rows = self._compacting('opencode', first, response(said('## Objective\n- A')),
+                                           response(CONTINUATION, call('b', 'echo tail')),
+                                           response(said('no template')), response(said('## Objective\n- B')),
+                                           response(said('done'), **small), compaction='opencode')
+        opening, after = transport.requests[0]['input'], transport.requests[5]['input']
+        self.assertEqual(after[:-1], opening)
+        checkpoint = after[-1]['content'][0]['text']
+        self.assertTrue('- B' in checkpoint and 'echo tail' in checkpoint and '- A' not in checkpoint)
+        self.assertIn('Update the existing checkpoint', transport.requests[3]['input'][-1]['content'][0]['text'])
+        self.assertIn('did not fill in', transport.requests[4]['input'][-1]['content'][0]['text'])
+        self.assertEqual([row['method'] for row in rows], ['opencode', 'opencode'])
+
         # An empty summary is asked for once more and never replaces the history.
         _, rows = self._compacting('empty', first, response(said(' ')), response(said('')), compaction='codex-summary')
         self.assertEqual([(row['kind'], row['failure']) for row in rows], [('compaction_failed', 'compaction_failed')])
