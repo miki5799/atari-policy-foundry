@@ -16,7 +16,8 @@ WebSocket with 96-98 % cached input, reconnecting with the full request, code
 mode with nested `exec_command`, `write_stdin` and `apply_patch`, accepted
 submissions, the account usage limit stop and a stream idle timeout followed by
 a retry. **Not yet exercised live:** the HTTPS fallback, 401 recovery,
-`view_image` and the context-window stop.
+`view_image`, and compaction in its current form (see
+[Compaction](#compaction)).
 
 ## Access on the host machine
 
@@ -180,13 +181,52 @@ harness's wording; the host's 60 s transport deadline is not applied.
 The Codex profiles have, like Codex, no request-count, request-size,
 response-size or tool-time limits. Context is
 counted in tokens as Codex counts it (last reported `total_tokens` plus tool
-output since, bytes / 4). Codex compacts at 90 % of the catalog window (244,800
-of 272,000 tokens); the radix harness has no compaction and stops there with
-`context_window_limit` (issue #20). No run has reached it so far. The private
-transcript is capped at 256 MiB (`transcript_limit`).
+output since, bytes / 4); at Codex's threshold, 90 % of the catalog window (244,800
+of 272,000 tokens), it is [compacted](#compaction). The private transcript is capped
+at 256 MiB (`transcript_limit`).
 
 `budget.seconds` bounds every run. The SIWC preview does not support
 `max_output_tokens`, so provider consumption can exceed what local limits bound.
+
+## Compaction
+
+At the threshold the harness replaces the history and goes on, under every profile.
+`learner.compaction` names the method and is part of the contract:
+
+| Method | What replaces the history | Default for |
+|---|---|---|
+| `server` | Every request carries `context_management: [{type: compaction, compact_threshold}]`; the server compacts within the response that crosses the threshold and emits an opaque `compaction` item ([guide](https://developers.openai.com/api/docs/guides/compaction)) | the SIWC route (its only one) |
+| `opencode` | A summary in OpenCode's template, updated at later compactions, with the newest items as text (32,000 characters) in one user message | `learner.provider` |
+| `codex-summary` | Codex 0.160's local summary as one user message, without a tail | – |
+
+Every method keeps the opening items (instructions, environment and task). The
+method follows the route, not the model name: an OpenAI model behind
+`learner.provider` has no server-side compaction.
+
+`server` is the closest the SIWC route allows to Codex, which asks the server with
+a `compaction_trigger` item. The route rejects that item
+(`subscription_sharing_unsupported_capability`) and `POST /v1/responses/compact`
+(401), probed on 20 November. Both items are opaque, so a run that compacted is not
+shown to have the same context as a Codex run.
+
+For the other two, the harness asks for the summary in a request without tools. An
+unusable reply (empty, or for `opencode` without a heading of the template) is asked
+for once more and then ends the run with `compaction_failed`; a failed request ends
+it with its own reason. Both count as `failed`. Outputs of `exec` cells started
+before a compaction are dropped, as Codex drops outputs without a call.
+
+**Limits.** A model missing from the pinned catalog uses gpt-6.1-sol's threshold;
+one whose window is smaller than 244,800 tokens fails before it compacts. The
+methods were live in earlier versions: `server` twice with the threshold lowered to
+17,000 tokens, `opencode` in exploratory DeepSeek 4.1 and GLM-5.3 runs at the full
+threshold, `codex-summary` in earlier ones. The summary methods on the SIWC route
+and compaction under the study profiles have not run live.
+
+The transcript has one `compaction` record per compaction: method, tokens before
+and limit, position, usage, window number, estimated tokens after and the full
+replacement history. A summary request is a model request of its own (attempt
+`compaction-N.M`); a failure leaves `compaction_failed`. On the SIWC route each
+compaction starts a new context window in the request metadata.
 
 ## Run outcomes
 

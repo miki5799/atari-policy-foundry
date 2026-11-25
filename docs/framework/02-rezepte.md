@@ -48,6 +48,7 @@ Unbekannte Felder werden abgewiesen.
 | `learner.context_view` | OpenCode: `"off"` | `off` oder `snapshot` |
 | `learner.profile` | Radix: `"codex-0.160"` | Nur Radix: `codex-0.160` (Codex-0.160-Code-Mode) oder `codex-0.160-direct` (direkte Unified-Exec-Werkzeuge und `apply_patch`), `apf-a-native` oder `apf-b-shell` (Studienprofile; verlangen `policy-tests`, `trajectory` und `sync`); eine Informationszugangsbedingung, siehe [Radix](07-radix-learner.md#learner-profiles-and-tools) |
 | `learner.provider` | – | Nur Radix `codex-0.160-direct` und Studienprofile: `base_url` und `env_key` eines OpenAI-kompatiblen HTTPS-Responses-Anbieters, siehe [Radix](07-radix-learner.md) |
+| `learner.compaction` | Radix: `"server"`, mit `learner.provider` `"opencode"` | Nur Radix: `server` (nur ohne `learner.provider`), `opencode` oder `codex-summary`, siehe [Radix](07-radix-learner.md#compaction) |
 
 Action Repeat ist fest **4**, keine frei konfigurierbare Rezeptachse.
 Der Lerncompiler pinnt derzeit Simulatorcommit
@@ -80,7 +81,7 @@ bereits praktisch qualifiziert wurde.
 - `episode_return` enthält kein `frames`; `horizon_return` verlangt es.
 - OpenCode unterstützt `context_view`, Codex unterstützt `context`. Für
   [Radix](07-radix-learner.md) sind Modell und Reasoning explizit erforderlich.
-  `learner.profile` und `learner.provider` gibt es nur für Radix.
+  `learner.profile`, `learner.provider` und `learner.compaction` gibt es nur für Radix.
   Der Snapshot benötigt `transport: native`.
 
 ## Beispiele und die jeweilige Fragestellung
