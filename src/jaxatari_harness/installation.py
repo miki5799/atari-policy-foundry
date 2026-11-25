@@ -48,6 +48,18 @@ def locked_packages(lock=LOCK):
 
 # The simulator a run names and the package that provides it. uv.lock says which
 # upstream commit a name currently stands for, so a hotfix or release only moves the pin.
+#
+# When two pins count as identical, so that a name may move from one to the other.
+# Compare only what can affect a run:
+# - The games we use, their helper files, and the mods we evaluate with.
+# - Shared code: environment.py, core.py, modification.py, rendering/, spaces.py.
+# - The sprite pack. It is downloaded separately, so an identical commit doesn't guarantee
+#   identical sprites. Donkey Kong's platforms are read from it.
+# - JAX in our own lock, which must not change along with the pin.
+# Docs, detection and tests don't matter. Wrappers don't either, as APF doesn't use them.
+# If the diff is empty apart from irrelevant changes, move the name for everything. If one
+# game that already has runs changed, only that game has a version boundary: moving the
+# name would be wrong for it, so it needs a per-game exception, or the name must not move.
 SIMULATORS = {'jaxtari-v1': 'jaxtari', 'jaxatari': 'jaxatari'}
 # Kangaroo and Pong are the same game in both; Montezuma's sensor reads jaxtari only.
 V1_ONLY = ('kangaroo', 'pong', 'montezumarevenge')
