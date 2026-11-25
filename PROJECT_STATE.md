@@ -70,9 +70,9 @@ that uses each of these qualifies it.
   shell). One smoke run per arm qualified the pipeline at `f021a012`; later
   learner-visible changes (recoverable unavailable tools, policy error types,
   fallback wording, one test worker) are only checked offline. Not exercised live:
-  Validation, fallback and compaction. Open before the study: whether the
-  default compaction (`server`) is the intended condition of both arms, and how a
-  failed compaction counts; it currently ends as `learner_failed`.
+  Validation, fallback and compaction. Both arms compact with the default
+  method (`server`). Open before the study: how a failed compaction counts; it
+  currently ends as `learner_failed`.
 - **Simulator migration** to JAXtari v0.2.0 ([issue #15](https://github.com/miki5799/atari-policy-foundry/issues/15)),
   after #14. It changes Seaquest and Ms. Pac-Man dynamics, so it is a change of
   experimental condition.

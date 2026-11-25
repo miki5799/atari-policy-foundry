@@ -215,6 +215,15 @@ for once more and then ends the run with `compaction_failed`; a failed request e
 it with its own reason. Both count as `failed`. Outputs of `exec` cells started
 before a compaction are dropped, as Codex drops outputs without a call.
 
+`opencode` stands in for what Codex's server-side compaction does not show: it
+follows OpenCode's implementation where that does not conflict with Codex's
+visible behaviour. Codex's server-side compaction retains no tool calls or results
+as readable items, whereas `opencode` keeps a recent tail of them; what the opaque
+item carries is unknown, so how close the two are is not established. Differences
+from OpenCode are Codex's threshold for every method, no background summary, no
+resend after an overflow, the task prompt as a message of its own, and a tail also
+at a first compaction whose whole history would fit in it.
+
 **Limits.** A model missing from the pinned catalog uses gpt-6.1-sol's threshold;
 one whose window is smaller than 244,800 tokens fails before it compacts. The
 methods were live in earlier versions: `server` twice with the threshold lowered to
