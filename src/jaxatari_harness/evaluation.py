@@ -31,7 +31,7 @@ def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_
         mods = {'mods': contract['mods']} if contract.get('mods') else {}
         rt = runtime_factory(contract['game'], training=False, max_decisions=max_decisions,
                              sticky_probability=contract['sticky_probability'], startup=contract['startup'],
-                             **mods)
+                             upstream_commit=contract.get('upstream_commit'), **mods)
         worker = policy_factory(source, policy_contract=contract['policy_format'])
         worker.reset()
         observation = rt.reset(seed)

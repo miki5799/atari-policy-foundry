@@ -6,6 +6,8 @@ See SENSOR.md for visibility/geometry limits and every state-derived addition.
 """
 import jax.numpy as jnp
 
+from ..installation import sprite_directory
+
 CATEGORIES = (
     "Player", "Opponent", "Ball", "PlayerScore", "OpponentScore", "Lives",
     "Obstacle", "Bear", "IceWhite", "IceBlue", "IglooProgress", "Temperature",
@@ -46,8 +48,9 @@ def hud(category, value):
 
 
 class Projector:
-    def __init__(self, game, env):
+    def __init__(self, game, env, package):
         self.game, self.env = game, env
+        sprites = sprite_directory(package)
         self.version = "jaxatari-" + game + "-semantic-objects-v1"
         if game == "seaquest":
             self.version = "jaxatari-seaquest-objects-v1"
@@ -56,10 +59,10 @@ class Projector:
             self._kingkong = KingKongSensor(env)
         if game == "mspacman":
             from .mspacman_sensor import MsPacmanSensor
-            self._mspacman = MsPacmanSensor(env)
+            self._mspacman = MsPacmanSensor(env, package)
         if game == "donkeykong":
             from .donkeykong_sensor import DonkeyKongSensor
-            self._donkeykong = DonkeyKongSensor(env)
+            self._donkeykong = DonkeyKongSensor(env, sprites)
 
     def pack(self, state):
         o = self.env._get_observation(state)
@@ -128,24 +131,17 @@ class Projector:
                 ("OxygenBar", o.oxygen_level), ("PlayerScore", o.player_score),
                 ("Lives", o.lives), ("CollectedDivers", o.collected_divers))]
         elif self.game == "mspacman":
-            rows = self._mspacman.rows(state, o)
+            rows = self._mspacman.rows(state)
         elif self.game == "montezumarevenge":
-            # Montezuma native coordinates are playfield-relative (render offset 47).
-            # Keep that coordinate system consistently, including added ladders.
-            dark = jnp.isin(state.room_id, jnp.array([25,26,27,28,29,30,31,32])) & (state.inventory[2] != 1)
-            item_cats = jnp.array([IDS[c] for c in ("Key","Gem","Amulet","Sword","Torch")])[state.items_type]
+            # jaxtari only: screen coordinates, with visibility (darkness, platform cycle) applied upstream.
             enemy_cats = jnp.where(state.enemies_type == 3, IDS["Spider"],
                                   jnp.where(state.enemies_type == 4, IDS["Snake"], IDS["Skull"]))
-            item_visible = o.items.active & ~((state.items_type == 1) & dark)
-            item_visible &= ~((state.room_id == 24) & (state.items_type == 1) & (state.frame_count % 2 == 0))
+            item_cats = jnp.array([IDS[c] for c in ("Key","Gem","Amulet","Sword","Torch")])[state.items_type]
+            flicker_off = (state.room_id == 24) & (state.items_type == 1) & (state.frame_count % 2 == 0)
             rows = [obj("Player", o.player), obj(enemy_cats, o.enemies),
-                    obj(item_cats, o.items, active=item_visible),
-                    obj("Conveyor", o.conveyors, active=o.conveyors.active & ~dark), obj("Door", o.doors, active=o.doors.active & ~dark),
-                    obj("Rope", o.ropes, active=o.ropes.active & ~dark),
-                    obj("Platform", o.platforms, active=o.platforms.active &
-                        (state.platform_cycle < self.env.consts.PLATFORM_ACTIVE_DURATION)),
-                    row("Ladder", state.ladders_x, state.ladders_top, 16,
-                        state.ladders_bottom-state.ladders_top, state.ladders_active & ~dark),
+                    obj(item_cats, o.items, active=o.items.active & ~flicker_off),
+                    obj("Conveyor", o.conveyors), obj("Door", o.doors), obj("Rope", o.ropes),
+                    obj("Platform", o.platforms), obj("Ladder", o.ladders),
                     hud("PlayerScore", jnp.sum(state.score) % 1000000), hud("Lives", state.lives)]
             rows += [hud(cat, state.inventory[i]) for i, cat in enumerate(
                 ("InventoryKeys", "InventorySwords", "InventoryTorch", "InventoryAmulet"))]

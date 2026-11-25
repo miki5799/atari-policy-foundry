@@ -48,7 +48,7 @@ def _execute_directory(directory, *, backend=None, runtime=None, policy_factory=
     from .backends.factory import build_backend
     from .autonomous import AutonomousRun
     from .terminal import execute_registered
-    from .installation import install_root, simulator_source
+    from .installation import install_root, simulator_sources
     directory = Path(directory).resolve()
     recipe, reservation = load_reserved(directory)
     p = recipe.contract
@@ -65,7 +65,7 @@ def _execute_directory(directory, *, backend=None, runtime=None, policy_factory=
             runtime=runtime, policy_factory=policy_factory)
     else:
         backend = backend or build_backend(recipe, reservation,
-            [Path(__file__).resolve(), install_root()/'PROJECT_STATE.md', simulator_source()])
+            [Path(__file__).resolve(), install_root()/'PROJECT_STATE.md', *simulator_sources()])
         run = AutonomousRun(directory, backend,
             reservation=reservation, runtime=runtime, policy_factory=policy_factory,
             identity_provider=identity_provider)

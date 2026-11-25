@@ -51,9 +51,8 @@ Unbekannte Felder werden abgewiesen.
 | `learner.compaction` | Radix: `"server"`, mit `learner.provider` `"opencode"` | Nur Radix: `server` (nur ohne `learner.provider`), `opencode` oder `codex-summary`, siehe [Radix](07-radix-learner.md#compaction) |
 
 Action Repeat ist fest **4**, keine frei konfigurierbare Rezeptachse.
-Der Lerncompiler pinnt derzeit Simulatorcommit
-`c805a3db961c9d1a503af5791b320965d337b02c`; ein anderer Lernsimulator ist kein
-beliebiges Konfigurationsfeld. Die Modellnamen sind Code-Defaults dieses Stands,
+`task.simulator` wählt `jaxtari` (Default) oder `jaxatari`, siehe
+[SETUP.md](../SETUP.md#evaluation-environment). Die Modellnamen sind Code-Defaults dieses Stands,
 keine Empfehlung oder Aussage über aktuelle Anbieter-Verfügbarkeit.
 
 Die vorhandenen Spielkennungen sind `asterix`, `donkeykong`, `frostbite`,
@@ -131,8 +130,8 @@ ersten N wiederverwendbaren Train-Starts des Elternlaufs. Das Ergebnis trägt
 `held_out: false` und enthält nur deskriptive Werte. Diese Diagnose setzt
 einen festen Train-Pool voraus.
 
-The evaluation always uses the simulator commit the policy learned with, in an
-environment that matches the current dependency lock; see [chapter 04](04-ausfuehrung-und-evidenz.md#evaluation-environment).
+The evaluation uses the simulator the policy learned with; `simulator` selects
+the other one, see [chapter 04](04-ausfuehrung-und-evidenz.md#evaluation-environment).
 
 ## Sonderfall externe Suche
 

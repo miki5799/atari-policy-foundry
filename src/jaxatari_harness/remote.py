@@ -24,10 +24,10 @@ import time
 WORKFLOW = 'evaluate.yml'
 
 
-def sprites_sha256():
-    """One digest over JAXAtari's installed sprite and state files."""
-    import platformdirs
-    root = Path(platformdirs.user_data_dir('jaxatari'))
+def sprites_sha256(contract):
+    """One digest over the installed sprite and state files of the contract's simulator."""
+    from .installation import simulator_package, sprite_directory
+    root = sprite_directory(simulator_package(contract['upstream_commit'])).parent
     digest = hashlib.sha256()
     for path in sorted(root.rglob('*')):
         if path.is_file() and not path.name.startswith('.'):
@@ -45,7 +45,7 @@ def build_job_bundle(recipe, frozen, seeds):
     """Provider-neutral gzip+base64 job input for `python -m jaxatari_harness.remote`."""
     job = {'recipe': recipe.as_dict(), 'policy': Path(frozen.path).read_text(),
            'policy_sha256': frozen.sha256, 'policy_format': frozen.format,
-           'seeds': list(seeds), 'sprites_sha256': sprites_sha256()}
+           'seeds': list(seeds), 'sprites_sha256': sprites_sha256(recipe.contract)}
     return base64.b64encode(gzip.compress(json.dumps(job).encode())).decode()
 
 
@@ -172,7 +172,8 @@ class ColabEvaluator:
                 f"git clone https://github.com/miki5799/atari-policy-foundry.git /tmp/apf && cd /tmp/apf\n"
                 f"git checkout {qualified_source()[1]}\n"
                 f"uv sync --locked\n"
-                f"JAXATARI_CONFIRM_OWNERSHIP=1 .venv/bin/install-sprites\n"
+                f"JAXATARI_CONFIRM_OWNERSHIP=1 .venv/bin/python -m jaxatari.install_sprites\n"
+                f"JAXTARI_CONFIRM_OWNERSHIP=1 .venv/bin/python -m jaxtari.install_sprites\n"
                 f".venv/bin/python scripts/check_isolation.py\n"
                 f"printf '%s' '{payload}' > job.b64\n"
                 f"PYTHONPATH=src .venv/bin/python -m jaxatari_harness.remote job.b64 /tmp/apf-out\n"
@@ -191,7 +192,7 @@ def main(job_file, out):
     from .recipes import ResolvedRecipe, canonical
     job = json.loads(gzip.decompress(base64.b64decode(Path(job_file).read_text())))
     require_locked_environment()
-    sprites = sprites_sha256()
+    sprites = sprites_sha256(job['recipe']['contract'])
     if sprites != job['sprites_sha256']:
         raise SystemExit('runner sprite assets differ from the reserving installation')
     out = Path(out)

@@ -3,7 +3,7 @@
 
 Usage: .venv/bin/python scripts/check_setup.py [GAME ...]   (default: seaquest)
 
-Checks that the environment matches uv.lock, that JAXAtari's sprite assets are
+Checks that the environment matches uv.lock, that both simulators' sprite assets are
 installed, and that each named game resets, steps and projects an observation.
 Reports whether the learners' pinned Codex is installed.
 """
@@ -14,12 +14,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
 
 def main(games):
-    from jaxatari_harness.installation import locked_simulator_commit, require_locked_environment
+    from jaxatari_harness.installation import locked_simulators, require_locked_environment, sprite_directory
     require_locked_environment()
-    print('environment matches uv.lock; jaxatari', locked_simulator_commit())
-    import jaxatari
-    jaxatari.check_ownership()  # Raises with installation instructions when sprites are missing.
-    print('sprite assets found in', jaxatari.DATA_DIR)
+    simulators = locked_simulators()
+    print('environment matches uv.lock;', simulators)
+    for package in simulators:
+        print('sprite assets found in', sprite_directory(package))
     from jaxatari_harness.environments.runtime import Runtime
     for game in games:
         runtime = Runtime(game, max_decisions=8)

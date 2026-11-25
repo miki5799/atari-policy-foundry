@@ -104,7 +104,8 @@ class Broker:
             from .environments.runtime import Runtime
             runtime = Runtime(self.contract["game"], training=True,
                               sticky_probability=self.contract["sticky_probability"],
-                              startup=self.contract["startup"])
+                              startup=self.contract["startup"],
+                              upstream_commit=self.contract["upstream_commit"])
         self.runtime = runtime
         if policy_factory is None:
             from .policies.policy_process import PolicyProcess

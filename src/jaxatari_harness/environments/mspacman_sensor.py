@@ -2,10 +2,11 @@
 
 Coordinator-owned perception code. Boxes are sprite envelopes, not masks.
 """
+from importlib import import_module
+
 import numpy as np
 import jax.numpy as jnp
 from .projection import IDS, row, hud
-from jaxatari.games.jax_mspacman import get_level_maze
 
 
 def wall_rectangles(mask):
@@ -38,8 +39,9 @@ def sprite(category, positions, shape, active=True):
 
 
 class MsPacmanSensor:
-    def __init__(self, env):
+    def __init__(self, env, package):
         self.env = env
+        self.level_maze = import_module(package + '.games.jax_mspacman').get_level_maze
         renderer = env.renderer
         # These are color rasters used for the displayed background, never DOF_MAZES.
         layouts = [wall_rectangles(bg == int(renderer.wall_id))
@@ -53,10 +55,10 @@ class MsPacmanSensor:
         self.ghost_shape = renderer.SHAPE_MASKS['ghosts'].shape[-2:]
         self.fruit_shape = renderer.SHAPE_MASKS['fruit'].shape[-2:]
 
-    def rows(self, state, observation):
-        walls = self.walls[get_level_maze(state.level.id)]
+    def rows(self, state):
+        walls = self.walls[self.level_maze(state.level.id)]
         gx, gy = jnp.meshgrid(jnp.arange(18), jnp.arange(14), indexing='ij')
-        power = self.env.consts.POWER_PELLET_TILES.astype(jnp.int32)
+        power = jnp.asarray(self.env.consts.POWER_PELLET_TILES, dtype=jnp.int32)
         blinking_frame = (state.step_count & 8) != 0
         # Match renderer colors; random/chase/scatter/returning/enjailed all
         # use the ordinary sprite. Do not export their distinct native modes.
@@ -65,15 +67,15 @@ class MsPacmanSensor:
             jnp.where((modes == 4) & blinking_frame, IDS['WhiteGhost'], IDS['BlueGhost']),
             jnp.array([IDS[c] for c in ('Blinky','Pinky','Inky','Sue')]))
         fruit_category = jnp.array([IDS[c] for c in
-            ('Cherry','Strawberry','Orange','Pretzel','Apple','Pear','Banana')])[observation.fruit_type]
+            ('Cherry','Strawberry','Orange','Pretzel','Apple','Pear','Banana')])[state.fruit.type]
         return [
             row('Wall', walls[:,0], walls[:,1], walls[:,2], walls[:,3], walls[:,4]),
-            row('Pellet', gx*8+jnp.where(gx<9,8,12), gy*12+9, 4, 2, observation.pellets),
+            row('Pellet', gx*8+jnp.where(gx<9,8,12), gy*12+9, 4, 2, state.level.pellets),
             row('PowerPellet', power[:,0]*4+4, power[:,1]*4+6, 4, 7,
-                observation.power_pellets & blinking_frame),
-            sprite('Player', observation.player_position, self.player_shape),
-            sprite(ghost_categories, observation.ghost_positions, self.ghost_shape),
-            sprite(fruit_category, observation.fruit_position, self.fruit_shape, state.fruit.spawned),
+                state.level.power_pellets & blinking_frame),
+            sprite('Player', state.player.position, self.player_shape),
+            sprite(ghost_categories, state.ghosts.positions, self.ghost_shape),
+            sprite(fruit_category, state.fruit.position, self.fruit_shape, state.fruit.spawned),
             hud('PlayerScore', state.score % (10 ** self.env.consts.MAX_SCORE_DIGITS)),
             hud('Lives', jnp.clip(state.lives-1, 0, self.env.consts.MAX_LIVE_COUNT)),
         ]

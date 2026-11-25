@@ -2,10 +2,8 @@
 # Source SHA-256: 677c968c08daccf5434f17f94b5143f7add1a8ef30d5764ee960ebfcd8d0d060
 # Adaptation: package-relative projection import only.
 """Current-screen semantic Donkey Kong sensor shared by all three JAX arms."""
-from pathlib import Path
 import numpy as np
 import jax.numpy as jnp
-from jaxatari.rendering.jax_rendering_utils import get_base_sprite_dir
 from .projection import row
 
 
@@ -28,9 +26,9 @@ def platform_boxes(image):
     return boxes
 
 class DonkeyKongSensor:
-    def __init__(self,env):
+    def __init__(self,env,sprites):
         self.c=env.consts
-        base=Path(get_base_sprite_dir())/'donkeykong'
+        base=sprites/'donkeykong'
         self.platforms=[platform_boxes(np.load(base/f'donkeyKong_background_level_{i}.npy')) for i in (1,2)]
         self.sizes={name:np.load(base/file).shape[:2][::-1] for name,file in {
             'Player':'mario_standing_right.npy','Hammer':'hammer_up_level_1.npy',
@@ -40,7 +38,7 @@ class DonkeyKongSensor:
         def box(cat,x,y,w,h,active=1):
             l,t=jnp.maximum(x,0),jnp.maximum(y,0);r,b=jnp.minimum(x+w,160),jnp.minimum(y+h,210)
             return row(cat,l,t,jnp.maximum(r-l,0),jnp.maximum(b-t,0),active & (r>l) & (b>t))
-        rows=[box('Player',o.mario.x,o.mario.y,*self.sizes['Player']),
+        rows=[box('Player',jnp.round(s.mario_x).astype(jnp.int32),jnp.round(s.mario_y).astype(jnp.int32),*self.sizes['Player']),
               box('Hammer',o.hammer.x,o.hammer.y,*self.sizes['Hammer'],~s.hammer_usage_expired),
               box('Barrel',o.barrels.x,o.barrels.y,*self.sizes['Barrel'],o.barrels.active),
               box('Fireball',o.fires.x,o.fires.y,*self.sizes['Fireball'],o.fires.active),

@@ -167,11 +167,8 @@ Bedingungen heranziehen.
 
 ## Evaluation environment
 
-A separate evaluation runs on the simulator commit the policy learned with: the
-parent's contract field `upstream_commit` must equal the JAXAtari commit in the
-current `uv.lock`, and the evaluator environment must match that lock. Other
-dependency changes do not block an evaluation. Evaluating under a different
-simulator version (transfer) is not an evaluation option; see
+A separate evaluation runs on the simulator commit the policy learned with,
+unless `evaluation.simulator` names the other locked simulator; see
 [SETUP.md](../SETUP.md#evaluation-environment).
 
 ## Wo die Evidenz liegt

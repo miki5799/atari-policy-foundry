@@ -4,7 +4,7 @@ from hashlib import sha256
 
 import json
 
-from .installation import locked_simulator_commit
+from .installation import locked_simulators
 from .recipes import ResolvedRecipe, canonical
 from .resources import game_spec, public_assets
 from .scoring import validate_return
@@ -34,7 +34,7 @@ def _positive(value, name):
 
 
 def validate_evaluation(value):
-    _object(value, {'metric', 'starts', 'frames', 'cap_frames', 'sticky', 'startup', 'mods'},
+    _object(value, {'metric', 'starts', 'frames', 'cap_frames', 'sticky', 'startup', 'mods', 'simulator'},
             {'metric'}, label='evaluation')
     result = {'starts': {'fresh': 20}, **deepcopy(value)}
     _return({key: result[key] for key in ('metric', 'frames') if key in result}, 'evaluation')
@@ -61,6 +61,8 @@ def validate_evaluation(value):
         raise ValueError('invalid evaluation sticky probability')
     if 'startup' in result:
         _choice(result['startup'], ('none', 'noops'), 'evaluation.startup')
+    if 'simulator' in result:
+        _choice(result['simulator'], tuple(SIMULATORS), 'evaluation.simulator')
     if 'mods' in result:
         mods = result['mods']
         if not isinstance(mods, list) or not mods or any(not isinstance(m, str) or not m.strip() for m in mods):
@@ -70,8 +72,8 @@ def validate_evaluation(value):
 
 
 INSTRUCTIONS = ('free', 'model', 'repair', 'hypothesis')
-# The simulator version is a run condition; its single source is uv.lock.
-UPSTREAM_COMMIT = locked_simulator_commit()
+# The simulator version is a run condition; uv.lock pins the commits.
+SIMULATORS = locked_simulators()
 
 
 def startup_protocol(game, mode):
@@ -239,12 +241,13 @@ def compile_run(config):
     _object(config, {'task', 'learner', 'tools', 'feedback', 'instructions', 'journal', 'starts',
                      'tests', 'objective', 'budget', 'search'}, {'task'})
     task = config['task']
-    _object(task, {'game', 'sticky', 'startup'}, {'game'}, 'task')
+    _object(task, {'game', 'sticky', 'startup', 'simulator'}, {'game'}, 'task')
     game = task['game']
     sticky = task.get('sticky', 0.0)
     if type(sticky) not in (int, float) or not 0 <= sticky <= 1:
         raise ValueError('task.sticky must be a probability')
     mode = _choice(task.get('startup', 'noops'), ('none', 'noops'), 'task.startup')
+    simulator = _choice(task.get('simulator', 'jaxtari'), tuple(SIMULATORS), 'task.simulator')
     startup = startup_protocol(game, mode)
     search = 'search' in config
     budget = _section(config, 'budget', DEFAULT_BUDGET)
@@ -252,7 +255,7 @@ def compile_run(config):
         _positive(value, 'budget.' + key)
     contract = {
         'game': game, 'controller': 'controlled-search' if search else 'autonomous',
-        'action_repeat': 4, 'sticky_probability': sticky, 'upstream_commit': UPSTREAM_COMMIT,
+        'action_repeat': 4, 'sticky_probability': sticky, 'upstream_commit': SIMULATORS[simulator],
         'startup': startup,
         'learning_native_frames': budget['frames'], 'learning_seconds': budget['seconds'],
     }

@@ -31,23 +31,30 @@ jobs:
         with:
           path: |
             ~/.local/share/jaxatari
+            ~/.local/share/jaxtari
             ~/Library/Application Support/jaxatari
-          key: jaxatari-sprites-${{ runner.os }}-own${{ vars.JAXATARI_CONFIRM_OWNERSHIP || '0' }}-v1
+            ~/Library/Application Support/jaxtari
+          key: sprites-${{ runner.os }}-own${{ vars.JAXATARI_CONFIRM_OWNERSHIP || '0' }}-${{ hashFiles('uv.lock') }}
       - name: Install sprites (ROM ownership is declared by the repository variable)
         if: steps.sprites-cache.outputs.cache-hit != 'true'
         run: |
-          dest=$(.venv/bin/python -c "import platformdirs; print(platformdirs.user_data_dir('jaxatari'))")
-          for attempt in 1 2 3 4; do
-            rm -rf "$dest"
-            if .venv/bin/install-sprites && test -d "$dest/sprites" && { [ "${JAXATARI_CONFIRM_OWNERSHIP:-0}" != "1" ] || test -d "$dest/states"; }; then
-              exit 0
-            fi
-            echo "install-sprites incomplete on attempt $attempt; retrying..." >&2
-            sleep $((attempt * 5))
+          # Packages before the second simulator have no jaxtari.
+          for simulator in jaxtari jaxatari; do
+            .venv/bin/python -c "import importlib.util, sys; sys.exit(importlib.util.find_spec('$simulator') is None)" || continue
+            dest=$(.venv/bin/python -c "import platformdirs; print(platformdirs.user_data_dir('$simulator'))")
+            for attempt in 1 2 3 4; do
+              rm -rf "$dest"
+              if .venv/bin/python -m $simulator.install_sprites && test -d "$dest/sprites" && { [ "${JAXATARI_CONFIRM_OWNERSHIP:-0}" != "1" ] || test -d "$dest/states"; }; then
+                continue 2
+              fi
+              echo "$simulator sprites incomplete on attempt $attempt; retrying..." >&2
+              sleep $((attempt * 5))
+            done
+            exit 1
           done
-          exit 1
         env:
           JAXATARI_CONFIRM_OWNERSHIP: ${{ vars.JAXATARI_CONFIRM_OWNERSHIP }}
+          JAXTARI_CONFIRM_OWNERSHIP: ${{ vars.JAXATARI_CONFIRM_OWNERSHIP }}
       # Packages from before the setup-scripts move (daaf1703) keep the check under tools/.
       - run: .venv/bin/python "$(test -f scripts/check_isolation.py && echo scripts || echo tools)/check_isolation.py"
       - name: Play episodes

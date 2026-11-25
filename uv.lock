@@ -47,6 +47,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "jax" },
     { name = "jaxatari" },
+    { name = "jaxtari" },
     { name = "matplotlib" },
     { name = "numpy" },
     { name = "platformdirs" },
@@ -57,6 +58,7 @@ dependencies = [
 requires-dist = [
     { name = "jax" },
     { name = "jaxatari", git = "https://github.com/k4ntz/JAXtari?rev=c805a3db961c9d1a503af5791b320965d337b02c" },
+    { name = "jaxtari", git = "https://github.com/k4ntz/JAXtari?rev=ae1d7a0a2146f09bd6bdbb1bebf21ce4f3e9dd94" },
     { name = "matplotlib" },
     { name = "numpy" },
     { name = "platformdirs" },
@@ -346,6 +348,28 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/77/d9/26613efbc0e219ef16b6069c38378a9b360f85926573e1995c391e48d73e/jaxlib-0.11.1-cp312-cp312-manylinux_2_27_aarch64.whl", hash = "sha256:47bab3a7da8a818f9e7ddecd4ed815429caa2840eda9e968bb6d33b9d8c52067", size = 82772925, upload-time = "2026-08-17T20:30:11.388Z" },
     { url = "https://files.pythonhosted.org/packages/05/41/07c259ea10a5eeb100a66222507e2ce3a01474fa8f13c250bf1a3559a5bb/jaxlib-0.11.1-cp312-cp312-manylinux_2_27_x86_64.whl", hash = "sha256:c3dcec3bb33ebf5c76dc33f962c796652c077edb246464fa32cb1d8fcb6087e6", size = 87903454, upload-time = "2026-08-17T20:30:14.889Z" },
     { url = "https://files.pythonhosted.org/packages/77/d7/555041e5d4116c0aaf8ff513b380da38df547844c30c7c1d41c36e18d12b/jaxlib-0.11.1-cp312-cp312-win_amd64.whl", hash = "sha256:eef943b42d6d42a2b2f3dc2a66e7a3dc89aeb1541f5a13ad8e1e94001bb590ec", size = 68531585, upload-time = "2026-08-17T20:30:18.488Z" },
+]
+
+[[package]]
+name = "jaxtari"
+version = "0.2.0"
+source = { git = "https://github.com/k4ntz/JAXtari?rev=ae1d7a0a2146f09bd6bdbb1bebf21ce4f3e9dd94#ae1d7a0a2146f09bd6bdbb1bebf21ce4f3e9dd94" }
+dependencies = [
+    { name = "absl-py" },
+    { name = "ale-py" },
+    { name = "chex" },
+    { name = "flax" },
+    { name = "gymnasium" },
+    { name = "gymnax" },
+    { name = "jax" },
+    { name = "ml-dtypes" },
+    { name = "numpy" },
+    { name = "opt-einsum" },
+    { name = "platformdirs" },
+    { name = "requests" },
+    { name = "scipy" },
+    { name = "toolz" },
+    { name = "typing-extensions" },
 ]
 
 [[package]]

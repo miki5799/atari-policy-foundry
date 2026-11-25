@@ -7,6 +7,7 @@ tracked explicitly and never advance the seed cursor.
 from copy import deepcopy
 from datetime import datetime, timezone
 from hashlib import sha256
+from importlib import import_module
 import json
 from pathlib import Path
 import shutil
@@ -14,8 +15,8 @@ import sys
 import time
 
 from . import storage, run_metadata
-from .configuration import digest, startup_protocol, validate_evaluation
-from .installation import locked_simulator_commit
+from .configuration import SIMULATORS, digest, startup_protocol, validate_evaluation
+from .installation import simulator_package
 from .preparation import qualified_source, _package_identity
 from .recipes import ResolvedRecipe, canonical
 from .scoring import start_conditions
@@ -78,19 +79,19 @@ def reserve(config, run, evaluation_id, *, python):
               'and excluded from official comparisons', file=sys.stderr)
     from .identity import snapshot
     identity = snapshot()  # the evaluator environment must match uv.lock
-    # Evaluate on the simulator the parent learned with; other dependency changes do not block.
-    if original['contract'].get('upstream_commit') != locked_simulator_commit():
-        raise ValueError('locked simulator commit differs from the parent run')
     python = Path(python).absolute()
     if python != Path(sys.executable).absolute():
         raise ValueError('selected evaluator Python differs from the checked interpreter')
     contract = deepcopy(original['contract'])
     game = contract['game']
+    # The simulator the parent learned with, unless the evaluation names the other one.
+    if 'simulator' in config:
+        contract['upstream_commit'] = SIMULATORS[config['simulator']]
+    package = simulator_package(contract['upstream_commit'])
     if 'startup' in config:
         contract['startup'] = startup_protocol(game, config['startup'])
     if config.get('mods'):
-        import jaxatari.core as jaxatari_core
-        if game not in jaxatari_core.MOD_MODULES:
+        if game not in import_module(package + '.core').MOD_MODULES:
             raise ValueError('unsupported game for mods: ' + game)
         contract['mods'] = list(config['mods'])
     directory = storage.run_path(game, evaluation_id, root)
@@ -206,8 +207,7 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
         raise ValueError('evaluation owner changed')
     config, recipe = (_read(directory / (name + '.json')) for name in ('evaluation', 'recipe'))
     runtime = _read(directory / 'private/runtime-before.json')
-    if recipe['contract'].get('upstream_commit') != locked_simulator_commit():
-        raise ValueError('locked simulator commit differs from the evaluation')
+    simulator_package(recipe['contract']['upstream_commit'])  # refuses a simulator this package does not lock
     if (digest(config) != record['config_sha256'] or digest(recipe) != record['recipe_sha256']
             or digest(runtime) != record['runtime_sha256']):
         raise ValueError('evaluation inputs changed')
