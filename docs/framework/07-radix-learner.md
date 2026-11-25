@@ -196,7 +196,7 @@ At the threshold the harness replaces the history and goes on, under every profi
 | Method | What replaces the history | Default for |
 |---|---|---|
 | `server` | Every request carries `context_management: [{type: compaction, compact_threshold}]`; the server compacts within the response that crosses the threshold and emits an opaque `compaction` item ([guide](https://developers.openai.com/api/docs/guides/compaction)) | the SIWC route (its only one) |
-| `opencode` | A summary in OpenCode's template, updated at later compactions, with the newest items as text (32,000 characters) in one user message | `learner.provider` |
+| `opencode` | A summary in OpenCode's template, updated at later compactions, with the newest items as text (15,000 tokens, as in OpenCode) in one user message | `learner.provider` |
 | `codex-summary` | Codex 0.160's local summary as one user message, without a tail | – |
 
 Every method keeps the opening items (instructions, environment and task). The
@@ -219,7 +219,7 @@ before a compaction are dropped, as Codex drops outputs without a call.
 one whose window is smaller than 244,800 tokens fails before it compacts. The
 methods were live in earlier versions: `server` twice with the threshold lowered to
 17,000 tokens, `opencode` in exploratory DeepSeek 4.1 and GLM-5.3 runs at the full
-threshold, `codex-summary` in earlier ones. The summary methods on the SIWC route
+threshold with a shorter tail, `codex-summary` in earlier ones. The summary methods on the SIWC route
 and compaction under the study profiles have not run live.
 
 The transcript has one `compaction` record per compaction: method, tokens before

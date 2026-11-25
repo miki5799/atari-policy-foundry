@@ -5,9 +5,9 @@ history then continues from one user message that holds the summary and the newe
 A reply that fills in no heading of the template is asked for once more with OpenCode's reminder.
 
 Not ported: the background summary near the threshold, the resend of the history as text after an
-overflow, and OpenCode's own threshold (the harness uses Codex's, for every method). The tail is
-`TAIL_CHARS` characters (about 8,000 tokens) where OpenCode keeps 15,000 tokens, cuts long tool
-inputs, and leaves out user messages, which the opening items already hold.
+overflow, and OpenCode's own threshold (the harness uses Codex's, for every method). The tail cuts
+tool inputs over `TOOL_INPUT_MAX_CHARS`, which OpenCode keeps whole, and leaves out user messages,
+which the opening items already hold.
 
 Contains code ported from OpenCode (https://github.com/anomalyco/opencode, commit 0c30d657, MIT;
 see `LICENSE-opencode` in this directory), modified for this harness:
@@ -16,9 +16,11 @@ see `LICENSE-opencode` in this directory), modified for this harness:
 """
 import json
 
-TAIL_CHARS = 32_000
+TAIL_TOKENS = 15_000
 TOOL_OUTPUT_MAX_CHARS = 1_250
 TOOL_INPUT_MAX_CHARS = 4_000
+CALLS = ('function_call', 'custom_tool_call')
+OUTPUTS = ('function_call_output', 'custom_tool_call_output')
 OPEN = '<conversation-checkpoint>'
 NUDGE = ('The previous response did not fill in the required summary template. Do not call tools. Return the summary as '
          'text using the exact section headings from the template.')
@@ -110,26 +112,49 @@ def _line(item):
     if kind == 'message' and item.get('role') == 'assistant':
         text = _text(item.get('content'))
         return f'[Assistant]: {text}' if text.strip() else ''
-    if kind in ('function_call', 'custom_tool_call'):
+    if kind in CALLS:
         return f"[Assistant tool call]: {item.get('name')}({_cut(str(item.get('arguments', item.get('input', ''))), TOOL_INPUT_MAX_CHARS)})"
-    if kind in ('function_call_output', 'custom_tool_call_output'):
+    if kind in OUTPUTS:
         output = item.get('output')
         return '[Tool result]: ' + _cut(output if isinstance(output, str) else _text(output) or json.dumps(output), TOOL_OUTPUT_MAX_CHARS)
     return ''  # reasoning, user messages, earlier checkpoints
 
 
+def _steps(items):
+    """OpenCode's assistant messages: the items of one response with their tool results, each
+    result after its call."""
+    steps, previous = [], None
+    for item in items:
+        kind = item.get('type')
+        if not steps or (previous in OUTPUTS and kind not in OUTPUTS):
+            steps.append([])
+        step = steps[-1]
+        call = next((i for i, other in enumerate(step) if kind in OUTPUTS and other.get('type') in CALLS
+                     and other.get('call_id') == item.get('call_id')), None)
+        if call is None:
+            step.append(item)
+        else:
+            end = call + 1
+            while end < len(step) and step[end].get('type') in OUTPUTS:
+                end += 1
+            step.insert(end, item)
+        previous = kind
+    return steps
+
+
 def recent(items):
-    """The newest items that fit `TAIL_CHARS`, oldest first, whole items only."""
-    lines, used = [], 0
-    for item in reversed(items):
-        line = _line(item)
-        if not line:
+    """The newest whole steps within `TAIL_TOKENS` (OpenCode's estimate: characters / 4, and one
+    token per step), oldest first. A step that does not fit ends the tail."""
+    texts, used = [], 0
+    for step in reversed(_steps(items)):
+        text = '\n'.join(filter(None, map(_line, step)))
+        if not text:
             continue
-        if used + len(line) > TAIL_CHARS:
+        used += int(len(text) / 4 + .5) + 1
+        if used > TAIL_TOKENS:
             break
-        lines.append(line)
-        used += len(line) + 1
-    return '\n'.join(reversed(lines))
+        texts.append(text)
+    return '\n\n'.join(reversed(texts))
 
 
 def checkpoint(summary, tail):
