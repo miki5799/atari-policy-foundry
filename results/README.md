@@ -5,7 +5,7 @@ provided as placeholders for a later scientific evaluation protocol. They show
 what the current policies did under their recorded contracts; they do not
 establish a benchmark ranking or a causal advantage of one scaffold.
 
-![Six-game final-return distributions](../assets/results/cohort.png)
+![Six-game final-return distributions](../docs/assets/results/cohort.png)
 
 The displayed cohort contains the latest completed **v4.1.2–20M / GPT-6.1-Sol /
 xhigh** run for each of six games, selected by run date rather than score.

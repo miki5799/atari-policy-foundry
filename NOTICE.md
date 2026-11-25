@@ -4,7 +4,7 @@ The original code, documentation and result summaries in this repository are
 released under the [MIT License](LICENSE), with the exceptions below.
 
 - The environment dependency is [JAXAtari](https://github.com/k4ntz/JAXAtari).
-  Upstream documentation GIFs retain their [MIT license](assets/previews/LICENSE)
+  Upstream documentation GIFs retain their [MIT license](docs/assets/previews/LICENSE)
   and are clearly labelled as illustrations.
 - Historical object-based experiments use [OCAtari](https://github.com/k4ntz/OC_Atari)
   and ALE. Those environment implementations and Atari ROMs are not bundled.

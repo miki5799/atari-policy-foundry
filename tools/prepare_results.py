@@ -229,7 +229,7 @@ def draw(cohort, output: Path):
             ax.text(.32, .46, "20,000,000 native frames\nGuard reached; game still running",
                     transform=ax.transAxes, fontsize=11, color=amber, linespacing=1.6)
 
-    assets = output / "assets/results"
+    assets = output / "docs/assets/results"
     assets.mkdir(parents=True, exist_ok=True)
     fig, axes = plt.subplots(3, 2, figsize=(13.5, 12.2), facecolor=background)
     fig.subplots_adjust(left=.085, right=.965, top=.80, bottom=.105, wspace=.25, hspace=.79)
@@ -262,7 +262,7 @@ provided as placeholders for a later scientific evaluation protocol. They show
 what the current policies did under their recorded contracts; they do not
 establish a benchmark ranking or a causal advantage of one scaffold.
 
-![Six-game final-return distributions](../assets/results/cohort.png)
+![Six-game final-return distributions](../docs/assets/results/cohort.png)
 
 The displayed cohort contains the latest completed **v4.1.2–20M / GPT-6.1-Sol /
 xhigh** run for each of six games, selected by run date rather than score.
@@ -315,7 +315,7 @@ Concurrent CPU load and different simulator revisions also limit comparisons.
 **Preliminary · v4.1.2–20M · GPT-6.1-Sol / xhigh.** One fresh learner run,
 with a two-hour / 20-million-native-frame learning allowance.
 
-![{NAMES[game]} final returns](../../assets/results/{game}.png)
+![{NAMES[game]} final returns](../../docs/assets/results/{game}.png)
 
 | Final mean | Final median | IQM | Learning frames used |
 | ---: | ---: | ---: | ---: |

@@ -4,7 +4,7 @@
 
 **Coding agents write executable game policies. We study what helps them.**
 
-<img src="assets/gameplay.gif" width="100%" alt="Learned policies playing five Atari games">
+<img src="docs/assets/gameplay.gif" width="100%" alt="Learned policies playing five Atari games">
 
 </div>
 
@@ -19,7 +19,7 @@ performs under independent evaluation.
 
 ## How it works
 
-![One contract defines the experiment. During learning, a coding agent works through a broker that permits operations and charges every game frame. Its policy is frozen and then scored in separate episodes.](assets/method.svg)
+![One contract defines the experiment. During learning, a coding agent works through a broker that permits operations and charges every game frame. Its policy is frozen and then scored in separate episodes.](docs/assets/method.svg)
 
 - **One contract per run** fixes the experimental conditions: what the agent is
   told, what it may do and what it may spend.
