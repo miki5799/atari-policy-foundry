@@ -37,7 +37,7 @@ class Native:
 
 
 class Sensor:
-    def __init__(self, game, native):
+    def __init__(self, game, native, package):
         pass
 
     def pack(self, state):
