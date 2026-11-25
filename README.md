@@ -42,7 +42,8 @@ scripts/setup.sh seaquest
 ```
 
 `setup.sh` installs the game sprites (it asks whether you own the original ROMs),
-installs the pinned Codex CLI for learners and checks the result. See
+installs the pinned Codex CLI for learners, creates the run registry and checks
+the result. See
 [setup](docs/SETUP.md) for details and troubleshooting.
 
 ## Run an experiment
@@ -54,10 +55,8 @@ resolved conditions first; this starts nothing:
 .venv/bin/python tools/run.py inspect configs/runs/seaquest-free.json
 ```
 
-Runs start on an installation with a run registry, which holds run IDs and seeds
-([run storage](docs/RUN_STORAGE.md#registry-and-directory)). It is local and not
-part of a clone, and there is no command yet to create one; without it, starting
-is refused. The learner calls a paid model and uses the Codex login in
+Each installation keeps its own [registry](docs/RUN_STORAGE.md#registry-and-directory)
+of run IDs and seeds. The learner calls a paid model and uses the Codex login in
 `~/.codex` (or `CODEX_HOME`). By default it may take two hours and one million
 game frames:
 
