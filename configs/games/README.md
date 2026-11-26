@@ -4,10 +4,26 @@ Each game folder holds `game.json`, and for most games a `GAME.md` manual and a
 `SCHEMA.md` observation schema that capsules pass to the learner unchanged.
 The manuals are prior information about the original console game, not
 measurements of the JAXAtari implementation, and contain no policies or run
-findings.
+findings. Original-console claims may differ from the running game.
 
 Sources:
 
 - **Seaquest**: a concise paraphrase of the original Activision instructions,
   <https://www.atariage.com/2600/manuals_old/seaquest.html>. Not a full booklet.
-- The other manuals state their source in their own opening lines.
+- **Frostbite**: the historical OCAtari manual text (Activision, 1983, designed
+  by Steve Cartwright), reproduced from the Arctic Architect's Handbook with
+  gameplay sections, scoring and designer tips. Ordering information, mailing
+  address, the essay on Arctic life and an editorial directional correction
+  are left out; console setup is abridged. Cross-checked against
+  <https://www.atariage.com/2600/manuals_old/frostbite.html>.
+- **Kangaroo**: the historical OCAtari manual text (Atari, 1983) from the
+  cartridge booklet, without console handling and two-player variations.
+- **Montezuma's Revenge**: the Parker Brothers (1984) manual, HTML transcription
+  by Paul Vidro, <https://www.atariage.com/manual_html_page.php?SoftwareLabelID=310>,
+  checked against the five-page scan
+  <https://www.retrogames.cz/manualy/Atari2600/Montezuma_-_Atari2600.pdf>.
+  Punctuation and table leaders normalized, warranty and back cover omitted.
+- **Ms. Pac-Man**: the original-console manual transcript.
+- **Pong**: short instructions retained from scaffold v2, not a recovered
+  cartridge booklet. No historical OCAtari Pong manual exists in the sources.
+- **Donkey Kong**, **King Kong**: original manual texts, without editorial notes.

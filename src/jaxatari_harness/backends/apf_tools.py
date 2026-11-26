@@ -78,7 +78,10 @@ def native_policy_tool_definitions(contract):
         test_props = {
             'fold': {'type': 'string', 'enum': ['train', 'validation'],
                      'description': 'Starts to evaluate: "train" (Train starts) or "validation" (the next Validation panel).'},
-            'seeds': {'description': 'For fold="train": "all" or a list of declared Train start IDs.'},
+            'seeds': {'anyOf': [{'type': 'string', 'enum': ['all']},
+                                {'type': 'array', 'items': {'type': 'integer'}, 'minItems': 1}],
+                      'description': 'Required for fold="train", omitted for "validation": "all" or a list of '
+                                     f'Train start IDs {list(contract["panels"]["train"])}.'},
         }
     if contract['test_frames'] == 'chosen':
         test_props['decisions'] = {
@@ -183,7 +186,7 @@ def native_policy_tool_definitions(contract):
         {
             'type': 'function',
             'name': 'get_status',
-            'description': 'Read remaining native learning frames, wall time, Train starts and Validation panels, and history storage usage.',
+            'description': 'Read remaining native learning frames, wall time, Train starts and Validation panels (under `development_folds`), and history storage usage.',
             'strict': False,
             'parameters': {
                 'type': 'object',

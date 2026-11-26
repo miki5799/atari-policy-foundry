@@ -115,9 +115,10 @@ that uses each of these qualifies it.
     pointer to `CONDITIONS.md` or call to learn the controls by interaction.
     The source is in `configs/games/README.md`. Kept on purpose: "orientation
     is always null" in `SCHEMA.md`, and the nested top-level headings.
-  - Still open: `test_policy` calls Train start IDs `seeds` and leaves the
-    argument's type open, and `get_status` returns them under the key
-    `development_folds`.
+  - `test_policy` keeps October's name `seeds` for Train start IDs, now typed
+    ("all" or a list of the IDs). `get_status` keeps the shared key
+    `development_folds`, which its description names. The other manuals are
+    trimmed the same way as Seaquest's.
 - **New games not yet run** on `jaxtari-v1`: Asteroids, Bank Heist, Breakout,
   Enduro, Gravitar, Phoenix, Skiing and Venture, plus Asterix. An offline smoke
   (all actions, 3,000 random decisions, projected boxes against the render)

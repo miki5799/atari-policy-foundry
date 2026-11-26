@@ -1,19 +1,4 @@
-> Provenance and applicability: The historical OCAtari manual text below is
-> supplied with its original gameplay sections, scoring and designer tips.
-> It is a transcription, not a facsimile; no learned policies or run findings.
-> Original-manual claims, including points, lives, controls and tips, are
-> **unverified hypotheses for this JAXAtari reimplementation**. They may differ
-> from the running game. The experiment's action IDs are listed in CONDITIONS.md.
-> This manual is prior information, not a report of measured JAX behavior.
-
 # Frostbite: manual
-
-Activision, 1983. Designed by Steve Cartwright. Reproduced from the Arctic
-Architect's Handbook; the ordering information, mailing address and the
-publisher's essay on Arctic life are omitted. Console setup and other non-gameplay
-material are abridged. An editorial directional correction from the electronic
-reproduction is excluded. Gameplay text is cross-checked against the archived
-[Activision manual transcription](https://www.atariage.com/2600/manuals_old/frostbite.html).
 
 The object of the game is to help Frostbite Bailey build igloos by jumping on
 floating blocks of ice. Be careful to avoid these deadly hazards: clams,
