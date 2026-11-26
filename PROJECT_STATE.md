@@ -57,7 +57,9 @@ that uses each of these qualifies it.
 - **Progressive capability study** (PR #45): arms A (native tools) and B (A plus
   shell). One smoke run per arm qualified the pipeline at `f021a012`; later
   learner-visible changes (recoverable unavailable tools, policy error types,
-  fallback wording, one test worker) are only checked offline. Not exercised live:
+  fallback wording, one test worker, and since 26 November a system prompt without
+  method guidance, the observation keys in `M` and the test-result and history-row
+  formats in the tool appendix) are only checked offline. Not exercised live:
   Validation, fallback and compaction. Both arms compact with the default
   method (`server`). Open before the study: how a failed compaction counts; it
   currently ends as `learner_failed`.

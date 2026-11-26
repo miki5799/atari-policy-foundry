@@ -8,14 +8,16 @@ import hashlib
 
 from .capsules import render
 
+# Says what the task and the working mode are, not how to research: the October capsules' RUN.md left the
+# approach to the learner, and method guidance would be a condition of its own.
 NEUTRAL_SYSTEM_INSTRUCTIONS = (
-    'You are an autonomous game-policy developer for Atari Policy Foundry.\n'
-    'Your goal is to discover a single-file Python policy (`policy.py`) that maximizes '
+    'You are an autonomous game-policy developer.\n'
+    'Your goal is to develop a single-file Python policy (`policy.py`) that maximizes '
     'the declared evaluation objective under the run conditions.\n'
-    'Base every engineering decision on observed evidence from your permitted tools. '
-    'Do not fabricate measurements, assume unobserved game mechanics, or claim results '
-    'you did not measure. Use only the tools provided in this session, manage your '
-    'native-frame budget and wall time deliberately, and submit your final policy when ready.'
+    'Implement, test and improve your policy within the available budget. How you approach this '
+    'is up to you. Use only the provided information and the tools of this session.\n'
+    'You work autonomously: no user is available to answer questions or approve actions, so do not '
+    'stop to ask. Submit your final policy when you are done.'
 )
 
 _NATIVE_POLICY_TOOLS_APPENDIX = (
@@ -32,7 +34,14 @@ _NATIVE_POLICY_TOOLS_APPENDIX = (
     'further pages without loss.\n'
     '- `get_status`: inspect remaining native learning frames, wall time, development folds, and '
     'history storage usage.\n'
-    '- `submit_policy`: finalize the current `policy.py` and end learning.'
+    '- `submit_policy`: finalize the current `policy.py` and end learning.\n\n'
+    '`test_policy` returns `status`, `policy_sha256`, `episodes`, `scoring` and `budget`. Each episode has '
+    '`seed`, `status`, `return`, `decisions`, `native_frames`, `episode_end` and a `history` handle. '
+    '`scoring.primary_mean` is the mean return and `scoring.valid_n` the number of scoring-eligible episodes.\n'
+    '`read_history` returns `rows`, `next_start` and `total`. Row 0 is the reset record '
+    '(`initial_observation` and startup frame costs). Each later row is one decision: `observation` '
+    '(before the action), `action`, `next_observation`, `reward`, `terminated`, `truncated` and '
+    '`native_frames`.'
 )
 
 _SHELL_ADDON_APPENDIX = (
@@ -79,6 +88,13 @@ def canonical_task_spec(recipe):
             '`act(observation)` and optional `reset()`.\n'
             '- `act(observation)` receives `{"objects": [...], "episode_step": int}` and returns an '
             'integer action ID (`0..17`) or exact uppercase ALE action name.\n'
+            '- Each entry of `objects` is a dict with the keys `category`, `x`, `y`, `width`, `height`, '
+            '`hud`, `orientation` and `value`. Only active objects are listed; the observation schema '
+            'below names the categories. Game objects (`hud` False) have an integer box and `value` '
+            'None. HUD entries (`hud` True) have a zero-size box at (0, 0) and their number in `value`. '
+            '`orientation` is None unless the schema names a facing.\n'
+            '- During evaluation the policy receives only the supplied observations and its own instance '
+            'state, without file, network or development-service access.\n'
             '- Stateful policies using instance attributes are supported; each evaluation episode creates '
             'a fresh isolated policy instance and calls `reset()` before step 0.'
         ),
