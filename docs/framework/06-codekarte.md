@@ -47,7 +47,7 @@ Für einen autonomen Run ist diese Reihenfolge besonders ergiebig:
 | Backendintegration | `backends/` | Prozessende, Authentifizierung, öffentlicher Transport |
 | Radix | [`backends/radix/`](../../src/jaxatari_harness/backends/radix/) | Requests, explizite Historie, Shell-Aufrufe und privates Transcript |
 | Externe Suche | `controllers/search*.py` | Gelegenheiten, A/V-Information, Auswahl und Freeze |
-| Paket-/Laufidentität | `runtime_package.py`, `identity.py`, `installation.py`, `preparation.py` | Exact source, manifest and dependency lock; locked-environment check |
+| Paket-/Laufidentität | `runtime_package.py`, `identity.py`, `installation.py`, `preparation.py` | Source commit snapshot and dependency lock; locked-environment check |
 | Speicherung / betriebliche Grenzen | `foundation_storage/`, `foundation_telemetry/`, `runtime_resources.py` | Dauerhafte Messungen und begrenzte Ressourcen |
 
 Ein neuer lokaler Messcallback benötigt oft keine Brokeroperation. Erst wenn

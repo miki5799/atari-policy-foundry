@@ -39,5 +39,5 @@ launch learners or evaluate policies.
 uses `origin`. Run-artifact export and branch synchronization are explicit
 maintenance steps. They do not launch or synchronize running experiments.
 
-Source snapshots stay byte-identical to their manifests. Update them only by
-selecting and recording another original source revision.
+Source snapshots stay read-only at their exported commit. Update them only by
+selecting another committed revision.

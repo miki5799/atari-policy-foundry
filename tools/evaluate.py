@@ -13,7 +13,7 @@ from jaxatari_harness.configuration import validate_evaluation
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--package', help='Explicit fixed runtime tag')
+    parser.add_argument('--commit', help='Git revision to run from; default committed local main')
     commands = parser.add_subparsers(dest='command', required=True)
     for name in ('inspect', 'reserve', 'start'):
         command = commands.add_parser(name)
@@ -56,7 +56,7 @@ def main():
         print(json.dumps(incomplete(), indent=2))
         return
     if args.command not in ('enqueue', 'pull', 'queue'):
-        if dispatch(Path(__file__).resolve().parents[1], 'evaluate.py', sys.argv[1:], tag=args.package,
+        if dispatch(Path(__file__).resolve().parents[1], 'evaluate.py', sys.argv[1:], commit=args.commit,
                     reserved=args.directory if args.command == 'execute' else None,
                     python=getattr(args, 'python', None)):
             return

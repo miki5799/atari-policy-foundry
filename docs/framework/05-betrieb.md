@@ -4,9 +4,9 @@
 flowchart TD
     C[tools/run.py] --> X{Quellauswahl}
     X -->|Standard| M[Commit von lokalem main]
-    X -->|Explizites Paket| T[Festes Paket mit Tag]
-    X -->|execute| R[Paket der Reservierung]
-    M --> P[Unveränderliches Quellpaket]
+    X -->|Expliziter Commit| T["--commit REF"]
+    X -->|execute| R[Snapshot der Reservierung]
+    M --> P[Unveränderlicher Snapshot]
     T --> P
     R --> P
     P --> I[Konfiguration interpretieren]
@@ -16,27 +16,25 @@ flowchart TD
 
 ## Zuerst die tatsächlich ausgeführte Quelle bestimmen
 
-Der Starter wechselt vor der Interpretation eines Rezepts in ein unveränderliches
-Quellpaket. Standard ist der Commit von lokalem `main`. Das Aufrufen von
+Der Starter wechselt vor der Interpretation eines Rezepts in einen unveränderlichen
+Snapshot unter `.local/jaxatari/runtimes/<commit>/`. Standard ist der Commit von lokalem `main`. Das Aufrufen von
 `tools/run.py` in einem anderen Worktree wählt dessen Änderungen **nicht**
 automatisch aus. Auch `inspect` und `export` laufen durch diese Quellauswahl.
-`execute` verwendet das Paket der vorhandenen Reservierung.
+`execute` verwendet den Snapshot der vorhandenen Reservierung.
 
 Für die bewusste lokale Auswahl eines anderen Quellstands den gewünschten
-Commit zuerst im entsprechenden Worktree prüfen. Das folgende Beispiel
-registriert den aktuellen Commit dieses Worktrees unter einem festen Tag:
+Commit zuerst im entsprechenden Worktree committen und direkt über `--commit`
+auswählen:
 
 ```sh
-python3 tools/run.py package mein-paket --commit "$(git rev-parse HEAD)"
-python3 tools/run.py --package mein-paket offers
-python3 tools/run.py --package mein-paket inspect docs/framework/beispiele/free.json
-python3 tools/run.py --package mein-paket export docs/framework/beispiele/free.json /tmp/seaquest-capsule
+python3 tools/run.py --commit HEAD offers
+python3 tools/run.py --commit HEAD inspect docs/framework/beispiele/free.json
+python3 tools/run.py --commit HEAD export docs/framework/beispiele/free.json /tmp/seaquest-capsule
 ```
 
 Diese Befehle sind Anleitungen, keine im Rahmen dieser Dokumentation erfolgte
-Installation. `package` erzeugt eine lokale feste Paketauswahl; es publiziert
-keinen Git-Branch ins Internet. Das Exportziel muss neu sein. Inspect/Export
-reservieren keinen Run und starten weder Learner noch Simulator. Das Quellpaket
+Installation. Das Exportziel muss neu sein. Inspect/Export
+reservieren keinen Run und starten weder Learner noch Simulator. Der Snapshot
 enthält den ausführbaren Kern und Ressourcen, nicht diese Dokumentation oder
 die Beispielrezepte; die Konfigurationsdateien werden als externe Eingaben gelesen.
 
@@ -60,7 +58,7 @@ Venv-Symlink ist nicht generell dasselbe wie der Venv-Pfad.
 Nach bewusster Auswahl von Forschungsbedingung, Budget und Laufidentität:
 
 ```sh
-python3 tools/run.py --package mein-paket reserve docs/framework/beispiele/free.json --run-id seaquest-beispiel
+python3 tools/run.py --commit HEAD reserve docs/framework/beispiele/free.json --run-id seaquest-beispiel
 # Der vorherige Befehl gibt das verbindliche Run-Verzeichnis aus.
 python3 tools/run.py execute /ABSOLUTER/PFAD/ZUM/RUN
 ```
@@ -84,8 +82,8 @@ Versuch braucht eine ausdrückliche neue Laufidentität und passende Reservierun
 ## Separate Evaluation
 
 ```sh
-python3 tools/evaluate.py --package mein-paket inspect docs/framework/beispiele/evaluation.json
-python3 tools/evaluate.py --package mein-paket reserve docs/framework/beispiele/evaluation.json --run /ABSOLUTER/PFAD/ZUM/LERNLAUF --evaluation-id seaquest-beispiel-eval
+python3 tools/evaluate.py --commit HEAD inspect docs/framework/beispiele/evaluation.json
+python3 tools/evaluate.py --commit HEAD reserve docs/framework/beispiele/evaluation.json --run /ABSOLUTER/PFAD/ZUM/LERNLAUF --evaluation-id seaquest-beispiel-eval
 python3 tools/evaluate.py execute /ABSOLUTER/PFAD/ZUR/EVALUATION
 ```
 

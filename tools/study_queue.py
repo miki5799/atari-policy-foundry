@@ -9,13 +9,12 @@ every loop, so cells and their order can be edited while it runs. Progress and l
 `.runs/_studies/<study>/`. A plan looks like:
 
     {"parallel": 2,
-     "evaluation": {"config": "eval.json", "package": "mod-transfer-remote-20261117",
-                    "python": ".venv/bin/python", "runner": "ubuntu-24.04"},
+     "evaluation": {"config": "eval.json", "runner": "ubuntu-24.04"},
      "cells": [{"name": "radix-seaquest-free", "game": "seaquest", "config": "radix-seaquest-free.json",
-                "run_id": "radix-seaquest-free-20261120-a01", "backend": "radix",
-                "package": "custom-s1-s2-20261118-r3", "python": ".venv/bin/python"}]}
+                "run_id": "radix-seaquest-free-20261120-a01", "backend": "radix"}]}
 
-`parallel` and `evaluation` are optional (defaults below; `"evaluation": null` skips evaluation).
+`parallel`, `evaluation`, `python` (default `.venv/bin/python`) and `commit` (default
+committed local `main`) are optional; `"evaluation": null` skips evaluation.
 At most `parallel` learners run at once, also counting other queues through the shared run slots
 (`.local/jaxatari/operations.json`), started at least `STAGGER` apart once the machine is awake
 and online. A learner that stops on the plan's usage limit pauses launches (macOS notification)
@@ -40,8 +39,7 @@ import time
 ROOT = Path(os.environ.get('JAXATARI_INSTALLATION_ROOT', Path(__file__).resolve().parents[1])).resolve()
 CODEX = ROOT / '.local/codex/packages/standalone/releases/0.160.0-aarch64-apple-darwin/bin/codex'
 CODEX_HOME = Path.home() / '.codex'
-EVALUATION = {'config': 'eval.json', 'package': 'mod-transfer-remote-20261117',
-              'python': '.venv/bin/python', 'runner': 'ubuntu-24.04'}
+EVALUATION = {'config': 'eval.json', 'python': '.venv/bin/python', 'runner': 'ubuntu-24.04'}
 STAGGER = 120  # seconds between learner launches
 PROBE_EVERY = 1800  # seconds between usage probes when no reset time is known
 QUOTA_STOPS = {'account_usage_limit', 'account_usage_unavailable'}
@@ -54,10 +52,6 @@ def read(path):
 
 def now():
     return datetime.now(timezone.utc).isoformat()
-
-
-def package_path(name):
-    return ROOT / read(ROOT / '.local/jaxatari/packages' / (name + '.json')).get('path', f'.local/jaxatari/packages/{name}')
 
 
 def online():
@@ -191,12 +185,13 @@ class Queue:
         self.children[run_id] = (process, row, log, cell)
 
     def learn(self, cell):
-        python = ROOT / cell['python']
+        python = ROOT / cell.get('python', '.venv/bin/python')
         run_id = cell['run_id'].rsplit('-a', 1)[0] + f"-a{len(self.tries(cell)) + 1:02d}"
+        commit = ['--commit', cell['commit']] if cell.get('commit') else []
         args = [self.study / cell['config'], '--run-id', run_id]
         if cell['backend'] == 'codex':
             args += ['--learner', CODEX, '--learner-auth-home', CODEX_HOME]
-        command = [python, '-B', package_path(cell['package']) / 'tools/run.py', 'start', *args, '--python', python]
+        command = [python, '-B', ROOT / 'tools/run.py', *commit, 'start', *args, '--python', python]
         self.start('learn', cell, run_id, command, ROOT / '.runs' / cell['game'] / run_id)
         self.last_launch = time.monotonic()
 
@@ -206,9 +201,12 @@ class Queue:
         if settings is None:
             return
         settings = {**EVALUATION, **settings}
+        python = ROOT / settings['python']
+        commit = ['--commit', settings['commit']] if settings.get('commit') else []
         run_id = parent['run_id'] + '-eval'
-        command = [ROOT / settings['python'], '-B', package_path(settings['package']) / 'tools/evaluate.py', 'start',
-                   self.study / settings['config'], '--run', parent['directory'], '--evaluation-id', run_id]
+        command = [python, '-B', ROOT / 'tools/evaluate.py', *commit, 'start',
+                   self.study / settings['config'], '--run', parent['directory'],
+                   '--evaluation-id', run_id, '--python', python]
         if settings.get('runner'):
             command += ['--remote', settings['runner']]
         self.start('evaluate', cell, run_id, command, Path(parent['directory']).parent / run_id)

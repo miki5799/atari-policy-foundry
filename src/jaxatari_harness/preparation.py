@@ -14,9 +14,9 @@ REPOSITORY=Path(__file__).resolve().parents[2]
 
 
 def qualified_source():
-    from .runtime_package import verify
+    from .runtime_package import available
     root = storage.install_root(REPOSITORY)
-    manifest = verify(REPOSITORY)
+    manifest = available(REPOSITORY)
     return root, manifest['source_commit']
 
 
