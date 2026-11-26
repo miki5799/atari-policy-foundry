@@ -58,18 +58,6 @@ def profile(frames, *, log_bytes=None, event_slots=None, streams=32, radix_trans
     return selected
 
 
-def validate_contract(selected, frames):
-    if not isinstance(selected, dict) or selected != profile(frames, log_bytes=selected.get("log_bytes"),
-            event_slots=selected.get("event_slots"), streams=selected.get("streams"),
-            radix_transcript_bytes=selected.get("radix_transcript_bytes")):
-        raise ValueError("Telemetry contract differs from its explicit bounded profile")
-    return selected
-
-
-
-
-
-
 def ensure_disk(private, selected, storage_config):
     """Read-only, before auth/allocation and again before private growth."""
     private = Path(private)

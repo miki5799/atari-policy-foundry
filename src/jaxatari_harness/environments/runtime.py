@@ -128,7 +128,6 @@ class Runtime:
         self.training = bool(training)
         self.max_decisions = None if max_decisions is None else int(max_decisions)
         self.total_native_frames = 0
-        self.total_decisions = 0
         self._state = None
         self._done = True
         self.startup = {}
@@ -143,7 +142,7 @@ class Runtime:
     def fork(self):
         """Independent mutable episode state, shared pure JIT kernel and sensor."""
         child = copy.copy(self)
-        child.total_native_frames = child.total_decisions = 0
+        child.total_native_frames = 0
         child._state, child._done = None, True
         child.startup = {}
         return child
@@ -179,7 +178,6 @@ class Runtime:
         truncated = not terminated and self.max_decisions is not None and int(decision) >= self.max_decisions
         self._done = terminated or truncated
         self.total_native_frames += int(frames)
-        self.total_decisions += 1
         return {
             "observation": self._decode(packed[:-5], int(decision)),
             "reward": float(reward), "terminated": terminated, "truncated": truncated,
