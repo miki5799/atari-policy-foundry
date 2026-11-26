@@ -36,26 +36,23 @@ def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_
         worker.reset()
         observation = rt.reset(seed)
         result.update(**rt.startup, native_frames=rt.total_native_frames)
-        if rt.startup['startup_terminated']:
-            result.update(status='completed', outcome='game_over')
-        else:
-            for decision in range(1, max_decisions + 1):
-                transition = rt.step(worker.act(observation))
-                observation = transition['observation']
-                result['return'] += transition['reward']
-                result.update(decisions=decision, native_frames=rt.total_native_frames)
-                if transition['terminated']:
-                    result.update(status='completed', outcome='game_over')
-                    break
-                if transition['truncated'] or decision == max_decisions:
-                    outcome = limit_outcome if decision == max_decisions else transition['termination_reason']
-                    result.update(status='completed', outcome=outcome)
-                    break
-                if decision * contract['action_repeat'] in CHECKPOINT_FRAMES:
-                    result.setdefault('checkpoint_returns', {})[
-                        str(decision * contract['action_repeat'])] = result['return']
-                if decision % 1000 == 0:
-                    write_json(output, result)
+        for decision in range(1, max_decisions + 1):
+            transition = rt.step(worker.act(observation))
+            observation = transition['observation']
+            result['return'] += transition['reward']
+            result.update(decisions=decision, native_frames=rt.total_native_frames)
+            if transition['terminated']:
+                result.update(status='completed', outcome='game_over')
+                break
+            if transition['truncated'] or decision == max_decisions:
+                outcome = limit_outcome if decision == max_decisions else transition['termination_reason']
+                result.update(status='completed', outcome=outcome)
+                break
+            if decision * contract['action_repeat'] in CHECKPOINT_FRAMES:
+                result.setdefault('checkpoint_returns', {})[
+                    str(decision * contract['action_repeat'])] = result['return']
+            if decision % 1000 == 0:
+                write_json(output, result)
     except Exception as exc:
         result.update(status='failed', error=type(exc).__name__ + ': ' + str(exc)[:300])
         if rt is not None:

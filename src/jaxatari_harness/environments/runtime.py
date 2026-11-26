@@ -3,9 +3,7 @@ from __future__ import annotations
 from typing import Any, NamedTuple
 import importlib
 import copy
-import math
 import os
-import random
 
 from ..installation import SIMULATORS, local_root
 from ..resources import game_spec
@@ -21,24 +19,43 @@ from .projection import Projector
 
 
 class RuntimeState(NamedTuple):
-    native: Any
-    sticky_key: Any
-    previous_action: Any
+    atari: Any
     frame_number: Any
     episode_step: Any
     terminated: Any
 
 
-def make_advance(native_step, project, frameskip=4, sticky_probability=0.25):
-    """Build compiled transition. Also injectable for semantic tests.
+class StartPress:
+    """Common action IDs, and the game's start press, beneath JAXtari's AtariWrapper.
 
-    native_step(state, action) returns (observation, state, reward, done, info).
-    project(state) returns a flat vector containing only approved observation.
+    The wrapper runs its NOOP start on what reset returns, so the press comes
+    before the NOOPs, not after them as with the wrapper's own first_fire.
     """
-    if frameskip < 1 or not 0 <= sticky_probability <= 1:
-        raise ValueError("invalid frameskip/sticky probability")
 
-    sticky_probability = float(sticky_probability)
+    def __init__(self, env, action_map, press):
+        self._env, self._map, self._press = env, action_map, press
+
+    def __getattr__(self, name):
+        return getattr(self.__dict__['_env'], name)
+
+    def reset(self, key):
+        obs, state = self._env.reset(key)
+        if self._press is not None:
+            obs, state, *_ = self.step(state, self._press)
+        return obs, state
+
+    def step(self, state, action):
+        return self._env.step(state, self._map[action])
+
+
+def make_advance(wrapped_step, project, frameskip=4):
+    """Build the compiled decision: frameskip wrapper steps, stopping at the game's end.
+
+    wrapped_step(state, action) is AtariWrapper.step. project(state) returns a flat
+    vector containing only approved observation.
+    """
+    if frameskip < 1:
+        raise ValueError("invalid frameskip")
 
     @jax.jit
     def advance(state, requested_action):
@@ -47,17 +64,8 @@ def make_advance(native_step, project, frameskip=4, sticky_probability=0.25):
 
             def execute(carry):
                 current, reward = carry
-                if sticky_probability == 0:
-                    next_key, action = current.sticky_key, requested_action
-                else:
-                    next_key, sample_key = jax.random.split(current.sticky_key)
-                    sticky = jax.random.bernoulli(sample_key, sticky_probability)
-                    action = jnp.where(sticky, current.previous_action, requested_action)
-                _, native, gain, done, _ = native_step(current.native, action)
-                updated = current._replace(
-                    native=native, sticky_key=next_key, previous_action=action,
-                    frame_number=current.frame_number + 1, terminated=done,
-                )
+                _, atari, gain, done, _, _ = wrapped_step(current.atari, requested_action)
+                updated = current._replace(atari=atari, frame_number=current.frame_number + 1, terminated=done)
                 return updated, reward + gain.astype(jnp.float32)
 
             return jax.lax.cond(current.terminated, lambda c: c, execute, carry)
@@ -67,7 +75,7 @@ def make_advance(native_step, project, frameskip=4, sticky_probability=0.25):
         )
         updated = updated._replace(episode_step=state.episode_step + 1)
         # A single small host transfer; the full native tree stays in JAX.
-        output = jnp.concatenate((project(updated.native), jnp.array([
+        output = jnp.concatenate((project(updated.atari), jnp.array([
             reward, updated.terminated,
             updated.frame_number - state.frame_number,
             updated.episode_step, updated.frame_number,
@@ -83,14 +91,17 @@ class Runtime:
         from ..configuration import startup_protocol
         binding = game_spec(game)
         if max_decisions is not None and max_decisions < 1: raise ValueError("limits must be positive")
+        if not 0 <= sticky_probability <= 1: raise ValueError("invalid sticky probability")
         if startup is None:
             startup = startup_protocol(game, 'noops')
         mode = 'none' if startup.get('noop_native_frames') is None else 'noops'
-        # Runs recorded before the activation protocol started without it.
-        if startup not in (startup_protocol(game, mode), {**startup_protocol(game, mode), 'activation': None}):
-            raise ValueError("unsupported start protocol for this game")
-        self._activation = ACTION_NAMES.index(startup['activation']) if startup['activation'] else None
-        self._noop_range = startup['noop_native_frames']
+        if startup != startup_protocol(game, mode):
+            raise ValueError("unsupported start protocol for this game; evaluations of runs from "
+                             "before the AtariWrapper start must set evaluation.startup")
+        activation = ACTION_NAMES.index(startup['activation']) if startup['activation'] else None
+        noop_max = startup['noop_native_frames'][1] if startup['noop_native_frames'] else 0
+        self._press = int(activation is not None)
+        self.max_startup_frames = self._press + noop_max
         self.game = game
         package = SIMULATORS[simulator]
         if mods:
@@ -123,11 +134,12 @@ class Runtime:
         self._done = True
         self.startup = {}
 
-        def native_step(state, action):
-            return self._env.step(state, self._action_map[action])
-
-        self._advance = make_advance(native_step, self._pack, sticky_probability=sticky_probability)
-        self._start_frame = make_advance(native_step, self._pack, frameskip=1, sticky_probability=0)
+        # Episodes end at the game's end or our decision limit, never at a lost life
+        # or the wrapper's frame limit.
+        self._wrapped = importlib.import_module(package + '.wrappers').AtariWrapper(
+            StartPress(self._env, self._action_map, activation), sticky_actions=sticky_probability,
+            episodic_life=False, first_fire=False, noop_max=noop_max, max_frames_per_episode=2**31 - 1)
+        self._advance = make_advance(self._wrapped.step, lambda atari: self._pack(atari.env_state))
 
     def fork(self):
         """Independent mutable episode state, shared pure JIT kernel and sensor."""
@@ -137,42 +149,19 @@ class Runtime:
         child.startup = {}
         return child
 
-    def startup_actions(self, seed):
+    def reset(self, seed):
         if type(seed) is not int or not 0 <= seed < 2**32:
             raise ValueError("seed must be a uint32 integer")
-        count = random.Random(seed ^ 0xA57A_2026).randint(*self._noop_range) if self._noop_range else 0
-        activation = () if self._activation is None else (self._activation,)
-        return activation + (0,) * count
-
-    def reset(self, seed):
-        actions = self.startup_actions(seed)
         self._state, self._done = None, True
-        self.startup = dict(activation_native_frames=0, noop_native_frames=0,
-                            startup_native_frames=0, startup_reward=0.0, startup_terminated=False)
-        game_key, sticky_key = jax.random.split(jax.random.PRNGKey(seed))
-        _, native = self._env.reset(game_key)
-        self._state = RuntimeState(native, sticky_key, jnp.int32(0),
-                                   jnp.int32(0), jnp.int32(0), jnp.bool_(False))
-        for action in actions:
-            self._state, output = self._start_frame(self._state, jnp.int32(action))
-            reward, terminal, frames = np.asarray(output)[-5:-2]
-            self.total_native_frames += int(frames)
-            self.startup['startup_native_frames'] += int(frames)
-            self.startup['activation_native_frames' if action else 'noop_native_frames'] += int(frames)
-            gain = self.startup['startup_reward'] + float(reward)
-            if not math.isfinite(gain):
-                raise RuntimeError("invalid environment startup reward")
-            self.startup['startup_reward'] = gain
-            if bool(terminal):
-                self.startup['startup_terminated'] = True
-                break
-        # Policy accounting and sticky memory begin at handoff. Native state
-        # includes the activation and NOOP frames already executed.
-        self._state = self._state._replace(previous_action=jnp.int32(0), frame_number=jnp.int32(0),
-                                           episode_step=jnp.int32(0))
-        observation = self._decode(np.asarray(self._pack(self._state.native)), 0)
-        self._done = self.startup['startup_terminated']
-        return observation
+        _, atari = self._wrapped.reset(jax.random.PRNGKey(seed))
+        press, noops = self._press, int(atari.step)
+        self.total_native_frames += press + noops
+        self.startup = dict(activation_native_frames=press, noop_native_frames=noops,
+                            startup_native_frames=press + noops)
+        # Policy accounting begins at handoff.
+        self._state = RuntimeState(atari, jnp.int32(0), jnp.int32(0), jnp.bool_(False))
+        self._done = False
+        return self._decode(np.asarray(self._pack(atari.env_state)), 0)
 
     def step(self, action):
         if self._done or self._state is None:
