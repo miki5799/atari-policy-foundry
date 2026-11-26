@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import fcntl
+import hashlib
 import io
 import json
 from pathlib import Path, PurePosixPath
@@ -27,6 +28,10 @@ def _relative(value):
             or any(part in ('', '.', '..') for part in value.split('/'))):
         raise ValueError('Package path must be a canonical relative path')
     return value
+
+
+def _sha(data):
+    return hashlib.sha256(data).hexdigest()
 
 
 def build(repository, commit, output):
@@ -55,7 +60,7 @@ def build(repository, commit, output):
     staging = Path(tempfile.mkdtemp(prefix='.runtime-package-', dir=output.parent))
     try:
         archive = _git(repository, 'archive', '--format=tar', exact, '--', *sorted(paths))
-        extracted = set()
+        records = {}
         with tarfile.open(fileobj=io.BytesIO(archive), mode='r:') as contents:
             for entry in contents:
                 if entry.isdir():
@@ -63,21 +68,28 @@ def build(repository, commit, output):
                 name = _relative(entry.name)
                 if name not in paths or not entry.isfile():
                     raise ValueError('Unexpected Git archive entry')
+                data = contents.extractfile(entry).read()
+                blob = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+                if blob != tree[name][2]:
+                    raise ValueError('Git archive changed committed bytes: ' + name)
                 destination = staging / name
                 destination.parent.mkdir(parents=True, exist_ok=True)
-                destination.write_bytes(contents.extractfile(entry).read())
-                destination.chmod(0o555 if tree[name][0] == '100755' else 0o444)
-                extracted.add(name)
-        if extracted != paths:
+                destination.write_bytes(data)
+                mode = 0o555 if tree[name][0] == '100755' else 0o444
+                destination.chmod(mode)
+                records[name] = {'bytes': len(data), 'sha256': _sha(data), 'mode': mode}
+        if set(records) != paths:
             raise ValueError('Git export omitted selected files')
-        manifest = {'schema': SCHEMA, 'source_commit': exact}
+        # Keep v2 file records so cold-cache exports of older commits remain compatible
+        # with their own runtime checks, without re-scanning snapshots on every run.
+        manifest = {'schema': SCHEMA, 'source_commit': exact, 'files': records}
         (staging / MANIFEST).write_bytes((json.dumps(manifest, sort_keys=True, indent=2) + '\n').encode())
         (staging / MANIFEST).chmod(0o444)
         for directory in sorted((x for x in staging.rglob('*') if x.is_dir()), reverse=True):
             directory.chmod(0o555)
         staging.chmod(0o555)
         staging.rename(output)
-        return {'package_path': str(output), 'commit': exact, 'files': len(extracted)}
+        return {'package_path': str(output), 'commit': exact, 'files': len(records)}
     finally:
         if staging.exists():
             for item in [staging, *staging.rglob('*')]:

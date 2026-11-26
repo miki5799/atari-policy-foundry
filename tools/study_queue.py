@@ -9,12 +9,17 @@ every loop, so cells and their order can be edited while it runs. Progress and l
 `.runs/_studies/<study>/`. A plan looks like:
 
     {"parallel": 2,
-     "evaluation": {"config": "eval.json", "runner": "ubuntu-24.04"},
+     "evaluation": {"config": "eval.json", "commit": "<40-char-sha>", "runner": "ubuntu-24.04"},
      "cells": [{"name": "radix-seaquest-free", "game": "seaquest", "config": "radix-seaquest-free.json",
-                "run_id": "radix-seaquest-free-20261120-a01", "backend": "radix"}]}
+                "run_id": "radix-seaquest-free-20261120-a01", "backend": "radix",
+                "commit": "<40-char-sha>", "python": ".venv/bin/python"}]}
 
-`parallel`, `evaluation`, `python` (default `.venv/bin/python`) and `commit` (default
-committed local `main`) are optional; `"evaluation": null` skips evaluation.
+`parallel` and `evaluation` are optional (`"evaluation": null` skips evaluation).
+`commit` and `python` are per-cell and per-evaluation fields (not top-level plan fields):
+`python` defaults to `.venv/bin/python` and `commit` defaults to committed local `main`.
+Pin an explicit commit SHA on every cell and evaluation in controlled studies so advancing
+`main` mid-study cannot change the runtime. Legacy `"package"` keys are rejected; replace
+each with `"commit"` set to the commit SHA recorded in `.local/jaxatari/packages/<tag>.json`.
 At most `parallel` learners run at once, also counting other queues through the shared run slots
 (`.local/jaxatari/operations.json`), started at least `STAGGER` apart once the machine is awake
 and online. A learner that stops on the plan's usage limit pauses launches (macOS notification)
@@ -52,6 +57,34 @@ def read(path):
 
 def now():
     return datetime.now(timezone.utc).isoformat()
+
+
+def validate_plan(plan):
+    """Reject legacy `package` keys and ambiguous top-level runtime fields."""
+    if not isinstance(plan, dict):
+        raise ValueError('study plan must be a JSON object')
+    if 'package' in plan:
+        tag = plan['package']
+        raise ValueError(
+            f'Legacy top-level "package" ({tag!r}) is no longer supported; set "commit" on each cell '
+            f'and on "evaluation" to the commit SHA from .local/jaxatari/packages/{tag}.json')
+    for key in ('commit', 'python'):
+        if key in plan:
+            raise ValueError(f'Top-level "{key}" is not supported; set "{key}" on each cell and/or "evaluation"')
+    evaluation = plan.get('evaluation')
+    if isinstance(evaluation, dict) and 'package' in evaluation:
+        tag = evaluation['package']
+        raise ValueError(
+            f'Legacy evaluation "package" ({tag!r}) is no longer supported; replace it with "commit" '
+            f'set to the commit SHA from .local/jaxatari/packages/{tag}.json')
+    for cell in plan.get('cells', []):
+        if isinstance(cell, dict) and 'package' in cell:
+            tag = cell['package']
+            name = cell.get('name', '<unnamed>')
+            raise ValueError(
+                f'Legacy cell "package" ({tag!r}) on {name} is no longer supported; replace it with '
+                f'"commit" set to the commit SHA from .local/jaxatari/packages/{tag}.json')
+    return plan
 
 
 def online():
@@ -143,6 +176,7 @@ class Queue:
     def __init__(self, study):
         self.study, self.state_dir = study, ROOT / '.runs/_studies' / study.name
         self.path = self.state_dir / 'progress.json'
+        validate_plan(read(self.study / 'plan.json'))
         self.state = read(self.path) or {'attempts': []}
         for row in self.state['attempts']:  # reconcile from the records, including unfinished rows
             directory = Path(row['directory'])
@@ -159,7 +193,7 @@ class Queue:
 
     @property
     def plan(self):
-        return read(self.study / 'plan.json')
+        return validate_plan(read(self.study / 'plan.json'))
 
     def save(self):
         scratch = self.path.with_suffix('.tmp')

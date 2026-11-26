@@ -13,11 +13,13 @@ reservation authority stays local (see
 
 `tools/run.py` resolves `refs/heads/main` once (or an explicit Git revision with
 `--commit REF`). It exports executable sources and shared capsule resources
-directly from Git objects into `.local/jaxatari/runtimes/<commit>/`. The
-completed snapshot is read-only and shared by subsequent runs of the same
-commit; ordinary starts check only that the snapshot and its manifest match the
-commit. A running or reserved run keeps its source path and commit after `main`
-changes. Dirty files never enter the snapshot.
+directly from Git objects into `.local/jaxatari/runtimes/<commit>/`, checking
+each exported file against its committed Git blob at creation and writing a v2
+manifest with file hashes. The snapshot is marked read-only as a practical
+convention and shared by subsequent runs of the same commit; ordinary starts
+check only that the snapshot and its manifest match the commit. A running or
+reserved run keeps its source path and commit after `main` changes. Dirty files
+never enter the snapshot.
 
 Snapshot contents: `src/jaxatari_harness/`, `configs/games/`,
 `configs/learners/`, `configs/scaffolds/templates/`, `tools/run.py`,
