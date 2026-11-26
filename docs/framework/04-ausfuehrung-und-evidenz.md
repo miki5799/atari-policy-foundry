@@ -180,7 +180,7 @@ Gepaarte Vergleiche verlangen passende Startbedingungen, Metrik und Horizont.
 | Vertragsstelle | Änderung, die einen Vergleich beeinflusst |
 |---|---|
 | Journal und Kontext | Journal und Validation sind freiwillig für die Abgabe. Der optionale native OpenCode-Snapshot enthält bereits öffentlich beobachtete Ergebnisse. Ältere Kontextvarianten behalten ihre eigene Informationsgrenze. |
-| Spielstart | Zufällige 0–30 NOOPs nach einem eventuellen Startdruck über JAXtaris `AtariWrapper` (`seed_protocol: atari-wrapper-v1`) sind Standard. Läufe davor (`split-native-sticky-separate-noops-v1`) zogen 1–30 NOOPs aus einem eigenen Zufallsstrom; ihre Bewertung braucht `evaluation.startup`. Während des Vorlaufs sind Sticky Actions aus, und die Vorlaufarbeit wird getrennt vom Policyreturn ausgewiesen. |
+| Spielstart | Zufällige 0–30 NOOPs nach einem eventuellen Startdruck über JAXtaris `AtariWrapper` (`seed_protocol: atari-wrapper-v1`) sind Standard. Läufe davor (`split-native-sticky-separate-noops-v1`) zogen 1–30 NOOPs aus einem eigenen Zufallsstrom; Bewertungen verwenden stets das aktuelle Startprotokoll und übernehmen nur die NOOP-Wahl des Lernlaufs. Während des Vorlaufs sind Sticky Actions aus, und die Vorlaufarbeit wird getrennt vom Policyreturn ausgewiesen. |
 | Testhorizont | Frühere Läufe verwendeten je nach Vertrag feste Testlängen. Neue Läufe lassen die Testlänge standardmäßig vom Learner wählen. |
 | Bewertung | Frische Panels verwenden getrennte Seeds. Development-Bewertungen sind diagnostisch. Der Hauptwert ist der Mittelwert des vollständigen Fresh-Panels; frühere Fixed- und IQM-Verfahren behalten ihren ursprünglichen Vertrag. |
 

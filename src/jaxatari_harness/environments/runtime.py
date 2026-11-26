@@ -96,8 +96,7 @@ class Runtime:
             startup = startup_protocol(game, 'noops')
         mode = 'none' if startup.get('noop_native_frames') is None else 'noops'
         if startup != startup_protocol(game, mode):
-            raise ValueError("unsupported start protocol for this game; evaluations of runs from "
-                             "before the AtariWrapper start must set evaluation.startup")
+            raise ValueError("unsupported start protocol for this game")
         activation = ACTION_NAMES.index(startup['activation']) if startup['activation'] else None
         noop_max = startup['noop_native_frames'][1] if startup['noop_native_frames'] else 0
         self._press = int(activation is not None)
