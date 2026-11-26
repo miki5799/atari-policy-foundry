@@ -41,6 +41,8 @@ def sandbox_profile(capsule, identity, *, pty=False, executables=()):
 def tool_environment(capsule):
     return {"PATH": str(Path(capsule) / ".python-bin") + ":/usr/bin:/bin",
             "HOME": str(capsule), "TMPDIR": str(Path(capsule) / ".tmp"),
+            # zsh writes heredocs to TMPPREFIX (default /tmp/zsh), which the Seatbelt denies.
+            "TMPPREFIX": str(Path(capsule) / ".tmp" / "zsh"),
             "LANG": "C.UTF-8", "PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1"}
 
 

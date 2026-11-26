@@ -51,8 +51,10 @@ variable (`Authorization: Bearer $<env_key>`). No SIWC registration or separate
 SIWC venv is needed; the transport worker runs in the run's reserved Python
 interpreter, the Seatbelt preflight asserts that `<env_key>` is absent from the
 capsule environment, and `credential_echo` aborts if the token ever appears in a
-response stream. Requests back off on transient HTTP 429 responses
-(`Retry-After` or exponential backoff). See
+response stream. On this route a stream retry also follows a transient HTTP 429,
+and every stream retry waits longer than Codex's: at most 7 per request, 1 s
+doubling to 64 s (about 2 minutes in all), or the server's suggested delay, so a
+gateway model that answers 503 for a while does not end the run. See
 [seaquest-radix-tudagpt.json](../../configs/runs/seaquest-radix-tudagpt.json)
 for an example configuration. Without `learner.provider`, `codex-0.160` and
 `codex-0.160-direct` continue to use the SIWC route unchanged.
@@ -101,7 +103,7 @@ Failure handling is not a research variable, so it follows Codex 0.160:
 
 | Failure | Handling |
 |---|---|
-| Disconnect, reset, protocol violation or timeout after dispatch; no event for 300 s while streaming; retryable `response.failed`/error events (5xx, connection limit, `previous_response_not_found`, rate limits) | Stream retry: at most 5 per request, 0.2 s doubling with jitter, or the server's suggested delay |
+| Disconnect, reset, protocol violation or timeout after dispatch; no event for 300 s while streaming; retryable `response.failed`/error events (5xx, connection limit, `previous_response_not_found`, rate limits) | Stream retry: at most 5 per request, 0.2 s doubling with jitter, or the server's suggested delay (`learner.provider`: see above) |
 | Connection cannot be opened (including a handshake over 15 s) | Connection retry: unlimited, 5 s doubling to 60 s |
 | Context, quota and plan-usage codes, policy codes, `invalid_prompt`, `server_is_overloaded`, SIWC account codes, status 400, 401 (after one token renewal) and 429 | The learner stops with that stop reason (outcome `failed`, below) |
 
