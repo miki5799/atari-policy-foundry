@@ -102,10 +102,13 @@ class Projector:
             ax = jnp.array([IDS[c] for c in ("Cauldron", "Helmet", "Shield", "Lamp", "Lamp")])
             ob = jnp.array([IDS[c] for c in ("Apple", "Fish", "BoarLeg", "Mug", "Cauldron")])
             cats = jnp.where(state.character_id == 0, ax, ob)[jnp.clip(state.collectibles.type_index, 0, 4)]
-            enemy_visible = o.enemies.active & (state.enemies.x < self.env.consts.screen_width) & (state.enemies.x + 8 > 0)
-            item_visible = o.collectibles.active & (state.collectibles.x < self.env.consts.screen_width) & (state.collectibles.x + 8 > 0)
-            rows = [obj("Player", o.player), obj("Lyre", o.enemies, active=enemy_visible),
-                    obj(cats, o.collectibles, active=item_visible),
+            # The native observation pins x at 0; clip boxes to the part on screen instead.
+            def edge(category, native, o):
+                left = jnp.maximum(native.x, 0).astype(jnp.int32)
+                width = jnp.minimum(native.x + o.width, self.env.consts.screen_width).astype(jnp.int32) - left
+                return row(category, left, o.y, width, o.height, o.active & (width > 0))
+            rows = [obj("Player", o.player), edge("Lyre", state.enemies, o.enemies),
+                    edge(cats, state.collectibles, o.collectibles),
                     hud("PlayerScore", state.score % (10 ** self.env.consts.max_digits_score)),
                     hud("Lives", jnp.clip(state.lives - 1, 0, max(2, int(self.env.consts.num_lives))))]
             visible = state.character_transition_timer <= 0

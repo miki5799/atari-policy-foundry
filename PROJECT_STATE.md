@@ -90,8 +90,7 @@ that uses each of these qualifies it.
   passed; the first learner run of each qualifies it. Native variation is absent
   in Breakout, Enduro and Skiing and cosmetic in Phoenix, so their starts differ
   only by startup NOOPs. Bank Heist and Gravitar carry a native key, but fixed
-  play did not diverge within 1,200 frames. Asterix reports objects at the screen
-  edges that are not drawn, on both simulators.
+  play did not diverge within 1,200 frames.
 - **Controlled learner backend** ([issue #10](https://github.com/miki5799/atari-policy-foundry/issues/10),
   [radix harness](docs/framework/07-radix-learner.md)). The default
   `codex-0.160` profile behaves like Codex 0.160 for `gpt-6.1-sol` (code mode

@@ -4,7 +4,7 @@ Collectibles while playing Asterix: Cauldron, Helmet, Shield, Lamp. While playin
 Apple, Fish, BoarLeg, Mug, Cauldron. Objects move in eight horizontal lanes; an object's y
 identifies its lane.
 
-Boxes are JAXAtari's object boxes, not pixel-exact sprite outlines; objects fully off screen
+Boxes are JAXtari's object boxes, not pixel-exact sprite outlines, clipped to the screen; objects fully off screen
 are omitted. All orientations are null. While the full-screen wave picture is shown between
 characters, no objects or HUD values are present.
 
