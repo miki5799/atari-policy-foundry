@@ -159,8 +159,6 @@ class Evaluations:
             rt.max_decisions = job["max_decisions"]
             obs = self.broker.reset_runtime(rt, seed, job['request'])
             result.update(**rt.startup, native_frames=rt.total_native_frames)
-            if rt.startup["startup_terminated"]:
-                result.update(status="completed", outcome="game_over")
             self._deliver(job, seed, {"initial_observation": obs, "native_frames": rt.total_native_frames,
                                       **rt.startup})
             while result["decisions"] < job["max_decisions"]:

@@ -105,7 +105,7 @@ class Experiments(PublicHistory):
                                 "native_frames": startup["startup_native_frames"], **startup, **start})
         if fresh and not repeat and "repeat" in self.broker.rpc["experiment"]:
             self.broker.train_origins[seed] = branch + ":0"
-        s = dict(observation=obs, depth=0, branch=branch, terminated=startup["startup_terminated"],
+        s = dict(observation=obs, depth=0, branch=branch, terminated=False,
                  truncated=False, startup=startup, start=start)
         self._save(s)
         self.sessions[token] = s

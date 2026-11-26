@@ -3,7 +3,7 @@
 ```mermaid
 flowchart LR
     R[Reset] --> A[Optionale Aktivierung]
-    A --> N[Optionale 1 bis 30 native NOOPs]
+    A --> N[Optionale 0 bis 30 native NOOPs]
     N --> H[Übergabe an Policy]
     H --> P[Policyphase]
     A -.-> B[Lernbudget]
@@ -14,21 +14,43 @@ flowchart LR
 
 ## Eine Episode beginnt vor der ersten Policyentscheidung
 
-Der Simulator setzt zurück, führt gegebenenfalls eine Spielaktivierung aus und
-zieht bei `startup: noops` gleichverteilt 1–30 native NOOP-Frames. Donkey Kong
-benötigt einen nativen FIRE-Frame zur Aktivierung. `startup: none` schaltet die
-NOOP-Auslosung ab, nicht diese notwendige Aktivierung.
+Der Start ist JAXtaris `AtariWrapper` mit `noop_max=30`, `first_fire=False`
+und `episodic_life=False`; die Sticky-Wahrscheinlichkeit kommt aus `task.sticky`.
+Darunter liegt `StartPress` (`environments/runtime.py`): Es bildet die
+gemeinsamen 18 Aktionen auf die nativen ab und führt für Spiele, die erst nach
+einem Druck beginnen, im Reset einen nativen Startframe aus. Der Wrapper zieht
+seine 0–30 NOOP-Frames auf dem Zustand nach diesem Reset, also nach dem Druck.
+`startup: none` schaltet die NOOP-Auslosung ab, nicht den Startdruck.
 
-Startaktionen sind nicht sticky. Native Simulatorzufälligkeit, NOOP-Anzahl und
-Sticky-Zufälligkeit haben getrennte Zufallsströme. Bei der Übergabe beginnt das
+Die Reihenfolge ist Absicht: In einem Spiel, das auf FIRE wartet, fallen NOOPs
+vor dem Druck auf einen stehenden Startbildschirm. Von unseren Spielen betrifft
+das nur Donkey Kong; dort ergeben NOOPs vor FIRE auf beiden Simulatoren für jede
+NOOP-Anzahl dieselbe Episode, NOOPs nach FIRE 16 verschiedene
+([Analyse](../../research/jaxatari/analyses/start-order-20261126/README.md)).
+Nur Donkey Kong hat daher einen Startdruck (`activation` in `game.json`).
+
+Startaktionen sind nicht sticky. Der Wrapper teilt den Seed in getrennte
+Schlüssel für das Spiel, die Sticky Actions und die NOOP-Anzahl; ein Seed ergibt
+daher auf beiden Simulatoren dieselbe NOOP-Anzahl. Bei der Übergabe beginnt das
 Sticky-Gedächtnis mit NOOP. Eine Policyentscheidung wirkt regulär für vier native
 Frames; ein natürliches Ende kann diese Folge verkürzen.
 
 **Gezählt wird die gesamte ausgeführte Lernarbeit. Bewertet wird der Return der
-Policyphase.** Startupframes und Startupreward werden separat festgehalten.
-Ein natürliches Ende bereits während des Starts hat null Policyentscheidungen
-und null Policyreturn. Ein technischer Startfehler ist dagegen unvollständig.
-Restore führt das Startprotokoll nicht nochmals aus.
+Policyphase.** Startdruck- und NOOP-Frames werden separat festgehalten. Reward
+während des Starts meldet der Wrapper nicht; er gehört nicht zum Policyreturn
+(auf dem alten Simulator punktet Ms. Pac-Man während der NOOPs). Endet das Spiel
+während der NOOPs, setzt der Wrapper auf den Zustand nach dem Reset zurück. Restore führt das Startprotokoll nicht nochmals aus.
+
+### Abweichungen vom `AtariWrapper`-Standard
+
+| Punkt | `AtariWrapper` (Standard) | Hier |
+|---|---|---|
+| FIRE beim Start | in jedem Spiel mit FIRE, nach den NOOPs | nur wo das Spiel ohne Druck nicht beginnt, vor den NOOPs |
+| Sticky Actions | 0,25 | `task.sticky`, Standard 0 |
+| Lebensverlust | beendet die Episode | beendet die Episode nicht |
+| Episodenlänge | 108.000 Frames ab Reset | Entscheidungslimit ab Übergabe, Bewertung bis `cap_frames` |
+| Frameskip und Reward | in `ObjectCentricWrapper`, mit Frame-Stacking, Reward-Clipping und Autoreset | vier Wrapperschritte je Entscheidung, Reward summiert, ungeclippt, Stopp am Spielende |
+| Aktionen | Aktionssatz des Spiels | gemeinsame 18 Aktionen über `StartPress` |
 
 ## Starts und Reservierungen
 
@@ -158,7 +180,7 @@ Gepaarte Vergleiche verlangen passende Startbedingungen, Metrik und Horizont.
 | Vertragsstelle | Änderung, die einen Vergleich beeinflusst |
 |---|---|
 | Journal und Kontext | Journal und Validation sind freiwillig für die Abgabe. Der optionale native OpenCode-Snapshot enthält bereits öffentlich beobachtete Ergebnisse. Ältere Kontextvarianten behalten ihre eigene Informationsgrenze. |
-| Spielstart | Zufällige 1–30 NOOPs sind Standard. Während des Vorlaufs sind Sticky Actions aus, und die Vorlaufarbeit wird getrennt vom Policyreturn ausgewiesen. |
+| Spielstart | Zufällige 0–30 NOOPs nach einem eventuellen Startdruck über JAXtaris `AtariWrapper` (`seed_protocol: atari-wrapper-v1`) sind Standard. Läufe davor (`split-native-sticky-separate-noops-v1`) zogen 1–30 NOOPs aus einem eigenen Zufallsstrom; Bewertungen verwenden stets das aktuelle Startprotokoll und übernehmen nur die NOOP-Wahl des Lernlaufs. Während des Vorlaufs sind Sticky Actions aus, und die Vorlaufarbeit wird getrennt vom Policyreturn ausgewiesen. |
 | Testhorizont | Frühere Läufe verwendeten je nach Vertrag feste Testlängen. Neue Läufe lassen die Testlänge standardmäßig vom Learner wählen. |
 | Bewertung | Frische Panels verwenden getrennte Seeds. Development-Bewertungen sind diagnostisch. Der Hauptwert ist der Mittelwert des vollständigen Fresh-Panels; frühere Fixed- und IQM-Verfahren behalten ihren ursprünglichen Vertrag. |
 

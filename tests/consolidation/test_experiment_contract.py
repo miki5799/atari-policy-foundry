@@ -25,14 +25,15 @@ class Runtime:
         self.noops = 3 if startup is None or startup['noop_native_frames'] else 0
         self.startup = {}
 
-    def startup_actions(self, seed):
-        return (0,) * self.noops
+    @property
+    def max_startup_frames(self):
+        return self.noops
 
     def reset(self, seed):
         self.seed, self.index = seed, 0
         self.total_native_frames += self.noops
         self.startup = dict(activation_native_frames=0, noop_native_frames=self.noops,
-                            startup_native_frames=self.noops, startup_reward=0.0, startup_terminated=False)
+                            startup_native_frames=self.noops)
         return {'episode_step': 0, 'objects': []}
 
     def capture(self):

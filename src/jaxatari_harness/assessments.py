@@ -88,8 +88,10 @@ def reserve(config, run, evaluation_id, *, python):
     contract['simulator'] = config.get('simulator') or simulator(contract)
     contract.pop('upstream_commit', None)
     package = SIMULATORS[simulator(contract)]
-    if 'startup' in config:
-        contract['startup'] = startup_protocol(game, config['startup'])
+    # Always the current start protocol, keeping the parent's NOOP choice unless
+    # the evaluation names one; the contract records which protocol ran.
+    inherited = 'none' if contract['startup']['noop_native_frames'] is None else 'noops'
+    contract['startup'] = startup_protocol(game, config.get('startup', inherited))
     if config.get('mods'):
         if game not in import_module(package + '.core').MOD_MODULES:
             raise ValueError('unsupported game for mods: ' + game)

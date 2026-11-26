@@ -155,10 +155,10 @@ def document(contract):
              'Public action IDs: ' + ', '.join(f'{i}={name}' for i, name in enumerate(ACTION_NAMES)) + '.',
              (f'Reset presses {startup["activation"]} for one native frame.'
               if startup['activation'] else 'Reset needs no activation action.'),
-             (f'Before policy control, reset draws uniformly from {noop_frames[0]} to {noop_frames[1]} native NOOP frames.'
+             (f'Reset then runs a uniform draw of {noop_frames[0]} to {noop_frames[1]} native NOOP frames before policy control.'
               if noop_frames else 'Reset has no automatic NOOPs.'),
              'Start actions are nonsticky. Start frames count toward the learning budget. '
-             'The policy horizon and return begin after startup. A natural end during startup scores zero policy return.']
+             'The policy horizon and return begin after startup.']
     if contract['controller'] == 'controlled-search':
         search = contract['search_contract']
         lines += [f'Generation is tool-free with {search["k"]} opportunities and '

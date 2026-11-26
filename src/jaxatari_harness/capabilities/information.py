@@ -5,8 +5,7 @@ import time
 
 from .experiments import ExperimentError
 
-START_FIELDS = ("activation_native_frames", "noop_native_frames", "startup_native_frames",
-                "startup_reward", "startup_terminated")
+START_FIELDS = ("activation_native_frames", "noop_native_frames", "startup_native_frames")
 
 
 def _number(value):

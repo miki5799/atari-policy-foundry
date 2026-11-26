@@ -76,8 +76,8 @@ INSTRUCTIONS = ('free', 'model', 'repair', 'hypothesis')
 
 def startup_protocol(game, mode):
     return {'activation': game_spec(game).get('activation'),
-            'noop_native_frames': [1, 30] if mode == 'noops' else None,
-            'seed_protocol': 'split-native-sticky-separate-noops-v1'}
+            'noop_native_frames': [0, 30] if mode == 'noops' else None,
+            'seed_protocol': 'atari-wrapper-v1'}
 
 
 def _choice(value, options, label):

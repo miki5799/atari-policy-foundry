@@ -298,10 +298,10 @@ class Broker:
         self.settle(reserved, self.runtime.total_native_frames - before)
 
     def reset_runtime(self, runtime, seed, request_id):
-        frames = len(runtime.startup_actions(seed))
-        if not frames:
+        if not runtime.max_startup_frames:
             return runtime.reset(seed)
-        reserved = self.reserve_frames(frames, request_id)
+        # The NOOP count is drawn inside reset; reserve the most and settle what ran.
+        reserved = self.reserve_frames(runtime.max_startup_frames, request_id)
         before = runtime.total_native_frames
         try:
             observation = runtime.reset(seed)

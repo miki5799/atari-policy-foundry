@@ -56,7 +56,8 @@ def locked_packages(lock=LOCK):
 # - The sprite pack. It is downloaded separately, so an identical commit doesn't guarantee
 #   identical sprites. Donkey Kong's platforms are read from it.
 # - JAX in our own lock, which must not change along with the pin.
-# Docs, detection and tests don't matter. Wrappers don't either, as APF doesn't use them.
+# - wrappers.py: AtariWrapper runs our start NOOPs and sticky actions.
+# Docs, detection and tests don't matter.
 # If the diff is empty apart from irrelevant changes, move the name for everything. If one
 # game that already has runs changed, only that game has a version boundary: moving the
 # name would be wrong for it, so it needs a per-game exception, or the name must not move.
