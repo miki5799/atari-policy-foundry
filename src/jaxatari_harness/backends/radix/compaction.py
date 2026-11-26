@@ -7,7 +7,8 @@
   `context_management: [{type: compaction, compact_threshold}]` as OpenAI's Responses API
   documents it. The server compacts within the response that crosses the threshold and emits an
   opaque `compaction` item. Codex 0.160 asks for this with a `compaction_trigger` item, which
-  the route rejects.
+  the route rejects. A request that still overflows the context window (`context_limit`) is
+  sent once more, since the server may compact on the repeat. Codex never repeats it.
 - `opencode` (the default of any other route): the model fills in a summary template, kept with
   the newest items as text (`compaction_opencode.py`).
 - `codex-summary`: Codex 0.160's local summary, kept as a user message without any tail. No
