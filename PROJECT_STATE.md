@@ -61,6 +61,29 @@ that uses each of these qualifies it.
   Validation, fallback and compaction. Both arms compact with the default
   method (`server`). Open before the study: how a failed compaction counts; it
   currently ends as `learner_failed`.
+  Design positions to argue in the write-up (26 November, not yet in the code):
+  - B's treatment is computation over data. A reads trajectories in pages
+    (at most 128 rows, optional field selection); B can load whole trajectories
+    into Python. That is the nature of the comparison, not a confound. Limitation
+    to state: A's page size bounds how much of an episode A can see, so its
+    choice needs a reason.
+  - No extra arm between A and B (A plus a structured query tool). Code over data
+    beating data in context is established (Program-of-Thoughts, PAL, CodeAct);
+    such an arm would most likely land between A and B. To separate data
+    reduction from arbitrary computation, classify what B's shell programs do
+    (aggregate, fit relationships, search parameters, test hypotheses) instead.
+  - The Atari-specific question is A's: object-level observations make a
+    tool-free loop over raw symbolic traces feasible at all, which pixel or 3D
+    domains do not allow.
+  - The ladder is linear: C is B plus the simulator as Python in the shell, D adds
+    checkpoints. A simulator without a shell is left out on purpose: every step
+    would cost a model call, and no agent is built that way. A reviewer may call
+    the linearity an abstraction; this is the argument.
+  - Text in the learner's context is also in the capsule as files rendered from
+    the same source. Against the Codex profiles, the study then only keeps the
+    task in context across compaction; one line of limitation.
+  - Study texts should follow the October capsule (`RUN.md`, `TOOLS.md`), with
+    changes only where the study needs them; the exact texts await sign-off.
 - **Simulators** ([issue #15](https://github.com/miki5799/atari-policy-foundry/issues/15),
   [setup](docs/SETUP.md#evaluation-environment)). PR #48's sensors were written
   against `jaxatari` and need a check on `jaxtari-v1`.
