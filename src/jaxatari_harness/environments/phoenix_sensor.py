@@ -6,10 +6,8 @@ fourth frame; with four frames per decision that parity never changes, so it is
 reported for as long as it is active. Wave type follows (level - 1) % 5:
 0 and 1 phoenix formations, 2 and 3 blue/red bats, 4 the boss.
 """
-from pathlib import Path
 import numpy as np
 import jax.numpy as jnp
-from jaxatari.rendering.jax_rendering_utils import get_base_sprite_dir
 from .projection import IDS, row, hud
 
 PLAYER = ("player/player", "player/player_death_1", "player/player_death_2",
@@ -40,9 +38,9 @@ def boss_blocks():
 
 
 class PhoenixSensor:
-    def __init__(self, env):
+    def __init__(self, env, sprites):
         self.c = env.consts
-        base = Path(get_base_sprite_dir()) / 'phoenix'
+        base = sprites / 'phoenix'
         def size(name): return np.load(base / (name + '.npy')).shape[:2][::-1]
         sizes = lambda names: jnp.array([size(n) for n in names], jnp.int32)
         self.player = sizes(PLAYER)
@@ -86,7 +84,7 @@ class PhoenixSensor:
         sw, sh = self.shot['player_projectile']
         bx, by = s.projectile_x.astype(jnp.int32), s.projectile_y.astype(jnp.int32)
         inside = (bx + sw > px) & (bx < px + self.player_pad[0]) & (by + sh > py) & (by < py + self.player_pad[1])
-        rows.append(row('PlayerMissile', bx, by, sw, sh, (s.projectile_x > -1) & ~inside))
+        rows.append(row('PlayerMissile', bx, by, sw, sh, (s.projectile_x > -1) & (s.projectile_y > -1) & ~inside))
         aw, ah = self.shield
         rows.append(row('Shield', px + (self.player_pad[0] - aw) // 2, py + (self.player_pad[1] - ah) // 2,
                         aw, ah, s.invincibility))

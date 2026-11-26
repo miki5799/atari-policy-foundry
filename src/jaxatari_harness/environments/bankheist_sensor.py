@@ -4,18 +4,16 @@ Walls are the non-black parts of the city picture shown for the current map
 (city blocks and the two HUD panels), never the hidden collision maps. The
 dynamite blinks while it burns; the blink is ignored and it is reported while placed.
 """
-from pathlib import Path
 import numpy as np
 import jax.numpy as jnp
-from jaxatari.rendering.jax_rendering_utils import get_base_sprite_dir
 from .mspacman_sensor import wall_rectangles
 from .projection import row, hud
 
 
 class BankHeistSensor:
-    def __init__(self, env):
+    def __init__(self, env, sprites):
         self.c = env.consts
-        base = Path(get_base_sprite_dir()) / 'bankheist'
+        base = sprites / 'bankheist'
         def size(name): return np.load(base / (name + '.npy')).shape[:2][::-1]
         layouts = []
         for i in range(1, 9):

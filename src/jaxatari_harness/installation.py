@@ -61,8 +61,10 @@ def locked_packages(lock=LOCK):
 # game that already has runs changed, only that game has a version boundary: moving the
 # name would be wrong for it, so it needs a per-game exception, or the name must not move.
 SIMULATORS = {'jaxtari-v1': 'jaxtari', 'jaxatari': 'jaxatari'}
-# Kangaroo and Pong are the same game in both; Montezuma's sensor reads jaxtari only.
-V1_ONLY = ('kangaroo', 'pong', 'montezumarevenge')
+# Kangaroo and Pong are the same game in both; Montezuma's sensor and the games added
+# after jaxtari-v1 read jaxtari only.
+V1_ONLY = ('kangaroo', 'pong', 'montezumarevenge', 'skiing', 'gravitar', 'venture',
+           'bankheist', 'asteroids', 'enduro', 'breakout', 'phoenix')
 
 
 def simulator(contract):

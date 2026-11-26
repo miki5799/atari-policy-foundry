@@ -5,19 +5,17 @@ The renderer alternates player/missiles and asteroids between even and odd frame
 flicker is ignored and every live object is reported. Asteroids that are in their
 explosion animation are not drawn as asteroids and are left out.
 """
-from pathlib import Path
 import numpy as np
 import jax.numpy as jnp
-from jaxatari.rendering.jax_rendering_utils import get_base_sprite_dir
 from .projection import IDS, row, hud
 
 ASTEROID_CATEGORIES = ("LargeAsteroid", "LargeAsteroid", "MediumAsteroid", "SmallAsteroid")
 
 
 class AsteroidsSensor:
-    def __init__(self, env):
+    def __init__(self, env, sprites):
         self.env, self.c = env, env.consts
-        base = Path(get_base_sprite_dir()) / 'asteroids'
+        base = sprites / 'asteroids'
         def size(name): return np.load(base / (name + '.npy')).shape[:2][::-1]
         # 16 rotations, then the three explosion frames of the ship.
         self.player = jnp.array([size('player_pos%d' % i) for i in range(16)] +

@@ -6,7 +6,7 @@ BRICKS = ("RedBrick", "OrangeBrick", "BrownBrick", "YellowBrick", "GreenBrick", 
 
 
 class BreakoutSensor:
-    def __init__(self, env):
+    def __init__(self, env, sprites):
         self.c = env.consts
 
     def rows(self, s):

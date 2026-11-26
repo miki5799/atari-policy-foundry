@@ -1,6 +1,5 @@
 {
   "actions": {
-    "expected": [0, 1, 3, 4, 5, 11, 12, 13],
     "mapping": [0, 1, 0, 2, 3, 4, 2, 3, 2, 3, 1, 5, 6, 7, 5, 6, 5, 6]
   },
   "native_variation": false,

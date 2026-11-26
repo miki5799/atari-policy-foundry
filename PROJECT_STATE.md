@@ -84,9 +84,14 @@ that uses each of these qualifies it.
     task in context across compaction; one line of limitation.
   - Study texts should follow the October capsule (`RUN.md`, `TOOLS.md`), with
     changes only where the study needs them; the exact texts await sign-off.
-- **Simulators** ([issue #15](https://github.com/miki5799/atari-policy-foundry/issues/15),
-  [setup](docs/SETUP.md#evaluation-environment)). PR #48's sensors were written
-  against `jaxatari` and need a check on `jaxtari-v1`.
+- **New games not yet run** on `jaxtari-v1`: Asteroids, Bank Heist, Breakout,
+  Enduro, Gravitar, Phoenix, Skiing and Venture, plus Asterix. An offline smoke
+  (all actions, 3,000 random decisions, projected boxes against the render)
+  passed; the first learner run of each qualifies it. Native variation is absent
+  in Breakout, Enduro and Skiing and cosmetic in Phoenix, so their starts differ
+  only by startup NOOPs. Bank Heist and Gravitar carry a native key, but fixed
+  play did not diverge within 1,200 frames. Asterix reports objects at the screen
+  edges that are not drawn, on both simulators.
 - **Controlled learner backend** ([issue #10](https://github.com/miki5799/atari-policy-foundry/issues/10),
   [radix harness](docs/framework/07-radix-learner.md)). The default
   `codex-0.160` profile behaves like Codex 0.160 for `gpt-6.1-sol` (code mode

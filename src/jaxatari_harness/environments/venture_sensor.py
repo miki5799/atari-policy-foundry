@@ -4,10 +4,8 @@ Walls come from the drawn picture of the current hall or room. Doorway transitio
 other rooms, monster spawn tables and kill bonuses are not exported. Sprite boxes use
 the real sprite sizes at the renderer's anchors (centre offsets, truncated to pixels).
 """
-from pathlib import Path
 import numpy as np
 import jax.numpy as jnp
-from jaxatari.rendering.jax_rendering_utils import get_base_sprite_dir
 from .mspacman_sensor import wall_rectangles
 from .projection import row, hud
 
@@ -18,9 +16,9 @@ CHESTS = (("reward1", "reward2", "reward3", "reward4"), ("reward21", "reward22",
 
 
 class VentureSensor:
-    def __init__(self, env):
+    def __init__(self, env, sprites):
         self.env, self.c = env, env.consts
-        base = Path(get_base_sprite_dir()) / 'venture'
+        base = sprites / 'venture'
         def size(name): return np.load(base / (name + '.npy')).shape[:2][::-1]
         layouts = []
         for world in SCREENS:

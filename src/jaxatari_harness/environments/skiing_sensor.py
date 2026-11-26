@@ -3,10 +3,8 @@
 Native positions are sprite centres; the renderer pads sprite groups to a common
 size anchored top-left, so boxes use the real sprite sizes at that anchor.
 """
-from pathlib import Path
 import numpy as np
 import jax.numpy as jnp
-from jaxatari.rendering.jax_rendering_utils import get_base_sprite_dir
 from .projection import IDS, row, hud
 
 # Skier sprite shown for each of the 10 native headings (sprite 8 is the fallen skier).
@@ -14,9 +12,9 @@ SKIER_SPRITE = (0, 1, 2, 3, 3, 4, 4, 5, 6, 7)
 
 
 class SkiingSensor:
-    def __init__(self, env):
+    def __init__(self, env, sprites):
         self.c = env.consts
-        base = Path(get_base_sprite_dir()) / 'skiing'
+        base = sprites / 'skiing'
         def size(name): return np.load(base / (name + '.npy')).shape[:2][::-1]
         skiers = [size(f'skiier_{i}') for i in range(8)] + [size('skier_fallen')]
         self.skiers = jnp.array(skiers, jnp.int32)

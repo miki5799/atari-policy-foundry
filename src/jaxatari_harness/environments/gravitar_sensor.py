@@ -5,10 +5,8 @@ drawn top-left corners and sprite sizes, including the renderer's centred paddin
 sprite stacks. Each view exports only its own objects (planets only in the solar map,
 terrain, bunkers, tanks and the UFO only inside a planet). Explosion frames are left out.
 """
-from pathlib import Path
 import numpy as np
 import jax.numpy as jnp
-from jaxatari.rendering.jax_rendering_utils import get_base_sprite_dir
 from .mspacman_sensor import wall_rectangles
 from .projection import IDS, row, hud
 
@@ -25,9 +23,9 @@ REACTOR_ICON, REACTOR_LEVEL = 15, 4
 
 
 class GravitarSensor:
-    def __init__(self, env):
+    def __init__(self, env, sprites):
         self.env, self.c = env, env.consts
-        base = Path(get_base_sprite_dir()) / 'gravitar'
+        base = sprites / 'gravitar'
         def size(name): return np.load(base / (name + '.npy')).shape[:2][::-1]
         self.sizes = {n: jnp.array(size(n), jnp.int32) for n in (
             'enemy_orange', 'enemy_green', 'fuel_tank', 'saucer', 'UFO', 'reactor_destination',

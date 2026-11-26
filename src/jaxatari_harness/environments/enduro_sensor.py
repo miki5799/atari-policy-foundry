@@ -15,7 +15,7 @@ PLAYER_SIZE = (16, 11)
 
 
 class EnduroSensor:
-    def __init__(self, env):
+    def __init__(self, env, sprites):
         self.env, self.c = env, env.consts
 
     def rows(self, s):

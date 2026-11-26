@@ -74,7 +74,7 @@ class Projector:
             self.version = "jaxatari-seaquest-objects-v1"
         if game in SENSOR_CLASSES:
             module = importlib.import_module("." + game + "_sensor", __package__)
-            self._sensor = getattr(module, SENSOR_CLASSES[game])(env)
+            self._sensor = getattr(module, SENSOR_CLASSES[game])(env, sprites)
         if game == "kingkong":
             from .kingkong_sensor import KingKongSensor
             self._kingkong = KingKongSensor(env)
