@@ -23,6 +23,9 @@ Sources:
   checked against the five-page scan
   <https://www.retrogames.cz/manualy/Atari2600/Montezuma_-_Atari2600.pdf>.
   Punctuation and table leaders normalized, warranty and back cover omitted.
+  The manual gives the torch as 300 points in its description and 3000 in its
+  scoring table. The ROM and `jaxtari` award 3000, the older `jaxatari` 1000.
+  The learner gets both figures unannotated.
 - **Ms. Pac-Man**: the original-console manual transcript.
 - **Pong**: short instructions retained from scaffold v2, not a recovered
   cartridge booklet. No historical OCAtari Pong manual exists in the sources.

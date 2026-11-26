@@ -1,25 +1,10 @@
 # Montezuma’s Revenge
 
-The manual disagrees about the torch reward: the description says 300,
-the scoring table says 3000. Console setup/reset instructions do not override
-the tool API.
-
-## Short task briefing derived from the manual
-
-Maximize complete-episode return. Also track progress through chambers, access
-opened with collected tools, reaching the treasure chamber, and advancing to
-further difficulty levels. These are capability goals, not extra environment
-rewards. Treat inventory use and access to further areas as possible means to
-those goals; determine their value experimentally. Preserve evidence for useful
-progress even when it does not immediately improve the score. No route or
-preferred controller architecture is prescribed.
-
-## Supplied manual text
+Console setup/reset instructions do not override the tool API.
 
 Montezuma's Revenge Featuring Panama Joe
 By  Parker Brothers
 For the Atari 2600 & Compatible Systems
-Typed by Paul Vidro
 
 MONTEZUMA'S REVENGE
 

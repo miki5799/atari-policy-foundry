@@ -3,11 +3,6 @@
 Console switches, game selection and two-player controls are not exposed by this
 interface.
 
-The primary objective is cumulative return over complete episodes. Track maze
-completion separately when supported by public observations.
-
-## Supplied manual (verbatim)
-
   MS. PAC-MAN *
 
                                          {picture credited to GUS ALLEN}
