@@ -33,8 +33,8 @@ def _test_scope(contract):
                    else f'{objective["frames"]:,} native frames')
         return ('You set the length of every policy test (`decisions=N`, N decisions of four native '
                 'frames each). Longer tests show more of an episode but use more of the learning '
-                'budget; shorter tests leave budget for more and more varied experience. The '
-                f'objective counts {counted}; a shorter test measures only its opening part.')
+                'budget. Shorter tests leave budget for more and more varied experience. The '
+                f'objective counts {counted}. A shorter test measures only its opening part.')
     if objective['metric'] == 'episode_return':
         return (f'Policy tests stop after {horizon:,} native frames, so their returns cover only the '
                 'opening part of an episode. The objective counts the whole episode. A policy that '
@@ -182,8 +182,8 @@ def document(contract):
         if contract.get('selection') == 'submitted-or-last-tested':
             lines.append('Submitting a policy is final. To return to an earlier candidate, write its source '
                          'to policy.py again and submit it. If learning ends without a submission, the last '
-                         'policy that completed at least one episode in a policy test (valid_n >= 1) is used; '
-                         'untested files and tests in which no episode completed are never used.')
+                         'policy that completed at least one episode in a policy test (valid_n >= 1) is used. '
+                         'Untested files and tests in which no episode completed are never used.')
         else:
             lines.append('The final policy is captured on submission. At the deadline the supervisor checks '
                          'the last saved policy. Measured test prefixes and actual frame use are retained.')
@@ -191,6 +191,6 @@ def document(contract):
               'After learning, the frozen policy is evaluated separately on starts it has not seen. '
               'That evaluation is configured outside this run and gives you no feedback.']
     if contract['objective']['metric'] == 'episode_return':
-        lines.append('It may end an episode at a frame limit; '
-                     'the return up to that limit then counts in full.')
+        lines.append('It may end an episode at a frame limit. '
+                     'The return up to that limit then counts in full.')
     return '\n'.join(lines) + '\n'

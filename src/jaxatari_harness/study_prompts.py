@@ -27,12 +27,12 @@ _NATIVE_POLICY_TOOLS_APPENDIX = (
     '- `write_policy`: replace `policy.py` with complete UTF-8 Python source (<= 200,000 bytes).\n'
     '- `edit_policy`: apply one or more exact, atomic text replacements to `policy.py`.\n'
     '- `test_policy`: evaluate the current `policy.py` synchronously on Train starts '
-    'or a protected Validation panel; returns episode returns, outcomes, budget status, and '
+    'or a protected Validation panel. It returns episode returns, outcomes, budget status, and '
     'trajectory history handles.\n'
     '- `read_history`: retrieve complete public trajectory rows for a history handle '
     'using pagination (`start`, `count <= 128`, optional `fields`). Follow `next_start` to read '
     'further pages without loss.\n'
-    '- `get_status`: inspect remaining native learning frames, wall time, development folds, and '
+    '- `get_status`: inspect remaining native learning frames, wall time, Train starts and Validation panels, and '
     'history storage usage.\n'
     '- `submit_policy`: finalize the current `policy.py` and end learning.\n\n'
     '`test_policy` returns `status`, `policy_sha256`, `episodes`, `scoring` and `budget`. Each episode has '
@@ -47,11 +47,11 @@ _NATIVE_POLICY_TOOLS_APPENDIX = (
 _SHELL_ADDON_APPENDIX = (
     '\n\nYou also have a sandboxed non-login shell in the capsule workspace:\n'
     '- `exec_command`: run shell commands and Python 3.12 standard-library scripts inside the '
-    'capsule (login shells are disabled; no network or repository access).\n'
+    'capsule (login shells are disabled, no network or repository access).\n'
     '- `write_stdin`: interact with or poll a running shell session.\n'
     'Shell scripts share the exact same broker permissions as the native tools (for example, '
     '`reports.history_page` and `lab.py` read authorized policy-test histories and run policy '
-    'tests; interactive simulator sessions are unavailable).'
+    'tests. Interactive simulator sessions are unavailable).'
 )
 
 _NO_SHELL_ADDON_APPENDIX = (
@@ -89,13 +89,13 @@ def canonical_task_spec(recipe):
             '- `act(observation)` receives `{"objects": [...], "episode_step": int}` and returns an '
             'integer action ID (`0..17`) or exact uppercase ALE action name.\n'
             '- Each entry of `objects` is a dict with the keys `category`, `x`, `y`, `width`, `height`, '
-            '`hud`, `orientation` and `value`. Only active objects are listed; the observation schema '
+            '`hud`, `orientation` and `value`. Only active objects are listed. The observation schema '
             'below names the categories. Game objects (`hud` False) have an integer box and `value` '
             'None. HUD entries (`hud` True) have a zero-size box at (0, 0) and their number in `value`. '
             '`orientation` is None unless the schema names a facing.\n'
             '- During evaluation the policy receives only the supplied observations and its own instance '
             'state, without file, network or development-service access.\n'
-            '- Stateful policies using instance attributes are supported; each evaluation episode creates '
+            '- Stateful policies using instance attributes are supported. Each evaluation episode creates '
             'a fresh isolated policy instance and calls `reset()` before step 0.'
         ),
         rendered['CONDITIONS.md'].strip(),
