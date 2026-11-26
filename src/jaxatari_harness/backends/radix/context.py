@@ -37,8 +37,9 @@ LEGACY_TOOLS = 'codex-0.160-direct-v1'
 # The `codex-0.160` profiles fall back to HTTPS after exhausted WebSocket retries and retry a
 # 401 once after a permitted token refresh (`backend.py`, `transport.py`).
 CODEX_RETRIES = 'codex-0.160-https-fallback'
-# Standard HTTPS Responses providers also back off on transient HTTP 429 rate limits.
-HTTPS_RETRIES = 'https-responses-v1'
+# Standard HTTPS Responses providers also back off on transient HTTP 429 rate limits and retry
+# failed streams 7 times at 1 s doubling to 64 s, outlasting short provider outages (v2).
+HTTPS_RETRIES = 'https-responses-v2'
 # Codex 0.160 has no request count or size limit, no limit on a received response, no tool
 # timeout of its own (a model-chosen `yield_time_ms` only decides when a call returns) and no
 # local cap on tool output beyond the unified exec buffer and token truncation that
