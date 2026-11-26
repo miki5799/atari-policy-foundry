@@ -117,6 +117,7 @@ class _Delay:
 class Agent:
     def __init__(self, python, forbidden_paths, *, registration=None, provider=None, transport=None):
         self.python = Path(python).absolute()
+        self.server_compaction = False
         self.forbidden_paths = tuple(Path(path).resolve(strict=True) for path in forbidden_paths)
         if not self.forbidden_paths:
             raise ValueError('explicit protected source paths required for sandbox proof')
@@ -297,6 +298,7 @@ class Agent:
                 # The server compacts by itself when every request asks for it; else the harness does.
                 server = config.compaction == compaction.SERVER
                 managed = compaction.context_management(context_limit) if server else None
+                self.server_compaction = server
                 self.compactions = 0
                 self.last_total_tokens = 0
                 since = len(history)
@@ -423,6 +425,7 @@ class Agent:
         repeats a game effect; each try is its own transcript and telemetry attempt. A summary
         request (`summarize`) returns its text in place of the response items and has no action."""
         stream_retries = connection_retries = try_number = 0
+        overflow_retried = False
         while True:
             try_number += 1
             stop, reason, items, action, exchange = self._model_try(
@@ -448,6 +451,12 @@ class Agent:
             elif kind == STREAM and stream_retries < self.stream_retries:
                 stream_retries += 1
                 delay = retry_delay(exchange, stream_retries, provider=self.retry_429)
+            elif kind is None and reason == 'context_limit' and self.server_compaction and not overflow_retried:
+                # Not Codex: with server compaction an overflow means the server did not compact in
+                # time, which may not recur. One repeat of the same request, then the run ends.
+                overflow_retried = True
+                kind = 'context_limit_retry'
+                delay = retry_delay(exchange, 1, provider=self.retry_429)
             else:
                 return reason, None, None
             if time.time() + delay >= caller.deadline:
