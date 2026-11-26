@@ -113,7 +113,7 @@ Two simulators are installed in one environment, and a run names the one it uses
 
 | Simulator | Package | Used for |
 |---|---|---|
-| `jaxtari-v1` | `jaxtari` | every new learner; all Kangaroo, Pong and Montezuma's Revenge runs |
+| `jaxtari-v1` | `jaxtari` | every new learner; all runs of Kangaroo, Pong, Montezuma's Revenge and the games added with it (Asteroids, Bank Heist, Breakout, Enduro, Gravitar, Phoenix, Skiing, Venture) |
 | `jaxatari` | `jaxatari` | other runs that learned on it |
 
 `uv.lock` pins the upstream commit behind each name. An evaluation uses the

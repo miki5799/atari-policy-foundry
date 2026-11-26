@@ -15,6 +15,10 @@ framework exists so that the researcher can run, review and analyse runs quickly
 These instructions describe intent and trade-offs; when they pull in different
 directions, weigh them against the research goal and say how you decided.
 
+- Use maintained code from others wherever it fits, and write our own only for what
+  it lacks. Published code is tested and reasoned about, reusing it credits and cites
+  its authors, and it keeps our own contribution small and clear. For example, game
+  sensors take JAXtari's native observation and only add what is missing.
 - Prefer the simplest thing that answers the research question. Do not add
   logging, records, checks or machinery for completeness, auditability or
   hypothetical future use. Removing such machinery is welcome.

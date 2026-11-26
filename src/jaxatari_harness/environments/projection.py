@@ -4,6 +4,7 @@ Only this explicit allowlist crosses the trusted boundary. Native object.state,
 movement velocities, raw info, future timers, RNG and global room tables do not.
 See SENSOR.md for visibility/geometry limits and every state-derived addition.
 """
+import importlib
 import jax.numpy as jnp
 
 from ..installation import sprite_directory
@@ -26,6 +27,15 @@ CATEGORIES = (
     # 98059e74c84bf253352a4858da6ce8691debac00, common/projection.py.
     "Hammer", "Barrel", "Fireball", "Rivet", "Girlfriend",
     "Lyre", "Cauldron", "Helmet", "Shield", "Lamp", "BoarLeg", "Mug",
+    # Skiing, Gravitar, Venture, Bank Heist, Asteroids, Enduro, Breakout, Phoenix: OCAtari's
+    # names where OCAtari has the object (Gravitar has no OCAtari support).
+    "Block", "Live", "Asteroid", "Police", "Bank", "Dynamite", "Score", "Life", "Gas_Tank",
+    "Car", "NumberOfCars", "Level", "RoadCurve", "RoadLeft", "RoadRight",
+    "Player_Projectile", "Enemy_Projectile", "Phoenix", "Bat", "Boss",
+    "Boss_Block_Blue", "Boss_Block_Red", "Boss_Block_Green",
+    "Flag", "Tree", "Mogul", "Clock", "Hallmonsters", "Collectable", "Shot",
+    "Terrain", "Planet", "Reactor", "SpawnMarker", "FuelTank", "Bunker", "Ufo",
+    "ReactorTarget", "Saucer", "Fuel", "ReactorTimer",
 )
 IDS = {name: i for i, name in enumerate(CATEGORIES)}
 
@@ -47,6 +57,12 @@ def hud(category, value):
     return row(category, 0, 0, 0, 0, value=jnp.maximum(value, 0), hud=1)
 
 
+# Games whose sensor class lives in <game>_sensor.py and exports rows(state).
+SENSOR_CLASSES = {"skiing": "SkiingSensor", "gravitar": "GravitarSensor",
+                  "venture": "VentureSensor", "bankheist": "BankHeistSensor", "asteroids": "AsteroidsSensor",
+                  "enduro": "EnduroSensor", "breakout": "BreakoutSensor", "phoenix": "PhoenixSensor"}
+
+
 class Projector:
     def __init__(self, game, env, package):
         self.game, self.env = game, env
@@ -54,6 +70,9 @@ class Projector:
         self.version = "jaxatari-" + game + "-semantic-objects-v1"
         if game == "seaquest":
             self.version = "jaxatari-seaquest-objects-v1"
+        if game in SENSOR_CLASSES:
+            module = importlib.import_module("." + game + "_sensor", __package__)
+            self._sensor = getattr(module, SENSOR_CLASSES[game])(env, sprites)
         if game == "kingkong":
             from .kingkong_sensor import KingKongSensor
             self._kingkong = KingKongSensor(env)
@@ -66,6 +85,8 @@ class Projector:
 
     def pack(self, state):
         o = self.env._get_observation(state)
+        if self.game in SENSOR_CLASSES:
+            return jnp.concatenate(self._sensor.rows(state, o)).reshape(-1)
         if self.game == "donkeykong":
             rows = self._donkeykong.rows(state, o)
         elif self.game == "kingkong":
@@ -79,10 +100,13 @@ class Projector:
             ax = jnp.array([IDS[c] for c in ("Cauldron", "Helmet", "Shield", "Lamp", "Lamp")])
             ob = jnp.array([IDS[c] for c in ("Apple", "Fish", "BoarLeg", "Mug", "Cauldron")])
             cats = jnp.where(state.character_id == 0, ax, ob)[jnp.clip(state.collectibles.type_index, 0, 4)]
-            enemy_visible = o.enemies.active & (state.enemies.x < self.env.consts.screen_width) & (state.enemies.x + 8 > 0)
-            item_visible = o.collectibles.active & (state.collectibles.x < self.env.consts.screen_width) & (state.collectibles.x + 8 > 0)
-            rows = [obj("Player", o.player), obj("Lyre", o.enemies, active=enemy_visible),
-                    obj(cats, o.collectibles, active=item_visible),
+            # The native observation pins x at 0; clip boxes to the part on screen instead.
+            def edge(category, native, o):
+                left = jnp.maximum(native.x, 0).astype(jnp.int32)
+                width = jnp.minimum(native.x + o.width, self.env.consts.screen_width).astype(jnp.int32) - left
+                return row(category, left, o.y, width, o.height, o.active & (width > 0))
+            rows = [obj("Player", o.player), edge("Lyre", state.enemies, o.enemies),
+                    edge(cats, state.collectibles, o.collectibles),
                     hud("PlayerScore", state.score % (10 ** self.env.consts.max_digits_score)),
                     hud("Lives", jnp.clip(state.lives - 1, 0, max(2, int(self.env.consts.num_lives))))]
             visible = state.character_transition_timer <= 0
@@ -156,7 +180,7 @@ class Projector:
                 objects.append(dict(category=CATEGORIES[int(cat)], x=int(x), y=int(y),
                     width=int(w), height=int(h), hud=bool(is_hud),
                     orientation=None if ori < 0 else int(ori), value=int(value) if is_hud else None))
-        if self.game in ("mspacman", "kingkong", "donkeykong"):
+        if self.game in ("mspacman", "kingkong", "donkeykong") or self.game in SENSOR_CLASSES:
             # Source bindings order public objects by visible category/geometry;
             # do not expose hidden native array slot identity.
             objects.sort(key=lambda o: (o["category"], o["x"], o["y"], o["width"], o["height"]))

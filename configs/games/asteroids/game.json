@@ -1,0 +1,8 @@
+{
+  "actions": {
+    "mapping": [0, 1, 2, 3, 4, 5, 6, 7, 3, 4, 8, 9, 10, 11, 12, 13, 9, 10]
+  },
+  "native_variation": true,
+  "runtime_class": "JaxAsteroids",
+  "title": "Asteroids"
+}
