@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolve and start research runs from committed local main, or a fixed package tag.
+"""Resolve and start research runs from committed local main, or an explicit Git commit.
 
 When a started or executed run ends completed, two background processes follow it
 and never change its state: compression and upload (`maintain_runs.py`, with retries)
@@ -21,42 +21,45 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-EVALUATION = ROOT / 'configs/evaluations/fresh.json'
+EVALUATION = 'configs/evaluations/fresh.json'
 RUNNER = 'ubuntu-24.04'
 
 
-def background(name, command, directory):
+def background(name, command, directory, cwd):
     from jaxatari_harness.storage import install_root
     logs = install_root(ROOT) / '.runs/_control/background'
     logs.mkdir(parents=True, exist_ok=True)
     with (logs / f'{directory.name}-{name}.log').open('a') as log:
-        subprocess.Popen([str(part) for part in command], cwd=ROOT, stdin=subprocess.DEVNULL,
+        subprocess.Popen([str(part) for part in command], cwd=cwd, stdin=subprocess.DEVNULL,
                          stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     print(f'{name} continues in the background: {log.name}', flush=True)
 
 
 def follow_up(directory, args):
     """Start upload and evaluation of a completed run; neither touches the run's state."""
+    from jaxatari_harness.storage import install_root
     directory = Path(directory).resolve()
     report = directory / 'terminal-report.json'
     if os.environ.get('JAXATARI_AFTER_RUN') == 'off' or not report.is_file():
         return
     if json.loads(report.read_text()).get('maintenance', {}).get('stage') != 'pending':
         return  # not completed and closed: raw files stay, nothing is evaluated
-    background('maintenance', [sys.executable, '-B', ROOT / 'tools/maintain_runs.py', directory,
-                               '--retries', '3'], directory)
+    checkout = install_root(ROOT)
+    background('maintenance', [sys.executable, '-B', checkout / 'tools/maintain_runs.py', directory,
+                               '--retries', '3'], directory, checkout)
     if args.evaluation == 'none':
         return
-    command = [sys.executable, '-B', ROOT / 'tools/evaluate.py', 'start', Path(args.evaluation).resolve(),
+    evaluation = checkout / EVALUATION if args.evaluation is None else Path(args.evaluation).resolve()
+    command = [sys.executable, '-B', ROOT / 'tools/evaluate.py', 'start', evaluation,
                '--run', directory, '--evaluation-id', directory.name + '-eval', '--python', sys.executable]
     if args.evaluation_runner != 'local':
         command += ['--remote', args.evaluation_runner]
-    background('evaluation', command, directory)
+    background('evaluation', command, directory, checkout)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--package', help='Explicit fixed runtime tag; otherwise committed local main')
+    parser.add_argument('--commit', help='Git revision to run from; default committed local main')
     commands = parser.add_subparsers(dest='command', required=True)
     commands.add_parser('offers')
     for name in ('inspect', 'export', 'reserve', 'start'):
@@ -72,21 +75,13 @@ def main():
     command = commands.add_parser('execute')
     command.add_argument('directory', type=Path)
     for name in ('start', 'execute'):
-        commands.choices[name].add_argument('--evaluation', default=str(EVALUATION),
-            help='Evaluation config run after a completed run, or none')
+        commands.choices[name].add_argument('--evaluation', default=None,
+            help='Evaluation config run after a completed run (default configs/evaluations/fresh.json), or none')
         commands.choices[name].add_argument('--evaluation-runner', default=RUNNER,
             help='GitHub runner label for that evaluation, or local')
-    command = commands.add_parser('package', help='Publish an explicitly selectable alternative once')
-    command.add_argument('tag')
-    command.add_argument('--commit', default='main')
     args = parser.parse_args()
-    if args.command == 'package':
-        from jaxatari_harness.installation import install_root
-        from jaxatari_harness.runtime_package import publish
-        print(json.dumps(publish(install_root(ROOT), args.commit, args.tag), indent=2))
-        return
     from jaxatari_harness.launcher import dispatch, execute_directory
-    if dispatch(ROOT, 'run.py', sys.argv[1:], tag=args.package,
+    if dispatch(ROOT, 'run.py', sys.argv[1:], commit=args.commit,
                 reserved=args.directory if args.command == 'execute' else None,
                 python=getattr(args, 'python', None)):
         return

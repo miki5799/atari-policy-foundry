@@ -100,7 +100,7 @@ reserves nothing and starts no learner.
 - The **source commit** of the runtime snapshot. Snapshots contain
   `pyproject.toml` and `uv.lock`, so the commit fixes all dependencies.
 - The **lock hash** (`lock_sha256`) in `private/runtime-before.json`, together
-  with source-file hashes and the Python version.
+  with `source_commit` and the Python version.
 - The **simulator** as the contract field `simulator`. Its upstream commit is in
   the lock of the source commit.
 
@@ -239,19 +239,19 @@ a panel completes, accidental re-execution is rejected; `--rerun` records a
 reproducibility attempt under `attempts/` without overwriting the declared
 reported result.
 
-**Executing package:** `execute DIR` runs with the reserving package by default.
-`tools/evaluate.py --package TAG execute DIR [--remote RUNNER]` executes the same
-reservation with another package, for example one that can use a remote runner.
+**Executing revision:** `execute DIR` runs with the reserving snapshot by default.
+`tools/evaluate.py --commit REF execute DIR [--remote RUNNER]` executes the same
+reservation with another committed revision, for example one that can use a remote runner.
 That is allowed when the frozen policy, parent recipe, evaluation config and seeds
-are unchanged (the executing package plays with its own locked interpreter) and
-the executing package knows the evaluation's simulator. Scoring
-equivalence between packages is not checked; the package that played is recorded,
+are unchanged (the executing revision plays with its own locked interpreter) and
+knows the evaluation's simulator. Scoring
+equivalence between revisions is not checked; the revision that played is recorded,
 and a change to scoring or episode play is a changed condition to compare or
 report. The reservation is not edited; each attempt in `private/attempts.json` carries
-`executed_with` (source commit, package path, manifest digest, interpreter;
+`executed_with` (source commit, snapshot path, manifest digest, interpreter;
 `unknown` for a remote job dispatched before this was recorded). The interpreter
 is the local controller's; for a remote run the runner's interpreter is in the
-result's `host`. A remote runner plays the executing package's commit.
+result's `host`. A remote runner plays the executing revision's commit.
 
 Parity check (19 November 2026): the frozen policy of `s1-b1-seaquest-tests-20261116-a02`
 on seeds 0, 1 and 2 with an 8,000-frame cap, played by `s1-s2-20261116` (legacy

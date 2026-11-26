@@ -8,7 +8,22 @@ from . import storage
 from .runtime_package import MANIFEST, available, select
 
 
-def dispatch(repository, script, arguments, *, tag=None, reserved=None, python=None):
+def _without_commit(arguments):
+    result = []
+    items = iter(arguments)
+    for item in items:
+        if item == '--commit':
+            next(items, None)
+        elif item.startswith('--commit='):
+            continue
+        else:
+            result.append(item)
+            result.extend(items)
+            break
+    return result
+
+
+def dispatch(repository, script, arguments, *, commit=None, reserved=None, python=None):
     """Enter an immutable runtime before interpreting research configuration."""
     repository = Path(repository).resolve()
     if (repository / MANIFEST).is_file():
@@ -19,22 +34,22 @@ def dispatch(repository, script, arguments, *, tag=None, reserved=None, python=N
         row = json.loads((Path(reserved) / 'reservation.json').read_text())
         if 'source_package' not in row:
             raise ValueError('Historical reservations are not adopted by the new launcher')
-    if reserved is not None and tag is None:
-        # Default: the reserving package. `--package TAG` executes with another one;
+    if reserved is not None and commit is None:
+        # Default: the reserving snapshot. `--commit REF` executes with another revision;
         # `assessments._execute` then checks that it plays the same evaluation.
         source = Path(row['source_package']['path']).resolve()
         if not source.is_relative_to((root / '.local').resolve()):
             raise ValueError('Reserved source is outside this installation')
         available(source, commit=row['source_commit'])
     else:
-        source, _ = select(root, tag)
+        source, _ = select(root, commit, repository=repository)
     from .installation import framework_environment
-    if reserved is not None and tag is None: python = row['python']
+    if reserved is not None and commit is None: python = row['python']
     selected_python = Path(python).absolute() if python else root / '.venv/bin/python'
     if not selected_python.is_file():
         if python: raise ValueError('Selected Python unavailable')
         selected_python = Path(sys.executable)
-    result = subprocess.run([str(selected_python), '-B', str(source / 'tools' / script), *arguments],
+    result = subprocess.run([str(selected_python), '-B', str(source / 'tools' / script), *_without_commit(arguments)],
                             env=framework_environment(root, packaged=True))
     if result.returncode:
         raise SystemExit(result.returncode)

@@ -11,33 +11,33 @@ reservation authority stays local (see
 
 ## Sources
 
-`tools/run.py` resolves `refs/heads/main` once. It exports executable sources and
-shared capsule resources directly from Git objects into
-`.local/jaxatari/runtimes/<commit>/`. A manifest checks selected bytes and modes
-at creation; the completed snapshot is read-only and shared by subsequent runs
-of the same commit. Ordinary starts check availability, not every file hash.
-A running/reserved run keeps its source path and manifest identity after main
-changes. Dirty files never enter the snapshot.
+`tools/run.py` resolves `refs/heads/main` once (or an explicit Git revision with
+`--commit REF`). It exports executable sources and shared capsule resources
+directly from Git objects into `.local/jaxatari/runtimes/<commit>/`, checking
+each exported file against its committed Git blob at creation and writing a v2
+manifest with file hashes. The snapshot is marked read-only as a practical
+convention and shared by subsequent runs of the same commit; ordinary starts
+check only that the snapshot and its manifest match the commit. A running or
+reserved run keeps its source path and commit after `main` changes. Dirty files
+never enter the snapshot.
 
 Snapshot contents: `src/jaxatari_harness/`, `configs/games/`,
-`configs/learners/`, `configs/scaffolds/templates/`, the two public CLI files,
-`pyproject.toml` and `uv.lock`.
+`configs/learners/`, `configs/scaffolds/templates/`, `tools/run.py`,
+`tools/evaluate.py`, `tools/siwc.py`, `pyproject.toml` and `uv.lock`.
 Research records, old implementations, study directories, results and development
 checkouts are not exported. The Python environment, sprite assets and learner
 executables remain installation dependencies; see [SETUP.md](SETUP.md) for what
 runs record about them.
 
-For an intentionally separate runtime, publish a **fixed**, readable tag once:
+For an intentionally separate revision (such as a committed branch or tag):
 
 ```sh
-python3 tools/run.py package alternative-v1 --commit COMMIT
-python3 tools/run.py --package alternative-v1 inspect configs/runs/seaquest-free.json
+python3 tools/run.py --commit COMMIT inspect configs/runs/seaquest-free.json
 ```
 
-Tags live in `.local/jaxatari/packages/` and cannot be overwritten. Both selections
-enter exactly the same resolver and lifecycle. A tag is not sufficient provenance:
-the reservation records actual commit, snapshot path and manifest hash. Old v1
-packages/launchers are not silently adapted to the new contract.
+Both `main` and `--commit` use the same cache under `.local/jaxatari/runtimes/`
+and enter the same resolver and lifecycle. Old v1 packages/launchers are not
+silently adapted to the new contract.
 
 ## Installation context
 
