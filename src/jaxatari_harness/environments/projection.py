@@ -27,17 +27,15 @@ CATEGORIES = (
     # 98059e74c84bf253352a4858da6ce8691debac00, common/projection.py.
     "Hammer", "Barrel", "Fireball", "Rivet", "Girlfriend",
     "Lyre", "Cauldron", "Helmet", "Shield", "Lamp", "BoarLeg", "Mug",
-    # Skiing, Gravitar, Venture, Bank Heist, Asteroids, Enduro, Breakout, Phoenix.
-    "RedBrick", "OrangeBrick", "BrownBrick", "YellowBrick", "GreenBrick", "BlueBrick",
-    "Tree", "Mogul", "BlueFlag", "RedFlag", "GatesLeft",
-    "Road", "Distance", "CarsLeft", "LevelFlags", "Day", "Weather",
-    "Phoenix", "GreenPhoenix", "BlueBat", "RedBat", "BatWing", "Boss",
-    "BlueBlock", "RedBlock", "GreenBlock",
-    "LargeAsteroid", "MediumAsteroid", "SmallAsteroid",
-    "Police", "Bank", "Dynamite", "RefillMarker", "Fuel",
-    "Treasure", "Chaser", "Laser", "AimDot",
-    "Terrain", "Planet", "Reactor", "SpawnMarker", "FuelTank", "Bunker", "GreenBunker", "Ufo",
-    "ReactorTarget", "Saucer", "ThrusterFlame", "TractorBeam", "ReactorTimer",
+    # Skiing, Gravitar, Venture, Bank Heist, Asteroids, Enduro, Breakout, Phoenix: OCAtari's
+    # names where OCAtari has the object (Gravitar has no OCAtari support).
+    "Block", "Live", "Asteroid", "Police", "Bank", "Dynamite", "Score", "Life", "Gas_Tank",
+    "Car", "NumberOfCars", "Level", "RoadCurve", "RoadLeft", "RoadRight",
+    "Player_Projectile", "Enemy_Projectile", "Phoenix", "Bat", "Boss",
+    "Boss_Block_Blue", "Boss_Block_Red", "Boss_Block_Green",
+    "Flag", "Tree", "Mogul", "Clock", "Hallmonsters", "Collectable", "Shot",
+    "Terrain", "Planet", "Reactor", "SpawnMarker", "FuelTank", "Bunker", "Ufo",
+    "ReactorTarget", "Saucer", "Fuel", "ReactorTimer",
 )
 IDS = {name: i for i, name in enumerate(CATEGORIES)}
 
@@ -86,9 +84,9 @@ class Projector:
             self._donkeykong = DonkeyKongSensor(env, sprites)
 
     def pack(self, state):
-        if self.game in SENSOR_CLASSES:
-            return jnp.concatenate(self._sensor.rows(state)).reshape(-1)
         o = self.env._get_observation(state)
+        if self.game in SENSOR_CLASSES:
+            return jnp.concatenate(self._sensor.rows(state, o)).reshape(-1)
         if self.game == "donkeykong":
             rows = self._donkeykong.rows(state, o)
         elif self.game == "kingkong":
