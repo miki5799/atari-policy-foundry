@@ -3,7 +3,8 @@ Objects are JAXtari's native object observation (`_get_observation`), named afte
 
 Public categories: Player, Flag, Tree, Mogul, Score, Clock. Player is the skier, always at the
 same y; its orientation is the ski direction in whole degrees: 270, 292, 315 and 337 point
-progressively less far left, 22, 45, 67 and 90 progressively further right. A gate is two Flag boxes 32 pixels apart in x. Tree and
+progressively less far left, 22, 45, 67 and 90 progressively further right. The value is the angle of the drawn
+skier; the two headings nearest straight downhill on each side share 337 or 22. A gate is two Flag boxes 32 pixels apart in x. Tree and
 Mogul are the obstacles; objects entering at the bottom are listed slightly before they
 appear.
 
