@@ -90,6 +90,9 @@ def completed_response(exchange, limit):
 # count limit (feature `unbounded_connection_retries`, on by default) until the wall deadline.
 STREAM, CONNECTION = 'stream', 'connection'
 STREAM_MAX_RETRIES = 5  # model-provider-info DEFAULT_STREAM_MAX_RETRIES
+# OpenAI-compatible HTTPS providers: 7 retries at 1, 2, ... 64 s (about 2 minutes) for every error,
+# so an overloaded or cold gateway model (TUDA GPT answered 503s for minutes) does not end the run.
+PROVIDER_STREAM_RETRIES = 7
 STREAM_IDLE_SECONDS = 300  # model-provider-info DEFAULT_STREAM_IDLE_TIMEOUT_MS
 RETRIED_TRANSPORT = {'stream_interrupted', 'invalid_stream', 'transport_uncertain', 'stream_idle_timeout'}
 # Never retried by Codex: context window, quota, plan usage, policy and invalid-prompt
@@ -175,7 +178,7 @@ def retry_kind(exchange, *, retry_429=False):
     return None
 
 
-def retry_delay(exchange, retry):
+def retry_delay(exchange, retry, *, provider=False):
     """Server advice (`Retry-After` or "try again in 1.5s"), else exponential backoff."""
     if getattr(exchange, 'retry_after', None) is not None:
         return min(max(float(exchange.retry_after), 0.2), 60.0)
@@ -187,6 +190,8 @@ def retry_delay(exchange, retry):
         if code in ('rate_limit_exceeded', 'slow_down') and found:
             value = float(found.group(1))
             return value / 1000 if found.group(2).lower() == 'ms' else value
+    if provider:
+        return 2.0 ** (retry - 1) * random.uniform(0.9, 1.1)
     if exchange.http_status == 429:
         # Spread 5 retries over ~62 s so a per-minute gateway rate limit (e.g. 30 rpm) can reset.
         return min(60.0, 2.0 * 2 ** (retry - 1) * random.uniform(0.9, 1.1))

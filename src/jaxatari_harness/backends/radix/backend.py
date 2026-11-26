@@ -24,7 +24,7 @@ from ..sandbox_tools import CapsuleCommand, sandbox_profile
 from . import apply_patch, code_mode, code_mode_host, code_mode_tools, compaction, context, metadata, patch_tool
 from .unified_exec import Collect, ToolError, UnifiedExec, WRITE_STDIN, exec_command_tool
 from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room, write_json
-from .events import (CONNECTION, STREAM, STREAM_MAX_RETRIES, completed_response, connection_delay,
+from .events import (CONNECTION, PROVIDER_STREAM_RETRIES, STREAM, STREAM_MAX_RETRIES, completed_response, connection_delay,
                      response_usage, retry_delay, retry_kind)
 from .transport import Exchange, HTTPSResponsesAPI, ResponsesAPI, WIRE_SLACK
 
@@ -218,6 +218,7 @@ class Agent:
         # and the exact tool result enter subsequent requests.
         self.standard = config.https_route
         self.retry_429 = config.model_retries == context.HTTPS_RETRIES
+        self.stream_retries = PROVIDER_STREAM_RETRIES if self.retry_429 else STREAM_MAX_RETRIES
         self.host = None
         self.patcher = None
         self.tool_surface = tool_surface
@@ -434,7 +435,7 @@ class Agent:
                 # Codex: an upgrade-required answer moves the session to HTTPS at once.
                 kind = 'fallback'
                 delay = 0
-            elif kind == STREAM and stream_retries >= STREAM_MAX_RETRIES and self.meta is not None \
+            elif kind == STREAM and stream_retries >= self.stream_retries and self.meta is not None \
                     and self.meta['transport'] == 'websocket':
                 # Codex: exhausted stream retries switch the rest of the session to HTTPS, with a
                 # fresh retry budget and no wait.
@@ -444,9 +445,9 @@ class Agent:
             elif kind == CONNECTION:
                 connection_retries += 1
                 delay = connection_delay(connection_retries)
-            elif kind == STREAM and stream_retries < STREAM_MAX_RETRIES:
+            elif kind == STREAM and stream_retries < self.stream_retries:
                 stream_retries += 1
-                delay = retry_delay(exchange, stream_retries)
+                delay = retry_delay(exchange, stream_retries, provider=self.retry_429)
             else:
                 return reason, None, None
             if time.time() + delay >= caller.deadline:
