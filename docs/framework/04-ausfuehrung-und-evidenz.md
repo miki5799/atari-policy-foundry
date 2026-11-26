@@ -30,6 +30,31 @@ Ein natürliches Ende bereits während des Starts hat null Policyentscheidungen
 und null Policyreturn. Ein technischer Startfehler ist dagegen unvollständig.
 Restore führt das Startprotokoll nicht nochmals aus.
 
+### Verhältnis zu JAXtaris `AtariWrapper`
+
+Das Protokoll folgt der Konvention, die JAXtaris `AtariWrapper` mit Frameskip 4
+umsetzt (Sticky Actions je nativem Frame, zufällige NOOPs vor dem Start, FIRE zur
+Aktivierung), implementiert sie aber selbst. Es weicht in diesen Punkten ab:
+
+| Punkt | `AtariWrapper` (Standard) | Hier |
+|---|---|---|
+| Sticky Actions | 0,25 | `task.sticky`, Standard 0: Aktionen sind deterministisch |
+| NOOP-Start | 0–30 Frames | 1–30 Frames |
+| FIRE beim Start | in jedem Spiel mit FIRE, nach den NOOPs | nur wo das Spiel es braucht (Donkey Kong), vor den NOOPs |
+| Ende im Vorlauf | stellt den Ausgangszustand wieder her | wird als Ende im Start festgehalten |
+| NOOP-Anzahl | aus dem Spielschlüssel abgeleitet | eigener Zufallsstrom aus dem Seed |
+| Lebensverlust | beendet die Episode | beendet die Episode nicht |
+| Episodenlänge | 108.000 Frames | Bewertung bis 800.000 Policyframes (`cap_frames`) |
+| Frameskip und Reward | in `ObjectCentricWrapper`, mit Frame-Stacking und Reward-Clipping | vier Frames je Entscheidung, Reward summiert, ungeclippt |
+
+Der Wrapper bietet außerdem kein gemeinsames 18-Aktionen-Interface: Mit
+`full_action_space` gibt er die 18 ALE-Aktionen unverändert weiter, was Spiele
+bricht, deren Schritt Tabellen über den Aktionsindex liest (Asterix). Das
+Protokoll entspricht damit eher dem NOOP-Start von Mnih et al. (2015) als der
+Empfehlung von Machado et al. (2018), Sticky Actions statt NOOP-Starts zu
+verwenden. Ein Wechsel auf den Wrapper ändert die Startbedingung und gehört
+daher an den Beginn einer neuen Studie.
+
 ## Starts und Reservierungen
 
 Feste Train-IDs sind wiederverwendbar. Validation verwendet jeweils das nächste
