@@ -147,18 +147,19 @@ def tools(contract):
 def document(contract):
     startup = contract['startup']
     noop_frames = startup['noop_native_frames']
-    lines = ['# Run conditions', '', f'Game: {contract["game"]}.',
-             f'Learning budget: {contract["learning_native_frames"]:,} native frames and '
-             f'{contract["learning_seconds"]:,} wall seconds.',
-             f'Action repeat: {contract["action_repeat"]} native frames per decision. '
-             f'Sticky-action probability: {contract["sticky_probability"]}. Rewards are unclipped.',
-             'Public action IDs: ' + ', '.join(f'{i}={name}' for i, name in enumerate(ACTION_NAMES)) + '.',
-             (f'Reset presses {startup["activation"]} for one native frame.'
-              if startup['activation'] else 'Reset needs no activation action.'),
-             (f'Reset then runs a uniform draw of {noop_frames[0]} to {noop_frames[1]} native NOOP frames before policy control.'
-              if noop_frames else 'Reset has no automatic NOOPs.'),
-             'Start actions are nonsticky. Start frames count toward the learning budget. '
-             'The policy horizon and return begin after startup.']
+    lines = ['# Run conditions', '', f'Game: {contract["game"]}.']
+    if contract.get('information_projection') != 'study-v1':  # study learners read it from their status tool
+        lines.append(f'Learning budget: {contract["learning_native_frames"]:,} native frames and '
+                     f'{contract["learning_seconds"]:,} wall seconds.')
+    lines += [f'Action repeat: {contract["action_repeat"]} native frames per decision. '
+              f'Sticky-action probability: {contract["sticky_probability"]}. Rewards are unclipped.',
+              'Public action IDs: ' + ', '.join(f'{i}={name}' for i, name in enumerate(ACTION_NAMES)) + '.',
+              (f'Reset presses {startup["activation"]} for one native frame.'
+               if startup['activation'] else 'Reset needs no activation action.'),
+              (f'Reset then runs a uniform draw of {noop_frames[0]} to {noop_frames[1]} native NOOP frames before policy control.'
+               if noop_frames else 'Reset has no automatic NOOPs.'),
+              'Start actions are nonsticky. Start frames count toward the learning budget. '
+              'The policy horizon and return begin after startup.']
     if contract['controller'] == 'controlled-search':
         search = contract['search_contract']
         lines += [f'Generation is tool-free with {search["k"]} opportunities and '
