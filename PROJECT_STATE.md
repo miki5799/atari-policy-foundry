@@ -58,11 +58,12 @@ that uses each of these qualifies it.
   shell). One smoke run per arm qualified the pipeline at `f021a012`; later
   learner-visible changes (recoverable unavailable tools, policy error types,
   fallback wording, one test worker, and since 26 November a system prompt without
-  method guidance, the observation keys in `M` and the test-result and history-row
-  formats in the tool appendix) are only checked offline. Not exercised live:
-  Validation, fallback and compaction. Both arms compact with the default
-  method (`server`). Open before the study: how a failed compaction counts; it
-  currently ends as `learner_failed`.
+  method guidance, the observation keys in `M`, the test-result and history-row
+  formats in the tool appendix, no budget line, trimmed manuals) are only checked
+  offline. Not exercised live: Validation, fallback and compaction. Both arms
+  compact with the default method (`server`); a context overflow is repeated once
+  ([PR #57](https://github.com/miki5799/atari-policy-foundry/pull/57)). One live
+  smoke run per arm on `main` once all study PRs are merged, before the study.
   Design positions to argue in the write-up (26 November, not yet in the code):
   - B's treatment is computation over data. A reads trajectories in pages
     (at most 128 rows, optional field selection); B can load whole trajectories
