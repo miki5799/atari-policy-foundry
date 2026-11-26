@@ -26,10 +26,10 @@ _NATIVE_POLICY_TOOLS_APPENDIX = (
     '- `read_policy`: read `policy.py` (optionally a line range).\n'
     '- `write_policy`: replace `policy.py` with complete UTF-8 Python source (<= 200,000 bytes).\n'
     '- `edit_policy`: apply one or more exact, atomic text replacements to `policy.py`.\n'
-    '- `test_policy`: evaluate the current `policy.py` synchronously on permitted Train starts '
+    '- `test_policy`: evaluate the current `policy.py` synchronously on Train starts '
     'or a protected Validation panel; returns episode returns, outcomes, budget status, and '
-    'authorized trajectory history handles.\n'
-    '- `read_history`: retrieve complete public trajectory rows for an authorized history handle '
+    'trajectory history handles.\n'
+    '- `read_history`: retrieve complete public trajectory rows for a history handle '
     'using pagination (`start`, `count <= 128`, optional `fields`). Follow `next_start` to read '
     'further pages without loss.\n'
     '- `get_status`: inspect remaining native learning frames, wall time, development folds, and '
@@ -37,7 +37,7 @@ _NATIVE_POLICY_TOOLS_APPENDIX = (
     '- `submit_policy`: finalize the current `policy.py` and end learning.\n\n'
     '`test_policy` returns `status`, `policy_sha256`, `episodes`, `scoring` and `budget`. Each episode has '
     '`seed`, `status`, `return`, `decisions`, `native_frames`, `episode_end` and a `history` handle. '
-    '`scoring.primary_mean` is the mean return and `scoring.valid_n` the number of scoring-eligible episodes.\n'
+    '`scoring.primary_mean` is the mean return and `scoring.valid_n` the number of episodes it counts.\n'
     '`read_history` returns `rows`, `next_start` and `total`. Row 0 is the reset record '
     '(`initial_observation` and startup frame costs). Each later row is one decision: `observation` '
     '(before the action), `action`, `next_observation`, `reward`, `terminated`, `truncated` and '
@@ -65,7 +65,7 @@ def _sha256(text):
 
 def _objective_text(objective):
     if objective['metric'] == 'episode_return':
-        return 'raw episode return to natural game-over (the independent evaluation may end an episode at a frame limit)'
+        return 'raw episode return to natural game-over'
     return f'raw return through {objective["frames"]:,} native frames or earlier natural game-over'
 
 
@@ -74,13 +74,13 @@ def canonical_task_spec(recipe):
     contract = recipe.contract
     rendered = render(recipe)
     sections = [
-        '# Canonical Task Specification (`M`)',
+        '# Task',
         (
             f'Develop a standalone Python policy for `{contract["game"]}` that maximizes '
             f'{_objective_text(contract["objective"])}.'
         ),
         (
-            '## Policy Contract (Single File)\n\n'
+            '## Policy\n\n'
             '- Save the entire policy in one standalone file: `policy.py` (UTF-8, nonempty, <= 200,000 bytes).\n'
             '- Use Python 3.12 and the Python standard library only (no third-party packages, network, '
             'subprocesses, or filesystem access).\n'
@@ -97,16 +97,6 @@ def canonical_task_spec(recipe):
             'state, without file, network or development-service access.\n'
             '- Stateful policies using instance attributes are supported; each evaluation episode creates '
             'a fresh isolated policy instance and calls `reset()` before step 0.'
-        ),
-        (
-            '## Selection and Submission\n\n'
-            '- Every structurally admissible policy submitted to a policy test is archived immutably by SHA-256.\n'
-            '- Explicit submission (`submit_policy`) of a valid `policy.py` is final and authoritative.\n'
-            '- You may return to an earlier candidate by writing its source to `policy.py` and submitting it.\n'
-            '- If learning ends for any reason without a submission, the supervisor falls back to the last '
-            'candidate that completed at least one scoring-eligible episode in a policy test (`valid_n >= 1`). '
-            'Untested files and tests with zero completed episodes (such as runtime crashes, cancellations, '
-            'or budget-exhausted zero-episode tests) are never promoted.'
         ),
         rendered['CONDITIONS.md'].strip(),
         '## Game Description (`GAME.md`)\n\n' + rendered['GAME.md'].strip(),

@@ -162,12 +162,12 @@ def native_policy_tool_definitions(contract):
         {
             'type': 'function',
             'name': 'read_history',
-            'description': 'Retrieve a complete page of public trajectory records for an authorized history handle.',
+            'description': 'Retrieve a complete page of public trajectory records for a history handle.',
             'strict': False,
             'parameters': {
                 'type': 'object',
                 'properties': {
-                    'history': {'type': 'string', 'description': 'Authorized history handle from test_policy.'},
+                    'history': {'type': 'string', 'description': 'History handle from test_policy.'},
                     'start': {'type': 'integer', 'description': '0-based starting row index (default 0).'},
                     'count': {'type': 'integer', 'description': 'Rows to return, 1..128 (default 64).'},
                     'fields': {
