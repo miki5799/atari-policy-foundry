@@ -89,7 +89,7 @@ that uses each of these qualifies it.
   - B keeps `write_stdin`: without it a shell command that outlasts its wait
     time keeps running with unreachable output, which no standard agent shell
     does. The B smoke run never called it.
-  Methods log: what arm A receives before its first action (PR #56, `ed66c3dd`).
+  Methods log: what arm A receives before its first action (PR #56).
   The IDs match the annotated view in the tool-interfaces artifact.
   - Request: model and reasoning effort from the run, no parallel tool calls,
     server compaction at 90 % of the context window, a fresh cache key per run
@@ -100,8 +100,8 @@ that uses each of these qualifies it.
   - System instructions: goal, October's "How you approach this is up to you",
     an autonomy line; no method guidance, no project name (D1).
   - Task: policy contract with the observation keys and HUD rule (D4), October's
-    isolation sentence, the run conditions with budget, start protocol, chosen
-    test length and panels (D8), the submission and fallback rule stated once
+    isolation sentence, the run conditions (start protocol, chosen test length
+    and panels, D8, but no budget: A reads it from `get_status`), the submission and fallback rule stated once
     (D6), the independent evaluation, `GAME.md` and `SCHEMA.md`. It stays in
     context across compaction and is also in the capsule as files (D2).
     Deliberate deviations from October: one `policy.py`, submission by tool,
@@ -111,12 +111,13 @@ that uses each of these qualifies it.
     files or simulator exist.
   - Not in context: the capsule files (unreachable for A), `policy.py` (absent
     until written), `AGENTS.md`/`RUN.md`/`TOOLS.md` and any environment text.
-  - Residue still to decide: `GAME.md` points to `CONDITIONS.md`, which A cannot
-    open, and asks to determine controls "through interaction", which A lacks;
-    "orientation is always null" against None in the contract; top-level
-    headings nested inside "# Task"; "development folds" and "permitted
-    development starts" in tool texts; `test_policy` calls Train start IDs
-    `seeds` and leaves the argument's type open.
+  - Seaquest's `GAME.md` keeps only the game: no provenance note, source link,
+    pointer to `CONDITIONS.md` or call to learn the controls by interaction.
+    The source is in `configs/games/README.md`. Kept on purpose: "orientation
+    is always null" in `SCHEMA.md`, and the nested top-level headings.
+  - Still open: `test_policy` calls Train start IDs `seeds` and leaves the
+    argument's type open, and `get_status` returns them under the key
+    `development_folds`.
 - **New games not yet run** on `jaxtari-v1`: Asteroids, Bank Heist, Breakout,
   Enduro, Gravitar, Phoenix, Skiing and Venture, plus Asterix. An offline smoke
   (all actions, 3,000 random decisions, projected boxes against the render)
