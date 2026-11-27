@@ -59,6 +59,16 @@ gateway model that answers 503 for a while does not end the run. See
 for an example configuration. Without `learner.provider`, `codex-0.160` and
 `codex-0.160-direct` continue to use the SIWC route unchanged.
 
+## Models
+
+On the SIWC route the Codex profiles run only the models of the pinned Codex 0.160
+catalog, `gpt-6.1-sol` and `gpt-5.6-sol`, because their instructions and threshold come
+from it; on a provider route another model gets gpt-6.1-sol's.
+The study profiles take any `learner.model` the route serves. On the SIWC route,
+`gpt-6.1-sol`, `gpt-6.2-sol`, `gpt-5.6-sol`, `gpt-6-luna` and `gpt-6.1-terra`
+answered a study-shaped request (xhigh, server compaction) on 27 November; only
+`gpt-6.1-sol` has run a full learner.
+
 ## Requests
 
 The [Seaquest recipe](../../configs/runs/seaquest-radix.json) names the model
@@ -184,7 +194,10 @@ The Codex profiles have, like Codex, no request-count, request-size,
 response-size or tool-time limits. Context is
 counted in tokens as Codex counts it (last reported `total_tokens` plus tool
 output since, bytes / 4); at Codex's threshold, 90 % of the catalog window (244,800
-of 272,000 tokens), it is [compacted](#compaction). The private transcript is capped
+of 272,000 tokens), it is [compacted](#compaction). The study profiles compact every
+model at this same 244,800 tokens, independent of the catalog, so context does not
+differ between models (newer Codex catalogs give gpt-6.1-sol, gpt-6.2-sol and
+gpt-6.1-terra 500,000 tokens). The private transcript is capped
 at 256 MiB (`transcript_limit`).
 
 `budget.seconds` bounds every run. The SIWC preview does not support
@@ -227,8 +240,9 @@ from OpenCode are Codex's threshold for every method, no background summary, no
 resend after an overflow, the task prompt as a message of its own, and a tail also
 at a first compaction whose whole history would fit in it.
 
-**Limits.** A model missing from the pinned catalog uses gpt-6.1-sol's threshold;
-one whose window is smaller than 244,800 tokens fails before it compacts. The
+**Limits.** Under the Codex profiles, a model missing from the pinned catalog uses
+gpt-6.1-sol's threshold on a provider route and is refused on the SIWC route; a model
+whose window is smaller than 244,800 tokens fails before it compacts. The
 methods were live in earlier versions: `server` twice with the threshold lowered to
 17,000 tokens, `opencode` in exploratory DeepSeek 4.1 and GLM-5.3 runs at the full
 threshold with a shorter tail, `codex-summary` in earlier ones. The summary methods on the SIWC route

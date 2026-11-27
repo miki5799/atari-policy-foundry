@@ -125,6 +125,11 @@ that uses each of these qualifies it.
     ("all" or a list of the IDs). `get_status` keeps the shared key
     `development_folds`, which its description names. The other manuals are
     trimmed the same way as Seaquest's.
+- **Further models.** The study profiles take `gpt-6.2-sol`, `gpt-5.6-sol`,
+  `gpt-6-luna` and `gpt-6.1-terra` with the same 244,800-token compaction
+  threshold as `gpt-6.1-sol` ([models](docs/framework/07-radix-learner.md#models));
+  each answered one probe request, none has run a learner. Gemini via
+  `learner.provider` is next.
 - **New games not yet run** on `jaxtari-v1`: Asteroids, Bank Heist, Breakout,
   Enduro, Gravitar, Phoenix, Skiing and Venture, plus Asterix. An offline smoke
   (all actions, 3,000 random decisions, projected boxes against the render)

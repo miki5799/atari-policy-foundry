@@ -264,7 +264,8 @@ class Agent:
         used_calls = set()
         attempt = 0
         terminal = caller.admit(1)
-        context_limit = compaction_limit(config.model, allow_fallback=self.standard)
+        context_limit = compaction_limit(config.model, allow_fallback=self.standard,
+                                         study=not config.uses_codex_context)
         launch = {'model': config.model, 'route': config.model_route,
             'model_retries': config.model_retries, 'learner_profile': config.profile,
             'learner_tools': config.tools,

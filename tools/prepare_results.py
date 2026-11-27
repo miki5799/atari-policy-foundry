@@ -334,15 +334,15 @@ CPU, repeat four, sticky probability zero, no random startup NOOPs.
     text = """# A3.2 context
 
 **Descriptive context, not a matched scaffold comparison.** These are all
-completed central-store A3.2 / GPT-6.1-Sol / xhigh runs in this snapshot.
+completed central-store A3.2 / xhigh runs in this snapshot, of every model.
 Learning allowance: two hours / one million native frames. The final horizon
 is 800,000 native frames, versus 20 million in the displayed v4.1.2–20M cohort.
 Different prompt/tool contracts and budgets prevent a causal scaffold ranking.
 Each row represents one learner; repeated evaluation seeds are not learner
 replications. No best replication is selected.
 
-| Game | Run date / repetition | Final mean | Final median | Natural / horizon |
-| --- | --- | ---: | ---: | ---: |
+| Game | Model | Run date / repetition | Final mean | Final median | Natural / horizon |
+| --- | --- | --- | ---: | ---: | ---: |
 """
     for row in context:
         rid = row["run_id"]
@@ -351,7 +351,7 @@ replications. No best replication is selected.
         date = f"{date[:4]}-{date[4:6]}-{date[6:8]}"
         game = row["configuration"]["game"]
         outcomes = row["episode_outcomes"]
-        text += f"| {NAMES[game]} | {date} / {date_rep[-1]} | {fmt(row['recorded_metrics']['completed_returns_mean'])} | {fmt(row['recorded_metrics']['completed_returns_median'])} | {outcomes.get('game_over',0)} / {outcomes.get('decision_guard',0)} |\n"
+        text += f"| {NAMES[game]} | {row['configuration']['model']} | {date} / {date_rep[-1]} | {fmt(row['recorded_metrics']['completed_returns_mean'])} | {fmt(row['recorded_metrics']['completed_returns_median'])} | {outcomes.get('game_over',0)} / {outcomes.get('decision_guard',0)} |\n"
     text += "\n[All context records](runs.json) · [Cohort overview](../README.md)\n"
     (output / "results/context/README.md").write_text(text)
 
@@ -390,7 +390,6 @@ def main():
     })
     cohort = {game: export_cohort(runs[run], source, output, game) for game, run in COHORT.items()}
     context = [r for r in catalog if r["configuration"]["scaffold_version"] == "jaxatari-baseline-A3.2"
-               and r["configuration"]["model"] == "gpt-6.1-sol"
                and r["configuration"]["reasoning_effort"] == "xhigh"
                and r["status_category"] == "completed"]
     write_json(output / "results/selected-cohort.json", {

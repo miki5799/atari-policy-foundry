@@ -52,10 +52,18 @@ def base_instructions(model, *, allow_fallback=False):
     return _catalog_model(model, allow_fallback=allow_fallback)['model_messages']['instructions_template']
 
 
-def compaction_limit(model, *, allow_fallback=False):
+# The study profiles compact every model at the threshold gpt-6.1-sol has in the pinned catalog
+# (90% of 272,000), so context does not differ between models; newer Codex catalogs give some
+# models 500,000 tokens. Every model they run needs a window of at least this size.
+STUDY_COMPACTION_LIMIT = 244_800
+
+
+def compaction_limit(model, *, allow_fallback=False, study=False):
     """Codex 0.160's auto-compaction threshold (`ModelInfo::auto_compact_token_limit`): 90% of
     the catalog context window, which lies below the 95% effective window. Codex compacts once
-    the context reaches it (`compaction.py`)."""
+    the context reaches it (`compaction.py`). The study profiles use `STUDY_COMPACTION_LIMIT`."""
+    if study:
+        return STUDY_COMPACTION_LIMIT
     return _catalog_model(model, allow_fallback=allow_fallback)['context_window'] * 9 // 10
 
 
