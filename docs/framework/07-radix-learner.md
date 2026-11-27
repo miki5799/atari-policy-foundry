@@ -61,8 +61,9 @@ for an example configuration. Without `learner.provider`, `codex-0.160` and
 
 ## Models
 
-The Codex profiles run only the models of the pinned Codex 0.160 catalog,
-`gpt-6.1-sol` and `gpt-5.6-sol`, because their instructions and threshold come from it.
+On the SIWC route the Codex profiles run only the models of the pinned Codex 0.160
+catalog, `gpt-6.1-sol` and `gpt-5.6-sol`, because their instructions and threshold come
+from it; on a provider route another model gets gpt-6.1-sol's.
 The study profiles take any `learner.model` the route serves. On the SIWC route,
 `gpt-6.1-sol`, `gpt-6.2-sol`, `gpt-5.6-sol`, `gpt-6-luna` and `gpt-6.1-terra`
 answered a study-shaped request (xhigh, server compaction) on 27 November; only
