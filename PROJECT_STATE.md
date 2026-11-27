@@ -129,8 +129,7 @@ that uses each of these qualifies it.
   `gpt-6-luna` and `gpt-6.1-terra` with the same 244,800-token compaction
   threshold as `gpt-6.1-sol` ([models](docs/framework/07-radix-learner.md#models));
   each answered one probe request, none has run a learner. Gemini via
-  `learner.provider` is next. `tools/prepare_results.py` still selects only
-  `gpt-6.1-sol` runs.
+  `learner.provider` is next.
 - **New games not yet run** on `jaxtari-v1`: Asteroids, Bank Heist, Breakout,
   Enduro, Gravitar, Phoenix, Skiing and Venture, plus Asterix. An offline smoke
   (all actions, 3,000 random decisions, projected boxes against the render)
