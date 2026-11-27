@@ -33,7 +33,8 @@ each with `"commit"` set to the commit SHA recorded in `.local/jaxatari/packages
 At most `parallel` learners run at once, also counting other queues through the shared run slots
 (`.local/jaxatari/operations.json`), started at least `STAGGER` apart once the machine is awake
 and online. A learner that stops on the plan's usage limit pauses launches (macOS notification)
-until a minute after the reset time Codex names, or else until an ephemeral Codex prompt succeeds,
+until a minute after the reset time Codex names, or else until an ephemeral Codex prompt succeeds
+(in a gated plan: until half of the 5-hour window is left),
 and its cell is retried with the next attempt number. Any other learner end is recorded and the
 queue moves on; each frozen policy is evaluated in the background, on a GitHub runner by default,
 and each completed run is compressed and uploaded in the background (`maintain_runs.py`).
@@ -362,11 +363,18 @@ class Queue:
     def resume_if_usable(self):
         if self.pause_until is None or time.time() < self.pause_until or self.learners():
             return
-        if usage_available():
+        # Radix stops name no reset time: a gated plan waits for a fresh window (half of it or more left)
+        # and reads it every 5 minutes; other plans ask the model every PROBE_EVERY.
+        if self.gated():
+            windows = usage_windows()
+            usable = windows is not None and windows[0] >= 50
+        else:
+            usable = usage_available()
+        if usable:
             self.pause_until = None
             notify('Usage available again; learning resumes')
         else:
-            self.pause_until = time.time() + PROBE_EVERY
+            self.pause_until = time.time() + (300 if self.gated() else PROBE_EVERY)
 
     def run(self):
         self.state['complete'] = False
