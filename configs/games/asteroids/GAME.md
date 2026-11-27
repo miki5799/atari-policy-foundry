@@ -1,22 +1,7 @@
-> Provenance and applicability: The manual text below is taken from the AtariAge
-> transcription of the original booklet, with its gameplay sections, scoring and
-> tips. It is a transcription, not a facsimile; no learned policies or run
-> findings. Original-manual claims, including points, lives, controls and tips,
-> are **unverified hypotheses for this JAXAtari reimplementation**. They may
-> differ from the running game. The experiment's action IDs are listed in
-> CONDITIONS.md. This manual is prior information, not a report of measured JAX
-> behavior.
-
 # Asteroids: manual
 
-Atari, for the Video Computer System. Reproduced from the Asteroids game program
-instructions
-([AtariAge transcription](https://www.atariage.com/2600/manuals_old/asteroids.html));
-console set-up, the 66-variation Game Select Matrix, two-player and young
-children's matter, the shields and flip feature descriptions, and the mailing
-address are omitted. The default variation is Game 1: one player, slow
-asteroids, an extra ship every 5000 points, hyperspace. Typographic errors are
-corrected.
+The default variation is Game 1: one player, slow asteroids, an extra ship
+every 5000 points, hyperspace.
 
 ## Story and objective
 
@@ -57,11 +42,9 @@ but each is worth 1000 points. Satellites are larger and easier to destroy. UFOs
 and satellites may fire back. You hear their engines when they sneak up to
 attack: low pitch for satellites, higher pitch for UFOs.
 
-The transcription states two timings for UFO attacks. In the difficulty switch
-section it says "UFOs do not attack until you have reached over 15,000 points";
-in the closing note it says that at the a level "UFOs will sometimes begin to
-attack after you have reached 7500 points, and they will always attack after you
-have over 15,000 points".
+UFOs do not attack until you have reached over 15,000 points. At the a level,
+UFOs will sometimes begin to attack after you have reached 7500 points, and they
+will always attack after you have over 15,000 points.
 
 ## Scoring
 

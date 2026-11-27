@@ -1,20 +1,4 @@
-> Provenance and applicability: The manual text below is taken from the AtariAge
-> transcription of the original booklet, with its gameplay sections, scoring and
-> tips. It is a transcription, not a facsimile; no learned policies or run
-> findings. Original-manual claims, including points, lives, controls and tips,
-> are **unverified hypotheses for this JAXAtari reimplementation**. They may
-> differ from the running game. The experiment's action IDs are listed in
-> CONDITIONS.md. This manual is prior information, not a report of measured JAX
-> behavior.
-
 # Bank Heist: manual
-
-Fox Video Games (20th Century Fox), 1983, a game by Bill Aspromonte. Reproduced
-from the Bank Heist game instructions
-([AtariAge transcription](https://atariage.com/manual_html_page.php?SoftwareLabelID=1008));
-console set-up, the high-score table, the list of other Fox games and the
-transcriber's remarks are omitted. The transcription is informal and has a few
-typos, which are corrected here.
 
 ## Objective
 

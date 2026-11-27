@@ -1,19 +1,6 @@
-> Provenance and applicability: The manual text below is taken from the AtariAge
-> transcription of the original booklet, with its gameplay sections, scoring and
-> tips. It is a transcription, not a facsimile; no learned policies or run
-> findings. Original-manual claims, including points, lives, controls and tips,
-> are **unverified hypotheses for this JAXAtari reimplementation**. They may
-> differ from the running game. The experiment's action IDs are listed in
-> CONDITIONS.md. This manual is prior information, not a report of measured JAX
-> behavior.
-
 # Skiing: manual
 
-Activision, designed by Bob Whitehead. Reproduced from the Skiing instructions
-([AtariAge transcription](https://www.atariage.com/2600/manuals_old/skiing.html));
-console hook-up, the other game variations (the other slalom courses and all
-downhill runs), the Activision Ski Team offer and the diagram of ski positions
-are omitted. The default variation is Game 1: slalom, 20 gates, Novice run.
+The default variation is Game 1: slalom, 20 gates, Novice run.
 
 Ski all year with a wide variety of slalom and downhill runs, designed for
 everyone from amateur to pro.

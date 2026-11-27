@@ -1,39 +1,10 @@
-# Montezuma’s Revenge — original-manual input
+# Montezuma’s Revenge
 
-The complete HTML-manual text supplied by the user follows below. It is an
-Atari 2600 manual attributed to Parker Brothers (1984), transcribed by Paul Vidro.
-This is not a facsimile: damaged punctuation and table leaders were normalized;
-all supplied sections, wording and numerical claims are retained. The five-page
-scan (cover, paired booklet pages 2–7, back cover) was visually reviewed. The
-supplied HTML text omits the scan's warranty/back-cover material.
-
-Full original scan: https://www.retrogames.cz/manualy/Atari2600/Montezuma_-_Atari2600.pdf
-HTML transcription: https://www.atariage.com/manual_html_page.php?SoftwareLabelID=310
-These links identify the sources; they do not authorize external browsing during
-this isolated run. The playable instructions are supplied here in full.
-
-**Applicability:** every original-manual claim is unverified for JAXAtari.
-CONDITIONS.md lists the action IDs and SCHEMA.md describes the observations.
-The source itself disagrees about torch reward: the description says 300,
-the scoring table says 3000. Both figures are retained; neither is a measured
-JAXAtari result. Console setup/reset instructions do not override the tool API.
-
-## Short task briefing derived from the manual
-
-Maximize complete-episode return. Also track progress through chambers, access
-opened with collected tools, reaching the treasure chamber, and advancing to
-further difficulty levels. These are capability goals, not extra environment
-rewards. Treat inventory use and access to further areas as possible means to
-those goals; determine their value experimentally. Preserve evidence for useful
-progress even when it does not immediately improve the score. No route or
-preferred controller architecture is prescribed.
-
-## Supplied manual text
+Console setup/reset instructions do not override the tool API.
 
 Montezuma's Revenge Featuring Panama Joe
 By  Parker Brothers
 For the Atari 2600 & Compatible Systems
-Typed by Paul Vidro
 
 MONTEZUMA'S REVENGE
 

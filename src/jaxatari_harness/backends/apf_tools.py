@@ -71,19 +71,22 @@ def native_policy_tool_definitions(contract):
     fresh = bool(contract['panels'].get('fresh'))
     if fresh:
         test_props = {
-            'fold': {'type': 'string', 'enum': ['fresh'], 'description': 'Development fold ("fresh").'},
+            'fold': {'type': 'string', 'enum': ['fresh'], 'description': 'Fresh Train episodes ("fresh").'},
             'episodes': {'type': 'integer', 'description': 'Number of fresh Train episodes to draw (>= 1).'},
         }
     else:
         test_props = {
             'fold': {'type': 'string', 'enum': ['train', 'validation'],
-                     'description': 'Development fold to evaluate: "train" or "validation".'},
-            'seeds': {'description': 'For fold="train": "all" or a list of declared Train start IDs.'},
+                     'description': 'Starts to evaluate: "train" (Train starts) or "validation" (the next Validation panel).'},
+            'seeds': {'anyOf': [{'type': 'string', 'enum': ['all']},
+                                {'type': 'array', 'items': {'type': 'integer'}, 'minItems': 1}],
+                      'description': 'Required for fold="train", omitted for "validation": "all" or a list of '
+                                     f'Train start IDs {list(contract["panels"]["train"])}.'},
         }
     if contract['test_frames'] == 'chosen':
         test_props['decisions'] = {
             'type': 'integer',
-            'description': 'Decision horizon per episode (4 native frames per decision; required).',
+            'description': 'Decision horizon per episode, in decisions of 4 native frames. Required.',
         }
     else:
         test_props['decisions'] = {
@@ -131,7 +134,7 @@ def native_policy_tool_definitions(contract):
                 'properties': {
                     'edits': {
                         'type': 'array',
-                        'description': 'Ordered list of {old_text, new_text} replacements; fails atomically if any match is missing or ambiguous.',
+                        'description': 'Ordered list of {old_text, new_text} replacements. Fails atomically if any match is missing or ambiguous.',
                         'items': {
                             'type': 'object',
                             'properties': {
@@ -150,7 +153,7 @@ def native_policy_tool_definitions(contract):
         {
             'type': 'function',
             'name': 'test_policy',
-            'description': 'Evaluate the current policy.py synchronously on permitted development starts and return results, budget status, and history handles.',
+            'description': 'Evaluate the current policy.py synchronously on Train starts or a Validation panel and return results, budget status, and history handles.',
             'strict': False,
             'parameters': {
                 'type': 'object',
@@ -162,12 +165,12 @@ def native_policy_tool_definitions(contract):
         {
             'type': 'function',
             'name': 'read_history',
-            'description': 'Retrieve a complete page of public trajectory records for an authorized history handle.',
+            'description': 'Retrieve a complete page of public trajectory records for a history handle.',
             'strict': False,
             'parameters': {
                 'type': 'object',
                 'properties': {
-                    'history': {'type': 'string', 'description': 'Authorized history handle from test_policy.'},
+                    'history': {'type': 'string', 'description': 'History handle from test_policy.'},
                     'start': {'type': 'integer', 'description': '0-based starting row index (default 0).'},
                     'count': {'type': 'integer', 'description': 'Rows to return, 1..128 (default 64).'},
                     'fields': {
@@ -183,7 +186,7 @@ def native_policy_tool_definitions(contract):
         {
             'type': 'function',
             'name': 'get_status',
-            'description': 'Read remaining native learning frames, wall time, development folds, and history storage usage.',
+            'description': 'Read `seconds_remaining`, `native_frame_budget` and `charged_native_frames` (remaining frames are the difference), the Train starts and Validation panels (under `development_folds`), and history storage usage.',
             'strict': False,
             'parameters': {
                 'type': 'object',
@@ -313,7 +316,7 @@ class APFPolicyToolSurface:
             raise ValueError('edits must be a nonempty array of {old_text, new_text} objects')
         source = self._read_source()
         if source is None:
-            raise ValueError('policy.py does not exist yet; use write_policy first')
+            raise ValueError('policy.py does not exist yet. Use write_policy first')
         updated = source
         for idx, item in enumerate(edits, 1):
             if not isinstance(item, dict) or set(item) != {'old_text', 'new_text'}:
@@ -327,7 +330,7 @@ class APFPolicyToolSurface:
             if matches == 0:
                 raise ValueError(f'edit {idx} old_text not found in policy.py')
             if matches > 1:
-                raise ValueError(f'edit {idx} old_text matched {matches} times; provide more surrounding context')
+                raise ValueError(f'edit {idx} old_text matched {matches} times. Provide more surrounding context')
             updated = updated.replace(old_text, new_text, 1)
         result = self._write_source(updated)
         result['edits_applied'] = len(edits)
@@ -344,7 +347,7 @@ class APFPolicyToolSurface:
             raise ValueError('fold must be "train" or "validation"')
         source = self._read_source()
         if source is None:
-            raise ValueError('policy.py does not exist; write policy.py before testing')
+            raise ValueError('policy.py does not exist. Write policy.py before testing')
         if not source.strip():
             raise ValueError('policy.py must be nonempty')
         request = {'op': 'evaluate', 'source': source, 'fold': fold}

@@ -57,10 +57,13 @@ that uses each of these qualifies it.
 - **Progressive capability study** (PR #45): arms A (native tools) and B (A plus
   shell). One smoke run per arm qualified the pipeline at `f021a012`; later
   learner-visible changes (recoverable unavailable tools, policy error types,
-  fallback wording, one test worker) are only checked offline. Not exercised live:
-  Validation, fallback and compaction. Both arms compact with the default
-  method (`server`). Open before the study: how a failed compaction counts; it
-  currently ends as `learner_failed`.
+  fallback wording, one test worker, and since 26 November a system prompt without
+  method guidance, the observation keys in `M`, the test-result and history-row
+  formats in the tool appendix, no budget line, trimmed manuals) are only checked
+  offline. Not exercised live: Validation, fallback and compaction. Both arms
+  compact with the default method (`server`); a context overflow is repeated once
+  ([PR #57](https://github.com/miki5799/atari-policy-foundry/pull/57)). One live
+  smoke run per arm on `main` once all study PRs are merged, before the study.
   Design positions to argue in the write-up (26 November, not yet in the code):
   - B's treatment is computation over data. A reads trajectories in pages
     (at most 128 rows, optional field selection); B can load whole trajectories
@@ -84,6 +87,39 @@ that uses each of these qualifies it.
     task in context across compaction; one line of limitation.
   - Study texts should follow the October capsule (`RUN.md`, `TOOLS.md`), with
     changes only where the study needs them; the exact texts await sign-off.
+  - B keeps `write_stdin`: without it a shell command that outlasts its wait
+    time keeps running with unreachable output, which no standard agent shell
+    does. The B smoke run never called it.
+  Methods log: what arm A receives before its first action (PR #56).
+  The IDs match the annotated view in the tool-interfaces artifact.
+  - Request: model and reasoning effort from the run, no parallel tool calls,
+    server compaction at 90 % of the context window, a fresh cache key per run
+    (D9, the same in every arm). Then four items in this order:
+  - Tool schemas of the seven native tools (D7: A is the raw model loop; no
+    shell, files or simulator; trajectories in pages of at most 128 rows with
+    optional fields).
+  - System instructions: goal, October's "How you approach this is up to you",
+    an autonomy line; no method guidance, no project name (D1).
+  - Task: policy contract with the observation keys and HUD rule (D4), October's
+    isolation sentence, the run conditions (start protocol, chosen test length
+    and panels, D8, but no budget: A reads it from `get_status`), the submission and fallback rule stated once
+    (D6), the independent evaluation, `GAME.md` and `SCHEMA.md`. It stays in
+    context across compaction and is also in the capsule as files (D2).
+    Deliberate deviations from October: one `policy.py`, submission by tool,
+    fallback to the last tested candidate, no simulator (D3).
+  - Tool appendix: the seven tools, the `test_policy` result keys and
+    `read_history` row keys shared with B (D5), and the line that no shell,
+    files or simulator exist.
+  - Not in context: the capsule files (unreachable for A), `policy.py` (absent
+    until written), `AGENTS.md`/`RUN.md`/`TOOLS.md` and any environment text.
+  - Seaquest's `GAME.md` keeps only the game: no provenance note, source link,
+    pointer to `CONDITIONS.md` or call to learn the controls by interaction.
+    The source is in `configs/games/README.md`. Kept on purpose: "orientation
+    is always null" in `SCHEMA.md`, and the nested top-level headings.
+  - `test_policy` keeps October's name `seeds` for Train start IDs, now typed
+    ("all" or a list of the IDs). `get_status` keeps the shared key
+    `development_folds`, which its description names. The other manuals are
+    trimmed the same way as Seaquest's.
 - **New games not yet run** on `jaxtari-v1`: Asteroids, Bank Heist, Breakout,
   Enduro, Gravitar, Phoenix, Skiing and Venture, plus Asterix. An offline smoke
   (all actions, 3,000 random decisions, projected boxes against the render)

@@ -33,8 +33,8 @@ def _test_scope(contract):
                    else f'{objective["frames"]:,} native frames')
         return ('You set the length of every policy test (`decisions=N`, N decisions of four native '
                 'frames each). Longer tests show more of an episode but use more of the learning '
-                'budget; shorter tests leave budget for more and more varied experience. The '
-                f'objective counts {counted}; a shorter test measures only its opening part.')
+                'budget. Shorter tests leave budget for more and more varied experience. The '
+                f'objective counts {counted}. A shorter test measures only its opening part.')
     if objective['metric'] == 'episode_return':
         return (f'Policy tests stop after {horizon:,} native frames, so their returns cover only the '
                 'opening part of an episode. The objective counts the whole episode. A policy that '
@@ -147,18 +147,19 @@ def tools(contract):
 def document(contract):
     startup = contract['startup']
     noop_frames = startup['noop_native_frames']
-    lines = ['# Run conditions', '', f'Game: {contract["game"]}.',
-             f'Learning budget: {contract["learning_native_frames"]:,} native frames and '
-             f'{contract["learning_seconds"]:,} wall seconds.',
-             f'Action repeat: {contract["action_repeat"]} native frames per decision. '
-             f'Sticky-action probability: {contract["sticky_probability"]}. Rewards are unclipped.',
-             'Public action IDs: ' + ', '.join(f'{i}={name}' for i, name in enumerate(ACTION_NAMES)) + '.',
-             (f'Reset presses {startup["activation"]} for one native frame.'
-              if startup['activation'] else 'Reset needs no activation action.'),
-             (f'Reset then runs a uniform draw of {noop_frames[0]} to {noop_frames[1]} native NOOP frames before policy control.'
-              if noop_frames else 'Reset has no automatic NOOPs.'),
-             'Start actions are nonsticky. Start frames count toward the learning budget. '
-             'The policy horizon and return begin after startup.']
+    lines = ['# Run conditions', '', f'Game: {contract["game"]}.']
+    if contract.get('information_projection') != 'study-v1':  # study learners read it from their status tool
+        lines.append(f'Learning budget: {contract["learning_native_frames"]:,} native frames and '
+                     f'{contract["learning_seconds"]:,} wall seconds.')
+    lines += [f'Action repeat: {contract["action_repeat"]} native frames per decision. '
+              f'Sticky-action probability: {contract["sticky_probability"]}. Rewards are unclipped.',
+              'Public action IDs: ' + ', '.join(f'{i}={name}' for i, name in enumerate(ACTION_NAMES)) + '.',
+              (f'Reset presses {startup["activation"]} for one native frame.'
+               if startup['activation'] else 'Reset needs no activation action.'),
+              (f'Reset then runs a uniform draw of {noop_frames[0]} to {noop_frames[1]} native NOOP frames before policy control.'
+               if noop_frames else 'Reset has no automatic NOOPs.'),
+              'Start actions are nonsticky. Start frames count toward the learning budget. '
+              'The policy horizon and return begin after startup.']
     if contract['controller'] == 'controlled-search':
         search = contract['search_contract']
         lines += [f'Generation is tool-free with {search["k"]} opportunities and '
@@ -180,11 +181,11 @@ def document(contract):
         if scope:
             lines.append(scope)
         if contract.get('selection') == 'submitted-or-last-tested':
-            lines.append('Explicit submission is final and authoritative. If learning ends for any reason '
-                         'without a submission, the supervisor falls back to the last candidate that '
-                         'completed at least one scoring-eligible episode in a policy test (valid_n >= 1); '
-                         'untested files and zero-completed-episode tests are not promoted. Measured test '
-                         'prefixes and actual frame use are retained.')
+            lines.append('Submitting a policy is final. To return to an earlier candidate, write its source '
+                         'to policy.py again and submit it. If learning ends without a submission, the last '
+                         'policy with at least one valid episode in a policy test (valid_n >= 1) is used. A valid '
+                         'episode reached game-over or the test length without error. Untested files and '
+                         'tests without a valid episode are never used.')
         else:
             lines.append('The final policy is captured on submission. At the deadline the supervisor checks '
                          'the last saved policy. Measured test prefixes and actual frame use are retained.')
@@ -192,6 +193,6 @@ def document(contract):
               'After learning, the frozen policy is evaluated separately on starts it has not seen. '
               'That evaluation is configured outside this run and gives you no feedback.']
     if contract['objective']['metric'] == 'episode_return':
-        lines.append('It may end an episode at a frame limit; '
-                     'the return up to that limit then counts in full.')
+        lines.append('It may end an episode at a frame limit. '
+                     'The return up to that limit then counts in full.')
     return '\n'.join(lines) + '\n'
