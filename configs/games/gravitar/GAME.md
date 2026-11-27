@@ -1,19 +1,4 @@
-> Provenance and applicability: The manual text below is taken from the AtariAge
-> transcription of the original booklet, with its gameplay sections, scoring and
-> tips. It is a transcription, not a facsimile; no learned policies or run
-> findings. Original-manual claims, including points, lives, controls and tips,
-> are **unverified hypotheses for this JAXAtari reimplementation**. They may
-> differ from the running game. The experiment's action IDs are listed in
-> CONDITIONS.md. This manual is prior information, not a report of measured JAX
-> behavior.
-
 # Gravitar: manual
-
-Atari, 1988 (Atari 2600/7800). Reproduced from the Gravitar instructions
-([AtariAge transcription](https://www.atariage.com/2600/manuals_old/gravitar.html));
-console setup, trademark and address lines are omitted, as is the list of the
-five game levels except for the default (level 1, below). Obvious typographic
-errors of the transcription (for example "|" for "!") are corrected.
 
 The evil Gravitar has set out to destroy the universe! His deadly weapon?
 Gravity!
@@ -32,8 +17,6 @@ systems. Gravitar must be stopped before he adds our galaxy to his list!
 - Plug a joystick into the left controller port. Hold it so that the red button
   is in the upper left corner.
 - Default: game level 1, the most challenging, with only 6 spaceships.
-  (The manual also describes levels with other ship counts and with no gravity
-  or non-firing bunkers and saucers; they are not described here.)
 - Press the fire button to begin the game.
 - Move the joystick right or left to rotate your ship in that direction. Push
   it forward to thrust in the direction your ship is pointing. Pull back to

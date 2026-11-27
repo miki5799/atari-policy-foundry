@@ -30,3 +30,31 @@ Sources:
 - **Pong**: short instructions retained from scaffold v2, not a recovered
   cartridge booklet. No historical OCAtari Pong manual exists in the sources.
 - **Donkey Kong**, **King Kong**: original manual texts, without editorial notes.
+
+The following come from the AtariAge transcriptions of the original booklets
+(`https://www.atariage.com/2600/manuals_old/<game>.html` unless noted), with
+gameplay sections, scoring and tips. Obvious typographic errors are corrected.
+
+- **Asterix**: no publisher or year given. Story shortened, console set-up and
+  the two-player variation omitted. The transcription does not describe the
+  joystick directions.
+- **Asteroids**: Atari. Console set-up, the 66-variation Game Select Matrix,
+  two-player and children's matter, shields and flip, and the mailing address
+  omitted. The transcription gives two UFO timings (from 15,000 points in the
+  difficulty section, from 7,500 at the a level in the closing note); both stay.
+- **Bank Heist**: Fox Video Games, 1983, by Bill Aspromonte
+  (<https://atariage.com/manual_html_page.php?SoftwareLabelID=1008>). Console
+  set-up, high-score table, other Fox games and the transcriber's remarks
+  omitted.
+- **Breakout**: Atari, 1978. Console set-up, multi-player and team rules, timed
+  and Breakthru games and the variation matrix omitted.
+- **Enduro**: Activision, by Larry Miller. Console hook-up, Roadbusters offer,
+  warranty and score card omitted. No scoring table beyond odometer and day count.
+- **Gravitar**: Atari, 1988. Console setup, trademark and address lines and the
+  levels other than the default omitted.
+- **Phoenix**: Atari, 1982, licensed by Centuri. Mailing address, console notes,
+  the phoenix legend, figure captions and the scorecard omitted.
+- **Skiing**: Activision, by Bob Whitehead. Console hook-up, other variations,
+  the Ski Team offer and the ski-position diagram omitted.
+- **Venture**: Exidy. Console setup and the ASCII dungeon drawing omitted. No
+  scoring table or point values in the transcription.

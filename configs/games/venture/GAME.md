@@ -1,18 +1,4 @@
-> Provenance and applicability: The manual text below is taken from the AtariAge
-> transcription of the original booklet, with its gameplay sections, scoring and
-> tips. It is a transcription, not a facsimile; no learned policies or run
-> findings. Original-manual claims, including points, lives, controls and tips,
-> are **unverified hypotheses for this JAXAtari reimplementation**. They may
-> differ from the running game. The experiment's action IDs are listed in
-> CONDITIONS.md. This manual is prior information, not a report of measured JAX
-> behavior.
-
 # Venture: manual
-
-Exidy, for the Atari 2600 (and 7800). Reproduced from the Venture game manual
-([AtariAge transcription](https://www.atariage.com/2600/manuals_old/venture.html));
-console setup and the ASCII-art drawing of the dungeon are omitted. The
-transcription contains no scoring table and no point values.
 
 ## The story
 

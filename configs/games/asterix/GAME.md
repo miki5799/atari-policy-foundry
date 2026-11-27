@@ -1,18 +1,4 @@
-> Provenance and applicability: The manual text below is taken from the AtariAge
-> transcription of the original booklet, with its gameplay sections, scoring and
-> tips. It is a transcription, not a facsimile; no learned policies or run
-> findings. Original-manual claims, including points, lives, controls and tips,
-> are **unverified hypotheses for this JAXAtari reimplementation**. They may
-> differ from the running game. The experiment's action IDs are listed in
-> CONDITIONS.md. This manual is prior information, not a report of measured JAX
-> behavior.
-
 # Asterix: manual
-
-Reproduced from the Asterix manual
-([AtariAge transcription](https://www.atariage.com/2600/manuals_old/asterix.html));
-the story is shortened, and console set-up and the two-player variation are
-omitted. The transcription names no publisher or year.
 
 In 50 B.C. one Gaulish village still resists the Roman legions, led by Asterix,
 a shrewd little warrior who gets his strength from a magic potion, and Obelix,
@@ -50,5 +36,4 @@ WAVE appear: from this point on, the objects move faster.
 For one-player games plug the controller into the left jack and hold it with the
 red button to your upper left, toward the television. Press the button on the
 left controller to start the game; game reset returns to the initial game
-screen. The difficulty switches are not used. The transcription does not describe
-the joystick directions.
+screen. The difficulty switches are not used.

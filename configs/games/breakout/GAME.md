@@ -1,20 +1,8 @@
-> Provenance and applicability: The manual text below is taken from the AtariAge
-> transcription of the original booklet, with its gameplay sections, scoring and
-> tips. It is a transcription, not a facsimile; no learned policies or run
-> findings. Original-manual claims, including points, lives, controls and tips,
-> are **unverified hypotheses for this JAXAtari reimplementation**. They may
-> differ from the running game. The experiment's action IDs are listed in
-> CONDITIONS.md. This manual is prior information, not a report of measured JAX
-> behavior.
-
 # Breakout: manual
 
-Atari, 1978. Reproduced from the Breakout game program instructions
-([AtariAge transcription](https://www.atariage.com/2600/manuals_old/breakout.html));
-console set-up, two- to four-player and team rules, timed and Breakthru games,
-and the game-variation matrix are omitted. The default variation is Game 1,
-one-player Breakout without steerable balls, catch or invisible bricks. The
-transcription is for Paddle Controllers; it says nothing about a joystick.
+The default variation is Game 1, one-player Breakout without steerable balls,
+catch or invisible bricks. The original instructions are for Paddle Controllers
+and say nothing about a joystick.
 
 ## How to play
 

@@ -1,20 +1,4 @@
-> Provenance and applicability: The manual text below is taken from the AtariAge
-> transcription of the original booklet, with its gameplay sections, scoring and
-> tips. It is a transcription, not a facsimile; no learned policies or run
-> findings. Original-manual claims, including points, lives, controls and tips,
-> are **unverified hypotheses for this JAXAtari reimplementation**. They may
-> differ from the running game. The experiment's action IDs are listed in
-> CONDITIONS.md. This manual is prior information, not a report of measured JAX
-> behavior.
-
 # Enduro: manual
-
-Activision, designed by Larry Miller. Reproduced from the Enduro rules and
-regulations
-([AtariAge transcription](https://www.atariage.com/2600/manuals_old/enduro.html));
-console hook-up, the Roadbusters mail-in offer, warranty and score card are
-omitted. The transcription contains no scoring table beyond the odometer and day
-count.
 
 Strap on your goggles. You will be required to pass lots of cars each day,
 through sun and snow and fog and ice, sunrise to sunset, as fast as you can.
