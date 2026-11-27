@@ -17,6 +17,16 @@ every loop, so cells and their order can be edited while it runs. Progress and l
 `parallel` and `evaluation` are optional (`"evaluation": null` skips evaluation).
 `commit` and `python` are per-cell and per-evaluation fields (not top-level plan fields):
 `python` defaults to `.venv/bin/python` and `commit` defaults to committed local `main`.
+
+Usage gates (all optional): a cell starts only while at least `min_remaining` percent of the
+5-hour usage window is left after reserving the plan's `reserve_per_learner` (default 15) for each
+learner already running; an `alone` cell starts only when no learner runs. The queue takes the
+first cell in plan order that passes, so main cells go first and cheaper probe cells (`alone`, a
+lower `min_remaining`) fill the end of a window. With any gate in the plan the window is read
+from the Codex app-server (no model call), and nothing starts while it cannot be read, while the
+weekly window is above the plan's `max_weekly_used`, or after the plan's `launch_until` (ISO time).
+A learner that ends without a policy after the machine slept for over a minute during it is
+retried like a usage-limit stop.
 Pin an explicit commit SHA on every cell and evaluation in controlled studies so advancing
 `main` mid-study cannot change the runtime. Legacy `"package"` keys are rejected; replace
 each with `"commit"` set to the commit SHA recorded in `.local/jaxatari/packages/<tag>.json`.
@@ -39,6 +49,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 ROOT = Path(os.environ.get('JAXATARI_INSTALLATION_ROOT', Path(__file__).resolve().parents[1])).resolve()
@@ -48,6 +59,8 @@ EVALUATION = {'config': 'eval.json', 'python': '.venv/bin/python', 'runner': 'ub
 STAGGER = 120  # seconds between learner launches
 PROBE_EVERY = 1800  # seconds between usage probes when no reset time is known
 QUOTA_STOPS = {'account_usage_limit', 'account_usage_unavailable'}
+RETRIED = {'quota', 'slept'}  # learner outcomes whose cell is tried again
+RESERVE = 15  # percent of the 5-hour window kept back per running learner
 RESET = re.compile(r'try again at (\d{1,2}:\d{2} [AP]M)\.')  # Codex names a later day with its date
 
 
@@ -166,6 +179,38 @@ def usage_available():
     return result.returncode == 0 and 'usage limit' not in result.stdout + result.stderr
 
 
+def usage_windows():
+    """`(percent left of the 5-hour window, percent used of the weekly window)` from the Codex
+    app-server's `account/rateLimits/read` (no model call), or None when it cannot be read."""
+    requests = [{'jsonrpc': '2.0', 'id': 1, 'method': 'initialize',
+                 'params': {'clientInfo': {'name': 'apf-queue', 'version': '0'}}},
+                {'jsonrpc': '2.0', 'method': 'initialized'},
+                {'jsonrpc': '2.0', 'id': 2, 'method': 'account/rateLimits/read', 'params': {}}]
+    try:
+        process = subprocess.Popen([CODEX, 'app-server'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                   stderr=subprocess.DEVNULL, text=True,
+                                   env=dict(os.environ, CODEX_HOME=str(CODEX_HOME)))
+    except OSError:
+        return None
+    timer = threading.Timer(60, process.kill)  # a hung server ends the read as unreadable
+    timer.start()
+    try:
+        process.stdin.write(''.join(json.dumps(r) + '\n' for r in requests))
+        process.stdin.flush()
+        for line in process.stdout:
+            message = json.loads(line)
+            if message.get('id') == 2:
+                limits = message.get('result', {}).get('rateLimits', {})
+                return 100 - limits['primary']['usedPercent'], limits['secondary']['usedPercent']
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    finally:
+        timer.cancel()
+        process.kill()
+        process.wait()
+    return None
+
+
 def notify(message):
     print(f'{now()} {message}', flush=True)
     subprocess.run(['osascript', '-e', f'display notification "{message}" with title "Atari Foundry queue"'],
@@ -184,7 +229,7 @@ class Queue:
                 row['outcome'] = learner_outcome(directory)
             elif row['outcome'] == 'running':
                 row['outcome'] = evaluation_outcome(directory)
-        self.children = {}  # run_id -> (process, row, log, cell)
+        self.children = {}  # run_id -> (process, row, log, cell, wall and monotonic start)
         self.last_launch = -STAGGER
         self.pause_until = None
         learned = [r for r in self.state['attempts'] if r['phase'] == 'learn']
@@ -205,7 +250,34 @@ class Queue:
 
     def pending(self):
         """Cells whose learners so far all stopped on the usage limit (or that have none)."""
-        return [c for c in self.plan.get('cells', []) if all(r['outcome'] == 'quota' for r in self.tries(c))]
+        return [c for c in self.plan.get('cells', []) if all(r['outcome'] in RETRIED for r in self.tries(c))]
+
+    def gated(self):
+        plan = self.plan
+        return any(k in plan for k in ('launch_until', 'max_weekly_used')) or any(
+            'min_remaining' in c or 'alone' in c for c in plan.get('cells', []))
+
+    def launching(self):
+        until = self.plan.get('launch_until')
+        return until is None or time.time() < datetime.fromisoformat(until).timestamp()
+
+    def next_cell(self, pending):
+        """The first pending cell its usage gates allow now, or None."""
+        if not self.gated():
+            return pending[0]
+        plan = self.plan
+        if not self.launching() or (windows := usage_windows()) is None:
+            return None
+        left, weekly = windows
+        if weekly > plan.get('max_weekly_used', 100):
+            return None
+        learners = self.learners()
+        spare = left - plan.get('reserve_per_learner', RESERVE) * learners
+        for cell in pending:
+            if spare >= cell.get('min_remaining', 0) and not (cell.get('alone') and learners):
+                print(f"{now()} usage: {left}% of 5 h left, {weekly}% of week used: {cell['name']}", flush=True)
+                return cell
+        return None
 
     def start(self, phase, cell, run_id, command, directory):
         row = {'phase': phase, 'cell': cell['name'], 'run_id': run_id, 'directory': str(directory),
@@ -216,7 +288,7 @@ class Queue:
         log = (self.state_dir / f'{run_id}.log').open('a')
         process = subprocess.Popen([str(c) for c in command], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
                                    env=dict(os.environ, JAXATARI_INSTALLATION_ROOT=str(ROOT), JAXATARI_AFTER_RUN='off'))
-        self.children[run_id] = (process, row, log, cell)
+        self.children[run_id] = (process, row, log, cell, time.time(), time.monotonic())
 
     def learn(self, cell):
         python = ROOT / cell.get('python', '.venv/bin/python')
@@ -254,7 +326,7 @@ class Queue:
                              env=dict(os.environ, JAXATARI_INSTALLATION_ROOT=str(ROOT)))
 
     def collect(self):
-        for run_id, (process, row, log, cell) in list(self.children.items()):
+        for run_id, (process, row, log, cell, wall, awake) in list(self.children.items()):
             code = process.poll()
             if code is None:
                 continue
@@ -262,6 +334,12 @@ class Queue:
             del self.children[run_id]
             directory = Path(row['directory'])
             row['outcome'] = learner_outcome(directory) if row['phase'] == 'learn' else evaluation_outcome(directory)
+            slept = round((time.time() - wall) - (time.monotonic() - awake))
+            if slept > 60:
+                row['slept_seconds'] = slept
+                if row['phase'] == 'learn' and row['outcome'] not in ('frozen', 'quota'):
+                    row['outcome'] = 'slept'
+                notify(f"{run_id} ended after the machine slept {slept} s during it: {row['outcome']}")
             row.update(exit_code=code, ended_at=now())
             self.save()
             print(f"{run_id}: {row['outcome']}", flush=True)
@@ -279,7 +357,7 @@ class Queue:
                + (reset.strftime('%H:%M') + ' + 1 min' if reset else 'a usage probe succeeds'))
 
     def learners(self):
-        return sum(1 for _, row, _, _ in self.children.values() if row['phase'] == 'learn')
+        return sum(1 for child in self.children.values() if child[1]['phase'] == 'learn')
 
     def resume_if_usable(self):
         if self.pause_until is None or time.time() < self.pause_until or self.learners():
@@ -291,15 +369,20 @@ class Queue:
             self.pause_until = time.time() + PROBE_EVERY
 
     def run(self):
-        while self.pending() or self.children:
+        self.state['complete'] = False
+        self.save()
+        while (self.pending() and self.launching()) or self.children:
             self.collect()
             self.resume_if_usable()
             pending = self.pending()  # a cell with a running learner is not pending
             if (pending and self.pause_until is None and self.learners() < self.plan.get('parallel', 2)
                     and free_run_slots() > 0 and time.monotonic() - self.last_launch >= STAGGER):
                 wait_until_ready()
-                if free_run_slots() > 0:
-                    self.learn(pending[0])
+                cell = self.next_cell(pending)
+                if cell is None:
+                    self.last_launch = time.monotonic()  # gates closed: look again after STAGGER
+                elif free_run_slots() > 0:
+                    self.learn(cell)
             time.sleep(15)
         self.state['complete'] = True
         self.save()
@@ -318,7 +401,7 @@ def install(study):
 	<key>Label</key><string>{label}</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>/usr/bin/caffeinate</string><string>-i</string>
+		<string>/usr/bin/caffeinate</string><string>-i</string><string>-s</string>
 		<string>{sys.executable}</string><string>-u</string><string>-B</string>
 		<string>{Path(__file__).resolve()}</string><string>{study}</string>
 	</array>
@@ -330,6 +413,8 @@ def install(study):
 	</dict>
 	<key>WorkingDirectory</key><string>{ROOT}</string>
 	<key>RunAtLoad</key><true/>
+	<key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+	<key>ThrottleInterval</key><integer>300</integer>
 	<key>StandardOutPath</key><string>{state}/launch.log</string>
 	<key>StandardErrorPath</key><string>{state}/launch.error.log</string>
 </dict>
