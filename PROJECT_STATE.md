@@ -86,7 +86,12 @@ that uses each of these qualifies it.
     the same source. Against the Codex profiles, the study then only keeps the
     task in context across compaction; one line of limitation.
   - Study texts should follow the October capsule (`RUN.md`, `TOOLS.md`), with
-    changes only where the study needs them; the exact texts await sign-off.
+    changes only where the study needs them (signed off 27 November).
+  - B's shell documents October's `lab`/`reports` API for what B has and points
+    to the native result formats. `lab.py` keeps `main`'s full-JSON output: B
+    already gets complete results natively, and the file is shared by all
+    scaffolds. `reports.compare_evaluations` is left out: it reads `starts` and
+    `bounded_return`, which study results do not carry.
   - B keeps `write_stdin`: without it a shell command that outlasts its wait
     time keeps running with unreachable output, which no standard agent shell
     does. The B smoke run never called it.

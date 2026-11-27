@@ -51,10 +51,18 @@ _SHELL_ADDON_APPENDIX = (
     '\n\nYou also have a sandboxed non-login shell in the capsule workspace:\n'
     '- `exec_command`: run shell commands and Python 3.12 standard-library scripts inside the '
     'capsule (login shells are disabled, no network or repository access).\n'
-    '- `write_stdin`: interact with or poll a running shell session.\n'
-    'Shell scripts share the exact same broker permissions as the native tools (for example, '
-    '`reports.history_page` and `lab.py` read authorized policy-test histories and run policy '
-    'tests. Interactive simulator sessions are unavailable).'
+    '- `write_stdin`: send input to a running command or read its further output.\n\n'
+    'The capsule holds CONDITIONS.md, GAME.md and SCHEMA.md (the texts above), lab.py and reports.py. '
+    'Scripts use the same service and budget as the native tools:\n'
+    '- `lab.status()` returns what `get_status` returns.\n'
+    '- `lab.test(policy=None, train=None, validation=False, decisions=None)` tests a fixed copy of '
+    'policy.py (or the file given as `policy`) and returns what `test_policy` returns. Give `train` '
+    '(a list of Train start IDs, or "all") or `validation=True`, and `decisions`.\n'
+    '- `reports.history_rows(handle, start=0, stop=None, fields=None)` yields every row of a history. '
+    '`reports.history_page(handle, start=0, limit=16, max_bytes=8192)` returns one bounded page.\n'
+    '- `python lab.py status`, `python lab.py test --train 0 1 --decisions N` (or `--validation`) and '
+    '`python lab.py finish` do the same from the command line and print the complete JSON response.\n'
+    'No simulator is available.'
 )
 
 _NO_SHELL_ADDON_APPENDIX = (
