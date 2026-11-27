@@ -186,7 +186,7 @@ def native_policy_tool_definitions(contract):
         {
             'type': 'function',
             'name': 'get_status',
-            'description': 'Read remaining native learning frames, wall time, Train starts and Validation panels (under `development_folds`), and history storage usage.',
+            'description': 'Read `seconds_remaining`, `native_frame_budget` and `charged_native_frames` (remaining frames are the difference), the Train starts and Validation panels (under `development_folds`), and history storage usage.',
             'strict': False,
             'parameters': {
                 'type': 'object',

@@ -183,8 +183,9 @@ def document(contract):
         if contract.get('selection') == 'submitted-or-last-tested':
             lines.append('Submitting a policy is final. To return to an earlier candidate, write its source '
                          'to policy.py again and submit it. If learning ends without a submission, the last '
-                         'policy that completed at least one episode in a policy test (valid_n >= 1) is used. '
-                         'Untested files and tests in which no episode completed are never used.')
+                         'policy with at least one valid episode in a policy test (valid_n >= 1) is used. A valid '
+                         'episode reached game-over or the test length without error. Untested files and '
+                         'tests without a valid episode are never used.')
         else:
             lines.append('The final policy is captured on submission. At the deadline the supervisor checks '
                          'the last saved policy. Measured test prefixes and actual frame use are retained.')
