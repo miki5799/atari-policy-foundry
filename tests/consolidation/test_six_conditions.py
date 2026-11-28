@@ -66,6 +66,7 @@ class SixConditions(unittest.TestCase):
         report = transport.requests[1]['input'][-1]
         self.assertEqual(report['role'], 'user')
         text = report['content'][0]['text']
+        self.assertTrue(text.startswith('Tested `policy.py`:\n\n```python\n' + VALID_POLICY_V1 + '```'))
         self.assertIn('"fold":"train"', text)
         self.assertIn('Trajectory of the lowest-return episode (Train start 0, 6 rows): all rows.', text)
         self.assertEqual(result['completion']['selection_source'], 'explicit_submission')
@@ -133,6 +134,8 @@ class SixConditions(unittest.TestCase):
             'with environment.Environment() as env:\n'
             '    env.reset(1)\n'
             '    row = env.step("FIRE")\n'
+            '    assert set(row) == {"observation", "action", "next_observation", "reward", "terminated",\n'
+            '                        "truncated", "native_frames"}, row\n'
             '    print("shell_step", row["reward"], env.history_id)\n'])
         handles, transport = self._explorer_script(fn_call('sh', 'exec_command', {'cmd': script}))
         run, result, transcript = self._run(recipe, transport, 'd')

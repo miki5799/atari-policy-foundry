@@ -122,7 +122,7 @@ def _host_rounds_l1(contract):
         'No tools are available. You work in rounds. Each reply holds the complete `policy.py` in a fenced '
         'code block (```python ... ```); the last fenced code block of your reply is saved as `policy.py`. '
         f'The host then tests it on all Train starts with a test length of {decisions:,} decisions and replies '
-        'with the test result and the trajectory of the episode with the lowest return. Instead of a new '
+        'with the tested source, the test result and the trajectory of the episode with the lowest return. Instead of a new '
         'policy you can reply with SUBMIT alone to submit the current `policy.py`. Learning ends at '
         'submission or when the remaining budget can no longer pay for a test; the policy rule of the run '
         'conditions then applies. Three replies in a row without a fenced code block or SUBMIT end learning.\n\n'

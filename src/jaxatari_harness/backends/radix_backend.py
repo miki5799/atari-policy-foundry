@@ -86,6 +86,8 @@ class RadixBackend:
                                     tool_surface=surface, prompt_bundle=prompt_bundle)
         # As a Codex process: a submission or the model ending its turn is a normal exit, the
         # deadline a budget stop, and every other reason an unsuccessful exit (autonomous.py).
-        # L1 also ends normally when its fixed test no longer fits the frame budget.
-        return LearnerOutcome(0 if reason in ('accepted_submission', 'model_stopped', 'frame_budget') else 1,
+        # L1 also ends normally when its fixed test no longer fits the frame budget, or after replies
+        # that break its format: a learner outcome, not an infrastructure failure.
+        return LearnerOutcome(0 if reason in ('accepted_submission', 'model_stopped', 'frame_budget',
+                                              'invalid_replies') else 1,
                               reason == 'wall_deadline', stop_reason=reason)

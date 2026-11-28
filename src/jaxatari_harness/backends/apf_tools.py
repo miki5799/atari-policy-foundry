@@ -258,17 +258,6 @@ def game_tool_definitions(contract):
     ]
 
 
-def _public_observation(obs):
-    """The policy observation fields only, as `read_history` projects them."""
-    return {'episode_step': obs['episode_step'], 'objects': [
-        {k: obj[k] for k in ('category', 'x', 'y', 'width', 'height', 'hud', 'orientation', 'value') if k in obj}
-        for obj in obs['objects']]}
-
-
-_STATE_KEYS = ('terminated', 'truncated', 'decisions', 'history', 'start_id', 'startup_native_frames', 'budget', 'checkpoint', 'label',
-               'continuation', 'steps', 'rewards', 'reward_total', 'session', 'released', 'closed')
-
-
 class APFPolicyToolSurface:
     """Native APF policy tools sharing identical behavior across variants A and B."""
 
@@ -490,10 +479,9 @@ class APFPolicyToolSurface:
 
     @staticmethod
     def _game_result(result):
-        """Observation, state and rewards; per-step rows are read through `read_history`."""
-        public = {key: result[key] for key in _STATE_KEYS if key in result}
-        if 'observation' in result:
-            public['observation'] = _public_observation(result['observation'])
+        """The broker's (projected) session result with rewards in place of the per-step rows,
+        which `read_history` reads."""
+        public = {key: value for key, value in result.items() if key != 'rows'}
         if 'rows' in result:
             public['steps'] = len(result['rows'])
             public['rewards'] = [row['reward'] for row in result['rows']]
@@ -601,7 +589,7 @@ class APFHostSurface(APFPolicyToolSurface):
         try:
             result = self._direct({'op': 'evaluate', 'source': source, 'fold': 'train', 'seeds': 'all',
                                    'max_decisions': self.contract['test_frames'] // 4})
-            return None, self._report(result)
+            return None, self._report(source, result)
         except RuntimeError as error:  # as `test_policy` reports a rejected test to A
             return None, 'The test of the policy in your last reply failed: ' + str(error)
 
@@ -612,8 +600,9 @@ class APFHostSurface(APFPolicyToolSurface):
         return None, (problem + ' Reply with the complete policy.py in a fenced code block, '
                       'or with SUBMIT alone to submit the current policy.py.')
 
-    def _report(self, result):
-        parts = ['Test result of the policy in your last reply (Train starts "all", '
+    def _report(self, source, result):
+        parts = ['Tested `policy.py`:', '```python\n' + source + ('' if source.endswith('\n') else '\n') + '```',
+                 'Test result (Train starts "all", '
                  f'{self.contract["test_frames"] // 4:,} decisions):', _json_text({'ok': True, **result})]
         episodes = [e for e in result.get('episodes', []) if e.get('history')]
         if not episodes:
