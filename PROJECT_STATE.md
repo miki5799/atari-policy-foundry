@@ -61,9 +61,9 @@ that uses each of these qualifies it.
   both). L0, L1, C and D are qualified offline only (scripted end-to-end checks);
   one live smoke run each (`configs/runs/seaquest-progressive-*-smoke.json`) is next,
   on the user's mandate. A/B's prompts and tools are byte-identical to the 27
-  November runs, whose 23 learners form one cohort per arm, game and model. Open:
-  L1's 64 KB trajectory report holds only about 10–36 full rows (1.8–6.4 KB per
-  row in Seaquest, Frostbite, King Kong).
+  November runs (23 learners with identical prompt, tool and recipe hashes per
+  arm, game and model). L1's 64 KB report still covers only the last 20–70
+  decisions of the worst episode; a limitation to state.
 - **Progressive capability study** (PR #45): arms A (native tools) and B (A plus
   shell). One smoke run per arm qualified the pipeline at `f021a012`; later
   learner-visible changes (recoverable unavailable tools, policy error types,

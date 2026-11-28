@@ -154,7 +154,10 @@ Validation panels. Only the tool appendix differs otherwise.
   on all Train starts at the run's test length, and answers with the
   `test_policy` result and the `read_history` rows of the lowest-return episode
   (ties: lowest start ID), from the episode end backwards up to 64 KB
-  (`apf_tools.L1_EVIDENCE_BYTES`). A reply of `SUBMIT` alone submits `policy.py`.
+  (`apf_tools.L1_EVIDENCE_BYTES`). Rows other than the last leave out
+  `next_observation`, the next row's `observation`, which doubles the rows per
+  report (64 KB is about 30k tokens and, with full rows of 1.8–6.4 KB, would hold
+  only 10–36 decisions). A reply of `SUBMIT` alone submits `policy.py`.
   Learning ends there, after three consecutive replies with neither
   (`invalid_replies`), or once the remaining frames cannot pay a full test at the
   longest startup (`frame_budget`); both are learner exits. Each report starts

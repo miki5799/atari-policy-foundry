@@ -616,6 +616,8 @@ class APFHostSurface(APFPolicyToolSurface):
             page = self._direct({'op': 'experiment', 'method': 'history', 'history': worst['history'],
                                  'start': start - count, 'count': count})['rows']
             for row in reversed(page):
+                if rows or start < total:  # all but the last row: it equals the next row's observation
+                    row = {key: value for key, value in row.items() if key != 'next_observation'}
                 encoded = len(_json_text(row).encode('utf-8')) + 1
                 if size + encoded > L1_EVIDENCE_BYTES:
                     break

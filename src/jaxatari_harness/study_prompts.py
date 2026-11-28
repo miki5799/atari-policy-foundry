@@ -129,8 +129,9 @@ def _host_rounds_l1(contract):
         + _TEST_RESULT_KEYS.replace('`test_policy` returns', 'The test result has')
         + 'The trajectory has `rows` and `total` (the episode\'s row count). Row 0 is the reset record '
         '(`initial_observation` and startup frame costs). Each later row is one decision: `observation` '
-        '(before the action), `action`, `next_observation`, `reward`, `terminated`, `truncated` and '
-        '`native_frames`. A trajectory over 64 KB is cut to its final rows, which the report states.\n'
+        '(before the action), `action`, `reward`, `terminated`, `truncated` and `native_frames`; only the last '
+        'row also has `next_observation`, which in every other row is the next row\'s `observation`. A '
+        'trajectory over 64 KB is cut to its final rows, which the report states.\n'
     )
 
 

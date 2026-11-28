@@ -68,6 +68,8 @@ class SixConditions(unittest.TestCase):
         text = report['content'][0]['text']
         self.assertTrue(text.startswith('Tested `policy.py`:\n\n```python\n' + VALID_POLICY_V1 + '```'))
         self.assertIn('"fold":"train"', text)
+        trajectory = json.loads(text.rsplit('\n\n', 1)[1])['rows']
+        self.assertEqual(['next_observation' in row for row in trajectory], [False] * 5 + [True])
         self.assertIn('Trajectory of the lowest-return episode (Train start 0, 6 rows): all rows.', text)
         self.assertEqual(result['completion']['selection_source'], 'explicit_submission')
         self.assertEqual(result['completion']['tested_candidate_count'], 2)
