@@ -20,9 +20,9 @@ performs under independent evaluation.
 ## What the first runs show
 
 These are exploratory runs from November 2026: mostly one learner per condition,
-each with `gpt-6.1-sol`, two hours and one million game frames (about 4.6 hours of
+with `gpt-6.1-sol` unless stated, two hours and one million game frames (about 4.6 hours of
 play at 60 frames per second). Every number is the mean return of one frozen
-policy on 20 fresh starts that it never saw while learning. The figures are drawn
+policy on 20 fresh starts (19 for one Seaquest policy) that it never saw while learning. The figures are drawn
 by [`tools/readme_figures.py`](tools/readme_figures.py), which lists every run
 shown.
 
@@ -32,8 +32,8 @@ shown.
 
 Seaquest policies reach 40,000 to 283,000 points and Frostbite policies 158,000 to
 338,000. The human references are 42,055 and 4,335. Most Ms. Pac-Man policies land
-between 5,500 and 11,200, around the human 6,952. Evaluation follows the usual Atari protocol (1–30 no-op
-starts, a 30-minute cap of 108,000 frames), but the games run in
+between 5,500 and 11,200, around the human 6,952. Evaluation follows the usual Atari protocol (up to 30
+no-op starts, a 30-minute cap of 108,000 frames), but the games run in
 [JAXAtari](https://github.com/k4ntz/JAXAtari), not in the Arcade Learning
 Environment the references come from. The learner also reads objects instead of
 pixels and brings what its model already knows about these games. The references
@@ -72,10 +72,11 @@ weights: the rules are mechanics that the learner tested and wrote down.
 
 ### Learners differ as much as most conditions do
 
-![Score ratios for matched pairs of learners that differ in one condition, on a log scale. A shaded band marks the 3.6-fold gap between two learners under one contract. Scalar feedback is lower in all four pairs, between 0.22 and 0.78. The cheaper gpt-6-luna model scores about 1/500 of gpt-6.1-sol. Interactive sessions, checkpoints and a shell show no consistent direction.](docs/assets/changes.svg)
+![Score ratios for matched pairs of learners that differ in one condition, on a log scale. A shaded band marks the 3.6-fold gap between two Seaquest learners under one contract. Scalar feedback is lower in all four pairs, between 0.22 and 0.78. The cheaper gpt-6-luna model scores about 1/500 of gpt-6.1-sol. Interactive sessions, checkpoints and a shell show no consistent direction.](docs/assets/changes.svg)
 
 Each mark compares two learners whose contracts differ in exactly one condition.
-Two learners under the same contract differed by up to 3.6 times (shaded), so a
+Two Seaquest learners under the same contract differed by up to 3.6 times
+(shaded), so a
 single pair can show a large gap by chance alone. Measured against that spread:
 
 - **The model matters most.** The cheaper `gpt-6-luna` reached about 1/500 of
@@ -94,15 +95,16 @@ suggest where to look.
 
 ### Changing the game shows what a policy assumed
 
-![Score ratios of frozen policies on modified games versus the original game. Ms. Pac-Man policies keep 42 to 108 percent on two unseen mazes and score 1.2 to 5.3 times more when ghosts wander at random. Frostbite policies lose little when the bear arrives early. When ice floes stand still and are offset, three of four drop to about a tenth and one gains.](docs/assets/modified-games.svg)
+![Score ratios of frozen policies on modified games versus the original game. Ms. Pac-Man policies keep 42 to 108 percent when the game starts in its second or third maze and score 1.2 to 5.3 times more when ghosts move at random. Frostbite policies lose little when the bear appears from level 1. When the ice rows are lined up off-centre, three of four drop to about a tenth and one scores 1.2 times more.](docs/assets/modified-games.svg)
 
 A frozen policy can also play variants of its game that the learner never saw,
 through [JAXAtari's game modifications](https://github.com/k4ntz/JAXAtari). The
-Ms. Pac-Man policies all build their maze map from the walls they observe. On two mazes they never saw, they keep 42 % to 108 % of their score.
-When ghosts wander at random instead of chasing, all eight score more, up to 5.3
-times. Frostbite policies plan jumps from the predicted motion of the ice floes.
-An early bear costs them little. When the floes stand still and are offset, three
-of four fall to about a tenth of their score, and one is unaffected.
+Ms. Pac-Man policies all build their maze map from the walls they observe. When the game starts in its second or third maze, they keep 42 % to
+108 % of their score. When ghosts move at random instead of chasing or scattering,
+all eight score more, up to 5.3 times. Frostbite policies plan jumps from the
+predicted motion of the ice floes. A bear from level 1 on costs them little within
+the time cap. When the ice rows are lined up off-centre, three of four fall to
+about a tenth of their score, and one scores 1.2 times more.
 
 ## How it works
 

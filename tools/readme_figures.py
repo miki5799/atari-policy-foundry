@@ -93,10 +93,10 @@ MODS = {
                   "s2-b1-mspacman-tests-20261116-a01", "s2-b1-mspacman-scalar-20261116-a01",
                   "custom-s1-b1-mspacman-free-20261118-a01", "custom-s1-b1-mspacman-tests-20261118-a01",
                   "custom-s2-b1-mspacman-tests-20261118-a01", "custom-s2-b1-mspacman-scalar-20261118-a01"],
-                 [("maze2", "Second maze"), ("maze3", "Third maze"), ("rgn", "Ghosts wander\nat random")]),
+                 [("maze2", "Start in\nsecond maze"), ("maze3", "Start in\nthird maze"), ("rgn", "Ghosts move\nat random")]),
     "frostbite": (["s1-b1-frostbite-free-20261119-a02", "custom-s1-b1-frostbite-free-20261118-a01",
                    "classic-frostbite-20261119-a02", "custom-classic-frostbite-20261119-a02"],
-                  [("early-bear", "Bear arrives\nearly"), ("static-misaligned-ice", "Ice floes stand\nstill, offset")]),
+                  [("early-bear", "Bear from\nlevel 1"), ("static-misaligned-ice", "Ice rows lined\nup off-centre")]),
 }
 
 # ALE references (DQN Zoo human/random; DQN as reported by Wang et al. 2016, 200M frames).
