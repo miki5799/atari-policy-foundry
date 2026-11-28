@@ -21,6 +21,8 @@ launch learners or evaluate policies.
 - `prepare_results.py` reads the existing central run records to export compact
   result data, game pages and figures. Run it only on the research checkout with
   its local evidence store available; see its CLI help.
+- `readme_figures.py` draws the README result figures into `docs/assets/` from the
+  local run store; its run lists are the whole selection.
 - `export_run_artifacts.py --source-repo <research-checkout> --snapshot-date YYYY-MM-DD`
   exports essential retained run evidence. Frozen source bytes are verified;
   changed records create new snapshots. Existing authored result pages are not
