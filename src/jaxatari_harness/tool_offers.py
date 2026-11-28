@@ -1,6 +1,8 @@
 """The public learning operations. Neither a backend nor a prompt grants access."""
 
-OFFERS = ('policy-tests', 'free', 'classic', 'instruments', 'hypotheses')
+# `none` has no learning operation but submission (L0); `interactive` adds sessions, checkpoints and
+# broker-side rollouts of a policy source to synchronous policy tests (C/D).
+OFFERS = ('policy-tests', 'free', 'classic', 'instruments', 'hypotheses', 'interactive', 'none')
 SESSIONS = ('open', 'limits', 'reset', 'observe', 'steps', 'history', 'close')
 CHECKPOINTS = ('clone', 'restore', 'release')
 JOURNAL = ('declare', 'result', 'context')
@@ -12,6 +14,8 @@ def operations(contract):
         return {'status': (None,), 'evaluation': ('submit', 'result', 'cancel')}
     offer = contract['tools']
     rpc = {'status': (None,), 'finish': (None,)}
+    if offer == 'none':
+        return rpc
     if contract['test_mode'] == 'sync':
         rpc['evaluate'] = (None,)
     if offer == 'policy-tests':
@@ -21,8 +25,10 @@ def operations(contract):
     rpc['experiment'] = SESSIONS
     if contract['test_mode'] == 'async':
         rpc['evaluation'] = ('submit', 'result', 'cancel')
-    if offer in ('classic', 'instruments', 'hypotheses'):
+    if offer in ('classic', 'instruments', 'hypotheses', 'interactive'):
         rpc['experiment'] += CHECKPOINTS
+        if offer == 'interactive':
+            rpc['experiment'] += ('rollout',)
         if contract['panels'].get('fresh'):
             rpc['experiment'] += ('repeat',)
     if contract['journal'] == 'structured':

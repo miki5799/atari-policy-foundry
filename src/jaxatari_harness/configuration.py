@@ -72,6 +72,16 @@ def validate_evaluation(value):
 
 
 INSTRUCTIONS = ('free', 'model', 'repair', 'hypothesis')
+# What each neutral study profile may use: the broker offer, the feedback and the learner transport.
+# L0 and L1 have no learner tools: the host submits (L0) or tests and reports (L1) every reply.
+STUDY_CONDITIONS = {
+    'apf-l0-prior': ('none', 'blind', 'host'),
+    'apf-l1-iterative': ('policy-tests', 'trajectory', 'host'),
+    'apf-a-native': ('policy-tests', 'trajectory', 'native'),
+    'apf-b-shell': ('policy-tests', 'trajectory', 'native+shell'),
+    'apf-c-native-game': ('interactive', 'trajectory', 'native'),
+    'apf-d-shell-game': ('interactive', 'trajectory', 'native+shell'),
+}
 
 
 def startup_protocol(game, mode):
@@ -129,9 +139,13 @@ def _learner(config, contract):
         reasoning = _choice(options['reasoning'], ('none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'),
                             'learner.reasoning')
         if learner_profile in STUDY_PROFILES:
-            if contract['tools'] != 'policy-tests' or contract['feedback'] != 'trajectory' or contract['test_mode'] != 'sync':
-                raise ValueError(learner_profile + ' requires tools="policy-tests", feedback="trajectory", tests.mode="sync"')
-            expected_transport = 'native' if learner_profile == 'apf-a-native' else 'native+shell'
+            tools, feedback, transport = STUDY_CONDITIONS[learner_profile]
+            if contract['tools'] != tools or contract['feedback'] != feedback or contract['test_mode'] != 'sync':
+                raise ValueError(f'{learner_profile} requires tools="{tools}", feedback="{feedback}", tests.mode="sync"')
+            if learner_profile == 'apf-l1-iterative' and (contract['test_frames'] == 'chosen'
+                                                          or contract['panels'].get('fresh')):
+                raise ValueError('apf-l1-iterative requires fixed starts and a fixed tests.frames')
+            expected_transport = transport
             if 'transport' in options and options['transport'] != expected_transport:
                 raise ValueError(learner_profile + ' requires learner.transport=' + expected_transport)
             contract.update(backend=backend, model=model, reasoning_effort=reasoning, transport=expected_transport,
@@ -196,7 +210,10 @@ def _development(config):
 def _autonomous(config, contract):
     tools = _choice(config.get('tools', 'free'), OFFERS, 'tools')
     feedback = _choice(config.get('feedback', 'trajectory'), ('blind', 'scalar', 'trajectory'), 'feedback')
-    if tools != 'policy-tests' and feedback != 'trajectory':
+    if tools == 'none':
+        if feedback != 'blind':
+            raise ValueError('tools="none" has no feedback; set feedback="blind"')
+    elif tools != 'policy-tests' and feedback != 'trajectory':
         raise ValueError('interactive tools require trajectory feedback')
     instructions = _choice(config.get('instructions', 'free'), INSTRUCTIONS, 'instructions')
     if ((instructions == 'repair' and tools not in ('instruments', 'hypotheses'))
@@ -206,11 +223,11 @@ def _autonomous(config, contract):
     if journal == 'structured' and tools == 'policy-tests':
         raise ValueError('structured journal requires interactive tools')
     # Learners choose each test's length by default; a fixed length stays selectable.
-    tests = _section(config, 'tests', {'mode': 'sync' if tools == 'policy-tests' else 'async',
+    tests = _section(config, 'tests', {'mode': 'sync' if tools in ('policy-tests', 'none') else 'async',
                                       'frames': 'chosen'})
     mode = _choice(tests['mode'], ('sync', 'async'), 'tests.mode')
-    if tools == 'policy-tests' and mode != 'sync':
-        raise ValueError('policy-tests requires synchronous execution')
+    if tools in ('policy-tests', 'none') and mode != 'sync':
+        raise ValueError(tools + ' requires synchronous execution')
     frames = tests['frames']
     if frames != 'chosen':
         _aligned_frames(frames, 'tests.frames')

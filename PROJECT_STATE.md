@@ -54,6 +54,16 @@ that uses each of these qualifies it.
 - **Locked environment.** All work uses `.venv` from `uv sync --locked`
   ([setup](docs/SETUP.md)). It holds two simulators; new learners use
   `jaxtari-v1`, and evaluations default to the parent's.
+- **Six-condition study** ([#64](https://github.com/miki5799/atari-policy-foundry/issues/64)):
+  baselines L0 (`apf-l0-prior`, one tool-free reply) and L1 (`apf-l1-iterative`,
+  host-tested revisions) and the 2×2 factorial A–D (shell × interactive game; C/D
+  `apf-c-native-game`/`apf-d-shell-game` with checkpoints and policy rollouts in
+  both). L0, L1, C and D are qualified offline only (scripted end-to-end checks);
+  one live smoke run each (`configs/runs/seaquest-progressive-*-smoke.json`) is next,
+  on the user's mandate. A/B's prompts and tools are byte-identical to the 27
+  November runs, whose 23 learners form one cohort per arm, game and model. Open:
+  L1's 64 KB trajectory report holds only about 10–36 full rows (1.8–6.4 KB per
+  row in Seaquest, Frostbite, King Kong).
 - **Progressive capability study** (PR #45): arms A (native tools) and B (A plus
   shell). One smoke run per arm qualified the pipeline at `f021a012`; later
   learner-visible changes (recoverable unavailable tools, policy error types,
@@ -78,10 +88,10 @@ that uses each of these qualifies it.
   - The Atari-specific question is A's: object-level observations make a
     tool-free loop over raw symbolic traces feasible at all, which pixel or 3D
     domains do not allow.
-  - The ladder is linear: C is B plus the simulator as Python in the shell, D adds
-    checkpoints. A simulator without a shell is left out on purpose: every step
-    would cost a model call, and no agent is built that way. A reviewer may call
-    the linearity an abstraction; this is the argument.
+  - Superseded by #64: C and D are a factorial (interactive game without and with
+    shell), not a linear ladder. C's native `game_step` takes up to 256 actions and
+    `game_rollout` runs `policy.py`, so a game without a shell does not cost one
+    model call per frame.
   - Text in the learner's context is also in the capsule as files rendered from
     the same source. Against the Codex profiles, the study then only keeps the
     task in context across compaction; one line of limitation.

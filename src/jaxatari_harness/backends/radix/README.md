@@ -22,7 +22,7 @@ summary or Codex's local summary
 |---|---|
 | `codex-0.160` (default) | Codex 0.160's code mode for gpt-6.1-sol: `exec` (JavaScript in the pinned `codex-code-mode-host`), `wait`, `request_user_input_async`, `clock.sleep` |
 | `codex-0.160-direct` | `exec_command`, `write_stdin` and `apply_patch` as direct tools (SIWC or `learner.provider`) |
-| `apf-a-native`, `apf-b-shell` | Study profiles: caller-supplied native policy tools, without or with the shell |
+| `apf-*` | Study profiles: a caller-supplied tool surface (none for L0/L1, which the surface answers; native policy tools for A–D, game tools for C/D), without or with the shell |
 
 ## Files
 

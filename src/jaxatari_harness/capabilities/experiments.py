@@ -171,6 +171,26 @@ class Experiments(PublicHistory):
         self.broker.reconcile(reserved, before)
         return dict(rows=rows, **self._description(s), budget=self.broker.public_status())
 
+    def rollout(self, token, source, decisions, request_id):
+        """A fresh, reset instance of `source` acts from the session's current state, in the
+        isolated policy process that tests use, for up to `decisions` decisions or the episode end."""
+        decisions = min(integer(decisions, "rollout decisions", 1), self.broker.frame_budget // 4)
+        if not isinstance(source, str) or not source.strip():
+            raise ExperimentError("rollout requires nonempty policy source")
+        worker = self.broker.policy_factory(source)
+        rewards, result = [], None
+        try:
+            worker.reset()
+            while len(rewards) < decisions:
+                count = min(self.ACTION_CHUNK, decisions - len(rewards))
+                result = self.steps(token, [0] * count, None, request_id, worker=worker)
+                rewards += [row["reward"] for row in result.pop("rows")]
+                if result["terminated"] or result["truncated"]:
+                    break
+        finally:
+            worker.close()
+        return dict(result, rewards=rewards, reward_total=sum(rewards), steps=len(rewards))
+
     def clone(self, token, label=""):
         self._deadline()
         s = self._session(token)
@@ -214,6 +234,7 @@ class Experiments(PublicHistory):
                               request_id=request_id, repeat=method == "repeat")
         if method == "observe": return self.describe(token)
         if method == "steps": return self.steps(token, req.get("actions"), req.get("annotations"), request_id)
+        if method == "rollout": return self.rollout(token, req.get("source"), req.get("decisions"), request_id)
         if method == "clone": return self.clone(token, req.get("label", ""))
         if method == "restore":
             if set(req) - {"op", "method", "session", "checkpoint"}:

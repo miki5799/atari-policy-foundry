@@ -20,7 +20,7 @@ NEUTRAL_SYSTEM_INSTRUCTIONS = (
     'stop to ask. Submit your final policy when you are done.'
 )
 
-_NATIVE_POLICY_TOOLS_APPENDIX = (
+_NATIVE_POLICY_TOOLS = (
     '## Available tools\n\n'
     'You have seven native policy-development tools:\n'
     '- `read_policy`: read `policy.py` (optionally a line range).\n'
@@ -34,6 +34,9 @@ _NATIVE_POLICY_TOOLS_APPENDIX = (
     'further pages without loss.\n'
     '- `get_status`: read `seconds_remaining`, `native_frame_budget` and `charged_native_frames` (remaining frames are the difference), the Train starts and Validation panels (under `development_folds`), and history storage usage.\n'
     '- `submit_policy`: finalize the current `policy.py` and end learning.\n\n'
+)
+
+_TEST_RESULT_KEYS = (
     '`test_policy` returns `fold`, `status`, `policy_sha256`, `episodes`, `scoring`, `max_decisions` and `budget`. '
     'Each episode reports `status`, `scoring_eligible`, `return` (an incomplete prefix if the episode did not '
     'finish validly, or null) and `return_scope`. `decisions`, `native_frames`, `episode_end`, `error` and a '
@@ -41,11 +44,16 @@ _NATIVE_POLICY_TOOLS_APPENDIX = (
     'is valid when it reached game-over or the test length without error. `scoring.valid_n` counts valid '
     'episodes, and `scoring.primary_mean` is their mean return only if every planned episode is valid, '
     'otherwise null.\n'
+)
+
+_HISTORY_ROW_KEYS = (
     '`read_history` returns `rows`, `next_start` and `total`. Row 0 is the reset record '
     '(`initial_observation` and startup frame costs). Each later row is one decision: `observation` '
     '(before the action), `action`, `next_observation`, `reward`, `terminated`, `truncated` and '
     '`native_frames`.'
 )
+
+_NATIVE_POLICY_TOOLS_APPENDIX = _NATIVE_POLICY_TOOLS + _TEST_RESULT_KEYS + _HISTORY_ROW_KEYS
 
 _SHELL_ADDON_APPENDIX = (
     '\n\nYou also have a sandboxed non-login shell in the capsule workspace:\n'
@@ -68,6 +76,62 @@ _SHELL_ADDON_APPENDIX = (
 _NO_SHELL_ADDON_APPENDIX = (
     '\n\nNo shell, arbitrary filesystem access, or interactive simulator sessions are available.'
 )
+
+_GAME_TOOLS_ADDON = (
+    '\n\nYou also have native tools for interactive game sessions on Train starts. Every native frame they '
+    'execute, startup frames included, is charged to the same learning budget as policy tests:\n'
+    '- `game_open`: open a session (at most 16 at once) and return its `session` handle.\n'
+    '- `game_reset`: start the session at a Train start (`start`), with an optional decision guard '
+    '`max_decisions`.\n'
+    '- `game_observe`: return the current observation and state.\n'
+    '- `game_step`: execute a list of 1..256 actions (IDs or ALE names), stopping at the episode end.\n'
+    '- `game_rollout`: let a fresh, reset instance of the current `policy.py` act from the current state '
+    'for up to `decisions` decisions or the episode end, in the same isolated process as policy tests.\n'
+    '- `game_clone`: save the exact state, including the game\'s random state, as a `checkpoint` '
+    '(at most 256 at once); `game_restore` continues a session exactly from it, and `game_release` frees it.\n'
+    '- `game_close`: close a session.\n'
+    'Game tools return `observation` (in the policy format), `terminated`, `truncated`, `decisions` (taken in '
+    'this episode), `start_id` and a `history` handle; `game_step` and `game_rollout` also return `steps`, '
+    '`rewards` and `reward_total`. `read_history` reads a session history in the row format above.'
+)
+
+_NO_SHELL_GAME_ADDON = '\n\nNo shell or arbitrary filesystem access is available.'
+
+_SHELL_GAME_ADDON = (
+    _SHELL_ADDON_APPENDIX.replace('lab.py and reports.py', 'lab.py, reports.py and environment.py')
+    .removesuffix('No simulator is available.')
+    + '- `environment.Environment()` opens a game session from Python with the same broker and budget: '
+    '`env.reset(start_id)`, `env.step(action)`, `env.actions(actions)`, `env.rollout(policy, max_steps=N)` '
+    '(the policy runs in your script), `env.observe()`, `env.history()`, `env.clone(policy=policy)` and '
+    '`env.restore(checkpoint)` (exact continuation; `checkpoint.policy_copy()` copies attached policy memory), '
+    '`checkpoint.release()` and `env.close()`.'
+)
+
+_HOST_OUTPUT_L0 = (
+    '## Your reply\n\n'
+    'No tools are available and there are no policy tests. Reply once with the complete `policy.py` in a '
+    'fenced code block (```python ... ```). The last fenced code block of your reply is saved as `policy.py` '
+    'and submitted unchanged as your final policy. A reply without a fenced code block submits no policy.\n'
+)
+
+
+def _host_rounds_l1(contract):
+    decisions = contract['test_frames'] // 4
+    return (
+        '## How learning proceeds\n\n'
+        'No tools are available. You work in rounds. Each reply holds the complete `policy.py` in a fenced '
+        'code block (```python ... ```); the last fenced code block of your reply is saved as `policy.py`. '
+        f'The host then tests it on all Train starts with a test length of {decisions:,} decisions and replies '
+        'with the test result and the trajectory of the episode with the lowest return. Instead of a new '
+        'policy you can reply with SUBMIT alone to submit the current `policy.py`. Learning ends at '
+        'submission or when the remaining budget can no longer pay for a test; the policy rule of the run '
+        'conditions then applies. Three replies in a row without a fenced code block or SUBMIT end learning.\n\n'
+        + _TEST_RESULT_KEYS.replace('`test_policy` returns', 'The test result has')
+        + 'The trajectory has `rows` and `total` (the episode\'s row count). Row 0 is the reset record '
+        '(`initial_observation` and startup frame costs). Each later row is one decision: `observation` '
+        '(before the action), `action`, `next_observation`, `reward`, `terminated`, `truncated` and '
+        '`native_frames`. A trajectory over 64 KB is cut to its final rows, which the report states.\n'
+    )
 
 
 def _sha256(text):
@@ -122,6 +186,14 @@ def tool_appendix(profile, contract):
         return _NATIVE_POLICY_TOOLS_APPENDIX + _NO_SHELL_ADDON_APPENDIX + '\n'
     if profile == 'apf-b-shell':
         return _NATIVE_POLICY_TOOLS_APPENDIX + _SHELL_ADDON_APPENDIX + '\n'
+    if profile == 'apf-c-native-game':
+        return _NATIVE_POLICY_TOOLS_APPENDIX + _GAME_TOOLS_ADDON + _NO_SHELL_GAME_ADDON + '\n'
+    if profile == 'apf-d-shell-game':
+        return _NATIVE_POLICY_TOOLS_APPENDIX + _GAME_TOOLS_ADDON + _SHELL_GAME_ADDON + '\n'
+    if profile == 'apf-l0-prior':
+        return _HOST_OUTPUT_L0
+    if profile == 'apf-l1-iterative':
+        return _host_rounds_l1(contract)
     raise ValueError('unsupported study prompt profile: ' + str(profile))
 
 
