@@ -6,6 +6,7 @@ or evaluator. No reservation is inferred or initialized here.
 """
 from dataclasses import dataclass
 import hashlib
+import json
 from pathlib import Path
 import time
 from typing import Protocol
@@ -74,7 +75,7 @@ class LearnerBackend(Protocol):
 
 class AutonomousRun:
     def __init__(self, directory, backend: LearnerBackend, *, runtime=None,
-                 policy_factory=None, identity_provider=snapshot, reservation=None):
+                 policy_factory=None, identity_provider=snapshot, reservation=None, resume=False):
         self.directory = Path(directory)
         self.backend = backend
         self.runtime, self.policy_factory = runtime, policy_factory
@@ -86,12 +87,15 @@ class AutonomousRun:
         self.telemetry = None
         self._terminal_event = False
         self._failure = None
+        self.resume = resume  # False, or what to record about the resuming source (true values resume)
 
     def prepare(self, recipe):
         self.recipe = recipe
         self.contract = recipe.contract
         if self.contract['controller'] != 'autonomous':
             raise ValueError('autonomous controller required')
+        if self.resume:
+            return self._reopen()
         if self.reservation is None:
             self.directory.mkdir(parents=True, exist_ok=False)
             write_json(self.directory/'recipe.json', recipe.as_dict())
@@ -106,20 +110,59 @@ class AutonomousRun:
         write_json(self.directory/'capsule-manifest.json', self.manifest)
         write_json(self.private/'status.json', {'state':'prepared','recipe_sha256':recipe.sha256})
 
+    # What an interrupted run's end left behind; a resume moves it to private/interruptions/N/.
+    END_STATE = ('frozen', 'submitted-policy', 'result.json', 'status.json', 'failure.json',
+                 'learner-status.json')
+
+    def _reopen(self):
+        """Continue an interrupted run in place with a fresh wall-clock limit: the capsule, the
+        frame ledger, the public history and the learner's conversation carry on (only the radix
+        backend can continue one). The run lease of `launcher.execute_directory` keeps a live run out."""
+        from .archival import restore_compressed
+        self.capsule = self.directory/'capsule'
+        self.private = self.directory/'private'
+        if not self.private.is_dir():
+            raise ValueError('the run never started learning; execute it instead')
+        restored = restore_compressed(self.directory)
+        previous = {}
+        for name in ('result.json', 'status.json', 'learner-status.json', 'failure.json'):
+            if (self.private/name).is_file():
+                previous[name] = json.loads((self.private/name).read_text())
+        if (previous.get('learner-status.json') or {}).get('stop_reason') == 'accepted_submission':
+            raise ValueError('the learner submitted its policy; nothing to resume')
+        history = self.private/'resumes.json'
+        resumes = json.loads(history.read_text()) if history.is_file() else []
+        target = self.private/'interruptions'/str(len(resumes) + 1)
+        target.mkdir(parents=True)
+        for name in self.END_STATE:
+            if (self.private/name).exists():
+                (self.private/name).rename(target/name)
+        if (self.directory/'terminal-report.json').is_file():
+            (self.directory/'terminal-report.json').rename(target/'terminal-report.json')
+        resumes.append({'resumed_at': time.time(), 'previous': previous, 'restored_files': restored,
+                        **(self.resume if isinstance(self.resume, dict) else {})})
+        write_json(history, resumes)
+        self.started = True
+        self.manifest = json.loads((self.directory/'capsule-manifest.json').read_text())
+        write_json(self.private/'status.json', {'state': 'prepared', 'recipe_sha256': self.recipe.sha256,
+                                                'resume': len(resumes)})
+
     def learn(self):
         self.backend.prepare(self.recipe, self.capsule, self.private)
         self.runtime_identity = self.identity_provider()
-        write_json(self.private/'runtime-before.json', self.runtime_identity)
+        write_json(self.private/('runtime-before.json' if not self.resume else 'runtime-before-resume.json'),
+                   self.runtime_identity)
         storage, telemetry = bounded_resources(self.contract)
         from .foundation_telemetry import BoundedEventWriter
-        self.telemetry = BoundedEventWriter(self.private.resolve(), telemetry, storage,
+        self.telemetry = BoundedEventWriter(self.private.resolve(), telemetry, storage, resume=bool(self.resume),
             identity=self.runtime_identity,
             budget=lambda: self.broker.status() if self.broker is not None else None,
             run_id=self.directory.name)
         self.broker = Broker(self.recipe, self.capsule, self.private,
                              time.time()+self.contract['learning_seconds'],
                              runtime=self.runtime, policy_factory=self.policy_factory,
-                             runtime_identity=self.runtime_identity, telemetry=self.telemetry)
+                             runtime_identity=self.runtime_identity, telemetry=self.telemetry,
+                             resume=bool(self.resume))
         write_json(self.private/'status.json', {'state':'learning'})
         self.outcome = self.backend.run(self.recipe, self.capsule, self.private, self.broker)
         if not isinstance(self.outcome, LearnerOutcome):

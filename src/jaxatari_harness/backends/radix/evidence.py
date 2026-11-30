@@ -35,14 +35,23 @@ def payload_room(byte_count):
 
 
 class Transcript:
-    def __init__(self, private, limit):
+    def __init__(self, private, limit, *, resume=False):
         self.path = private / 'radix-transcript.jsonl'
         self.limit = limit
         self.used = 0
         self.stream = None
+        self.resume = resume
 
     def __enter__(self):
-        descriptor = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        if not self.resume:
+            descriptor = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        else:
+            # A resumed run appends; a record torn by the interruption is cut off first.
+            descriptor = os.open(self.path, os.O_RDWR | os.O_NOFOLLOW)
+            data = os.pread(descriptor, os.fstat(descriptor).st_size, 0)
+            os.ftruncate(descriptor, data.rfind(b'\n') + 1)
+            os.lseek(descriptor, 0, os.SEEK_END)
+            self.used = data.rfind(b'\n') + 1
         self.stream = os.fdopen(descriptor, 'wb')
         return self
 

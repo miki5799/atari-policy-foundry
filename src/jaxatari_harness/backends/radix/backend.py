@@ -12,7 +12,9 @@ handling (`core/src/tools/code_mode/execute_handler.rs`, `wait_handler.rs`,
 (`core/src/session/turn.rs`; the methods are in `compaction.py`).
 """
 from pathlib import Path
+import base64
 import hashlib
+import json
 import itertools
 import shlex
 import sys
@@ -28,6 +30,9 @@ from .events import (CONNECTION, PROVIDER_STREAM_RETRIES, STREAM, STREAM_MAX_RET
                      response_usage, retry_delay, retry_kind)
 from .transport import Exchange, HTTPSResponsesAPI, ResponsesAPI, WIRE_SLACK
 
+
+# How far retry waits may move a run's wall deadline in total (`Agent._model`).
+RETRY_EXTENSION_SECONDS = 7200.0
 
 TOOL_PROBE = '''import errno,os,socket,statistics,sys
 assert sys.version_info[:2] == (3, 12) and statistics.mean([2, 4]) == 3
@@ -118,6 +123,7 @@ class Agent:
     def __init__(self, python, forbidden_paths, *, registration=None, provider=None, transport=None):
         self.python = Path(python).absolute()
         self.server_compaction = False
+        self.resume = False  # set by the experiment side to continue an interrupted run (`_replay`)
         self.forbidden_paths = tuple(Path(path).resolve(strict=True) for path in forbidden_paths)
         if not self.forbidden_paths:
             raise ValueError('explicit protected source paths required for sandbox proof')
@@ -161,9 +167,9 @@ class Agent:
         targets += (private / 'sandbox-private-probe',)
         if any(p.is_relative_to(identity['base_prefix']) or p.is_relative_to(capsule) for p in targets):
             raise ValueError('public interpreter or capsule overlaps protected source')
-        (capsule / '.tmp').mkdir()
+        (capsule / '.tmp').mkdir(exist_ok=self.resume)
         bindir = capsule / '.python-bin'
-        bindir.mkdir()
+        bindir.mkdir(exist_ok=self.resume)
         launcher = '#!/bin/sh\nexec ' + shlex.quote(identity['executable']) + ' -S -B "$@"\n'
         for name in ('python', 'python3'):
             path = bindir / name
@@ -219,6 +225,7 @@ class Agent:
         # and the exact tool result enter subsequent requests.
         self.standard = config.https_route
         self.retry_429 = config.model_retries == context.HTTPS_RETRIES
+        self.extended = 0.0
         self.stream_retries = PROVIDER_STREAM_RETRIES if self.retry_429 else STREAM_MAX_RETRIES
         self.host = None
         self.patcher = None
@@ -233,7 +240,7 @@ class Agent:
             # Our Codex runs set `allow_login_shell=false`; the direct profile keeps its login shell.
             self.unified = UnifiedExec(capsule, profile, allow_login_shell=config.allow_login_shell)
             self.patcher = apply_patch.ApplyPatch(capsule, profile, private, identity,
-                                                  self.patcher_identity['path'], deadline=caller.deadline)
+                                                  self.patcher_identity['path'], deadline=lambda: caller.deadline)
             if self.mode == 'code':
                 if sha(self.host_identity['path']) != self.host_identity['sha256']:
                     raise ValueError('codex-code-mode-host changed')
@@ -286,9 +293,19 @@ class Agent:
         if config.provider is not None:
             launch.update(endpoint=context.endpoint_url(config.provider['base_url']),
                           env_key=config.provider['env_key'])
-        write_json(private / 'learner-launch.json', launch)
+        if self.resume:
+            # The interrupted run's session, request identity and learner surface carry on.
+            first = json.loads((private / 'learner-launch.json').read_text())
+            fixed = ('session_id', 'request_identity', 'synthetic_transport', 'sandbox_profile_sha256')
+            if {k: v for k, v in launch.items() if k not in fixed} != {k: v for k, v in first.items() if k not in fixed}:
+                raise ValueError('resume would change the learner launch (model, tools or prompt)')
+            session = first['session_id']
+            if self.meta is not None:
+                self.meta['identity'] = first['request_identity']
+        else:
+            write_json(private / 'learner-launch.json', launch)
         try:
-            with Transcript(private, context.CODEX_TRANSCRIPT_BYTES) as transcript:
+            with Transcript(private, context.CODEX_TRANSCRIPT_BYTES, resume=self.resume) as transcript:
                 self.nested_context = (transcript, 0, None)
                 if self.mode == 'code':
                     # One host and session per run, as Codex keeps one code-mode session per thread.
@@ -302,8 +319,15 @@ class Agent:
                 self.server_compaction = server
                 self.compactions = 0
                 self.last_total_tokens = 0
+                first_index = 1
+                if self.resume:
+                    def render(items):
+                        return context.wire(context.request(
+                            config, items, session, self.meta and self.meta['identity'],
+                            instructions=effective_instructions, tools=effective_tools, context_management=managed))
+                    first_index = self._replay(transcript.path, history, used_calls, render, allowed_tools)
                 since = len(history)
-                for index in itertools.count(1):
+                for index in itertools.count(first_index):
                     if time.time() >= caller.deadline:
                         reason = 'wall_deadline'
                         break
@@ -345,10 +369,7 @@ class Agent:
                             reason, delivered = self._unified(name, payload, call_id, attempt, transcript, caller)
                         if reason is not None:
                             break
-                        custom = (name.startswith(context.CUSTOM_CALL) if self.mode == 'surface' else
-                                  name == code_mode.PUBLIC_TOOL_NAME or (name == 'apply_patch' and not self.standard))
-                        kind = 'custom_tool_call_output' if custom else 'function_call_output'
-                        history.append({'type': kind, 'call_id': call_id, 'output': delivered})
+                        history.append(self._output(name, call_id, delivered))
                     if reason is not None:
                         break
                     self._notifications(history)
@@ -369,6 +390,81 @@ class Agent:
             'submission_request_id': submission['request_id'] if submission is not None else None,
             'cleanup_scope': 'owned-process-group-and-observed-descendants' if config.allow_shell else 'no-learner-subprocesses'})
         return reason
+
+    def _output(self, name, call_id, delivered):
+        """The history item that returns one tool call's output to the model."""
+        custom = (name.startswith(context.CUSTOM_CALL) if self.mode == 'surface' else
+                  name == code_mode.PUBLIC_TOOL_NAME or (name == 'apply_patch' and not self.standard))
+        return {'type': 'custom_tool_call_output' if custom else 'function_call_output',
+                'call_id': call_id, 'output': delivered}
+
+    def _replay(self, path, history, used_calls, render, allowed_tools):
+        """Rebuild an interrupted run's conversation from its transcript, which records every
+        response, tool output and compaction, and return the attempt to continue with. Each
+        recorded request is rendered again from the rebuilt history and must match its recorded
+        digest byte for byte, so the resumed learner continues exactly the conversation it had.
+        An unfinished last step (a failed request, or tools that did not all return) is dropped and
+        its request sent again; an effect of a tool that ran but did not return stays charged."""
+        def state():
+            identity = self.meta and dict(self.meta['identity'])
+            return (list(history), set(used_calls), self.compactions, self.last_total_tokens, identity)
+
+        def restore(saved):
+            history[:], used, self.compactions, self.last_total_tokens, identity = saved
+            used_calls.clear()
+            used_calls.update(used)
+            if identity is not None:
+                self.meta['identity'] = identity
+
+        saved, attempt, complete, pending = state(), 1, False, {}
+        with open(path, 'rb') as records:
+            for line in records:
+                record = json.loads(line)
+                kind, number = record['kind'], record.get('attempt')
+                if kind == 'model_request' and type(number) is int and record['try_number'] == 1:
+                    if number == attempt and not complete:
+                        restore(saved)  # an earlier resume sent this unfinished step's request again
+                    elif number != attempt + 1 and number != 1 or number == attempt + 1 and not complete:
+                        raise ValueError(f'transcript has request {number} after an unfinished step')
+                    if hashlib.sha256(render(history)).hexdigest() != record['request_sha256']:
+                        raise ValueError(f'transcript replay diverged at request {number}')
+                    saved, attempt, complete, pending = state(), number, False, {}
+                elif kind == 'model_exchange' and type(number) is int and record['outcome'] in (
+                        'tool_requested', 'model_stopped'):
+                    payload = base64.b64decode(record['response_b64'])
+                    response, _ = completed_response(Exchange('terminal_response', payload=payload), None)
+                    items, actions = context.next_actions(
+                        response, used_calls, codex='code' if self.mode == 'code' else self.unified is not None,
+                        standard=self.standard, allowed_tools=allowed_tools)
+                    history.extend(items)
+                    total = (response.get('usage') or {}).get('total_tokens')
+                    self.last_total_tokens = total if type(total) is int and total >= 0 else self.last_total_tokens
+                    pending = {call_id: name for call_id, name, _ in actions}
+                    used_calls.update(pending)
+                elif kind == 'compaction':
+                    history[:] = record['replacement']
+                    self.compactions += 1
+                    self.last_total_tokens = 0
+                    if self.meta is not None:
+                        identity = self.meta['identity']
+                        identity['window_number'] += 1
+                        identity['context_window_id'] = record['context_window_id']
+                elif kind == 'tool_result' and record['call_id'] in pending:
+                    if record.get('model_history_output') is None:
+                        break  # the run stopped inside this tool
+                    history.append(self._output(pending.pop(record['call_id']), record['call_id'],
+                                                record['model_history_output']))
+                    complete = not pending
+                elif kind == 'host_reply':
+                    if record.get('model_history_output') is None:
+                        break
+                    history.append({'type': 'message', 'role': 'user',
+                                    'content': [{'type': 'input_text', 'text': record['model_history_output']}]})
+                    complete = True
+        if complete:
+            return attempt + 1  # the last step finished; its next request was never sent
+        restore(saved)
+        return attempt
 
     def _compact(self, config, history, opening_items, session, index, before, limit, transcript, caller,
                  used_calls, instructions):
@@ -460,6 +556,14 @@ class Agent:
                 delay = retry_delay(exchange, 1, provider=self.retry_429)
             else:
                 return reason, None, None
+            # Not Codex: the wait for a retry does not count against the learning time. The wall
+            # deadline is a safety guard, so it moves by the wait, up to RETRY_EXTENSION_SECONDS a run.
+            extension = min(delay, max(0.0, RETRY_EXTENSION_SECONDS - self.extended))
+            if extension > 0 and hasattr(caller, 'extend'):
+                caller.extend(extension)
+                self.extended += extension
+            else:
+                extension = 0
             if time.time() + delay >= caller.deadline:
                 # Codex would still be waiting to retry when the learning time ends: the run ends at
                 # the deadline, with the caller and background tools still serving until then.
@@ -469,7 +573,8 @@ class Agent:
                 self.meta['transport'] = 'https'
             transcript.append('model_retry', attempt=attempt, after_try=try_number, failure=reason,
                               retry_kind=kind, stream_retries=stream_retries,
-                              connection_retries=connection_retries, delay_seconds=round(delay, 3))
+                              connection_retries=connection_retries, delay_seconds=round(delay, 3),
+                              deadline_extension_seconds=round(extension, 3))
             stop, _ = _wait(_Delay(delay), self._stop_tools, caller)
             if stop is not None:
                 return stop, None, None

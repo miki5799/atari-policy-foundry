@@ -183,7 +183,7 @@ def format_exec_output(exit_code, seconds, output):
 class ApplyPatch:
     def __init__(self, capsule, profile, private, identity, executable, *, deadline):
         self.capsule, self.profile, self.executable = Path(capsule), profile, executable
-        self.deadline = deadline  # the learning deadline (`time.time()`)
+        self.deadline = deadline  # the learning deadline (`time.time()`), read when each patch runs
         self.entry = entry_point(private)
         self.scratch_root = Path(private) / 'apply-patch-scratch'
         self.scratch_profile = Path(private) / 'apply-patch-scratch.sb'
@@ -193,7 +193,7 @@ class ApplyPatch:
     def _run(self, profile, cwd, patch):
         started = time.monotonic()
         code, stdout, stderr = bounded([SEATBELT, '-f', str(profile), str(self.entry)], cwd=cwd,
-                                       env=tool_environment(self.capsule), data=patch.encode(), deadline=self.deadline)
+                                       env=tool_environment(self.capsule), data=patch.encode(), deadline=self.deadline())
         output = stdout.decode('utf-8', 'replace') + stderr.decode('utf-8', 'replace')
         return code, output, time.monotonic() - started, stdout + stderr
 
@@ -204,7 +204,7 @@ class ApplyPatch:
             return []
         command = shlex.join([self.identity['executable'], '-S', '-B', '-c', READER, *paths])
         code, stdout, _ = bounded([SEATBELT, '-f', str(self.profile), '/bin/sh', '-c', command], cwd=self.capsule,
-                                  env=tool_environment(self.capsule), data=b'', deadline=self.deadline)
+                                  env=tool_environment(self.capsule), data=b'', deadline=self.deadline())
         if code != 0:
             raise RuntimeError('apply_patch reader failed')
         return [base64.b64decode(item['data']) if 'data' in item else item.get('errno')

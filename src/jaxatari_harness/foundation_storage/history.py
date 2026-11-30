@@ -37,6 +37,17 @@ class PublicHistory:
         self.history_bytes = self.history_rows = self.largest_compressed_row_bytes = 0
         self.public_history_native_frames = 0
 
+    def reload(self):
+        """Branches and quota counters of the rows already stored (a resumed run)."""
+        for token, parent, fork, depth in self.db.execute('SELECT id,parent,fork,depth FROM branches'):
+            self.branches[token] = dict(parent=parent, fork=fork, depth=depth)
+        self.history_bytes = 256 * len(self.branches)
+        for (body,) in self.db.execute('SELECT body FROM history'):
+            self.history_bytes += len(body)
+            self.history_rows += 1
+            self.public_history_native_frames += json.loads(zlib.decompress(body)).get('native_frames', 0)
+            self.largest_compressed_row_bytes = max(self.largest_compressed_row_bytes, len(body))
+
     def _integer(self, value, name, low=0, high=2**31-1):
         if type(value) is not int or not low <= value <= high:
             raise self.error_type('invalid ' + name)

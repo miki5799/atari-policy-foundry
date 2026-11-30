@@ -94,9 +94,12 @@ These are defaults, not rules; a task may have good reasons to differ.
   recreate it as empty. Claimed IDs and seeds should not be reused, also after a
   run is deleted.
 - Failed historical runs may be deleted. Never touch a run that is currently
-  executing, and do not adopt, restart or resume old reserved runs.
+  executing, and do not adopt or restart old reserved runs. A radix learner
+  interrupted by a provider or transport error, a usage limit, the wall-clock
+  limit or a crash may be resumed with a fresh time limit
+  (`tools/run.py resume DIR`); it continues its own run and conversation.
 - A learner receives only its capsule and assigned conditions: never historical
-  policies, findings, project notes or conversation history.
+  policies, findings, project notes or other runs' conversation history.
 - Never copy credentials or local assets into research records.
 - Codex learners use only the pinned Codex CLI that `scripts/install_codex.sh`
   installs with the official installer of that release into the installation

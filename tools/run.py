@@ -50,8 +50,12 @@ def follow_up(directory, args):
     if args.evaluation == 'none':
         return
     evaluation = checkout / EVALUATION if args.evaluation is None else Path(args.evaluation).resolve()
+    resumes = directory / 'private/resumes.json'
+    # A resumed run's policy is new; the evaluation of the policy it had before keeps its id.
+    evaluation_id = (f'{directory.name}-r{len(json.loads(resumes.read_text()))}-eval' if resumes.is_file()
+                     else directory.name + '-eval')
     command = [sys.executable, '-B', ROOT / 'tools/evaluate.py', 'start', evaluation,
-               '--run', directory, '--evaluation-id', directory.name + '-eval', '--python', sys.executable]
+               '--run', directory, '--evaluation-id', evaluation_id, '--python', sys.executable]
     if args.evaluation_runner != 'local':
         command += ['--remote', args.evaluation_runner]
     background('evaluation', command, directory, checkout)
@@ -74,7 +78,10 @@ def main():
             command.add_argument('--learner-auth-home', type=Path)
     command = commands.add_parser('execute')
     command.add_argument('directory', type=Path)
-    for name in ('start', 'execute'):
+    command = commands.add_parser('resume', help='Continue an interrupted radix run with a fresh time limit '
+                                  '(default source: committed local main, or --commit)')
+    command.add_argument('directory', type=Path)
+    for name in ('start', 'execute', 'resume'):
         commands.choices[name].add_argument('--evaluation', default=None,
             help='Evaluation config run after a completed run (default configs/evaluations/fresh.json), or none')
         commands.choices[name].add_argument('--evaluation-runner', default=RUNNER,
@@ -85,8 +92,8 @@ def main():
                 reserved=args.directory if args.command == 'execute' else None,
                 python=getattr(args, 'python', None)):
         return
-    if args.command == 'execute':
-        execute_directory(args.directory)
+    if args.command in ('execute', 'resume'):
+        execute_directory(args.directory, resume=args.command == 'resume')
         follow_up(args.directory, args)
         return
     from jaxatari_harness.configuration import compile_run
