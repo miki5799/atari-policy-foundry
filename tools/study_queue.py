@@ -188,7 +188,9 @@ def usage_windows():
                 {'jsonrpc': '2.0', 'method': 'initialized'},
                 {'jsonrpc': '2.0', 'id': 2, 'method': 'account/rateLimits/read', 'params': {}}]
     try:
-        process = subprocess.Popen([CODEX, 'app-server'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+        # Without plugins: each start would clone the configured plugin marketplaces and leave the
+        # copy in ~/.codex/.tmp/marketplaces/.staging (about 300 MB per read).
+        process = subprocess.Popen([CODEX, 'app-server', '--disable', 'plugins'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                    stderr=subprocess.DEVNULL, text=True,
                                    env=dict(os.environ, CODEX_HOME=str(CODEX_HOME)))
     except OSError:
