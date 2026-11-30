@@ -179,4 +179,7 @@ def load_reserved(directory, *, resume=False):
             raise ValueError('run already started; resume it explicitly (tools/run.py resume)')
         if resume and not started:
             raise ValueError('run never started; execute it instead of resuming')
+        status = directory/'private/learner-status.json'
+        if resume and status.is_file() and json.loads(status.read_text()).get('stop_reason') == 'accepted_submission':
+            raise ValueError('the learner submitted its policy; nothing to resume')
     return recipe,reservation
