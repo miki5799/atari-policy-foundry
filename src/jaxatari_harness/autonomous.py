@@ -128,12 +128,10 @@ class AutonomousRun:
         for name in ('result.json', 'status.json', 'learner-status.json', 'failure.json'):
             if (self.private/name).is_file():
                 previous[name] = json.loads((self.private/name).read_text())
-        if (previous.get('learner-status.json') or {}).get('stop_reason') == 'accepted_submission':
-            raise ValueError('the learner submitted its policy; nothing to resume')
         history = self.private/'resumes.json'
         resumes = json.loads(history.read_text()) if history.is_file() else []
         target = self.private/'interruptions'/str(len(resumes) + 1)
-        target.mkdir(parents=True)
+        target.mkdir(parents=True, exist_ok=True)
         for name in self.END_STATE:
             if (self.private/name).exists():
                 (self.private/name).rename(target/name)
@@ -150,8 +148,14 @@ class AutonomousRun:
     def learn(self):
         self.backend.prepare(self.recipe, self.capsule, self.private)
         self.runtime_identity = self.identity_provider()
-        write_json(self.private/('runtime-before.json' if not self.resume else 'runtime-before-resume.json'),
-                   self.runtime_identity)
+        if self.resume:
+            # A resume may run from a later source: its runtime (simulator lock, packages) is recorded.
+            history = self.private/'resumes.json'
+            resumes = json.loads(history.read_text())
+            resumes[-1]['runtime'] = self.runtime_identity
+            write_json(history, resumes)
+        else:
+            write_json(self.private/'runtime-before.json', self.runtime_identity)
         storage, telemetry = bounded_resources(self.contract)
         from .foundation_telemetry import BoundedEventWriter
         self.telemetry = BoundedEventWriter(self.private.resolve(), telemetry, storage, resume=bool(self.resume),
