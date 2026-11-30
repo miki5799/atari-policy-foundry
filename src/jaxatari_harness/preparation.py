@@ -131,11 +131,15 @@ def reserve(recipe, run_id, *, executable=None, python, auth_file=None, learner_
     return directory
 
 
-def load_reserved(directory):
+def load_reserved(directory, *, resume=False):
+    """A reserved run before its start, or (`resume`) an interrupted radix run to continue. A
+    resumed run may execute from a later source than it was reserved with; the recipe stays."""
     root,commit=qualified_source()
     directory=Path(directory).resolve()
     reservation=json.loads((directory/'reservation.json').read_text())
-    if reservation.get('source_package') != _package_identity():
+    if resume and reservation['backend'] != 'radix':
+        raise ValueError('only radix runs can be resumed')
+    if not resume and reservation.get('source_package') != _package_identity():
         raise ValueError('reservation runtime package changed')
     recipe=ResolvedRecipe(canonical(json.loads((directory/'recipe.json').read_text())))
     if recipe.as_dict().get('schema_version') != 3:
@@ -145,7 +149,7 @@ def load_reserved(directory):
     with storage.starts_lock(root):
         storage.require_run_identity(game,run_id,root)
         register=json.loads((root/'.local/jaxatari/run-registry.json').read_text())
-        if register['runs'].get(run_id)!=reservation or reservation['source_commit']!=commit:
+        if register['runs'].get(run_id)!=reservation or (reservation['source_commit']!=commit and not resume):
             raise ValueError('reservation/source mismatch')
         if reservation['recipe_sha256']!=recipe.sha256:
             raise ValueError('recipe changed after reservation')
@@ -161,14 +165,21 @@ def load_reserved(directory):
         if recipe.contract['backend'] == 'radix':
             import sys
             from .backends.radix.transport import runtime_identity
+            current = runtime_identity(recipe.contract, reservation['python'], root)
             if (Path(sys.executable).absolute() != Path(reservation['python'])
-                    or reservation['radix_runtime'] != runtime_identity(recipe.contract, reservation['python'], root)):
+                    or reservation['radix_runtime'] != current and not resume):
                 raise ValueError('reserved radix runtime changed')
         else:
             executable_fields.insert(0, ('learner_executable', 'learner_sha256'))
         for field,key in executable_fields:
             if hashlib.sha256(Path(reservation[field]).read_bytes()).hexdigest()!=reservation[key]:
                 raise ValueError('reserved executable changed')
-        if (directory/'capsule').exists() or (directory/'private').exists():
-            raise ValueError('run already started; no implicit retry or resume')
+        started = (directory/'capsule').exists() or (directory/'private').exists()
+        if started and not resume:
+            raise ValueError('run already started; resume it explicitly (tools/run.py resume)')
+        if resume and not started:
+            raise ValueError('run never started; execute it instead of resuming')
+        status = directory/'private/learner-status.json'
+        if resume and status.is_file() and json.loads(status.read_text()).get('stop_reason') == 'accepted_submission':
+            raise ValueError('the learner submitted its policy; nothing to resume')
     return recipe,reservation

@@ -109,17 +109,22 @@ history. No partial tool call is ever executed.
 
 ### Failures and retries
 
-Failure handling is not a research variable, so it follows Codex 0.160:
+Failure handling is not a research variable, so it follows Codex 0.160, except
+that a provider overload is retried:
 
 | Failure | Handling |
 |---|---|
 | Disconnect, reset, protocol violation or timeout after dispatch; no event for 300 s while streaming; retryable `response.failed`/error events (5xx, connection limit, `previous_response_not_found`, rate limits) | Stream retry: at most 5 per request, 0.2 s doubling with jitter, or the server's suggested delay (`learner.provider`: see above) |
 | Connection cannot be opened (including a handshake over 15 s) | Connection retry: unlimited, 5 s doubling to 60 s |
-| Context, quota and plan-usage codes, policy codes, `invalid_prompt`, `server_is_overloaded`, SIWC account codes, status 400, 401 (after one token renewal) and 429 | The learner stops with that stop reason (outcome `failed`, below) |
+| `server_is_overloaded` (Codex stops here) | Stream retry after the server's `retry-after` (at most 900 s), else 60 s doubling |
+| Context, quota and plan-usage codes, policy codes, `invalid_prompt`, SIWC account codes, status 400, 401 (after one token renewal) and 429 | The learner stops with that stop reason (outcome `failed`, below) |
 
-Every retry resends the full request on a new connection. A retry that cannot
-start before the deadline is not attempted; the learner waits until the
-deadline and the run ends as a budget stop. Under the Codex profiles, once the
+Every retry resends the full request on a new connection. The wall-clock
+limit is a safety guard, not a research budget, so a retry's wait moves the
+run's deadline by the same time, up to two hours a run in total
+(`RETRY_EXTENSION_SECONDS`); the learner sees the moved deadline in its status.
+A retry that cannot start before the deadline is not attempted; the learner
+waits until the deadline and the run ends as a budget stop. Under the Codex profiles, once the
 stream retries are exhausted (or the upgrade returns 426) the rest of the run
 uses HTTPS (`POST /v1/responses`, full request, server-sent events), and a 401
 is answered once with a renewed token. The harness's own terminal bounds are
@@ -253,6 +258,32 @@ and limit, position, usage, window number, estimated tokens after and the full
 replacement history. A summary request is a model request of its own (attempt
 `compaction-N.M`); a failure leaves `compaction_failed`. On the SIWC route each
 compaction starts a new context window in the request metadata.
+
+## Resuming an interrupted run
+
+`tools/run.py resume DIR` continues a radix run that ended without a
+submission (a provider or transport failure, a usage limit, the wall deadline
+or a crash) in place, with a fresh wall-clock limit (`learning_seconds`). It
+runs from committed local main or `--commit REF`, which may be later than the
+reserved source; the recipe, model, prompt and tools must be unchanged. The
+capsule, the frame ledger (frames used and Validation panels claimed) and the
+public history carry on, so only the remaining frames are spent.
+
+The conversation is rebuilt from the transcript: every recorded response, tool
+output and compaction is replayed in order, and each recorded request is
+rendered again and must match its recorded digest byte for byte, so the model
+continues exactly the conversation it had, in the same session. An unfinished
+last step (a failed request, or tool calls that did not all return) is dropped
+and its request sent again; frames a tool spent before the interruption stay
+charged. Open shell and game sessions, journal state and code-mode cells do not
+survive; a code-mode run that received exec notifications cannot be resumed
+(they are not in the transcript, so the digest check stops it). Files compressed or
+evicted by maintenance are restored first (downloaded from the archive if
+needed). The previous end state (`frozen/`, `result.json`, `status.json`,
+`learner-status.json`, `failure.json`, `terminal-report.json`) moves to
+`private/interruptions/N/`, and `private/resumes.json` records each resume
+with the resuming source commit. The evaluation after a resumed run is named
+`RUN-rN-eval`.
 
 ## Run outcomes
 
