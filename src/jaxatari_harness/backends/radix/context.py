@@ -110,11 +110,14 @@ class Config:
 
 
 def parse_provider(value):
-    """Validate a provider block: `base_url`, `env_key` and, for Gemini, `api`."""
-    if not isinstance(value, dict) or set(value) - {'api'} != {'base_url', 'env_key'}:
-        raise ValueError('learner.provider requires base_url and env_key, and optionally api')
+    """Validate a provider block: `base_url`, `env_key` and, for Gemini, `api` and `service_tier`
+    (`flex`, the default: half price, slower and sheddable, retried like an overload; or `standard`)."""
+    if not isinstance(value, dict) or set(value) - {'api', 'service_tier'} != {'base_url', 'env_key'}:
+        raise ValueError('learner.provider requires base_url and env_key, and optionally api and service_tier')
     if value.get('api', GEMINI_API) != GEMINI_API:
         raise ValueError('learner.provider.api must be "' + GEMINI_API + '"')
+    if 'service_tier' in value and ('api' not in value or value['service_tier'] not in ('flex', 'standard')):
+        raise ValueError('learner.provider.service_tier must be "flex" or "standard", on the Gemini route only')
     raw_url, env_key = value['base_url'], value['env_key']
     if not isinstance(raw_url, str) or not raw_url.strip():
         raise ValueError('learner.provider.base_url must be a nonempty HTTPS URL')
@@ -131,7 +134,8 @@ def parse_provider(value):
     netloc = f'{host}:{port}' if port is not None else host
     if not isinstance(env_key, str) or re.fullmatch(r'[A-Z][A-Z0-9_]{0,63}', env_key) is None:
         raise ValueError('learner.provider.env_key must be an uppercase environment variable name')
-    return {'base_url': f'https://{netloc}{path}', 'env_key': env_key, **({'api': GEMINI_API} if 'api' in value else {})}
+    gemini = {'api': GEMINI_API, 'service_tier': value.get('service_tier', 'flex')} if 'api' in value else {}
+    return {'base_url': f'https://{netloc}{path}', 'env_key': env_key, **gemini}
 
 
 def _api_path(api):

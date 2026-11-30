@@ -90,7 +90,8 @@ def completed_response(exchange, limit):
 # count limit (feature `unbounded_connection_retries`, on by default) until the wall deadline.
 STREAM, CONNECTION = 'stream', 'connection'
 STREAM_MAX_RETRIES = 5  # model-provider-info DEFAULT_STREAM_MAX_RETRIES
-# OpenAI-compatible HTTPS providers: 7 retries at 1, 2, ... 64 s (about 2 minutes) for every error,
+# OpenAI-compatible HTTPS providers: 7 retries at 1, 2, ... 64 s (about 2 minutes) for every error
+# (a 503 at 1, 2, 4 ... minutes, `retry_delay`),
 # so an overloaded or cold gateway model (TUDA GPT answered 503s for minutes) does not end the run.
 PROVIDER_STREAM_RETRIES = 7
 STREAM_IDLE_SECONDS = 300  # model-provider-info DEFAULT_STREAM_IDLE_TIMEOUT_MS
@@ -215,6 +216,10 @@ def retry_delay(exchange, retry, *, provider=False):
         if code in ('rate_limit_exceeded', 'slow_down') and found:
             value = float(found.group(1))
             return value / 1000 if found.group(2).lower() == 'ms' else value
+    if provider and exchange.http_status == 503:
+        # A provider at capacity (Gemini Flex sheds load with 503): wait as for an overload,
+        # 1, 2, 4 ... minutes up to OVERLOAD_MAX_DELAY, so 7 retries span about an hour.
+        return min(60.0 * 2 ** (retry - 1), OVERLOAD_MAX_DELAY)
     if provider:
         return 2.0 ** (retry - 1) * random.uniform(0.9, 1.1)
     if exchange.http_status == 429:

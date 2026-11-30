@@ -29,8 +29,8 @@ def _tool(tool):
     return {key: tool[key] for key in ('type', 'name', 'description', 'parameters') if key in tool}
 
 
-def request(body):
-    """The Interactions request for one Responses request body (a dict)."""
+def request(body, service_tier='standard'):
+    """The Interactions request for one Responses request body (a dict), on the given service tier."""
     names, steps = {}, []
     for item in body['input']:
         kind = item.get('type')
@@ -55,6 +55,8 @@ def request(body):
             raise ValueError('the Gemini route cannot send a ' + str(kind) + ' item')
     out = {'model': body['model'], 'input': steps, 'store': False,
            'generation_config': {'thinking_level': body['reasoning']['effort'], 'thinking_summaries': 'auto'}}
+    if service_tier == 'flex':
+        out['service_tier'] = 'flex'
     if body.get('instructions'):
         out['system_instruction'] = body['instructions']
     if body.get('tools'):

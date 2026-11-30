@@ -135,7 +135,8 @@ class Agent:
             self.transport = transport
         elif provider is not None:
             self.transport = HTTPSResponsesAPI(base_url=provider['base_url'], env_key=provider['env_key'],
-                                               interpreter=self.python, api=provider.get('api'))
+                                               interpreter=self.python, api=provider.get('api'),
+                                               service_tier=provider.get('service_tier', 'standard'))
         else:
             self.transport = ResponsesAPI(registration)
         self.prepared = None

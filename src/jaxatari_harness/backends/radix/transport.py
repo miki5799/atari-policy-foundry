@@ -115,10 +115,11 @@ def runtime_identity(contract, python, repository):
 class HTTPSResponsesAPI:
     """Stateless HTTPS SSE Responses worker authenticated with a host environment variable."""
 
-    def __init__(self, *, base_url, env_key, interpreter, endpoint=None, api=None):
+    def __init__(self, *, base_url, env_key, interpreter, endpoint=None, api=None, service_tier='standard'):
         self.base_url = base_url
         self.env_key = env_key
         self.api = api or 'responses'
+        self.service_tier = service_tier
         self.protected_path = None
         self.endpoint = endpoint or endpoint_parts(base_url, api)  # host, port, tls, path
         self.interpreter = Path(interpreter)
@@ -140,7 +141,7 @@ class HTTPSResponsesAPI:
             host, port, tls, path = self.endpoint
             self.process = subprocess.Popen(
                 [str(self.interpreter), '-I', '-B', str(Path(__file__).resolve()), '--https-env',
-                 self.env_key, session, host, str(port), 'tls' if tls else 'plain', path, self.api],
+                 self.env_key, session, host, str(port), 'tls' if tls else 'plain', path, self.api, self.service_tier],
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                 env={**CLEAN_ENV, self.env_key: token}, close_fds=True)
             self.session = session
@@ -593,16 +594,16 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta,
     return Exchange(outcome, bytes(events))
 
 
-GEMINI_REQUEST_SECONDS = 900  # one unstreamed Interactions call; a hung call is retried after it
+GEMINI_REQUEST_SECONDS = 1800  # one unstreamed Interactions call (Flex targets 1-15 min); a hung call is retried after it
 
 
-def _gemini(link, token, body, response_bytes, deadline, emit, path):
+def _gemini(link, token, body, response_bytes, deadline, emit, path, service_tier):
     """One stateless Interactions call (`gemini.py`), answered as Responses event messages."""
     from jaxatari_harness.backends.radix import gemini
     link.drop()
     host, port, tls = link.endpoint
     try:
-        sent = wire(gemini.request(json.loads(body)))
+        sent = wire(gemini.request(json.loads(body), service_tier))
     except (ValueError, KeyError, TypeError):
         return Exchange('transport_protocol_error')
     deadline = min(deadline, time.monotonic() + GEMINI_REQUEST_SECONDS)
@@ -670,6 +671,7 @@ def _worker():
     if sys.argv[1] == '--https-env':
         env_key, session, host, port, mode, path = sys.argv[2:8]
         api = sys.argv[8] if len(sys.argv) > 8 else 'responses'
+        service_tier = sys.argv[9] if len(sys.argv) > 9 else 'standard'
         https_env = True
     else:
         home, registration, session, host, port, mode = sys.argv[1:7]
@@ -704,7 +706,7 @@ def _worker():
                 elif time.monotonic() >= deadline:
                     result = Exchange('not_dispatched')
                 elif api == 'gemini-interactions':
-                    result = _gemini(link, token, body, request['response_bytes'], deadline, emit, path)
+                    result = _gemini(link, token, body, request['response_bytes'], deadline, emit, path, service_tier)
                 else:
                     idle = request.get('stream_idle', STREAM_IDLE_SECONDS)
                     idle = idle if type(idle) in (int, float) and 0 < idle <= STREAM_IDLE_SECONDS else STREAM_IDLE_SECONDS

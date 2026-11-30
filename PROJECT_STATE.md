@@ -134,8 +134,12 @@ that uses each of these qualifies it.
   Google train on the data). Stateless Interactions API, translated to Responses
   items in `radix/gemini.py`; implicit caching about 90% of input. Smoke on
   gemini-3.5-flash-lite (Seaquest B) submitted after 49 turns for about $0.09.
-  Open: compaction has not run on this route yet (a tool-free summary over
-  function steps works in a direct probe); the Interactions wire format is
+  Runs default to the Flex tier (`learner.provider.service_tier`, `"standard"`
+  to opt out): half price, calls may take minutes and a 503 is retried for about
+  an hour. Their wall-clock budget is a guard only, so Gemini configs set it high
+  (`budget.seconds: 86400`) and runs are watched by hand. Hydrogen on Seaquest B
+  (standard tier) compacted 3 times within 50 minutes.
+  Open: the Interactions wire format is
   versioned and not pinned; a separate cohort from gpt-6.1-sol (opencode
   compaction, Gemini thinking). The DeepSeek cohort
   (`six-condition-tudagpt-20261128`) runs on the TU VPN.
