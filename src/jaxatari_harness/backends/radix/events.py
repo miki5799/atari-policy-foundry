@@ -96,13 +96,17 @@ PROVIDER_STREAM_RETRIES = 7
 STREAM_IDLE_SECONDS = 300  # model-provider-info DEFAULT_STREAM_IDLE_TIMEOUT_MS
 RETRIED_TRANSPORT = {'stream_interrupted', 'invalid_stream', 'transport_uncertain', 'stream_idle_timeout'}
 # Never retried by Codex: context window, quota, plan usage, policy and invalid-prompt
-# failures, overload; plus the SIWC account codes this route reports instead of Codex's.
+# failures; plus the SIWC account codes this route reports instead of Codex's. Codex also ends
+# on `server_is_overloaded`; radix retries it after the server's wait (`retry_delay`), because a
+# minutes-long provider overload otherwise ends a learning run for nothing the learner did.
 TERMINAL_CODES = {
     'context_length_exceeded', 'insufficient_quota', 'credit_balance_exhausted',
     'organization_spend_limit_exceeded', 'project_spend_limit_exceeded', 'organization_usage_limit_exceeded',
     'usage_not_included', 'usage_limit_reached', 'cyber_policy', 'bio_policy',
-    'misalignment_policy_violation', 'invalid_prompt', 'server_is_overloaded', *ERRORS,
+    'misalignment_policy_violation', 'invalid_prompt', *ERRORS,
 }
+OVERLOADED = 'server_is_overloaded'
+OVERLOAD_MAX_DELAY = 900.0  # the longest server-advised wait honoured for an overload
 # Outcomes of our own bounds and checks, which Codex has no counterpart for.
 NEVER_RETRIED = {'credential_echo', 'response_limit', 'transport_protocol_error', 'transport_launch_error',
                  'account_access_unavailable', 'not_dispatched', 'transport_interrupted'}
@@ -178,11 +182,32 @@ def retry_kind(exchange, *, retry_429=False):
     return None
 
 
+def _advised_wait(event):
+    """The `retry-after` seconds an error event carries in its own headers, or None."""
+    headers = event.get('headers') if isinstance(event.get('headers'), dict) else {}
+    value = headers.get('retry-after', headers.get('Retry-After'))
+    try:
+        seconds = float(value)
+    except (TypeError, ValueError):
+        return None
+    return seconds if seconds >= 0 else None
+
+
 def retry_delay(exchange, retry, *, provider=False):
-    """Server advice (`Retry-After` or "try again in 1.5s"), else exponential backoff."""
+    """Server advice (`Retry-After` or "try again in 1.5s"), else exponential backoff. An overload
+    waits as long as the server asks, up to OVERLOAD_MAX_DELAY, else at least a minute."""
+    event = _last_event(exchange)
+    if isinstance(event, dict):
+        source = event.get('response') if event.get('type') == 'response.failed' else event
+        code, _, _ = _error_fields(source)
+        if code == OVERLOADED:
+            advised = exchange.retry_after if getattr(exchange, 'retry_after', None) is not None \
+                else _advised_wait(event)
+            if advised is None:
+                advised = 60.0 * 2 ** (retry - 1)
+            return min(max(float(advised), 1.0), OVERLOAD_MAX_DELAY)
     if getattr(exchange, 'retry_after', None) is not None:
         return min(max(float(exchange.retry_after), 0.2), 60.0)
-    event = _last_event(exchange)
     if isinstance(event, dict):
         source = event.get('response') if event.get('type') == 'response.failed' else event
         code, _, message = _error_fields(source)

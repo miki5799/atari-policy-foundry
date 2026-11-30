@@ -136,3 +136,39 @@ def upload_candidates(directory):
                         'compressed_bytes': path.stat().st_size}
         items.append((path, manifest))
     return items
+
+
+def restore_compressed(directory):
+    """Undo maintenance for a run that continues (`AutonomousRun`, resume): inflate every
+    compressed file, downloading those evicted after upload, check it against its manifest and
+    remove the archive and manifest. Returns the restored paths."""
+    root = Path(directory).resolve(strict=True)
+    archives = {path: None for path in root.rglob('*.gz') if not path.is_symlink()}
+    for receipt in root.rglob('*.gz.manifest.json'):
+        archives[receipt.with_name(receipt.name[:-len('.manifest.json')])] = receipt
+    restored = []
+    for archive, receipt in sorted(archives.items()):
+        target = archive.with_name(archive.name[:-len('.gz')])
+        if LOCAL_ONLY_PARTS.intersection(archive.relative_to(root).parts) or target.exists():
+            continue
+        manifest = json.loads(receipt.read_text()) if receipt is not None else None
+        with tempfile.TemporaryDirectory(prefix='.restore-', dir=archive.parent) as scratch:
+            source = archive
+            if not archive.exists():
+                from .hf_archive import download_verified
+                source = download_verified(manifest, scratch)
+            partial = Path(scratch) / target.name
+            with gzip.open(source, 'rb') as compressed, partial.open('wb') as out:
+                for chunk in iter(lambda: compressed.read(1024 * 1024), b''):
+                    out.write(chunk)
+            if manifest is not None:
+                with partial.open('rb') as stream:
+                    if partial.stat().st_size != manifest['original_bytes'] or _digest(stream) != manifest['sha256']:
+                        raise ValueError('Restored file differs from its archive manifest: ' + str(target))
+            os.chmod(partial, 0o600)
+            partial.rename(target)
+        archive.unlink(missing_ok=True)
+        if receipt is not None:
+            receipt.unlink()
+        restored.append(str(target.relative_to(root)))
+    return restored

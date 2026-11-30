@@ -47,7 +47,7 @@ def write_json(path, data):
 
 class Broker:
     def __init__(self, recipe: ResolvedRecipe, capsule, private, deadline, *, runtime=None, policy_factory=None,
-                 runtime_identity=None, telemetry=None):
+                 runtime_identity=None, telemetry=None, resume=False):
         self.contract = recipe.contract
         self.development_folds = DevelopmentPanels(self.contract["panels"])
         self.capsule, self.private = Path(capsule), Path(private)
@@ -56,8 +56,11 @@ class Broker:
             raise ValueError("Durable runs require an explicit frozen runtime identity")
         runtime_identity = json.loads(json.dumps(runtime_identity, allow_nan=False))
         self.runtime_identity = runtime_identity
-        if any((self.private / name).exists() for name in ("budget-ledger.sqlite", "public-history.sqlite")):
+        stored = [(self.private / name).exists() for name in ("budget-ledger.sqlite", "public-history.sqlite")]
+        if any(stored) and not resume:
             raise ValueError("existing durable broker state cannot be reopened as a fresh run")
+        if resume and not all(stored):
+            raise ValueError("a resumed run needs its budget ledger and public history")
         storage.ensure_database_capacity(self.private, self.storage_contract, startup=True)
         if (not isinstance(telemetry, BoundedEventWriter)
                 or telemetry.resource.selected != self.telemetry_contract
@@ -87,8 +90,6 @@ class Broker:
         self.telemetry = telemetry
         self._telemetry_error = self._external_telemetry_check = None
         self._dispatch_telemetry, self._settlement_telemetry = {}, {}
-        if (self.private / "public-history.sqlite").exists():
-            raise ValueError("existing broker history cannot be reopened as a fresh run")
         self.private.mkdir(parents=True, exist_ok=True)
         self.deadline, self.frame_budget = deadline, self.contract["learning_native_frames"]
         self.budget_lock = threading.RLock()
@@ -118,6 +119,8 @@ class Broker:
             (self.mailbox / part).mkdir(parents=True, exist_ok=True)
         self.experiments = Experiments(self)
         self.evaluations = Evaluations(self, self.policy_factory)
+        if resume:
+            self._reopen()
         self.journal = None
         if 'research' in self.rpc:
             from .capabilities.journal import Journal
@@ -137,7 +140,7 @@ class Broker:
         self._record_folds()
         self.telemetry.budget = lambda: {**self.status(), "wall_deadline_unix": self.deadline}
         try:
-            self._telemetry_event("broker_opened", boundary="broker_dispatch", resumed=False)
+            self._telemetry_event("broker_opened", boundary="broker_dispatch", resumed=resume)
         except BaseException as original:
             # The lifecycle owns the writer. Release native/database owners
             # without pretending a graceful finish after a failed open hook.
@@ -347,6 +350,17 @@ class Broker:
         if errors:
             raise errors[0]
 
+
+    def _reopen(self):
+        """State of an interrupted run that lives only in memory, rebuilt from what it stored:
+        public history counters, the fallback candidate and the learning starts already issued."""
+        self.experiments.reload()
+        for (body,) in self.experiments.db.execute("SELECT body FROM evaluations ORDER BY rowid"):
+            self.record_candidate_outcome(json.loads(body))
+        starts = self.private / "learning-starts.json"
+        if starts.is_file():
+            record = json.loads(starts.read_text())
+            self._fresh_blocks, self._fresh_issued = record["reserved_ranges"], record["issued_starts"]
 
     def record_candidate_outcome(self, result):
         """Advance in-memory fallback selection once a committed evaluation achieves valid_n >= 1."""

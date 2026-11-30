@@ -57,7 +57,7 @@ def dispatch(repository, script, arguments, *, commit=None, reserved=None, pytho
 
 
 def _execute_directory(directory, *, backend=None, runtime=None, policy_factory=None,
-                      identity_provider=None):
+                      identity_provider=None, resume=False):
     """Shared registered lifecycle; dependency injection is for synthetic checks."""
     from .preparation import load_reserved
     from .backends.factory import build_backend
@@ -65,7 +65,7 @@ def _execute_directory(directory, *, backend=None, runtime=None, policy_factory=
     from .terminal import execute_registered
     from .installation import install_root, simulator_sources
     directory = Path(directory).resolve()
-    recipe, reservation = load_reserved(directory)
+    recipe, reservation = load_reserved(directory, resume=resume)
     p = recipe.contract
     if identity_provider is None:
         from .identity import snapshot
@@ -81,14 +81,19 @@ def _execute_directory(directory, *, backend=None, runtime=None, policy_factory=
     else:
         backend = backend or build_backend(recipe, reservation,
             [Path(__file__).resolve(), install_root()/'PROJECT_STATE.md', *simulator_sources()])
+        if resume:
+            from .preparation import qualified_source
+            backend.resume = True
+            resume = {'source_commit': qualified_source()[1]}
         run = AutonomousRun(directory, backend,
             reservation=reservation, runtime=runtime, policy_factory=policy_factory,
-            identity_provider=identity_provider)
+            identity_provider=identity_provider, resume=resume)
     # Evaluation is a separate, explicitly configured step (tools/evaluate.py).
     return execute_registered(recipe, run, reservation)
 
 
 def execute_directory(directory, **dependencies):
+    """Run a reserved run, or (`resume=True`) continue an interrupted radix run."""
     from .operations import capacity, run_lease
     with run_lease(directory), capacity():
         return _execute_directory(directory, **dependencies)

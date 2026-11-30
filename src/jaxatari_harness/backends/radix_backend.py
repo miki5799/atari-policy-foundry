@@ -52,6 +52,10 @@ class BrokerCaller:
     def poison(self, error):
         self.broker.poison_telemetry(error)
 
+    def extend(self, seconds):
+        """Move the wall deadline by a model retry's wait (`Agent._model`)."""
+        self.broker.deadline += seconds
+
 
 class RadixBackend:
     """`autonomous.LearnerBackend` over the radix harness."""
@@ -59,12 +63,14 @@ class RadixBackend:
     def __init__(self, python, forbidden_paths, *, registration=None, provider=None, transport=None):
         self.agent = Agent(python, forbidden_paths, registration=registration, provider=provider, transport=transport)
         self.prepared = None
+        self.resume = False  # continue an interrupted run from its transcript (`AutonomousRun.resume`)
 
     def prepare(self, recipe, capsule, private):
         self.prepared = None
         settings = config(recipe.contract)
         if settings.tools == LEGACY_TOOLS:
             raise ValueError('this contract predates code mode; run it from its own source snapshot')
+        self.agent.resume = self.resume
         self.agent.prepare(settings, capsule, private)
         self.prepared = recipe.sha256
 
@@ -74,6 +80,7 @@ class RadixBackend:
             raise RuntimeError('matching RadixBackend.prepare is required before learning')
         settings = config(recipe.contract)
         caller = BrokerCaller(broker)
+        self.agent.resume = self.resume
         if settings.uses_codex_context:
             reason = self.agent.run(settings, capsule, private, caller)
         else:

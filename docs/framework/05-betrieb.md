@@ -78,6 +78,10 @@ Reservierungen binden Quelle, Rezept und Executables. `execute` ist kein
 allgemeines Resume: Bereits gestartete Capsules/private Verzeichnisse werden
 nicht als frischer Lauf übernommen. Fehlerclaims bleiben erhalten. Ein neuer
 Versuch braucht eine ausdrückliche neue Laufidentität und passende Reservierung.
+Ein unterbrochener Radix-Lauf (Provider- oder Transportfehler, Nutzungslimit,
+Wall-Clock-Grenze, Absturz) wird dagegen mit `tools/run.py resume DIR` an Ort
+und Stelle mit frischem Zeitlimit fortgesetzt
+([Radix](07-radix-learner.md#resuming-an-interrupted-run)).
 
 ## Separate Evaluation
 
