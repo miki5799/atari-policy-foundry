@@ -129,18 +129,16 @@ that uses each of these qualifies it.
   `gpt-6-luna` and `gpt-6.1-terra` with the same 244,800-token compaction
   threshold as `gpt-6.1-sol` ([models](docs/framework/07-radix-learner.md#models));
   each answered one probe request, none has run a learner.
-- **Gemini and a DeepSeek cohort (28 November), blocked.** `learner.provider`
-  cannot reach Gemini as is: its OpenAI compatibility serves Chat Completions
-  only (`POST …/v1beta/openai/responses` answers 404). Options to decide: a
-  Chat Completions transport in Radix (thought signatures carried, no encrypted
-  reasoning continuation, `opencode` compaction) or a maintained Responses
-  bridge in front of it (LiteLLM). The local key answers every model, free ones
-  included, with HTTP 402 (prepay credits depleted; a billed project does not
-  fall back to the free tier): it needs credits or a key of a project without
-  billing. The fallback, all six arms on the five games with
-  `gwdg/deepseek-v4.1-flash-1017` (`apf6t-` IDs, study
-  `six-condition-tudagpt-20261128`), is prepared locally but not launched: the
-  tudagpt gateway refuses connections without the TU VPN.
+- **Gemini cohort (30 November), qualifying.** Route `gemini-interactions-v1`
+  (`learner.provider.api: "gemini-interactions"`, paid key: the free tier lets
+  Google train on the data). Stateless Interactions API, translated to Responses
+  items in `radix/gemini.py`; implicit caching about 90% of input. Smoke on
+  gemini-3.5-flash-lite (Seaquest B) submitted after 49 turns for about $0.09.
+  Open: compaction has not run on this route yet (a tool-free summary over
+  function steps works in a direct probe); the Interactions wire format is
+  versioned and not pinned; a separate cohort from gpt-6.1-sol (opencode
+  compaction, Gemini thinking). The DeepSeek cohort
+  (`six-condition-tudagpt-20261128`) runs on the TU VPN.
 - **New games not yet run** on `jaxtari-v1`: Asteroids, Bank Heist, Breakout,
   Enduro, Gravitar, Phoenix, Skiing and Venture, plus Asterix. An offline smoke
   (all actions, 3,000 random decisions, projected boxes against the render)
