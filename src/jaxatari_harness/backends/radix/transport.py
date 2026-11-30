@@ -254,7 +254,7 @@ class PendingExchange:
                 continue
             if header['frame'] == 'dispatch':
                 if (self.dispatch is not None or header.get('connection') not in ('opened', 'reused')
-                        or header.get('transport') not in ('websocket', 'https')):
+                        or header.get('transport') not in ('websocket', 'https', 'gemini-interactions')):
                     return 'bad'
                 self.dispatch, self.sent = header, body
                 continue
