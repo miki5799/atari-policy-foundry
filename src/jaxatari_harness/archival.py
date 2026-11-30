@@ -143,7 +143,8 @@ def restore_compressed(directory):
     compressed file, downloading those evicted after upload, check it against its manifest and
     remove the archive and manifest. Returns the restored paths."""
     root = Path(directory).resolve(strict=True)
-    archives = {path: None for path in root.rglob('*.gz') if not path.is_symlink()}
+    archives = {path: None for path in root.rglob('*.gz') if not path.is_symlink()
+                and path.name.endswith(('.json.gz', '.jsonl.gz', '.sqlite.gz'))}
     for receipt in root.rglob('*.gz.manifest.json'):
         archives[receipt.with_name(receipt.name[:-len('.manifest.json')])] = receipt
     restored = []

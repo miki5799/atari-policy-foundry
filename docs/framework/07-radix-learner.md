@@ -307,7 +307,9 @@ rendered again and must match its recorded digest byte for byte, so the model
 continues exactly the conversation it had, in the same session. An unfinished
 last step (a failed request, or tool calls that did not all return) is dropped
 and its request sent again; frames a tool spent before the interruption stay
-charged. Open shell and game sessions do not survive. Files compressed or
+charged. Open shell and game sessions, journal state and code-mode cells do not
+survive; a code-mode run that received exec notifications cannot be resumed
+(they are not in the transcript, so the digest check stops it). Files compressed or
 evicted by maintenance are restored first (downloaded from the archive if
 needed). The previous end state (`frozen/`, `result.json`, `status.json`,
 `learner-status.json`, `failure.json`, `terminal-report.json`) moves to
