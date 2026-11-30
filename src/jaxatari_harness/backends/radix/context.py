@@ -19,6 +19,10 @@ CODEX_ROUTE = 'siwc-responses-ws-v3'
 # Standard OpenAI Responses API over stateless HTTPS SSE with bearer auth from a host environment
 # variable (used when `learner.provider` is set on `codex-0.160-direct`).
 HTTPS_ROUTE = 'https-responses-sse-v1'
+# Gemini's Interactions API, stateless (`store: false`, the full history each turn), translated
+# to and from Responses items (`gemini.py`); selected by `learner.provider.api`.
+GEMINI_ROUTE = 'gemini-interactions-v1'
+GEMINI_API = 'gemini-interactions'
 # Learner profiles:
 # - `codex-0.160` and `codex-0.160-direct` reproduce Codex 0.160 (reference profiles).
 # - `apf-a-native` and `apf-b-shell` are neutral-instruction study profiles using a caller-supplied
@@ -102,13 +106,15 @@ class Config:
 
     @property
     def https_route(self):
-        return self.model_route == HTTPS_ROUTE
+        return self.model_route in (HTTPS_ROUTE, GEMINI_ROUTE)
 
 
 def parse_provider(value):
-    """Validate a generic HTTPS Responses provider block (`base_url`, `env_key`)."""
-    if not isinstance(value, dict) or set(value) != {'base_url', 'env_key'}:
-        raise ValueError('learner.provider requires exactly base_url and env_key')
+    """Validate a provider block: `base_url`, `env_key` and, for Gemini, `api`."""
+    if not isinstance(value, dict) or set(value) - {'api'} != {'base_url', 'env_key'}:
+        raise ValueError('learner.provider requires base_url and env_key, and optionally api')
+    if value.get('api', GEMINI_API) != GEMINI_API:
+        raise ValueError('learner.provider.api must be "' + GEMINI_API + '"')
     raw_url, env_key = value['base_url'], value['env_key']
     if not isinstance(raw_url, str) or not raw_url.strip():
         raise ValueError('learner.provider.base_url must be a nonempty HTTPS URL')
@@ -125,18 +131,22 @@ def parse_provider(value):
     netloc = f'{host}:{port}' if port is not None else host
     if not isinstance(env_key, str) or re.fullmatch(r'[A-Z][A-Z0-9_]{0,63}', env_key) is None:
         raise ValueError('learner.provider.env_key must be an uppercase environment variable name')
-    return {'base_url': f'https://{netloc}{path}', 'env_key': env_key}
+    return {'base_url': f'https://{netloc}{path}', 'env_key': env_key, **({'api': GEMINI_API} if 'api' in value else {})}
 
 
-def endpoint_parts(base_url):
-    """(host, port, tls, responses_path) for a validated HTTPS Responses `base_url`."""
+def _api_path(api):
+    return '/interactions' if api == GEMINI_API else '/responses'
+
+
+def endpoint_parts(base_url, api=None):
+    """(host, port, tls, path) for a validated provider `base_url`."""
     parsed = urlsplit(base_url)
-    path = parsed.path.rstrip('/') + '/responses'
+    path = parsed.path.rstrip('/') + _api_path(api)
     return parsed.hostname, parsed.port or 443, True, path
 
 
-def endpoint_url(base_url):
-    return base_url.rstrip('/') + '/responses'
+def endpoint_url(base_url, api=None):
+    return base_url.rstrip('/') + _api_path(api)
 
 
 def retries(learner_profile, provider=None):
@@ -144,7 +154,9 @@ def retries(learner_profile, provider=None):
 
 
 def route(learner_profile, provider=None):
-    return HTTPS_ROUTE if provider is not None else CODEX_ROUTE
+    if provider is None:
+        return CODEX_ROUTE
+    return GEMINI_ROUTE if provider.get('api') == GEMINI_API else HTTPS_ROUTE
 
 
 CUSTOM_CALL = 'custom_tool_call:'

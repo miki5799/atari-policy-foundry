@@ -25,7 +25,7 @@ from jaxatari_harness.backends.radix.siwc import (
     AccountError, SETUP_REQUIREMENTS, access_token, account_home, authorized_connection,
 )
 from jaxatari_harness.backends.radix import metadata, wsclient
-from jaxatari_harness.backends.radix.context import HTTPS_ROUTE, endpoint_parts, endpoint_url, wire
+from jaxatari_harness.backends.radix.context import GEMINI_ROUTE, HTTPS_ROUTE, endpoint_parts, endpoint_url, wire
 from jaxatari_harness.backends.radix.events import STREAM_IDLE_SECONDS, provider_error, scan
 
 
@@ -93,12 +93,12 @@ def runtime_identity(contract, python, repository):
     from ..sandbox_tools import SEATBELT
     if sys.platform != 'darwin':
         raise ValueError('Radix harness requires macOS Seatbelt')
-    if contract.get('model_route') == HTTPS_ROUTE:
+    if contract.get('model_route') in (HTTPS_ROUTE, GEMINI_ROUTE):
         provider = contract['model_provider']
         if not os.environ.get(provider['env_key'], '').strip():
             raise ValueError('Missing required API key environment variable: ' + provider['env_key'])
         return {'python': python_identity(python), 'host_platform': os.uname().release,
-                'seatbelt_sha256': sha(SEATBELT), 'endpoint': endpoint_url(provider['base_url']),
+                'seatbelt_sha256': sha(SEATBELT), 'endpoint': endpoint_url(provider['base_url'], provider.get('api')),
                 'env_key': provider['env_key'], 'route': contract['model_route'], 'model': contract['model'],
                 'reasoning_effort': contract['reasoning_effort']}
     home = account_home()
@@ -115,11 +115,12 @@ def runtime_identity(contract, python, repository):
 class HTTPSResponsesAPI:
     """Stateless HTTPS SSE Responses worker authenticated with a host environment variable."""
 
-    def __init__(self, *, base_url, env_key, interpreter, endpoint=None):
+    def __init__(self, *, base_url, env_key, interpreter, endpoint=None, api=None):
         self.base_url = base_url
         self.env_key = env_key
+        self.api = api or 'responses'
         self.protected_path = None
-        self.endpoint = endpoint or endpoint_parts(base_url)  # host, port, tls, path
+        self.endpoint = endpoint or endpoint_parts(base_url, api)  # host, port, tls, path
         self.interpreter = Path(interpreter)
         self.process = None
         self.session = None
@@ -139,7 +140,7 @@ class HTTPSResponsesAPI:
             host, port, tls, path = self.endpoint
             self.process = subprocess.Popen(
                 [str(self.interpreter), '-I', '-B', str(Path(__file__).resolve()), '--https-env',
-                 self.env_key, session, host, str(port), 'tls' if tls else 'plain', path],
+                 self.env_key, session, host, str(port), 'tls' if tls else 'plain', path, self.api],
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                 env={**CLEAN_ENV, self.env_key: token}, close_fds=True)
             self.session = session
@@ -592,6 +593,54 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta,
     return Exchange(outcome, bytes(events))
 
 
+GEMINI_REQUEST_SECONDS = 900  # one unstreamed Interactions call; a hung call is retried after it
+
+
+def _gemini(link, token, body, response_bytes, deadline, emit, path):
+    """One stateless Interactions call (`gemini.py`), answered as Responses event messages."""
+    from jaxatari_harness.backends.radix import gemini
+    link.drop()
+    host, port, tls = link.endpoint
+    try:
+        sent = wire(gemini.request(json.loads(body)))
+    except (ValueError, KeyError, TypeError):
+        return Exchange('transport_protocol_error')
+    deadline = min(deadline, time.monotonic() + GEMINI_REQUEST_SECONDS)
+    connection = (http.client.HTTPSConnection if tls else http.client.HTTPConnection)(
+        host, port, timeout=max(0.001, deadline - time.monotonic()))
+    try:
+        connection.connect()
+    except OSError:
+        connection.close()
+        return Exchange('transport_unavailable')
+    emit({'frame': 'dispatch', 'sent_length': len(sent), 'connection': 'opened', 'incremental': False,
+          'transport': 'gemini-interactions'}, sent)
+    try:
+        connection.request('POST', path, sent, {'x-goog-api-key': token, 'Content-Type': 'application/json'})
+        answer = connection.getresponse()
+        data = answer.read(None if response_bytes is None else response_bytes + 1)
+        if answer.status == 402:  # prepaid credits used up: every later request fails the same way
+            return Exchange('http_rejected', http_status=402, error_code='credit_balance_exhausted')
+        if answer.status != 200:
+            return _rejected(wsclient.Rejected(answer.status, data[:16384]),
+                             retry_after=_retry_after(answer.getheader('Retry-After')))
+    except socket.timeout:
+        return Exchange('stream_idle_timeout')
+    except (http.client.HTTPException, OSError):
+        return Exchange('transport_uncertain')
+    finally:
+        connection.close()
+    if token.encode() in data:
+        return Exchange('credential_echo')
+    try:
+        events = gemini.events(json.loads(data))
+    except (ValueError, TypeError, AttributeError):
+        return Exchange('invalid_stream', data[:16384])
+    if response_bytes is not None and len(events) > response_bytes:
+        return Exchange('response_limit')
+    return Exchange('terminal_response', events)
+
+
 def _requests(stdin, inbox):
     """Reader thread: framed requests from the host, then None at end or on bad framing."""
     try:
@@ -620,6 +669,7 @@ def _idle(link):
 def _worker():
     if sys.argv[1] == '--https-env':
         env_key, session, host, port, mode, path = sys.argv[2:8]
+        api = sys.argv[8] if len(sys.argv) > 8 else 'responses'
         https_env = True
     else:
         home, registration, session, host, port, mode = sys.argv[1:7]
@@ -653,6 +703,8 @@ def _worker():
                     result = Exchange('account_access_unavailable')
                 elif time.monotonic() >= deadline:
                     result = Exchange('not_dispatched')
+                elif api == 'gemini-interactions':
+                    result = _gemini(link, token, body, request['response_bytes'], deadline, emit, path)
                 else:
                     idle = request.get('stream_idle', STREAM_IDLE_SECONDS)
                     idle = idle if type(idle) in (int, float) and 0 < idle <= STREAM_IDLE_SECONDS else STREAM_IDLE_SECONDS
