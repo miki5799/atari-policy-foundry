@@ -451,13 +451,13 @@ class Agent:
                         identity['context_window_id'] = record['context_window_id']
                 elif kind == 'tool_result' and record['call_id'] in pending:
                     if record.get('model_history_output') is None:
-                        break  # the run stopped inside this tool
+                        continue  # stopped inside this tool: the step stays unfinished
                     history.append(self._output(pending.pop(record['call_id']), record['call_id'],
                                                 record['model_history_output']))
                     complete = not pending
                 elif kind == 'host_reply':
                     if record.get('model_history_output') is None:
-                        break
+                        continue
                     history.append({'type': 'message', 'role': 'user',
                                     'content': [{'type': 'input_text', 'text': record['model_history_output']}]})
                     complete = True
