@@ -10,7 +10,7 @@ described in [the radix harness document](../../../../docs/framework/07-radix-le
 ## Compaction
 
 At 90 % of the model's context window the harness compacts and goes on.
-`learner.compaction` selects the method: the OpenAI server's own, an OpenCode-style
+`learner.compaction` selects the method: the OpenAI or Claude server's own, an OpenCode-style
 summary or Codex's local summary
 ([the radix harness document](../../../../docs/framework/07-radix-learner.md#compaction)).
 
@@ -40,6 +40,7 @@ summary or Codex's local summary
 | `arguments.py` | Codex's argument parsing errors |
 | `metadata.py` | Codex's request metadata and headers |
 | `events.py` | Responses event classification and Codex's retry decisions |
+| `gemini.py`, `claude.py` | Gemini's Interactions API and Claude's Messages API behind Responses items (`learner.provider.api`) |
 | `transport.py`, `wsclient.py` | The isolated worker process: SIWC WebSocket/HTTPS fallback (`ResponsesAPI`) and generic HTTPS SSE with host env-key bearer auth (`HTTPSResponsesAPI`) |
 | `siwc.py`, `siwc-requirements.txt` | The local Sign in with ChatGPT registration and its setup environment |
 | `evidence.py` | The private transcript |

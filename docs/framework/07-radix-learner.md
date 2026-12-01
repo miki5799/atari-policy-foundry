@@ -59,6 +59,33 @@ gateway model that answers 503 for a while does not end the run. See
 for an example configuration. Without `learner.provider`, `codex-0.160` and
 `codex-0.160-direct` continue to use the SIWC route unchanged.
 
+### Claude Messages API
+
+`learner.provider.api: "claude-messages"` (with `base_url:
+"https://api.anthropic.com/v1"` and `env_key: "ANTHROPIC_API_KEY"`) selects route
+`claude-messages-v1`: `POST <base_url>/messages`, streamed, API version `2026-10-21`
+(`radix/claude.py`). The history stays in Responses items; each request is translated
+into a Messages request and each streamed answer back into items, and every block
+Claude returned (thinking with its signature, text, tool calls) is sent back verbatim.
+What the model gets is Claude's own API, not a reproduction of another one:
+
+- Adaptive thinking at the run's effort (`low` to `max`; others are refused), with the
+  thinking text omitted, as the OpenAI routes request no summaries. The conversation check
+  of preserved thinking is enforced (`prefix_mismatch_behavior: "error"`), so a history the
+  harness edited fails instead of losing reasoning silently. `learner.reasoning` is sent
+  as Claude's `output_config.effort`, which sets the work of the whole response (text and
+  tool calls too), not only the thinking; `thinking` stays `adaptive` at every effort.
+- `parallel_tool_calls: false` is sent as `disable_parallel_tool_use`; at most 128,000
+  output tokens a response; one automatic cache breakpoint with a one-hour lifetime, since a
+  policy test can outlast the five-minute cache.
+- Compaction defaults to `server` ([Compaction](#compaction)).
+- No server-side model fallbacks: a refusal ends the run (`model_refusal`), since the model
+  is a contract field. Anthropic's overload (HTTP 529, or `overloaded_error` within the
+  stream) is waited out like a 503, other failures as on the other provider routes.
+
+Messages of one role in a row are merged into one Messages message. See
+[seaquest-b-claude.json](../../configs/runs/seaquest-b-claude.json).
+
 ## Models
 
 On the SIWC route the Codex profiles run only the models of the pinned Codex 0.160
@@ -247,14 +274,29 @@ At the threshold the harness replaces the history and goes on, under every profi
 
 | Method | What replaces the history | Default for |
 |---|---|---|
-| `server` | Every request carries `context_management: [{type: compaction, compact_threshold}]`; the server compacts within the response that crosses the threshold and emits an opaque `compaction` item ([guide](https://developers.openai.com/api/docs/guides/compaction)) | the SIWC route, and available only there |
-| `opencode` | A summary in OpenCode's template, updated at later compactions, with the newest items as text (15,000 tokens, as in OpenCode) in one user message | `learner.provider` |
+| `server` | Every request carries `context_management: [{type: compaction, compact_threshold}]`; the server compacts within the response that crosses the threshold and emits an opaque `compaction` item ([guide](https://developers.openai.com/api/docs/guides/compaction)). On the Claude route: Claude's threshold compaction, below | the SIWC and Claude routes, and available only there |
+| `opencode` | A summary in OpenCode's template, updated at later compactions, with the newest items as text (15,000 tokens, as in OpenCode) in one user message | other `learner.provider` routes |
 | `codex-summary` | Codex 0.160's local summary as one user message, without a tail | – |
 
 Every method keeps the opening items (instructions, environment and task). The
 default follows the route, not the model name: an OpenAI model behind
 `learner.provider` has no server-side compaction. The other two methods can be
-selected on either route.
+selected on every route.
+
+On the Claude route `server` is Claude's [threshold compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold)
+(`compact_20260112` at the same threshold, with `pause_after_compaction`): the server
+writes the summary with its own prompt and stops. The API drops everything before its
+summary block, and the opening items re-sent after it read as a new request (a probe on
+1 December restarted the finished task). So the history continues as after an
+`opencode` compaction: the opening items, then the summary in OpenCode's checkpoint
+message, without a tail; no compaction block is sent back. A summary the server could not
+write is followed by an `opencode` compaction, recorded
+with `server_summary_missing`. Summary requests on this route keep the run's tools with
+`tool_choice: none`, as Claude refuses tool calls in a history without tools and binds
+thinking to them.
+`server` is therefore a different intervention on the two routes, a readable summary the
+server wrote on Claude and an opaque continuation on the SIWC route; analyses name the route
+with it.
 
 `server` is the closest the SIWC route allows to Codex, which asks the server with
 a `compaction_trigger` item. The route rejects that item

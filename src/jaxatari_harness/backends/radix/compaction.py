@@ -3,12 +3,16 @@
 
 `learner.compaction` names the method; the default depends on the route (`default_method`):
 
-- `server` (the Sign in with ChatGPT route only, and its default): every request carries
-  `context_management: [{type: compaction, compact_threshold}]` as OpenAI's Responses API
+- `server` (the Sign in with ChatGPT and Claude routes only, and their default): every request
+  carries `context_management: [{type: compaction, compact_threshold}]` as OpenAI's Responses API
   documents it. The server compacts within the response that crosses the threshold and emits an
   opaque `compaction` item. Codex 0.160 asks for this with a `compaction_trigger` item, which
   the route rejects. A request that still overflows the context window (`context_limit`) is
-  sent once more, since the server may compact on the repeat. Codex never repeats it.
+  sent once more, since the server may compact on the repeat. Codex never repeats it. On the
+  Claude route this is Claude's threshold compaction (`claude.py`), which pauses after writing
+  its summary with its own prompt; the history continues from the opening items and that summary
+  in OpenCode's checkpoint message, and a response without a summary is followed by an
+  `opencode` compaction.
 - `opencode` (the default of any other route): the model fills in a summary template, kept with
   the newest items as text (`compaction_opencode.py`).
 - `codex-summary`: Codex 0.160's local summary, kept as a user message without any tail. No
@@ -30,7 +34,7 @@ Contains code ported from OpenAI Codex 0.160.0 (`codex-rs`, Apache-2.0; see `LIC
 `prompts/templates/compact/`.
 """
 from . import compaction_opencode as opencode
-from .context import CODEX_ROUTE
+from .context import CLAUDE_ROUTE, CODEX_ROUTE
 
 SERVER, OPENCODE, CODEX_SUMMARY = METHODS = ('server', 'opencode', 'codex-summary')
 # Summary requests of one compaction: the first, and one more after an unusable reply.
@@ -52,16 +56,19 @@ SUMMARY_PREFIX = ('Another language model started to solve this problem and prod
                   'your own analysis:')
 
 
+SERVER_ROUTES = (CODEX_ROUTE, CLAUDE_ROUTE)
+
+
 def default_method(route):
-    """Compaction is a property of the endpoint: only the OpenAI route compacts server-side."""
-    return SERVER if route == CODEX_ROUTE else OPENCODE
+    """Compaction is a property of the endpoint: the OpenAI (SIWC) and Claude routes compact server-side."""
+    return SERVER if route in SERVER_ROUTES else OPENCODE
 
 
 def parse_method(value, route):
     if value not in METHODS:
         raise ValueError('learner.compaction must be one of ' + ', '.join(METHODS))
-    if value == SERVER and route != CODEX_ROUTE:
-        raise ValueError('learner.compaction "server" requires the OpenAI route (no learner.provider)')
+    if value == SERVER and route not in SERVER_ROUTES:
+        raise ValueError('learner.compaction "server" requires the OpenAI (SIWC) or Claude route')
     return value
 
 
@@ -117,5 +124,11 @@ def server_replacement(opening, history, call_id):
     from the last compaction item on (the documented pruning). The call of this response, whose
     output is still to come, stays even if the compaction item follows it."""
     cut = max(i for i, item in enumerate(history) if item.get('type') == 'compaction')
+    block = history[cut].get('claude')
+    if block is not None:
+        # Claude pauses after its summary (`claude.py`). Its API would drop the opening items
+        # before the block, and sent after it they read as a new request, so the summary follows
+        # them as a checkpoint, the same shape as after an `opencode` compaction.
+        return [*opening, user_message(opencode.checkpoint(block['content'], ''))]
     kept = [item for item in history[:cut] if call_id is not None and item.get('call_id') == call_id]
     return [*opening, *kept, *history[cut:]]

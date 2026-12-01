@@ -366,3 +366,43 @@ class RadixLifecycle(unittest.TestCase):
                          ['function_call', 'compaction', 'function_call_output'])
         self.assertEqual(transport.requests[0]['context_management'], [{'type': 'compaction', 'compact_threshold': 100}])
         self.assertEqual([row['method'] for row in rows], ['server', 'server'])
+
+        # Claude pauses after its summary: the run goes on from the opening and that summary; a
+        # missing summary is followed by an `opencode` one, asked with the tools disabled.
+        claude = {'profile': 'codex-0.160-direct', 'provider': {
+            'base_url': 'https://api.anthropic.com/v1', 'env_key': 'ANTHROPIC_API_KEY', 'api': 'claude-messages'}}
+        plain = {**call('a', 'true'), 'namespace': None}
+        paused = response({'type': 'compaction', 'claude': {'type': 'compaction', 'content': 'state S'}})
+        transport, rows = self._compacting('claude', response(plain), paused, response(said('done')), **claude)
+        opening, after = transport.requests[0]['input'], transport.requests[2]['input']
+        self.assertEqual(after[:-1], opening)
+        self.assertIn('state S', after[-1]['content'][0]['text'])
+        self.assertEqual([row['method'] for row in rows], ['server'])
+        missing = response({'type': 'compaction', 'claude': {'type': 'compaction', 'content': None}})
+        transport, rows = self._compacting('claude-missing', response(plain), missing,
+                                           response(said('## Objective\n- A')), response(said('done')), **claude)
+        self.assertEqual((transport.requests[2]['tool_choice'], len(transport.requests[2]['tools']) > 0), ('none', True))
+        self.assertIn('- A', transport.requests[3]['input'][-1]['content'][0]['text'])
+        self.assertEqual([(row['method'], row['server_summary_missing']) for row in rows], [('opencode', 2)])
+
+        # A paused compaction interrupted before its replacement (a crash, or a failed `opencode`
+        # summary after a missing one) is resumed by sending its request again.
+        recipe = compile_run(config(learner={**config()['learner'], **claude}))
+        transport, _ = self._compacting('claude-cut', response(plain), paused, response(said('done')), **claude)
+        path = self.last_run.private / 'radix-transcript.jsonl'
+        lines = path.read_text().splitlines(keepends=True)
+        path.write_text(''.join(lines[:next(i for i, line in enumerate(lines) if '"compacted"' in line) + 1]))
+        self.assertEqual(self._resumed('claude-cut', recipe).requests[0]['input'], transport.requests[1]['input'])
+        transport, _ = self._compacting('claude-failed', response(plain), missing,
+                                        Exchange('http_rejected', http_status=400), **claude)
+        self.assertEqual(self._resumed('claude-failed', recipe).requests[0]['input'], transport.requests[1]['input'])
+
+    def _resumed(self, label, recipe):
+        """Resume the run `label` (`launcher.execute_directory` with `resume=True`); its first request."""
+        backend = RadixBackend(sys.executable, [self.protected], transport=Scripted(response()))
+        backend.resume = True
+        run = AutonomousRun(self.root / label, backend, runtime=Runtime(), policy_factory=Policy,
+                            identity_provider=lambda: self.identity, resume=True)
+        with patch('jaxatari_harness.backends.radix.codex_context.compaction_limit', return_value=100):
+            execute(recipe, run)
+        return backend.agent.transport

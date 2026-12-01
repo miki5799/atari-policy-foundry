@@ -23,7 +23,7 @@ import uuid
 
 from ..learner_runtime import python_identity, sha
 from ..sandbox_tools import CapsuleCommand, sandbox_profile
-from . import apply_patch, code_mode, code_mode_host, code_mode_tools, compaction, context, metadata, patch_tool
+from . import apply_patch, claude, code_mode, code_mode_host, code_mode_tools, compaction, context, metadata, patch_tool
 from .unified_exec import Collect, ToolError, UnifiedExec, WRITE_STDIN, exec_command_tool
 from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room, write_json
 from .events import (CONNECTION, PROVIDER_STREAM_RETRIES, STREAM, STREAM_MAX_RETRIES, completed_response, connection_delay,
@@ -338,8 +338,9 @@ class Agent:
                     before = context_tokens(self.last_total_tokens, history[since:])
                     if not server and index > 1 and before >= context_limit:
                         # Codex 0.160 compacts here, before its next request.
-                        reason = self._compact(config, history, opening_items, session, index, before, context_limit,
-                                               transcript, caller, used_calls, effective_instructions)
+                        reason = self._compact(config, config.compaction, history, opening_items, session, index,
+                                               before, context_limit, transcript, caller, used_calls,
+                                               effective_instructions, effective_tools)
                         if reason is not None:
                             break
                         since = len(history)
@@ -353,8 +354,9 @@ class Agent:
                         history.extend(items)
                         if server and any(item.get('type') == 'compaction' for item in items):
                             # Also recorded when the same response ends the run.
-                            self._server_compacted(history, items, opening_items, actions, index, context_limit,
-                                                   transcript)
+                            reason = self._server_compacted(
+                                config, history, items, opening_items, actions, index, context_limit, transcript,
+                                caller, used_calls, session, effective_instructions, effective_tools) or reason
                     if reason == 'model_stopped' and self.mode == 'surface' and hasattr(tool_surface, 'reply'):
                         # A tool-free surface (L0, L1) answers a final reply as the next user turn.
                         since = len(history)
@@ -430,7 +432,7 @@ class Agent:
             if identity is not None:
                 self.meta['identity'] = identity
 
-        saved, attempt, complete, pending = state(), 1, False, {}
+        saved, attempt, complete, pending, paused = state(), 1, False, {}, False
         with open(path, 'rb') as records:
             for line in records:
                 record = json.loads(line)
@@ -442,9 +444,9 @@ class Agent:
                         raise ValueError(f'transcript has request {number} after an unfinished step')
                     if hashlib.sha256(render(history)).hexdigest() != record['request_sha256']:
                         raise ValueError(f'transcript replay diverged at request {number}')
-                    saved, attempt, complete, pending = state(), number, False, {}
+                    saved, attempt, complete, pending, paused = state(), number, False, {}, False
                 elif kind == 'model_exchange' and type(number) is int and record['outcome'] in (
-                        'tool_requested', 'model_stopped'):
+                        'tool_requested', 'model_stopped', 'compacted'):
                     payload = base64.b64decode(record['response_b64'])
                     response, _ = completed_response(Exchange('terminal_response', payload=payload), None)
                     items, actions = context.next_actions(
@@ -455,8 +457,12 @@ class Agent:
                     self.last_total_tokens = total if type(total) is int and total >= 0 else self.last_total_tokens
                     pending = {call_id: name for call_id, name, _ in actions}
                     used_calls.update(pending)
+                    paused = record['outcome'] == 'compacted'
                 elif kind == 'compaction':
                     history[:] = record['replacement']
+                    # A paused compaction's step ends with its replacement (also an `opencode` one
+                    # after a missing summary); without the record its request is sent again.
+                    complete = complete or paused
                     self.compactions += 1
                     self.last_total_tokens = 0
                     if self.meta is not None:
@@ -480,21 +486,21 @@ class Agent:
         restore(saved)
         return attempt
 
-    def _compact(self, config, history, opening_items, session, index, before, limit, transcript, caller,
-                 used_calls, instructions):
+    def _compact(self, config, method, history, opening_items, session, index, before, limit, transcript, caller,
+                 used_calls, instructions, tools, **extra):
         """A summary compaction between two requests: one model request without tools through the
         same path as any other, then `history` is replaced in place. A failed request ends the run
         with its own reason, an unusable summary (after one repeat) with `compaction_failed`."""
-        fields = {'method': config.compaction, 'after_request': index - 1, 'tokens_before': before,
-                  'token_limit': limit, 'history_items_before': len(history)}
+        fields = {'method': method, 'after_request': index - 1, 'tokens_before': before,
+                  'token_limit': limit, 'history_items_before': len(history), **extra}
         for number in range(1, compaction.SUMMARY_TRIES + 1):
             label = f'compaction-{self.compactions + 1}.{number}'
             body = context.wire(context.request(
-                config, compaction.request_items(config.compaction, history, update=self.compactions > 0,
+                config, compaction.request_items(method, history, update=self.compactions > 0,
                                                  repeat=number > 1), session, self.meta and self.meta['identity'],
-                instructions=instructions, summarize=compaction.request_metadata()))
+                instructions=instructions, tools=tools, summarize=compaction.request_metadata()))
             reason, text, _ = self._model(body, session, label, transcript, caller, used_calls, summarize=True)
-            if reason is not None or compaction.usable(config.compaction, text):
+            if reason is not None or compaction.usable(method, text):
                 break
         else:
             reason = 'compaction_failed'
@@ -503,12 +509,19 @@ class Agent:
             transcript.append('compaction_failed', failure=reason, **fields)
             return reason
         self._replace(history, compaction.summary_replacement(
-            config.compaction, history[:opening_items], history[opening_items:], text), fields, transcript)
+            method, history[:opening_items], history[opening_items:], text), fields, transcript)
         return None
 
-    def _server_compacted(self, history, items, opening_items, actions, index, limit, transcript):
+    def _server_compacted(self, config, history, items, opening_items, actions, index, limit, transcript, caller,
+                          used_calls, session, instructions, tools):
         """The server compacted within the response `items`, which end `history`. The usage of that
-        response counted the context before the compaction."""
+        response counted the context before the compaction. A Claude compaction without a summary
+        leaves the history as it was and is followed by an `opencode` compaction."""
+        if any(claude.summary_missing(item) for item in items):
+            del history[-len(items):]
+            return self._compact(config, compaction.OPENCODE, history, opening_items, session, index + 1,
+                                 self.last_total_tokens, limit, transcript, caller, used_calls, instructions, tools,
+                                 server_summary_missing=index)
         fields = {'method': compaction.SERVER, 'attempt': index, 'after_request': index,
                   'tokens_before': self.last_total_tokens, 'token_limit': limit,
                   'compaction_items_in_output': [i for i, item in enumerate(items) if item.get('type') == 'compaction'],
@@ -516,6 +529,7 @@ class Agent:
         call_id = actions[0][0] if actions else None
         self._replace(history, compaction.server_replacement(history[:opening_items], history, call_id), fields,
                       transcript)
+        return None
 
     def _replace(self, history, new, fields, transcript):
         from .codex_context import context_tokens
@@ -632,7 +646,10 @@ class Agent:
                                                           codex='code' if self.mode == 'code' else self.unified is not None,
                                                           standard=self.standard,
                                                           allowed_tools=allowed_tools)
-                    if not actions:
+                    # A response of compaction items only is a step: Claude's pause after its summary
+                    # (`stop_reason: compaction`) holds the block alone when no server tools are
+                    # declared (captured in the probe of 1 December).
+                    if not actions and not all(item.get('type') == 'compaction' for item in items):
                         reason = 'model_stopped'
             except context.InvalidResponse:
                 reason = 'invalid_response'
@@ -642,7 +659,7 @@ class Agent:
         if items is not None and not summarize:
             total = ((response or {}).get('usage') or {}).get('total_tokens')
             self.last_total_tokens = total if type(total) is int and total >= 0 else self.last_total_tokens
-        completed = 'summarized' if summarize else 'tool_requested'
+        completed = 'summarized' if summarize else 'tool_requested' if actions else 'compacted'
         transcript.append('model_exchange', attempt=attempt, try_number=try_number,
             transport_outcome=exchange.outcome, error_code=exchange.error_code,
             http_status=exchange.http_status, connection=exchange.connection, incremental=exchange.incremental,

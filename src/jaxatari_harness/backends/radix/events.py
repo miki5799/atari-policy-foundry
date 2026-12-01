@@ -21,6 +21,7 @@ ERRORS = {
     'subscription_sharing_usage_unavailable': 'account_usage_unavailable',
     'insufficient_scope': 'account_permission_missing',
     'invalid_token': 'account_auth_rejected',
+    'refusal': 'model_refusal',  # Claude's `stop_reason: refusal` (`claude.py`)
 }
 
 
@@ -202,15 +203,15 @@ def retry_delay(exchange, retry, *, provider=False):
     event = _last_event(exchange)
     if isinstance(event, dict):
         source = event.get('response') if event.get('type') == 'response.failed' else event
-        code, _, _ = _error_fields(source)
-        if code == OVERLOADED:
+        code, kind, _ = _error_fields(source)
+        if code == OVERLOADED or kind == 'overloaded_error':  # Anthropic's mid-stream overload (HTTP 200)
             advised = exchange.retry_after if getattr(exchange, 'retry_after', None) is not None \
                 else _advised_wait(event)
             if advised is None:
                 advised = 60.0 * 2 ** (retry - 1)
             return min(max(float(advised), 1.0), OVERLOAD_MAX_DELAY)
     if getattr(exchange, 'retry_after', None) is not None:
-        cap = OVERLOAD_MAX_DELAY if provider and exchange.http_status == 503 else 60.0
+        cap = OVERLOAD_MAX_DELAY if provider and exchange.http_status in (503, 529) else 60.0
         return min(max(float(exchange.retry_after), 0.2), cap)
     if isinstance(event, dict):
         source = event.get('response') if event.get('type') == 'response.failed' else event
@@ -219,8 +220,8 @@ def retry_delay(exchange, retry, *, provider=False):
         if code in ('rate_limit_exceeded', 'slow_down') and found:
             value = float(found.group(1))
             return value / 1000 if found.group(2).lower() == 'ms' else value
-    if provider and exchange.http_status == 503:
-        # A provider at capacity (Gemini Flex sheds load with 503): wait as for an overload,
+    if provider and exchange.http_status in (503, 529):
+        # A provider at capacity (Gemini Flex sheds load with 503, Anthropic answers 529): wait as for an overload,
         # 1, 2, 4 ... minutes up to OVERLOAD_MAX_DELAY, so 7 retries span about an hour.
         return min(60.0 * 2 ** (retry - 1), OVERLOAD_MAX_DELAY)
     if provider:

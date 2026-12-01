@@ -154,6 +154,21 @@ that uses each of these qualifies it.
   Open: cost per run; whether `high` rather than `xhigh` matches sol `xhigh`;
   `thinking_summaries: "none"` not yet sent to the API; the Interactions wire
   format is versioned and not pinned.
+- **Claude route (1 December), qualifying.** Route `claude-messages-v1`
+  (`learner.provider.api: "claude-messages"`, `ANTHROPIC_API_KEY`), Messages API
+  translated in `radix/claude.py`, like the Gemini route. Compaction defaults to
+  `server` (Claude's threshold compaction, then the opening and its summary as a
+  checkpoint; `opencode` when it writes none). A live probe (Haiku 5.5 `high`, about
+  $0.003) showed cached tool turns, one threshold compaction at the 50,000 minimum with
+  the task continued afterwards, and the fallback summary request under the enforced
+  thinking check. First run `20261201-141016-3ae9b4be` (source `904ac3d6`, Seaquest B at the arm's full
+  budget, `configs/runs/seaquest-b-claude.json`, Haiku 5.5 `high`): submitted after 64
+  requests and 16 tests, about 10 minutes, 883K of 1M frames; its one policy's held-out
+  mean 1,406 over 20 fresh starts (sd 634; gpt-6.1-sol on this arm: 118K-182K), about $0.40, 97% of input
+  cached. Context peaked at 153K tokens, so not exercised live: compaction inside a run,
+  the missing-summary fallback, refusals and 529 retries.
+  Design position (1 December): compaction counts as part of what a provider offers, so a
+  route prefers its provider's native compaction and `opencode` is the fallback.
 - **New games not yet run** on `jaxtari-v1`: Asteroids, Bank Heist, Breakout,
   Enduro, Gravitar, Phoenix, Skiing and Venture, plus Asterix. An offline smoke
   (all actions, 3,000 random decisions, projected boxes against the render)
