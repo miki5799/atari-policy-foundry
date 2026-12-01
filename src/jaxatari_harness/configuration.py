@@ -142,9 +142,13 @@ def _learner(config, contract):
             tools, feedback, transport = STUDY_CONDITIONS[learner_profile]
             if contract['tools'] != tools or contract['feedback'] != feedback or contract['test_mode'] != 'sync':
                 raise ValueError(f'{learner_profile} requires tools="{tools}", feedback="{feedback}", tests.mode="sync"')
+            if tools == 'interactive' and contract['panels'].get('fresh'):
+                raise ValueError(learner_profile + ' requires fixed starts')  # game_reset takes Train start IDs
             if learner_profile == 'apf-l1-iterative' and (contract['test_frames'] == 'chosen'
-                                                          or contract['panels'].get('fresh')):
-                raise ValueError('apf-l1-iterative requires fixed starts and a fixed tests.frames')
+                                                          or contract['panels'].get('fresh')
+                                                          or contract['panels'].get('validation')):
+                raise ValueError('apf-l1-iterative requires fixed starts, starts.validation_panels=0 '
+                                 'and a fixed tests.frames')
             expected_transport = transport
             if 'transport' in options and options['transport'] != expected_transport:
                 raise ValueError(learner_profile + ' requires learner.transport=' + expected_transport)
