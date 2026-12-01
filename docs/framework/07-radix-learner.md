@@ -72,7 +72,9 @@ What the model gets is Claude's own API, not a reproduction of another one:
 - Adaptive thinking at the run's effort (`low` to `max`; others are refused), with the
   thinking text omitted, as the OpenAI routes request no summaries. The conversation check
   of preserved thinking is enforced (`prefix_mismatch_behavior: "error"`), so a history the
-  harness edited fails instead of losing reasoning silently.
+  harness edited fails instead of losing reasoning silently. `learner.reasoning` is sent
+  as Claude's `output_config.effort`, which sets the work of the whole response (text and
+  tool calls too), not only the thinking; `thinking` stays `adaptive` at every effort.
 - `parallel_tool_calls: false` is sent as `disable_parallel_tool_use`; at most 128,000
   output tokens a response; one automatic cache breakpoint with a one-hour lifetime, since a
   policy test can outlast the five-minute cache.
