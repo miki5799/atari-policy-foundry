@@ -132,17 +132,18 @@ that uses each of these qualifies it.
 - **Gemini cohort (30 November), qualifying.** Route `gemini-interactions-v1`
   (`learner.provider.api: "gemini-interactions"`, paid key: the free tier lets
   Google train on the data). Stateless Interactions API, translated to Responses
-  items in `radix/gemini.py`; implicit caching about 90% of input. Smoke on
-  gemini-3.5-flash-lite (Seaquest B) submitted after 49 turns for about $0.09.
+  items in `radix/gemini.py`; no thought summaries, as on the OpenAI routes.
   Runs default to the Flex tier (`learner.provider.service_tier`, `"standard"`
-  to opt out): half price, calls may take minutes and a 503 is retried for about
-  an hour. Their wall-clock budget is a guard only, so Gemini configs set it high
-  (`budget.seconds: 86400`) and runs are watched by hand. Hydrogen on Seaquest B
-  (standard tier) compacted 3 times within 50 minutes.
-  Open: the Interactions wire format is
-  versioned and not pinned; a separate cohort from gpt-6.1-sol (opencode
-  compaction, Gemini thinking). The DeepSeek cohort
-  (`six-condition-tudagpt-20261128`) runs on the TU VPN.
+  to opt out): half price, calls may take minutes, a 503 is retried for about an
+  hour. The wall-clock budget is only a guard, so Gemini configs set it high
+  (`budget.seconds: 86400`) and runs are watched by hand.
+  Hydrogen (`xhigh`) on Seaquest B ran 307 turns without submitting (prepaid
+  credit ran out, HTTP 402, after one resume) for about $13; its last candidate
+  scored 62,798 held-out (diagnostic only). Against gpt-6.1-sol on the same arm:
+  4x the turns, 2.5-5x the reasoning per turn, 89% vs 99% of input cached.
+  Open: cost per run; whether `high` rather than `xhigh` matches sol `xhigh`;
+  `thinking_summaries: "none"` not yet sent to the API; the Interactions wire
+  format is versioned and not pinned.
 - **New games not yet run** on `jaxtari-v1`: Asteroids, Bank Heist, Breakout,
   Enduro, Gravitar, Phoenix, Skiing and Venture, plus Asterix. An offline smoke
   (all actions, 3,000 random decisions, projected boxes against the render)
