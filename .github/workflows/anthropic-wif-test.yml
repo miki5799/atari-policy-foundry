@@ -19,6 +19,9 @@ jobs:
             const token = await core.getIDToken('https://api.anthropic.com');
             core.setSecret(token);
             core.exportVariable('JWT', token);
+      - name: Show the identity token's claims that the federation rule matches
+        run: |
+          python3 -c "import base64, json, os; p = os.environ['JWT'].split('.')[1]; c = json.loads(base64.urlsafe_b64decode(p + '=' * (-len(p) % 4))); print(json.dumps({k: c.get(k) for k in ('iss', 'sub', 'aud', 'repository_owner', 'ref', 'environment')}, indent=2))"
       - name: Exchange for an Anthropic access token and call Claude
         env:
           RULE: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}

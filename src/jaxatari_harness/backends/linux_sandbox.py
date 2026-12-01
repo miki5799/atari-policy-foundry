@@ -62,8 +62,16 @@ def seal(rules):
         finally:
             os.close(descriptor)
 
-    for path in _readable(rules["read"], set(rules["hide"])):
+    hidden = {path for path in rules["hide"] if os.path.exists(path)}
+    for path in _readable(rules["read"], hidden):
         allow(path, EXECUTE | READ_FILE | READ_DIR, EXECUTE | READ_FILE)
+    # Python's import system lists the directories on the way down to a hidden path (the
+    # standard library above site-packages); listing them shows names, not contents.
+    for path in hidden:
+        parent = os.path.dirname(path)
+        while any(parent == root or parent.startswith(root + "/") for root in rules["read"]):
+            allow(parent, READ_DIR, READ_FILE)
+            parent = os.path.dirname(parent)
     for path in rules["devices"]:
         if os.path.exists(path):
             allow(path, READ_FILE | WRITE_FILE | TRUNCATE | IOCTL_DEV | READ_DIR,
