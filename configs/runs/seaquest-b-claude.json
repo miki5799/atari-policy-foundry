@@ -15,6 +15,5 @@
   "feedback": "trajectory",
   "starts": {"mode": "fixed", "train": 8, "validation_panels": 4, "validation_size": 4},
   "tests": {"mode": "sync", "frames": "chosen"},
-  "objective": {"metric": "episode_return"},
-  "budget": {"frames": 100000, "seconds": 900}
+  "objective": {"metric": "episode_return"}
 }

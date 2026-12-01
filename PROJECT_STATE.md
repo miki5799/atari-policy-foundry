@@ -151,9 +151,7 @@ that uses each of these qualifies it.
   checkpoint; `opencode` when it writes none). A live probe (Haiku 5.5 `high`, about
   $0.003) showed cached tool turns, one threshold compaction at the 50,000 minimum with
   the task continued afterwards, and the fallback summary request under the enforced
-  thinking check. First run `20261201-134342-be31805d` (Seaquest B smoke, Haiku 5.5
-  `high`, 900 s): submitted after 29 requests and 7 tested candidates, 76,650 frames,
-  93% of input cached, under $0.04; evaluation on GitHub pending. Not exercised live:
+  thinking check. Not exercised live:
   compaction inside a run, the missing-summary fallback, refusals and 529 retries.
 - **New games not yet run** on `jaxtari-v1`: Asteroids, Bank Heist, Breakout,
   Enduro, Gravitar, Phoenix, Skiing and Venture, plus Asterix. An offline smoke

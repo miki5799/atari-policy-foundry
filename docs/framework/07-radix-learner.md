@@ -82,7 +82,7 @@ What the model gets is Claude's own API, not a reproduction of another one:
   on the other provider routes.
 
 Messages of one role in a row are merged into one Messages message. See
-[seaquest-progressive-b-claude.json](../../configs/runs/seaquest-progressive-b-claude.json).
+[seaquest-b-claude.json](../../configs/runs/seaquest-b-claude.json).
 
 ## Models
 
