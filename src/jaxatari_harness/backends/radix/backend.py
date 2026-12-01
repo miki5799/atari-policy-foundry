@@ -294,6 +294,8 @@ class Agent:
         if config.provider is not None:
             launch.update(endpoint=context.endpoint_url(config.provider['base_url'], config.provider.get('api')),
                           env_key=config.provider['env_key'])
+            if 'service_tier' in config.provider:
+                launch['service_tier'] = config.provider['service_tier']
         if self.resume:
             # The interrupted run's session, request identity and learner surface carry on.
             first = json.loads((private / 'learner-launch.json').read_text())
