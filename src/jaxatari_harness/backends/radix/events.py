@@ -90,7 +90,8 @@ def completed_response(exchange, limit):
 # count limit (feature `unbounded_connection_retries`, on by default) until the wall deadline.
 STREAM, CONNECTION = 'stream', 'connection'
 STREAM_MAX_RETRIES = 5  # model-provider-info DEFAULT_STREAM_MAX_RETRIES
-# OpenAI-compatible HTTPS providers: 7 retries at 1, 2, ... 64 s (about 2 minutes) for every error,
+# OpenAI-compatible HTTPS providers: 7 retries at 1, 2, ... 64 s (about 2 minutes) for every error
+# (a 503 at 1, 2, 4 ... minutes, `retry_delay`),
 # so an overloaded or cold gateway model (TUDA GPT answered 503s for minutes) does not end the run.
 PROVIDER_STREAM_RETRIES = 7
 STREAM_IDLE_SECONDS = 300  # model-provider-info DEFAULT_STREAM_IDLE_TIMEOUT_MS
@@ -117,6 +118,8 @@ def _status_retry(status, code, *, retry_429=False):
     """Codex's mapping of an HTTP status (handshake or wrapped WebSocket error) to a retry.
     Standard HTTPS Responses providers (`retry_429=True`) also retry transient 429 rate limits
     unless the body carries a terminal quota/spend code."""
+    if code in RETRIED_CODES:
+        return STREAM
     if code in TERMINAL_CODES or status in (400, 401):
         # 400 invalid request; 401 needs a forced token refresh, which SIWC permits only at
         # its refresh time.
@@ -207,7 +210,8 @@ def retry_delay(exchange, retry, *, provider=False):
                 advised = 60.0 * 2 ** (retry - 1)
             return min(max(float(advised), 1.0), OVERLOAD_MAX_DELAY)
     if getattr(exchange, 'retry_after', None) is not None:
-        return min(max(float(exchange.retry_after), 0.2), 60.0)
+        cap = OVERLOAD_MAX_DELAY if provider and exchange.http_status == 503 else 60.0
+        return min(max(float(exchange.retry_after), 0.2), cap)
     if isinstance(event, dict):
         source = event.get('response') if event.get('type') == 'response.failed' else event
         code, _, message = _error_fields(source)
@@ -215,6 +219,10 @@ def retry_delay(exchange, retry, *, provider=False):
         if code in ('rate_limit_exceeded', 'slow_down') and found:
             value = float(found.group(1))
             return value / 1000 if found.group(2).lower() == 'ms' else value
+    if provider and exchange.http_status == 503:
+        # A provider at capacity (Gemini Flex sheds load with 503): wait as for an overload,
+        # 1, 2, 4 ... minutes up to OVERLOAD_MAX_DELAY, so 7 retries span about an hour.
+        return min(60.0 * 2 ** (retry - 1), OVERLOAD_MAX_DELAY)
     if provider:
         return 2.0 ** (retry - 1) * random.uniform(0.9, 1.1)
     if exchange.http_status == 429:
