@@ -87,8 +87,10 @@ def build(repository, commit, output):
         (staging / MANIFEST).chmod(0o444)
         for directory in sorted((x for x in staging.rglob('*') if x.is_dir()), reverse=True):
             directory.chmod(0o555)
-        staging.chmod(0o555)
+        # Read-only only after the rename: macOS on GitHub's runners refuses to rename a
+        # directory without write permission on it.
         staging.rename(output)
+        output.chmod(0o555)
         return {'package_path': str(output), 'commit': exact, 'files': len(records)}
     finally:
         if staging.exists():
