@@ -135,7 +135,8 @@ class Agent:
             self.transport = transport
         elif provider is not None:
             self.transport = HTTPSResponsesAPI(base_url=provider['base_url'], env_key=provider['env_key'],
-                                               interpreter=self.python)
+                                               interpreter=self.python, api=provider.get('api'),
+                                               service_tier=provider.get('service_tier', 'standard'))
         else:
             self.transport = ResponsesAPI(registration)
         self.prepared = None
@@ -291,8 +292,10 @@ class Agent:
                 tool_definitions_sha256=hashlib.sha256(context.wire(effective_tools)).hexdigest(),
             )
         if config.provider is not None:
-            launch.update(endpoint=context.endpoint_url(config.provider['base_url']),
+            launch.update(endpoint=context.endpoint_url(config.provider['base_url'], config.provider.get('api')),
                           env_key=config.provider['env_key'])
+            if 'service_tier' in config.provider:
+                launch['service_tier'] = config.provider['service_tier']
         if self.resume:
             # The interrupted run's session, request identity and learner surface carry on.
             first = json.loads((private / 'learner-launch.json').read_text())

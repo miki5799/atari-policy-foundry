@@ -138,8 +138,22 @@ that uses each of these qualifies it.
 - **Further models.** The study profiles take `gpt-6.2-sol`, `gpt-5.6-sol`,
   `gpt-6-luna` and `gpt-6.1-terra` with the same 244,800-token compaction
   threshold as `gpt-6.1-sol` ([models](docs/framework/07-radix-learner.md#models));
-  each answered one probe request, none has run a learner. Gemini via
-  `learner.provider` is next.
+  each answered one probe request, none has run a learner.
+- **Gemini cohort (30 November), qualifying.** Route `gemini-interactions-v1`
+  (`learner.provider.api: "gemini-interactions"`, paid key: the free tier lets
+  Google train on the data). Interactions API, translated to Responses
+  items in `radix/gemini.py`; no thought summaries, as on the OpenAI routes.
+  Runs default to the Flex tier (`learner.provider.service_tier`, `"standard"`
+  to opt out): half price, calls may take minutes, a 503 is retried for about an
+  hour. The wall-clock budget is only a guard, so Gemini configs set it high
+  (`budget.seconds: 86400`) and runs are watched by hand.
+  Hydrogen (`xhigh`) on Seaquest B ran 307 turns without submitting (prepaid
+  credit ran out, HTTP 402, after one resume) for about $13; its last candidate
+  scored 62,798 held-out (diagnostic only). Against gpt-6.1-sol on the same arm:
+  4x the turns, 2.5-5x the reasoning per turn, 89% vs 99% of input cached.
+  Open: cost per run; whether `high` rather than `xhigh` matches sol `xhigh`;
+  `thinking_summaries: "none"` not yet sent to the API; the Interactions wire
+  format is versioned and not pinned.
 - **New games not yet run** on `jaxtari-v1`: Asteroids, Bank Heist, Breakout,
   Enduro, Gravitar, Phoenix, Skiing and Venture, plus Asterix. An offline smoke
   (all actions, 3,000 random decisions, projected boxes against the render)
