@@ -1,0 +1,20 @@
+{
+  "task": {"game": "seaquest"},
+  "learner": {
+    "backend": "radix",
+    "model": "claude-haiku-5-5",
+    "reasoning": "high",
+    "profile": "apf-b-shell",
+    "provider": {
+      "base_url": "https://api.anthropic.com/v1",
+      "env_key": "ANTHROPIC_API_KEY",
+      "api": "claude-messages"
+    }
+  },
+  "tools": "policy-tests",
+  "feedback": "trajectory",
+  "starts": {"mode": "fixed", "train": 8, "validation_panels": 4, "validation_size": 4},
+  "tests": {"mode": "sync", "frames": "chosen"},
+  "objective": {"metric": "episode_return"},
+  "budget": {"frames": 100000, "seconds": 900}
+}

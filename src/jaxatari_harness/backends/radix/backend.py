@@ -15,6 +15,7 @@ from pathlib import Path
 import base64
 import hashlib
 import json
+import os
 import itertools
 import shlex
 import sys
@@ -165,6 +166,9 @@ class Agent:
         targets = self.forbidden_paths
         if not self.synthetic and getattr(self.transport, 'protected_path', None) is not None:
             targets += (self.transport.protected_path,)
+        identity_token = os.environ.get('ANTHROPIC_IDENTITY_TOKEN_FILE', '').strip()
+        if identity_token:  # the WIF identity token a GitHub job refreshes (`claude.FEDERATION`)
+            targets += (Path(identity_token).resolve(),)
         targets += (private / 'sandbox-private-probe',)
         if any(p.is_relative_to(identity['base_prefix']) or p.is_relative_to(capsule) for p in targets):
             raise ValueError('public interpreter or capsule overlaps protected source')
@@ -190,7 +194,8 @@ class Agent:
             self.host_profile.write_text(code_mode_host.host_profile(host['path']))
         targets[-1].write_text('private sandbox probe')
         probe = None
-        env_keys = ['OPENAI_API_KEY']
+        env_keys = ['OPENAI_API_KEY', *claude.FEDERATION, claude.WORKSPACE,
+                    'ACTIONS_ID_TOKEN_REQUEST_URL', 'ACTIONS_ID_TOKEN_REQUEST_TOKEN']
         if config.provider is not None and config.provider['env_key'] not in env_keys:
             env_keys.append(config.provider['env_key'])
         try:

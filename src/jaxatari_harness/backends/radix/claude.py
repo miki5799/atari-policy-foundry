@@ -12,7 +12,9 @@ compaction with its own summarization prompt (`compaction.py`), and the conversa
 preserved thinking enforced (`prefix_mismatch_behavior: "error"`), so an edited history fails
 instead of silently losing reasoning. No server-side model fallbacks: the model is a contract field.
 """
+import http.client
 import json
+import time
 
 PATH = '/messages'
 BLOCK = 'claude'  # key of the verbatim Messages content block on a translated item
@@ -26,8 +28,59 @@ COMPACTION = 'compact_20260112'
 THINKING = {'type': 'adaptive', 'block_binding': {'prefix_mismatch_behavior': 'error'}}
 
 
+# Workload Identity Federation (WIF): without the route's API key, a job whose identity provider
+# keeps a signed identity token in a file (GitHub Actions, `.github/workflows/learn.yml`) exchanges
+# it for a short-lived access token. Names and request follow the SDKs; the workspace is optional.
+FEDERATION = ('ANTHROPIC_FEDERATION_RULE_ID', 'ANTHROPIC_ORGANIZATION_ID', 'ANTHROPIC_SERVICE_ACCOUNT_ID',
+              'ANTHROPIC_IDENTITY_TOKEN_FILE')
+WORKSPACE = 'ANTHROPIC_WORKSPACE_ID'
+TOKEN_PATH = '/v1/oauth/token'
+RENEW_SECONDS = 120  # an access token is renewed this long before it expires
+
+
+def federation(environ):
+    """The WIF variables of `environ`, or None unless all required ones are set."""
+    if not all(environ.get(name, '').strip() for name in FEDERATION):
+        return None
+    return {name: environ[name].strip() for name in (*FEDERATION, WORKSPACE) if environ.get(name, '').strip()}
+
+
+class Federation:
+    """The access token of a WIF exchange, renewed from the current identity token before it expires."""
+
+    def __init__(self, variables, host, port):
+        self.variables, self.host, self.port = variables, host, port
+        self.token, self.expires = None, 0.0
+
+    def access_token(self, timeout):
+        if self.token is not None and time.monotonic() < self.expires - RENEW_SECONDS:
+            return self.token
+        with open(self.variables['ANTHROPIC_IDENTITY_TOKEN_FILE'], encoding='utf-8') as handle:
+            assertion = handle.read().strip()
+        grant = {'grant_type': 'urn:ietf:params:oauth:grant-type:jwt-bearer', 'assertion': assertion,
+                 'federation_rule_id': self.variables['ANTHROPIC_FEDERATION_RULE_ID'],
+                 'organization_id': self.variables['ANTHROPIC_ORGANIZATION_ID'],
+                 'service_account_id': self.variables['ANTHROPIC_SERVICE_ACCOUNT_ID']}
+        if WORKSPACE in self.variables:
+            grant['workspace_id'] = self.variables[WORKSPACE]
+        connection = http.client.HTTPSConnection(self.host, self.port, timeout=timeout)
+        try:
+            connection.request('POST', TOKEN_PATH, json.dumps(grant), {'Content-Type': 'application/json'})
+            answer = connection.getresponse()
+            reply = answer.read(65536)
+        finally:
+            connection.close()
+        if answer.status != 200:
+            raise OSError(f'WIF token exchange failed with HTTP {answer.status}')
+        reply = json.loads(reply)
+        self.token, self.expires = reply['access_token'], time.monotonic() + float(reply['expires_in'])
+        return self.token
+
+
 def headers(token):
-    return {'x-api-key': token, 'anthropic-version': VERSION, 'anthropic-beta': BETAS,
+    # A WIF access token (`sk-ant-oat…`) is a bearer token; an API key goes in `x-api-key`.
+    auth = {'Authorization': 'Bearer ' + token} if token.startswith('sk-ant-oat') else {'x-api-key': token}
+    return {**auth, 'anthropic-version': VERSION, 'anthropic-beta': BETAS,
             'Content-Type': 'application/json', 'Accept': 'text/event-stream'}
 
 

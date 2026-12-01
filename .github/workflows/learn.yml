@@ -1,0 +1,97 @@
+# Runs one radix learner on a GitHub-hosted macOS runner (the learner sandbox is Seatbelt) and
+# uploads its run directory. The runner is a fresh installation with its own run registry; the run
+# is not registered in the local one. Radix runs draw no seeds.
+#
+# Claude credential, in this order: the WIF variables (repository or `learner` environment
+# variables ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID, ANTHROPIC_SERVICE_ACCOUNT_ID,
+# optional ANTHROPIC_WORKSPACE_ID), else the secret ANTHROPIC_API_KEY, else none: the first model
+# request is then rejected, which still checks the setup up to the learner's first turn.
+name: learn
+run-name: ${{ inputs.run_id || format('gha-{0}-{1}', github.run_id, github.run_attempt) }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      config: {description: Run configuration in the repository, default: configs/runs/seaquest-claude-smoke.json}
+      run_id: {description: Run ID (default gha-<run id>-<attempt>), required: false}
+  # Until this workflow is on main (dispatch needs it there): a push to this branch whose
+  # message contains [learner-smoke] runs the default configuration.
+  push:
+    branches: [work/github-learner-20261201]
+
+permissions:
+  contents: read
+  id-token: write  # the GitHub identity token exchanged for an Anthropic access token (WIF)
+
+jobs:
+  learner:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[learner-smoke]')
+    runs-on: macos-15
+    # The identity token's subject is then repo:<owner>/<repo>:environment:learner on every
+    # branch and trigger, which the federation rule matches.
+    environment: learner
+    timeout-minutes: 360
+    env:
+      CONFIG: ${{ inputs.config || 'configs/runs/seaquest-claude-smoke.json' }}
+      RUN_ID: ${{ inputs.run_id || format('gha-{0}-{1}', github.run_id, github.run_attempt) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Cache sprite assets
+        id: sprites-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Application Support/jaxatari
+            ~/Library/Application Support/jaxtari
+          key: sprites-${{ runner.os }}-own${{ vars.JAXATARI_CONFIRM_OWNERSHIP || '0' }}-${{ hashFiles('uv.lock') }}
+      - name: Install sprites (ROM ownership is declared by the repository variable)
+        if: steps.sprites-cache.outputs.cache-hit != 'true'
+        run: |
+          for simulator in jaxtari jaxatari; do
+            .venv/bin/python -m $simulator.install_sprites
+          done
+        env:
+          JAXATARI_CONFIRM_OWNERSHIP: ${{ vars.JAXATARI_CONFIRM_OWNERSHIP }}
+          JAXTARI_CONFIRM_OWNERSHIP: ${{ vars.JAXATARI_CONFIRM_OWNERSHIP }}
+      - run: scripts/install_codex.sh
+      - run: .venv/bin/python scripts/init_runs.py
+      - name: Learn
+        run: |
+          if [ -n "${ANTHROPIC_FEDERATION_RULE_ID:-}" ]; then
+            unset ANTHROPIC_API_KEY
+            export ANTHROPIC_IDENTITY_TOKEN_FILE="$RUNNER_TEMP/anthropic-identity-token"
+            # A GitHub identity token lasts about 5 minutes; the harness rereads the file at
+            # each exchange.
+            fetch() {
+              curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+                "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" \
+                | jq -r .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE.new" \
+                && mv "$ANTHROPIC_IDENTITY_TOKEN_FILE.new" "$ANTHROPIC_IDENTITY_TOKEN_FILE"
+            }
+            fetch
+            (while sleep 180; do fetch || echo "identity token refresh failed" >&2; done) &
+          elif [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+            echo "::warning::No Claude credential: the first model request will be rejected."
+            export ANTHROPIC_API_KEY=no-credential
+          fi
+          # Only the refresh loop may mint identity tokens.
+          env -u ACTIONS_ID_TOKEN_REQUEST_URL -u ACTIONS_ID_TOKEN_REQUEST_TOKEN \
+            .venv/bin/python tools/run.py --commit "$GITHUB_SHA" start "$CONFIG" --run-id "$RUN_ID" \
+            --evaluation none
+        env:
+          JAXATARI_AFTER_RUN: 'off'
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: run-${{ env.RUN_ID }}
+          path: .runs/
+          include-hidden-files: true

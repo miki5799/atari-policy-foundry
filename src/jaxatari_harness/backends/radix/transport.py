@@ -46,6 +46,18 @@ CODE = re.compile(r'[A-Za-z0-9_.-]{1,64}')
 IDLE_POLL = 0.5  # seconds between checks for server pings while no request is in flight
 
 
+def credential(env_key, api):
+    """The worker's credential variables: the route's API key, else on the Claude route the WIF
+    variables (`claude.federation`)."""
+    token = os.environ.get(env_key, '').strip()
+    if token:
+        return {env_key: token}
+    variables = claude.federation(os.environ) if api == CLAUDE_API else None
+    if variables is None:
+        raise ValueError('Missing required API key environment variable: ' + env_key)
+    return variables
+
+
 @dataclass(frozen=True)
 class Exchange:
     """`payload` holds the received event messages, each terminated by a newline.
@@ -95,8 +107,7 @@ def runtime_identity(contract, python, repository):
         raise ValueError('Radix harness requires macOS Seatbelt')
     if contract.get('model_route') != CODEX_ROUTE:
         provider = contract['model_provider']
-        if not os.environ.get(provider['env_key'], '').strip():
-            raise ValueError('Missing required API key environment variable: ' + provider['env_key'])
+        credential(provider['env_key'], provider.get('api'))
         return {'python': python_identity(python), 'host_platform': os.uname().release,
                 'seatbelt_sha256': sha(SEATBELT), 'endpoint': endpoint_url(provider['base_url'], provider.get('api')),
                 'env_key': provider['env_key'], 'route': contract['model_route'], 'model': contract['model'],
@@ -128,22 +139,19 @@ class HTTPSResponsesAPI:
         self.stream_idle = STREAM_IDLE_SECONDS  # shortened only by tests
 
     def prepare(self):
-        if not os.environ.get(self.env_key, '').strip():
-            raise ValueError('Missing required API key environment variable: ' + self.env_key)
+        credential(self.env_key, self.api)
 
     def start(self, body, *, response_bytes, timeout, session, meta=None):
         if self.process is not None and (self.process.poll() is not None or self.session != session):
             self.close()
         if self.process is None:
-            token = os.environ.get(self.env_key, '').strip()
-            if not token:
-                raise ValueError('Missing required API key environment variable: ' + self.env_key)
+            variables = credential(self.env_key, self.api)
             host, port, tls, path = self.endpoint
             self.process = subprocess.Popen(
                 [str(self.interpreter), '-I', '-B', str(Path(__file__).resolve()), '--https-env',
                  self.env_key, session, host, str(port), 'tls' if tls else 'plain', path, self.api, self.service_tier],
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                env={**CLEAN_ENV, self.env_key: token}, close_fds=True)
+                env={**CLEAN_ENV, **variables}, close_fds=True)
             self.session = session
             for pipe in (self.process.stdin, self.process.stdout):
                 os.set_blocking(pipe.fileno(), False)
@@ -720,6 +728,8 @@ def _worker():
     link = _Link((host, int(port), mode == 'tls'), session)
     if mode != 'tls' and host != '127.0.0.1':
         return
+    variables = claude.federation(os.environ) if https_env and not os.environ.get(env_key, '').strip() else None
+    federated = variables and claude.Federation(variables, host, int(port))
     stdout = sys.stdout.buffer
     inbox = queue.Queue()
     threading.Thread(target=_requests, args=(sys.stdin.buffer, inbox), daemon=True).start()
@@ -742,6 +752,11 @@ def _worker():
             meta = request.get('meta')
             if https_env:
                 token = os.environ.get(env_key, '').strip()
+                if federated:
+                    try:
+                        token = federated.access_token(max(0.001, deadline - time.monotonic()))
+                    except (OSError, ValueError, KeyError, TypeError):
+                        token = ''
                 if not token:
                     result = Exchange('account_access_unavailable')
                 elif time.monotonic() >= deadline:
