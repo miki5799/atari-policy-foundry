@@ -25,10 +25,21 @@ class _DarwinBSDInfo(ctypes.Structure):
     _fields_ += [("start_seconds", ctypes.c_uint64), ("start_microseconds", ctypes.c_uint64)]
 
 
-def darwin_identity(pid):
-    """Kernel microsecond lifetime pin; unavailable/denied is never a fallback."""
+def process_identity(pid):
+    """Kernel lifetime pin (Darwin: start time in microseconds; Linux: start time in clock ticks);
+    unavailable/denied is never a fallback."""
+    if sys.platform == "linux":
+        try:
+            with open(f"/proc/{pid}/stat", "rb") as handle:
+                stat = handle.read()
+            uid = os.stat(f"/proc/{pid}").st_uid
+        except (FileNotFoundError, ProcessLookupError):
+            return None
+        # The command name may hold spaces and parentheses; the fields after it do not.
+        fields = stat[stat.rindex(b")") + 2:].split()
+        return {"pid": int(pid), "parent_pid": int(fields[1]), "uid": uid, "started_at": [int(fields[19])]}
     if sys.platform != "darwin":
-        raise RuntimeError("Process closure requires qualified Darwin lifetime identity")
+        raise RuntimeError("Process closure requires qualified Darwin or Linux lifetime identity")
     library = ctypes.CDLL("/usr/lib/libproc.dylib", use_errno=True)
     library.proc_pidinfo.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_uint64, ctypes.c_void_p, ctypes.c_int]
     library.proc_pidinfo.restype = ctypes.c_int
@@ -44,7 +55,7 @@ def darwin_identity(pid):
 
 
 def process_snapshot():
-    output = subprocess.check_output(["/bin/ps", "-axo", "pid=,ppid=,uid=,lstart=,stat="], text=True)
+    output = subprocess.check_output(["/bin/ps", "-Ao", "pid=,ppid=,uid=,lstart=,stat="], text=True)
     rows = {}
     for line in output.splitlines():
         parts = line.split()
@@ -55,7 +66,7 @@ def process_snapshot():
                 rows[pid] = {"pid": pid, "parent_pid": parent, "uid": uid,
                              "started_at": None, "state": parts[8]}
                 continue
-            identity = darwin_identity(pid)
+            identity = process_identity(pid)
             if identity is not None:
                 rows[pid] = {**identity, "state": parts[8]}
     return rows

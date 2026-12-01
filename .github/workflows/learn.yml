@@ -1,5 +1,5 @@
-# Runs one radix learner on a GitHub-hosted macOS runner (the learner sandbox is Seatbelt) and
-# uploads its run directory. The runner is a fresh installation with its own run registry; the run
+# Runs one radix learner on a GitHub-hosted x86-64 Linux runner (the learner sandbox is Landlock
+# and seccomp, `backends/linux_sandbox.py`) and uploads its run directory. The runner is a fresh installation with its own run registry; the run
 # is not registered in the local one. Radix runs draw no seeds.
 #
 # Claude credential, in this order: the WIF variables (repository or `learner` environment
@@ -26,7 +26,7 @@ permissions:
 jobs:
   learner:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[learner-smoke]')
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     # The identity token's subject is then repo:<owner>/<repo>:environment:learner on every
     # branch and trigger, which the federation rule matches.
     environment: learner
@@ -38,6 +38,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Install zsh (the learner's shell, as on macOS)
+        run: sudo apt-get install -y --no-install-recommends zsh
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
       - name: Cache sprite assets
@@ -45,8 +47,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            ~/Library/Application Support/jaxatari
-            ~/Library/Application Support/jaxtari
+            ~/.local/share/jaxatari
+            ~/.local/share/jaxtari
           key: sprites-${{ runner.os }}-own${{ vars.JAXATARI_CONFIRM_OWNERSHIP || '0' }}-${{ hashFiles('uv.lock') }}
       - name: Install sprites (ROM ownership is declared by the repository variable)
         if: steps.sprites-cache.outputs.cache-hit != 'true'
@@ -57,7 +59,6 @@ jobs:
         env:
           JAXATARI_CONFIRM_OWNERSHIP: ${{ vars.JAXATARI_CONFIRM_OWNERSHIP }}
           JAXTARI_CONFIRM_OWNERSHIP: ${{ vars.JAXATARI_CONFIRM_OWNERSHIP }}
-      - run: scripts/install_codex.sh
       - run: .venv/bin/python scripts/init_runs.py
       - name: Learn
         run: |

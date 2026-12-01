@@ -102,14 +102,18 @@ def _account_runtime(home):
 
 def runtime_identity(contract, python, repository):
     from ..learner_runtime import python_identity, sha
-    from ..sandbox_tools import SEATBELT
-    if sys.platform != 'darwin':
-        raise ValueError('Radix harness requires macOS Seatbelt')
+    from ..sandbox_tools import SEATBELT, sandbox_launcher
+    try:
+        launcher = sandbox_launcher()
+    except RuntimeError as error:
+        raise ValueError('Radix harness requires macOS Seatbelt or x86-64 Linux') from error
+    # Seatbelt keeps its historical field; on Linux the launcher script is recorded.
+    sandbox = {'seatbelt_sha256': sha(SEATBELT)} if launcher == SEATBELT else {'sandbox_sha256': sha(launcher)}
     if contract.get('model_route') != CODEX_ROUTE:
         provider = contract['model_provider']
         credential(provider['env_key'], provider.get('api'))
         return {'python': python_identity(python), 'host_platform': os.uname().release,
-                'seatbelt_sha256': sha(SEATBELT), 'endpoint': endpoint_url(provider['base_url'], provider.get('api')),
+                **sandbox, 'endpoint': endpoint_url(provider['base_url'], provider.get('api')),
                 'env_key': provider['env_key'], 'route': contract['model_route'], 'model': contract['model'],
                 'reasoning_effort': contract['reasoning_effort']}
     home = account_home()
@@ -118,7 +122,7 @@ def runtime_identity(contract, python, repository):
     row = authorized_connection(home)
     return {'python': python_identity(python), 'account_runtime': _account_runtime(home),
             'registration': row['registration'], 'host_platform': os.uname().release,
-            'seatbelt_sha256': sha(SEATBELT), 'endpoint': 'wss://' + HOST + PATH,
+            **sandbox, 'endpoint': 'wss://' + HOST + PATH,
             'route': contract['model_route'], 'model': contract['model'],
             'reasoning_effort': contract['reasoning_effort']}
 

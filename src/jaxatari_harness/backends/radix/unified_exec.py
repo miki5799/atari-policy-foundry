@@ -21,7 +21,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from ..sandbox_tools import SEATBELT, CapsuleCommand, tool_environment
+from ..sandbox_tools import CapsuleCommand, sandboxed, tool_environment
 
 SHELL = '/bin/zsh'  # the login shell of the machine Codex runs on; Codex launches it with -lc
 MIN_YIELD_MS, MAX_YIELD_MS, MIN_EMPTY_YIELD_MS = 250, 30_000, 5_000
@@ -261,7 +261,7 @@ class Session(CapsuleCommand):
             master, slave = os.openpty()
             try:
                 self.process = subprocess.Popen(
-                    [SEATBELT, '-f', str(profile), *argv], cwd=cwd, env=environment, start_new_session=True,
+                    sandboxed(profile, argv), cwd=cwd, env=environment, start_new_session=True,
                     stdin=slave, stdout=slave, stderr=slave, close_fds=True)
             except BaseException:
                 os.close(master)
@@ -271,7 +271,7 @@ class Session(CapsuleCommand):
             self.process.stdout = os.fdopen(master, 'rb', buffering=0)
         else:
             self.process = subprocess.Popen(
-                [SEATBELT, '-f', str(profile), *argv], cwd=cwd, env=environment, start_new_session=True,
+                sandboxed(profile, argv), cwd=cwd, env=environment, start_new_session=True,
                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, close_fds=True)
         self.owned = {}
         self.next_observation = self.start

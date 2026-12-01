@@ -161,8 +161,8 @@ class Agent:
             self.host_identity = None
             self.host_profile = None
             return
-        if sys.platform != 'darwin':
-            raise ValueError('Radix harness shell execution requires macOS Seatbelt')
+        if sys.platform != 'darwin' and (config.uses_codex_context or config.code_mode):
+            raise ValueError('The Codex profiles of the radix harness require macOS Seatbelt')
         targets = self.forbidden_paths
         if not self.synthetic and getattr(self.transport, 'protected_path', None) is not None:
             targets += (self.transport.protected_path,)
