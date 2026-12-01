@@ -11,8 +11,8 @@
   sent once more, since the server may compact on the repeat. Codex never repeats it. On the
   Claude route this is Claude's threshold compaction (`claude.py`), which pauses after writing
   its summary with its own prompt; the history continues from the opening items and that summary
-  in OpenCode's checkpoint message, and a response without a summary (documented when tools are
-  present) is followed by an `opencode` compaction.
+  in OpenCode's checkpoint message, and a response without a summary is followed by an
+  `opencode` compaction.
 - `opencode` (the default of any other route): the model fills in a summary template, kept with
   the newest items as text (`compaction_opencode.py`).
 - `codex-summary`: Codex 0.160's local summary, kept as a user message without any tail. No

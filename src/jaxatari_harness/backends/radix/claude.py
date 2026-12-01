@@ -100,7 +100,7 @@ def request(body):
 
 
 def summary_missing(item):
-    """A compaction item for which the server wrote no summary (documented when tools are present)."""
+    """A compaction item for which the server wrote no summary (its `content` is null)."""
     return item.get('type') == 'compaction' and BLOCK in item and item[BLOCK].get('content') is None
 
 

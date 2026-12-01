@@ -78,8 +78,8 @@ What the model gets is Claude's own API, not a reproduction of another one:
   policy test can outlast the five-minute cache.
 - Compaction defaults to `server` ([Compaction](#compaction)).
 - No server-side model fallbacks: a refusal ends the run (`model_refusal`), since the model
-  is a contract field. Anthropic's 529 overload is waited out like a 503, other failures as
-  on the other provider routes.
+  is a contract field. Anthropic's overload (HTTP 529, or `overloaded_error` within the
+  stream) is waited out like a 503, other failures as on the other provider routes.
 
 Messages of one role in a row are merged into one Messages message. See
 [seaquest-b-claude.json](../../configs/runs/seaquest-b-claude.json).
@@ -256,7 +256,7 @@ summary block, and the opening items re-sent after it read as a new request (a p
 1 December restarted the finished task). So the history continues as after an
 `opencode` compaction: the opening items, then the summary in OpenCode's checkpoint
 message, without a tail; no compaction block is sent back. A summary the server could not
-write (documented when tools are present) is followed by an `opencode` compaction, recorded
+write is followed by an `opencode` compaction, recorded
 with `server_summary_missing`. Summary requests on this route keep the run's tools with
 `tool_choice: none`, as Claude refuses tool calls in a history without tools and binds
 thinking to them.
