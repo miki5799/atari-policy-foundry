@@ -113,7 +113,7 @@ def runtime_identity(contract, python, repository):
 
 
 class HTTPSResponsesAPI:
-    """Stateless HTTPS SSE Responses worker authenticated with a host environment variable."""
+    """HTTPS Responses worker authenticated with a host environment variable."""
 
     def __init__(self, *, base_url, env_key, interpreter, endpoint=None, api=None, service_tier='standard'):
         self.base_url = base_url
@@ -521,7 +521,7 @@ def _roundtrip(link, token, body, response_bytes, deadline, emit, stream_idle=ST
 
 
 def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta, *, path=PATH):
-    """Stateless HTTPS POST (`stream: true`, `store: false`) answered by an SSE stream.
+    """HTTPS POST (`stream: true`) answered by an SSE stream.
     Used both for Codex's HTTPS fallback and directly by generic HTTPS Responses providers."""
     link.drop()
     host, port, tls = link.endpoint
@@ -598,7 +598,7 @@ GEMINI_REQUEST_SECONDS = 1800  # one unstreamed Interactions call (Flex targets 
 
 
 def _gemini(link, token, body, response_bytes, deadline, emit, path, service_tier):
-    """One stateless Interactions call (`gemini.py`), answered as Responses event messages."""
+    """One Interactions call (`gemini.py`), answered as Responses event messages."""
     from jaxatari_harness.backends.radix import gemini
     link.drop()
     host, port, tls = link.endpoint

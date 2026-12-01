@@ -16,11 +16,11 @@ from . import metadata
 # warm the connection up with a `generate: false` request and fall back to HTTPS (`metadata.py`,
 # `transport.py`).
 CODEX_ROUTE = 'siwc-responses-ws-v3'
-# Standard OpenAI Responses API over stateless HTTPS SSE with bearer auth from a host environment
+# Standard OpenAI Responses API over HTTPS SSE with bearer auth from a host environment
 # variable (used when `learner.provider` is set on `codex-0.160-direct`).
 HTTPS_ROUTE = 'https-responses-sse-v1'
-# Gemini's Interactions API, stateless (`store: false`, the full history each turn), translated
-# to and from Responses items (`gemini.py`); selected by `learner.provider.api`.
+# Gemini's Interactions API, translated to and from Responses items (`gemini.py`);
+# selected by `learner.provider.api`.
 GEMINI_ROUTE = 'gemini-interactions-v1'
 GEMINI_API = 'gemini-interactions'
 # Learner profiles:

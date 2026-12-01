@@ -131,7 +131,7 @@ that uses each of these qualifies it.
   each answered one probe request, none has run a learner.
 - **Gemini cohort (30 November), qualifying.** Route `gemini-interactions-v1`
   (`learner.provider.api: "gemini-interactions"`, paid key: the free tier lets
-  Google train on the data). Stateless Interactions API, translated to Responses
+  Google train on the data). Interactions API, translated to Responses
   items in `radix/gemini.py`; no thought summaries, as on the OpenAI routes.
   Runs default to the Flex tier (`learner.provider.service_tier`, `"standard"`
   to opt out): half price, calls may take minutes, a 503 is retried for about an

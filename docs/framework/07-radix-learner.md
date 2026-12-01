@@ -45,7 +45,7 @@ reach the main process, transcript, telemetry or logs.
 
 With `learner.provider` (`base_url` and `env_key`) on
 `learner.profile: "codex-0.160-direct"`, the harness uses the standard OpenAI
-Responses API over stateless HTTPS SSE (`model_route: "https-responses-sse-v1"`,
+Responses API over HTTPS SSE (`model_route: "https-responses-sse-v1"`,
 `POST <base_url>/responses`) authenticated with the named host environment
 variable (`Authorization: Bearer $<env_key>`). No SIWC registration or separate
 SIWC venv is needed; the transport worker runs in the run's reserved Python
@@ -78,7 +78,7 @@ configuration; the reservation holds only a random local registration
 identifier.
 
 Each round sends one `response.create` over a WebSocket to
-`wss://api.openai.com/v1/responses` with `store: false` (route
+`wss://api.openai.com/v1/responses` (route
 `siwc-responses-ws-v3`). The request
 carries what Codex 0.160 sends for this model's pinned catalog entry
 (Responses Lite): `stream: true`, `tool_choice: auto`,

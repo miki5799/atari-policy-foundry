@@ -1,8 +1,7 @@
 """Gemini's Interactions API behind the harness's Responses items.
 
 The learner loop keeps its history as Responses items, as on every other route. This module
-translates one stateless Responses request into an Interactions request (`store: false`, the full
-history resent each turn, as the other routes do) and the answer back into one terminal
+translates a Responses request into an Interactions request and the answer back into one terminal
 `response.completed` event. Each output item carries the Gemini step it came from under `gemini`,
 and that step is sent back verbatim, so thought signatures reach later turns unchanged.
 """
