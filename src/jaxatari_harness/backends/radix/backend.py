@@ -432,7 +432,7 @@ class Agent:
             if identity is not None:
                 self.meta['identity'] = identity
 
-        saved, attempt, complete, pending = state(), 1, False, {}
+        saved, attempt, complete, pending, paused = state(), 1, False, {}, False
         with open(path, 'rb') as records:
             for line in records:
                 record = json.loads(line)
@@ -444,7 +444,7 @@ class Agent:
                         raise ValueError(f'transcript has request {number} after an unfinished step')
                     if hashlib.sha256(render(history)).hexdigest() != record['request_sha256']:
                         raise ValueError(f'transcript replay diverged at request {number}')
-                    saved, attempt, complete, pending = state(), number, False, {}
+                    saved, attempt, complete, pending, paused = state(), number, False, {}, False
                 elif kind == 'model_exchange' and type(number) is int and record['outcome'] in (
                         'tool_requested', 'model_stopped', 'compacted'):
                     payload = base64.b64decode(record['response_b64'])
@@ -457,9 +457,12 @@ class Agent:
                     self.last_total_tokens = total if type(total) is int and total >= 0 else self.last_total_tokens
                     pending = {call_id: name for call_id, name, _ in actions}
                     used_calls.update(pending)
-                    complete = record['outcome'] == 'compacted'  # a paused compaction: no calls to wait for
+                    paused = record['outcome'] == 'compacted'
                 elif kind == 'compaction':
                     history[:] = record['replacement']
+                    # A paused compaction's step ends with its replacement (also an `opencode` one
+                    # after a missing summary); without the record its request is sent again.
+                    complete = complete or paused
                     self.compactions += 1
                     self.last_total_tokens = 0
                     if self.meta is not None:
@@ -643,7 +646,9 @@ class Agent:
                                                           codex='code' if self.mode == 'code' else self.unified is not None,
                                                           standard=self.standard,
                                                           allowed_tools=allowed_tools)
-                    # A response of compaction items only (Claude pauses after its summary) is a step.
+                    # A response of compaction items only is a step: Claude's pause after its summary
+                    # (`stop_reason: compaction`) holds the block alone when no server tools are
+                    # declared (captured in the probe of 1 December).
                     if not actions and not all(item.get('type') == 'compaction' for item in items):
                         reason = 'model_stopped'
             except context.InvalidResponse:

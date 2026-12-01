@@ -294,6 +294,9 @@ write is followed by an `opencode` compaction, recorded
 with `server_summary_missing`. Summary requests on this route keep the run's tools with
 `tool_choice: none`, as Claude refuses tool calls in a history without tools and binds
 thinking to them.
+`server` is therefore a different intervention on the two routes, a readable summary the
+server wrote on Claude and an opaque continuation on the SIWC route; analyses name the route
+with it.
 
 `server` is the closest the SIWC route allows to Codex, which asks the server with
 a `compaction_trigger` item. The route rejects that item

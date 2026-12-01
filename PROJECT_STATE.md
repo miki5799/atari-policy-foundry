@@ -161,10 +161,10 @@ that uses each of these qualifies it.
   checkpoint; `opencode` when it writes none). A live probe (Haiku 5.5 `high`, about
   $0.003) showed cached tool turns, one threshold compaction at the 50,000 minimum with
   the task continued afterwards, and the fallback summary request under the enforced
-  thinking check. First run `20261201-141016-3ae9b4be` (Seaquest B at the arm's full
+  thinking check. First run `20261201-141016-3ae9b4be` (source `904ac3d6`, Seaquest B at the arm's full
   budget, `configs/runs/seaquest-b-claude.json`, Haiku 5.5 `high`): submitted after 64
-  requests and 16 tests, about 10 minutes, 883K of 1M frames; held-out mean 1,406 over
-  20 fresh starts (sd 634; gpt-6.1-sol on this arm: 118K-182K), about $0.40, 97% of input
+  requests and 16 tests, about 10 minutes, 883K of 1M frames; its one policy's held-out
+  mean 1,406 over 20 fresh starts (sd 634; gpt-6.1-sol on this arm: 118K-182K), about $0.40, 97% of input
   cached. Context peaked at 153K tokens, so not exercised live: compaction inside a run,
   the missing-summary fallback, refusals and 529 retries.
   Design position (1 December): compaction counts as part of what a provider offers, so a
