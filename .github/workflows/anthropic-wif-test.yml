@@ -1,0 +1,47 @@
+# Sends Claude one message on each push to this branch, to verify the WIF setup (Claude Console
+# wizard). Under the `learner` environment, as the learn workflow. Delete after testing.
+name: anthropic-wif-test
+on:
+  push:
+    branches: [work/github-learner-20261201]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  call-claude:
+    runs-on: ubuntu-latest
+    environment: learner
+    steps:
+      - name: Fetch GitHub OIDC token
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const token = await core.getIDToken('https://api.anthropic.com');
+            core.setSecret(token);
+            core.exportVariable('JWT', token);
+      - name: Exchange for an Anthropic access token and call Claude
+        env:
+          RULE: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ORGANIZATION: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          SERVICE_ACCOUNT: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          WORKSPACE: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+        run: |
+          ACCESS_TOKEN=$(curl -sS https://api.anthropic.com/v1/oauth/token \
+            -H "content-type: application/json" \
+            --data @- <<JSON | jq -er '.access_token // error(tojson)'
+          {
+            "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+            "assertion": "$JWT",
+            "federation_rule_id": "$RULE",
+            "organization_id": "$ORGANIZATION",
+            "service_account_id": "$SERVICE_ACCOUNT",
+            "workspace_id": "$WORKSPACE"
+          }
+          JSON
+          ) && curl -sS https://api.anthropic.com/v1/messages \
+            -H "authorization: Bearer $ACCESS_TOKEN" \
+            -H "anthropic-version: 2026-10-21" \
+            -H "content-type: application/json" \
+            --data '{"model": "claude-sonnet-5-5", "max_tokens": 1024,
+              "messages": [{"role": "user", "content": "Hello, Claude"}]}' \
+            | jq -e 'if .type == "error" then error(tojson) else . end'
