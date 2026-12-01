@@ -228,6 +228,16 @@ The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
     ([#9](https://github.com/miki5799/atari-policy-foundry/issues/9)) and a
     replay-video exporter for new runs
     ([#7](https://github.com/miki5799/atari-policy-foundry/issues/7)).
+- **Planned runs: native stochasticity during learning vs. mod generalization.**
+  Hypothesis: native stochasticity during policy development improves
+  generalization to previously unseen game modifications (motivated by sharp
+  mod-transfer drops in deterministic Kangaroo vs. smaller drops in stochastic
+  Frostbite, Seaquest and Ms. Pac-Man). Planned controlled comparison: train
+  games with native stochasticity and mods once on a standard broad panel vs.
+  once on a fixed seed (exact configurations open). First exploratory step:
+  evaluate the existing `seedbreadth-access-v1` (`seedaccess-*`) policies across
+  game modifications (Frostbite and Ms. Pac-Man already have 27 Oct / 17 Nov
+  mod-transfer panels; Seaquest is still open except `fixed0-rollout`).
 - **Out of scope for now.** A direct LLM transport, further agent backends, new
   search strategies and Pi. Sticky actions during the start prelude are lower
   priority than the rest of the consolidation.
