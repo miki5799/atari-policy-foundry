@@ -208,7 +208,8 @@ def retry_delay(exchange, retry, *, provider=False):
                 advised = 60.0 * 2 ** (retry - 1)
             return min(max(float(advised), 1.0), OVERLOAD_MAX_DELAY)
     if getattr(exchange, 'retry_after', None) is not None:
-        return min(max(float(exchange.retry_after), 0.2), 60.0)
+        cap = OVERLOAD_MAX_DELAY if provider and exchange.http_status == 503 else 60.0
+        return min(max(float(exchange.retry_after), 0.2), cap)
     if isinstance(event, dict):
         source = event.get('response') if event.get('type') == 'response.failed' else event
         code, _, message = _error_fields(source)
