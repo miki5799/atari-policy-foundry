@@ -16,6 +16,9 @@ import resource
 import sys
 
 
+MEMORY_BYTES = 512 * 1024**2
+
+
 def seal_macos(profile):
     library = ctypes.CDLL("/usr/lib/libsandbox.dylib")
     library.sandbox_init.argtypes = [ctypes.c_char_p, ctypes.c_uint64,
@@ -104,6 +107,11 @@ def main():
     resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
     # macOS rejects finite RLIMIT_DATA/RLIMIT_AS on this host. Check the RSS
     # high-water mark between requests; this is not a hard allocation ceiling.
+    # Linux carries the parent's high-water mark into ru_maxrss across fork and
+    # exec, so a large harness would be charged to the policy; there the same
+    # budget bounds the worker's private data instead.
+    if sys.platform == "linux":
+        resource.setrlimit(resource.RLIMIT_DATA, (MEMORY_BYTES, MEMORY_BYTES))
     # No cumulative CPU limit: long episodes must remain possible. The parent
     # enforces a wall-clock deadline for every request and kills stalled workers.
     wire = sys.stdout
@@ -116,8 +124,7 @@ def main():
             raise RuntimeError("Oversized protocol request")
         category = None
         try:
-            # ru_maxrss is in bytes on macOS and in KiB on Linux.
-            if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (1024 if sys.platform == "linux" else 1) > 512 * 1024**2:
+            if sys.platform == "darwin" and resource.getrusage(resource.RUSAGE_SELF).ru_maxrss > MEMORY_BYTES:
                 raise MemoryError("Policy exceeded resident memory budget")
             request = json.loads(line)
             with contextlib.redirect_stdout(sys.stderr):
