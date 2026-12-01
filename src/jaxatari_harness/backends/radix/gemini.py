@@ -28,32 +28,51 @@ def _tool(tool):
     return {key: tool[key] for key in ('type', 'name', 'description', 'parameters') if key in tool}
 
 
-def request(body, service_tier='standard'):
-    """The Interactions request for one Responses request body (a dict), on the given service tier."""
-    names, steps = {}, []
-    for item in body['input']:
-        kind = item.get('type')
-        if STEP in item:
-            steps.append(item[STEP])
-            if kind == 'function_call':
-                names[item['call_id']] = item['name']
-        elif kind == 'message' and item.get('role') in ('user', 'developer', 'system'):
-            steps.append({'type': 'user_input', 'content': [{'type': 'text', 'text': _text(item['content'])}]})
-        elif kind == 'message' and item.get('role') == 'assistant':
-            steps.append({'type': 'model_output', 'content': [{'type': 'text', 'text': _text(item['content'])}]})
-        elif kind == 'function_call':
-            names[item['call_id']] = item['name']
-            steps.append({'type': 'function_call', 'id': item['call_id'], 'name': item['name'],
-                          'arguments': json.loads(item['arguments'] or '{}')})
-        elif kind in ('function_call_output', 'custom_tool_call_output'):
-            steps.append({'type': 'function_result', 'call_id': item['call_id'],
-                          'name': names.get(item['call_id'], 'unknown'), 'result': _text(item['output'])})
-        elif kind == 'reasoning':
-            continue  # reasoning without a Gemini step has no signature to return
-        else:
-            raise ValueError('the Gemini route cannot send a ' + str(kind) + ' item')
-    out = {'model': body['model'], 'input': steps, 'store': False,
+def request(body, service_tier='standard', *, previous=None):
+    """The Interactions request for one Responses request body (a dict), on the given service tier.
+    When `previous` matches the request's non-input fields and input prefix, only the new suffix is
+    sent with `previous_interaction_id`; otherwise the full history is sent."""
+    items = body['input']
+    fields = {k: v for k, v in body.items() if k not in ('input', 'client_metadata')}
+    delta, prev_id = None, None
+    if isinstance(previous, dict) and previous.get('fields') == fields and previous.get('id'):
+        known = len(previous['input']) + len(previous['output'])
+        if (len(items) > known and items[:len(previous['input'])] == previous['input']
+                and items[len(previous['input']):known] == previous['output']):
+            delta, prev_id = items[known:], previous['id']
+    names = {item['call_id']: item['name'] for item in items
+             if item.get('type') == 'function_call' and 'call_id' in item and 'name' in item}
+
+    def _steps(source):
+        built = []
+        for item in source:
+            kind = item.get('type')
+            if STEP in item:
+                built.append(item[STEP])
+            elif kind == 'message' and item.get('role') in ('user', 'developer', 'system'):
+                built.append({'type': 'user_input', 'content': [{'type': 'text', 'text': _text(item['content'])}]})
+            elif kind == 'message' and item.get('role') == 'assistant':
+                built.append({'type': 'model_output', 'content': [{'type': 'text', 'text': _text(item['content'])}]})
+            elif kind == 'function_call':
+                built.append({'type': 'function_call', 'id': item['call_id'], 'name': item['name'],
+                              'arguments': json.loads(item['arguments'] or '{}')})
+            elif kind in ('function_call_output', 'custom_tool_call_output'):
+                built.append({'type': 'function_result', 'call_id': item['call_id'],
+                              'name': names.get(item['call_id'], 'unknown'), 'result': _text(item['output'])})
+            elif kind == 'reasoning':
+                continue  # reasoning without a Gemini step has no signature to return
+            else:
+                raise ValueError('the Gemini route cannot send a ' + str(kind) + ' item')
+        return built
+
+    steps = _steps(delta) if delta is not None else _steps(items)
+    if delta is not None and not steps:
+        prev_id = None
+        steps = _steps(items)
+    out = {'model': body['model'], 'input': steps, 'store': True,
            'generation_config': {'thinking_level': body['reasoning']['effort'], 'thinking_summaries': 'none'}}
+    if prev_id is not None:
+        out['previous_interaction_id'] = prev_id
     if service_tier == 'flex':
         out['service_tier'] = 'flex'
     if body.get('instructions'):
@@ -100,20 +119,38 @@ def usage(reported):
     return found
 
 
-def events(interaction):
-    """Newline-terminated event messages: the raw interaction, then the terminal Responses event."""
+def _error(interaction, status):
+    errors = interaction.get('errors')
+    first = next((e for e in errors if isinstance(e, dict)), None) if isinstance(errors, list) else None
+    if first is None and isinstance(interaction.get('error'), dict):
+        first = interaction['error']
+    code = first.get('code') if first and isinstance(first.get('code'), str) and first.get('code') else None
+    message = first.get('message') if first and isinstance(first.get('message'), str) else ''
+    return {'code': code or 'gemini_' + str(status), 'message': message}
+
+
+def parse(interaction):
+    """Return `(event_bytes, completed_output)` for one Interactions response."""
     status = interaction.get('status')
     raw = json.dumps({'type': 'gemini.interaction', 'interaction': interaction}, separators=(',', ':'))
+    output = None
     if status in ('completed', 'requires_action'):
-        response = {'status': 'completed', 'output': [_item(step) for step in interaction.get('steps') or []],
-                    'usage': usage(interaction.get('usage'))}
+        output = [_item(step) for step in interaction.get('steps') or []]
+        response = {'status': 'completed', 'output': output, 'usage': usage(interaction.get('usage'))}
         terminal = {'type': 'response.completed', 'response': response}
     elif status == 'incomplete':
+        error = _error(interaction, status)
+        reason = error['code'] if error['code'] != 'gemini_incomplete' else 'max_output_tokens'
         terminal = {'type': 'response.incomplete', 'response': {
-            'status': 'incomplete', 'incomplete_details': {'reason': 'max_output_tokens'},
+            'status': 'incomplete', 'incomplete_details': {'reason': reason},
             'usage': usage(interaction.get('usage'))}}
     else:
         terminal = {'type': 'response.failed', 'response': {
-            'status': 'failed', 'error': {'code': 'gemini_' + str(status), 'message': ''},
+            'status': 'failed', 'error': _error(interaction, status),
             'usage': usage(interaction.get('usage'))}}
-    return (raw + '\n' + json.dumps(terminal, separators=(',', ':')) + '\n').encode()
+    return (raw + '\n' + json.dumps(terminal, separators=(',', ':')) + '\n').encode(), output
+
+
+def events(interaction):
+    """Newline-terminated event messages: the raw interaction, then the terminal Responses event."""
+    return parse(interaction)[0]

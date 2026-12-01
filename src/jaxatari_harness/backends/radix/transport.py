@@ -600,12 +600,15 @@ GEMINI_REQUEST_SECONDS = 1800  # one unstreamed Interactions call (Flex targets 
 def _gemini(link, token, body, response_bytes, deadline, emit, path, service_tier):
     """One Interactions call (`gemini.py`), answered as Responses event messages."""
     from jaxatari_harness.backends.radix import gemini
-    link.drop()
     host, port, tls = link.endpoint
     try:
-        sent = wire(gemini.request(json.loads(body), service_tier))
+        body_dict = json.loads(body)
+        payload = gemini.request(body_dict, service_tier, previous=link.last)
+        sent = wire(payload)
     except (ValueError, KeyError, TypeError):
+        link.last = None
         return Exchange('transport_protocol_error')
+    incremental = 'previous_interaction_id' in payload
     deadline = min(deadline, time.monotonic() + GEMINI_REQUEST_SECONDS)
     connection = (http.client.HTTPSConnection if tls else http.client.HTTPConnection)(
         host, port, timeout=max(0.001, deadline - time.monotonic()))
@@ -614,31 +617,46 @@ def _gemini(link, token, body, response_bytes, deadline, emit, path, service_tie
     except OSError:
         connection.close()
         return Exchange('transport_unavailable')
-    emit({'frame': 'dispatch', 'sent_length': len(sent), 'connection': 'opened', 'incremental': False,
+    emit({'frame': 'dispatch', 'sent_length': len(sent), 'connection': 'opened', 'incremental': incremental,
           'transport': 'gemini-interactions'}, sent)
     try:
         connection.request('POST', path, sent, {'x-goog-api-key': token, 'Content-Type': 'application/json'})
         answer = connection.getresponse()
         data = answer.read(None if response_bytes is None else response_bytes + 1)
         if answer.status == 402:  # prepaid credits used up: every later request fails the same way
+            link.last = None
             return Exchange('http_rejected', http_status=402, error_code='credit_balance_exhausted')
         if answer.status != 200:
+            if answer.status not in (429, 503):
+                link.last = None
             return _rejected(wsclient.Rejected(answer.status, data[:16384]),
                              retry_after=_retry_after(answer.getheader('Retry-After')))
     except socket.timeout:
+        link.last = None
         return Exchange('stream_idle_timeout')
     except (http.client.HTTPException, OSError):
+        link.last = None
         return Exchange('transport_uncertain')
     finally:
         connection.close()
     if token.encode() in data:
+        link.last = None
         return Exchange('credential_echo')
     try:
-        events = gemini.events(json.loads(data))
+        interaction = json.loads(data)
+        events, output = gemini.parse(interaction)
     except (ValueError, TypeError, AttributeError):
+        link.last = None
         return Exchange('invalid_stream', data[:16384])
     if response_bytes is not None and len(events) > response_bytes:
+        link.last = None
         return Exchange('response_limit')
+    interaction_id = interaction.get('id') if isinstance(interaction, dict) else None
+    if output is not None and isinstance(interaction_id, str) and interaction_id:
+        fields = {k: v for k, v in body_dict.items() if k not in ('input', 'client_metadata')}
+        link.last = {'id': interaction_id, 'fields': fields, 'input': body_dict['input'], 'output': output}
+    else:
+        link.last = None
     return Exchange('terminal_response', events)
 
 
