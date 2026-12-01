@@ -203,6 +203,9 @@ class Broker:
             chunk = self.evaluations.CHUNK
             return selection.count * ((limit + chunk - 1) // chunk +
                                            int(has_start_frames))
+        if op == "experiment" and method == "rollout" and type(request.get("decisions")) is int:
+            chunk = self.experiments.ACTION_CHUNK
+            return (min(max(request["decisions"], 1), self.frame_budget // 4) + chunk - 1) // chunk
         return int(op == "experiment" and (method == "steps" or method in ("reset", "repeat") and has_start_frames))
 
     def release_telemetry_admission(self, rid):

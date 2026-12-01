@@ -49,7 +49,7 @@ class PolicyTestFeedback:
                 if request.get('method') == 'history':
                     self.authorize(request)
                     return {'ok': True, 'result': project_history(result)}
-                return response
+                return {'ok': True, 'result': project_session(result)}
             return response
         rejected = {'ok': False, 'error': 'request_rejected_or_technical_error'}
         if self.arm == 'blind' and op == 'evaluate':
@@ -71,21 +71,40 @@ class PolicyTestFeedback:
         return {'ok': True, 'result': public}
 
 
-def project_history(result):
-    # Trusted public sensor fields only; never private seed or extra fields.
-    rows = []
-    for row in result.get("rows", []):
+def project_observation(obs):
+    return {"episode_step": obs["episode_step"], "objects": [
+        {k: obj[k] for k in ("category", "x", "y", "width", "height", "hud", "orientation", "value") if k in obj}
+        for obj in obs["objects"]]}
+
+
+def _project_rows(rows):
+    projected = []
+    for row in rows:
         item = {key: row[key] for key in ("index", "action", "reward", "terminated", "truncated", "native_frames") if key in row}
         for key in ("initial_observation", "observation", "next_observation"):
             if key in row:
-                obs = row[key]
-                item[key] = {"episode_step": obs["episode_step"], "objects": [
-                    {k: obj[k] for k in ("category", "x", "y", "width", "height", "hud", "orientation", "value") if k in obj}
-                    for obj in obs["objects"]]}
+                item[key] = project_observation(row[key])
         if "initial_observation" in row:
             item.update({key: row[key] for key in START_FIELDS if key in row})
-        rows.append(item)
-    return {"rows": rows, "next_start": result.get("next_start"), "total": result.get("total")}
+        projected.append(item)
+    return projected
+
+
+def project_history(result):
+    # Trusted public sensor fields only; never private seed or extra fields.
+    return {"rows": _project_rows(result.get("rows", [])), "next_start": result.get("next_start"),
+            "total": result.get("total")}
+
+
+def project_session(result):
+    """Session results with observations and rows as `project_history` gives them, so native game
+    tools (C) and `environment.py` in the shell (D) see the same fields."""
+    result = dict(result)
+    if "observation" in result:
+        result["observation"] = project_observation(result["observation"])
+    if "rows" in result:
+        result["rows"] = _project_rows(result["rows"])
+    return result
 
 
 def project_panel(result, histories, *, study=False, budget=None):

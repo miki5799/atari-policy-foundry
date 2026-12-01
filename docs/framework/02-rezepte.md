@@ -26,7 +26,7 @@ Unbekannte Felder werden abgewiesen.
 | `task.game` | erforderlich | Spielkennung mit vorhandener Spielkonfiguration und öffentlichen Ressourcen |
 | `task.sticky` | `0.0` | Wahrscheinlichkeit von 0 bis 1 |
 | `task.startup` | `"noops"` | `noops` oder `none`; spielabhängige Aktivierung bleibt davon getrennt |
-| `tools` | `"free"` | Die fünf Angebote aus Kapitel 01 |
+| `tools` | `"free"` | Die Angebote aus Kapitel 01 |
 | `feedback` | `"trajectory"` | `blind`, `scalar`, `trajectory` |
 | `instructions` | `"free"` | `free`, `model`, `repair`, `hypothesis` |
 | `journal` | `"off"` | `off`, `notes`, `structured` |
@@ -46,7 +46,7 @@ Unbekannte Felder werden abgewiesen.
 | `learner.context` | Codex: `"foundation"` | Bei Codex ausschließlich `foundation` |
 | `learner.transport` | OpenCode und Radix: `"shell"` | OpenCode: `shell` oder `native`; Radix: `shell`, bei den Studienprofilen durch das Profil festgelegt |
 | `learner.context_view` | OpenCode: `"off"` | `off` oder `snapshot` |
-| `learner.profile` | Radix: `"codex-0.160"` | Nur Radix: `codex-0.160` (Codex-0.160-Code-Mode) oder `codex-0.160-direct` (direkte Unified-Exec-Werkzeuge und `apply_patch`), `apf-a-native` oder `apf-b-shell` (Studienprofile; verlangen `policy-tests`, `trajectory` und `sync`); eine Informationszugangsbedingung, siehe [Radix](07-radix-learner.md#learner-profiles-and-tools) |
+| `learner.profile` | Radix: `"codex-0.160"` | Nur Radix: `codex-0.160` (Codex-0.160-Code-Mode) oder `codex-0.160-direct` (direkte Unified-Exec-Werkzeuge und `apply_patch`), oder ein Studienprofil `apf-l0-prior`, `apf-l1-iterative`, `apf-a-native`, `apf-b-shell`, `apf-c-native-game`, `apf-d-shell-game` (verlangen `sync` und je `tools`/`feedback`: L0 `none`/`blind`, L1 bis B `policy-tests`/`trajectory`, C und D `interactive`/`trajectory`); eine Informationszugangsbedingung, siehe [Radix](07-radix-learner.md#learner-profiles-and-tools) |
 | `learner.provider` | – | Nur Radix `codex-0.160-direct` und Studienprofile: `base_url` und `env_key` eines OpenAI-kompatiblen HTTPS-Responses-Anbieters, siehe [Radix](07-radix-learner.md) |
 | `learner.compaction` | Radix: `"server"`, mit `learner.provider` `"opencode"` | Nur Radix: `server` (nur ohne `learner.provider`), `opencode` oder `codex-summary`, siehe [Radix](07-radix-learner.md#compaction) |
 

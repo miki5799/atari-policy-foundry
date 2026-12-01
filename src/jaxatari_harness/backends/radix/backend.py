@@ -357,6 +357,17 @@ class Agent:
                             reason = self._server_compacted(
                                 config, history, items, opening_items, actions, index, context_limit, transcript,
                                 caller, used_calls, session, effective_instructions, effective_tools) or reason
+                    if reason == 'model_stopped' and self.mode == 'surface' and hasattr(tool_surface, 'reply'):
+                        # A tool-free surface (L0, L1) answers a final reply as the next user turn.
+                        since = len(history)
+                        reason, text = self._reply(tool_surface, items, attempt, transcript, caller)
+                        reason = reason or (None if text else 'model_stopped')
+                        if reason is None:
+                            history.append({'type': 'message', 'role': 'user',
+                                            'content': [{'type': 'input_text', 'text': text}]})
+                            self._notifications(history)
+                            reason = 'request_limit'
+                            continue
                     if reason is not None:
                         break
                     since = len(history)
@@ -812,6 +823,33 @@ class Agent:
         caller.event('radix_tool_closed', admission=lease, boundary='coordinator_run',
             correlation=correlation, exit_code=None, stop_reason=stop or record.get('status'))
         return stop, delivered
+
+    def _reply(self, tool_surface, items, attempt, transcript, caller):
+        """Hand a reply without tool calls to the surface: (stop reason, next user message)."""
+        text = '\n'.join(part.get('text', '') for item in items
+                         if item.get('type') == 'message' and item.get('role') == 'assistant'
+                         for part in item['content'] if part.get('type') == 'output_text')
+        transcript.require(payload_room(4 * 1024**2) + 12 * 64 * 1024 + 2048)
+        lease = caller.admit(2)
+        correlation = {'request_id': f'radix-model-{attempt}'}
+        caller.event('radix_tool_started', admission=lease, boundary='coordinator_run', correlation=correlation)
+        stop = None
+        if time.time() >= caller.deadline:
+            stop, message = 'wall_deadline', None
+        else:
+            caller.hooks(lambda: self._stop_tools('accepted_submission'), self._pump)
+            try:
+                stop, message = tool_surface.reply(text, caller)
+            finally:
+                caller.hooks(None, None)
+            if caller.submission is not None:
+                stop, message = 'accepted_submission', None
+            elif stop is None and time.time() >= caller.deadline:
+                stop, message = 'wall_deadline', None
+        transcript.append('host_reply', attempt=attempt, stop_reason=stop, model_history_output=message)
+        caller.event('radix_tool_closed', admission=lease, boundary='coordinator_run',
+            correlation=correlation, exit_code=None, stop_reason=stop or 'ok')
+        return stop, message
 
     def _unified(self, name, arguments, call_id, attempt, transcript, caller):
         """One Codex unified exec call. A running command keeps its session between calls;

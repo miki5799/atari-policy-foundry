@@ -167,12 +167,44 @@ together with the tool surface `learner_tools`:
 |---|---|---|
 | `codex-0.160` (default) | `codex-0.160-code-mode-v1` | Codex 0.160's code mode for gpt-6.1-sol: `exec`, `wait`, `request_user_input_async`, `clock.sleep` |
 | `codex-0.160-direct` | `codex-0.160-direct-v2` | `exec_command`, `write_stdin` and `apply_patch` as direct tools (also supports `learner.provider`) |
+| `apf-l0-prior` | `apf-l0-prior-v1` | None: one reply, whose last fenced code block is submitted as `policy.py` (`tools: "none"`, `feedback: "blind"`) |
+| `apf-l1-iterative` | `apf-l1-iterative-v1` | None: the host tests each reply's policy and answers with the result (needs fixed `tests.frames`) |
 | `apf-a-native` | `apf-a-native-v1` | Seven native policy tools, no shell |
 | `apf-b-shell` | `apf-b-shell-v1` | The same seven, plus `exec_command` and `write_stdin` (non-login) |
+| `apf-c-native-game` | `apf-c-native-game-v1` | A's seven plus nine native game tools (`tools: "interactive"`) |
+| `apf-d-shell-game` | `apf-d-shell-game-v1` | C's tools plus B's shell, with `environment.py` in the capsule |
 
-**Study profiles** (`apf-*`, both also support `learner.provider`) use neutral
-instructions and one task specification (`study_prompts.py`) instead of Codex's,
-a single-file policy and one test worker. If learning ends for any reason
+**Study profiles** (`apf-*`, all also support `learner.provider`) use neutral
+instructions and one task specification `M` (`study_prompts.py`) instead of Codex's,
+a single-file policy and one test worker. `M` is byte-identical in A to D; L0's
+run conditions say there are no tests, L1's state its fixed test length and no
+Validation panels. Only the tool appendix differs otherwise.
+
+- **L0** sends one request. A reply without a fenced code block submits nothing
+  (`no_evaluable_policy`); there is no retry, repair or selection.
+- **L1** saves the last fenced code block of every reply as `policy.py`, tests it
+  on all Train starts at the run's test length, and answers with the
+  `test_policy` result and the `read_history` rows of the lowest-return episode
+  (ties: lowest start ID), from the episode end backwards up to 64 KB
+  (`apf_tools.L1_EVIDENCE_BYTES`). Rows other than the last leave out
+  `next_observation`, the next row's `observation`, which doubles the rows per
+  report (64 KB is about 30k tokens and, with full rows of 1.8–6.4 KB, would hold
+  only 10–36 decisions). A reply of `SUBMIT` alone submits `policy.py`.
+  Learning ends there, after three consecutive replies with neither
+  (`invalid_replies`), or once the remaining frames cannot pay a full test at the
+  longest startup (`frame_budget`); both are learner exits. Each report starts
+  with the tested source, which compaction could otherwise remove from context.
+- **C and D** add the broker's session protocol as native tools: `game_open`,
+  `game_reset` (Train starts only), `game_observe`, `game_step` (up to 256
+  actions), `game_rollout` (a fresh instance of `policy.py` acting from the
+  current state in the isolated policy process), `game_clone`, `game_restore`
+  (exact, including the game's RNG), `game_release`, `game_close`. Results give
+  the observation, state, rewards and a history handle for `read_history`; every
+  frame is charged to the learning budget. D's shell reaches the same sessions
+  through `environment.py`; the broker projects every session result to the
+  policy observation fields for both.
+
+If learning ends for any reason
 without a submission, the last tested policy with at least one
 scoring-eligible episode is frozen; `completion.selection_source` distinguishes
 this from an explicit submission. Failed tests report the failure category and
@@ -332,7 +364,7 @@ Every learner backend ends a run in one of four classes
 | Class | Codex / OpenCode | Radix `learner_stop_reason` |
 |---|---|---|
 | `submitted` | accepted `finish` | `accepted_submission` |
-| `learner_exit` | process exits 0 | `model_stopped` (a response without a tool call) |
+| `learner_exit` | process exits 0 | `model_stopped` (a response without a tool call), L1's `frame_budget` and `invalid_replies` |
 | `budget_stop` | killed at the deadline | `wall_deadline` |
 | `failed` | process exits nonzero | every other reason: account, provider and transport failures, invalid responses, the learner's own limits |
 
