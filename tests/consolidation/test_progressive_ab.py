@@ -15,7 +15,7 @@ from jaxatari_harness.backends.radix import backend as radix_agent, unified_exec
 from jaxatari_harness.backends.radix.transport import Exchange
 from jaxatari_harness.backends.radix_backend import RadixBackend
 from jaxatari_harness.capabilities.information import PolicyTestFeedback
-from jaxatari_harness.configuration import compile_run, validate_evaluation
+from jaxatari_harness.configuration import compile_run
 from jaxatari_harness.execution import execute
 from jaxatari_harness.policies.policy_process import PolicyError, PolicyProcess
 from jaxatari_harness.study_prompts import build_study_prompt_bundle
@@ -229,23 +229,21 @@ class ProgressiveABQualification(unittest.TestCase):
         with self.assertRaises(ValueError):
             compile_run(study_config('apf-b-shell', tools='free'))
 
-        # Smoke configs differ only in learner_profile, learner_tools, transport
-        repo_root = Path(__file__).resolve().parents[2]
-        smoke_a = compile_run(json.loads((repo_root / 'configs/runs/seaquest-progressive-a-smoke.json').read_text()))
-        smoke_b = compile_run(json.loads((repo_root / 'configs/runs/seaquest-progressive-b-smoke.json').read_text()))
-        diff_keys = {k for k in set(smoke_a.contract) | set(smoke_b.contract)
-                     if smoke_a.contract.get(k) != smoke_b.contract.get(k)}
+        # A and B differ only in learner_profile, learner_tools and transport
+        chosen = {'tests': {'mode': 'sync', 'frames': 'chosen'}}
+        chosen_a = compile_run(study_config('apf-a-native', **chosen))
+        chosen_b = compile_run(study_config('apf-b-shell', **chosen))
+        diff_keys = {k for k in set(chosen_a.contract) | set(chosen_b.contract)
+                     if chosen_a.contract.get(k) != chosen_b.contract.get(k)}
         self.assertEqual(diff_keys, {'learner_profile', 'learner_tools', 'transport'})
-        self.assertEqual(native_policy_tool_definitions(smoke_a.contract)[3]['parameters']['required'],
+        self.assertEqual(native_policy_tool_definitions(chosen_a.contract)[3]['parameters']['required'],
                          ['fold', 'decisions'])
         self.assertEqual(native_policy_tool_definitions(recipe_a.contract)[3]['parameters']['required'],
                          ['fold'])
-        smoke_eval = validate_evaluation(json.loads((repo_root / 'configs/evaluations/smoke-5.json').read_text()))
-        self.assertEqual(smoke_eval, {'metric': 'episode_return', 'cap_frames': 108000, 'starts': {'fresh': 5}})
 
         # Study capsules match across A/B and omit legacy AGENTS.md/RUN.md/TOOLS.md
-        cap_a = capsules.render(smoke_a)
-        cap_b = capsules.render(smoke_b)
+        cap_a = capsules.render(chosen_a)
+        cap_b = capsules.render(chosen_b)
         self.assertEqual(cap_a, cap_b)
         self.assertEqual(set(cap_a), {
             'CONDITIONS.md', 'GAME.md', 'SCHEMA.md',

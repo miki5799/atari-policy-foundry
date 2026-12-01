@@ -25,7 +25,7 @@ vertrauenswürdige Instanz, die erlaubte Anfragen ausführt und Ressourcen zähl
 Starts für einen gemeinsamen Test. **Freeze:** die unveränderliche Erfassung der
 gewählten Policyquelle. **Assessment:** eine eigene Bewertung nach dem Freeze.
 
-## Fünf Werkzeugangebote
+## Werkzeugangebote
 
 | Angebot | Tatsächlicher Zugang | Geeignete Arbeitsweise |
 |---|---|---|
@@ -34,10 +34,13 @@ gewählten Policyquelle. **Assessment:** eine eigene Bewertung nach dem Freeze.
 | `classic` | Zusätzlich Checkpoints, Restore und Vorhersagetests | Wiederholbare lokale Verzweigungen |
 | `instruments` | Checkpoints, Vorhersagetests und öffentliche Instrument-/Repair-Helfer | Fehlerfälle und lokale Entscheidungsverträge untersuchen |
 | `hypotheses` | Instrumente plus ausführbare Hypothesenvergleiche | Konkurrierende Vorhersagen an passenden Zuständen prüfen |
+| `interactive` | Synchrone Policytests, Sessions mit Checkpoints und brokerseitigen Policy-Rollouts, ohne Vorhersage- oder Instrumenthelfer | Studienarme C und D (`apf-c-native-game`, `apf-d-shell-game`) |
+| `none` | Nur die Einreichung | Studienarm L0 (`apf-l0-prior`, `feedback: blind`) |
 
 Offers are three nested levels of rights: policy tests, sessions, and sessions
 with checkpoints (`classic`, `instruments` and `hypotheses` grant the same
-operations). Above `classic` an offer adds files only: instrument, repair and
+operations; `interactive` adds `rollout`, which runs a policy source in the
+isolated policy process from a session's state). Above `classic` an offer adds files only: instrument, repair and
 hypothesis helpers are ordinary Python in the capsule, not extra privileged
 simulator operations. The broker operation `probe` no longer exists; a
 comparison of branches is a loop of restore and actions, or `compare_actions`.

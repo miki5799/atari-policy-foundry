@@ -25,9 +25,11 @@ GEMINI_ROUTE = 'gemini-interactions-v1'
 GEMINI_API = 'gemini-interactions'
 # Learner profiles:
 # - `codex-0.160` and `codex-0.160-direct` reproduce Codex 0.160 (reference profiles).
-# - `apf-a-native` and `apf-b-shell` are neutral-instruction study profiles using a caller-supplied
-#   tool surface (A: native tools only; B: same native tools + non-login UnifiedExec shell).
-STUDY_PROFILES = ('apf-a-native', 'apf-b-shell')
+# - The `apf-*` profiles are neutral-instruction study profiles using a caller-supplied tool surface:
+#   L0 and L1 have no tools (the surface answers each reply), A native policy tools, B A plus a
+#   non-login UnifiedExec shell, C A plus native game tools, D C plus the shell.
+STUDY_PROFILES = ('apf-l0-prior', 'apf-l1-iterative', 'apf-a-native', 'apf-b-shell',
+                  'apf-c-native-game', 'apf-d-shell-game')
 PROFILES = ('codex-0.160', 'codex-0.160-direct', *STUDY_PROFILES)
 DEFAULT_PROFILE = 'codex-0.160'
 # The tool surface of a profile, recorded in the contract as `learner_tools`.
@@ -36,6 +38,10 @@ LEARNER_TOOLS = {
     'codex-0.160-direct': 'codex-0.160-direct-v2',
     'apf-a-native': 'apf-a-native-v1',
     'apf-b-shell': 'apf-b-shell-v1',
+    'apf-l0-prior': 'apf-l0-prior-v1',
+    'apf-l1-iterative': 'apf-l1-iterative-v1',
+    'apf-c-native-game': 'apf-c-native-game-v1',
+    'apf-d-shell-game': 'apf-d-shell-game-v1',
 }
 LEGACY_TOOLS = 'codex-0.160-direct-v1'
 # The `codex-0.160` profiles fall back to HTTPS after exhausted WebSocket retries and retry a
@@ -98,7 +104,7 @@ class Config:
 
     @property
     def allow_shell(self):
-        return self.profile in ('codex-0.160', 'codex-0.160-direct', 'apf-b-shell')
+        return self.profile in ('codex-0.160', 'codex-0.160-direct', 'apf-b-shell', 'apf-d-shell-game')
 
     @property
     def allow_login_shell(self):
@@ -323,7 +329,9 @@ def request(config, history, session, identity=None, *, instructions=None, tools
     if summarize is not None:
         effective_tools = []
     elif tools is not None:
-        effective_tools = [{'type': 'namespace', 'name': 'functions', 'description': '', 'tools': list(tools)}]
+        # A tool-free surface (L0, L1) declares no tools, as a summary request does.
+        effective_tools = ([{'type': 'namespace', 'name': 'functions', 'description': '', 'tools': list(tools)}]
+                           if tools else [])
     elif config.code_mode:
         from .code_mode import TOOLS as effective_tools
     else:

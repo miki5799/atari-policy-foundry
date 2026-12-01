@@ -166,12 +166,16 @@ def document(contract):
                   f'{search["generation_stop_seconds"]} seconds per opportunity.',
                   f'The controller owns the {search["A"]}-episode A panel and the {search["V"]}-episode V panel.',
                   f'Candidate tests measure {_goal(contract["objective"])} on the assigned panels.']
+    elif contract['tools'] == 'none':
+        lines += ['', 'There are no policy tests or other learning operations.']
     else:
         panels = contract['panels']
         validation = panels.get('validation', [])
         horizon = contract['test_frames']
         if panels.get('fresh'):
             lines += ['', 'Every new Train episode draws a fresh start. There is no separate Validation panel.']
+        elif not validation and contract.get('information_projection') == 'study-v1':
+            lines += ['', f'Train start IDs: {panels["train"]}. There are no Validation panels.']
         else:
             lines += ['', f'Train start IDs: {panels["train"]}. '
                       f'Validation: {len(validation)} optional one-use panels'

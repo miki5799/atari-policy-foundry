@@ -85,12 +85,16 @@ class RadixBackend:
             reason = self.agent.run(settings, capsule, private, caller)
         else:
             from ..study_prompts import build_study_prompt_bundle
-            from .apf_tools import APFPolicyToolSurface
+            from .apf_tools import APFHostSurface, APFPolicyToolSurface
             prompt_bundle = build_study_prompt_bundle(recipe)
-            surface = APFPolicyToolSurface(capsule, broker, recipe.contract)
+            host = recipe.contract['transport'] == 'host'  # L0 and L1 have no learner tools
+            surface = (APFHostSurface if host else APFPolicyToolSurface)(capsule, broker, recipe.contract)
             reason = self.agent.run(settings, capsule, private, caller,
                                     tool_surface=surface, prompt_bundle=prompt_bundle)
         # As a Codex process: a submission or the model ending its turn is a normal exit, the
         # deadline a budget stop, and every other reason an unsuccessful exit (autonomous.py).
-        return LearnerOutcome(0 if reason in ('accepted_submission', 'model_stopped') else 1,
+        # L1 also ends normally when its fixed test no longer fits the frame budget, or after replies
+        # that break its format: a learner outcome, not an infrastructure failure.
+        return LearnerOutcome(0 if reason in ('accepted_submission', 'model_stopped', 'frame_budget',
+                                              'invalid_replies') else 1,
                               reason == 'wall_deadline', stop_reason=reason)

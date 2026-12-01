@@ -1,5 +1,0 @@
-{
-  "metric": "episode_return",
-  "cap_frames": 108000,
-  "starts": {"fresh": 5}
-}
