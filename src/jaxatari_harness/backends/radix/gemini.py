@@ -54,7 +54,7 @@ def request(body, service_tier='standard'):
         else:
             raise ValueError('the Gemini route cannot send a ' + str(kind) + ' item')
     out = {'model': body['model'], 'input': steps, 'store': False,
-           'generation_config': {'thinking_level': body['reasoning']['effort'], 'thinking_summaries': 'auto'}}
+           'generation_config': {'thinking_level': body['reasoning']['effort'], 'thinking_summaries': 'none'}}
     if service_tier == 'flex':
         out['service_tier'] = 'flex'
     if body.get('instructions'):
