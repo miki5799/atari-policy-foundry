@@ -146,7 +146,7 @@ that uses each of these qualifies it.
   format is versioned and not pinned.
 - **Claude route (1 December), qualifying.** Route `claude-messages-v1`
   (`learner.provider.api: "claude-messages"`, `ANTHROPIC_API_KEY`), Messages API
-  translated in `radix/claude.py`, stacked on the Gemini route. Compaction defaults to
+  translated in `radix/claude.py`, like the Gemini route. Compaction defaults to
   `server` (Claude's threshold compaction, then the opening and its summary as a
   checkpoint; `opencode` when it writes none). A live probe (Haiku 5.5 `high`, about
   $0.003) showed cached tool turns, one threshold compaction at the 50,000 minimum with
