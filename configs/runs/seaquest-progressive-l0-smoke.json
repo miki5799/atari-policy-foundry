@@ -1,9 +1,0 @@
-{
-  "task": {"game": "seaquest"},
-  "learner": {"backend": "radix", "model": "gpt-6.1-sol", "reasoning": "xhigh", "profile": "apf-l0-prior"},
-  "tools": "none",
-  "feedback": "blind",
-  "starts": {"mode": "fixed", "train": 8, "validation_panels": 0},
-  "objective": {"metric": "episode_return"},
-  "budget": {"frames": 100000, "seconds": 900}
-}

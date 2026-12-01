@@ -58,10 +58,11 @@ that uses each of these qualifies it.
   baselines L0 (`apf-l0-prior`, one tool-free reply) and L1 (`apf-l1-iterative`,
   host-tested revisions) and the 2×2 factorial A–D (shell × interactive game; C/D
   `apf-c-native-game`/`apf-d-shell-game` with checkpoints and policy rollouts in
-  both). L0, L1, C and D are qualified offline only (scripted end-to-end checks);
-  one live smoke run each (`configs/runs/seaquest-progressive-*-smoke.json`) is next,
-  on the user's mandate. A/B's prompts and tools are byte-identical to the 27
-  November runs (23 learners with identical prompt, tool and recipe hashes per
+  both). Exploratory Montezuma's Revenge runs (`apf6*`, 28–30 November) completed
+  L0, L1 and C live; D's only run used its shell and game tools for 186 requests
+  before a full disk stopped it. Real runs per arm are next, on the user's
+  mandate; no separate smoke runs. A/B's prompts and tools are byte-identical
+  to the 27 November runs (23 learners with identical prompt, tool and recipe hashes per
   arm, game and model). L1's 64 KB report still covers only the last 20–70
   decisions of the worst episode; a limitation to state.
 - **Progressive capability study** (PR #45): arms A (native tools) and B (A plus
