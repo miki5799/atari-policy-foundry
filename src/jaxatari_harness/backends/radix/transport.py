@@ -24,8 +24,8 @@ if not __package__:
 from jaxatari_harness.backends.radix.siwc import (
     AccountError, SETUP_REQUIREMENTS, access_token, account_home, authorized_connection,
 )
-from jaxatari_harness.backends.radix import metadata, wsclient
-from jaxatari_harness.backends.radix.context import GEMINI_ROUTE, HTTPS_ROUTE, endpoint_parts, endpoint_url, wire
+from jaxatari_harness.backends.radix import claude, metadata, wsclient
+from jaxatari_harness.backends.radix.context import CLAUDE_API, CODEX_ROUTE, GEMINI_API, endpoint_parts, endpoint_url, wire
 from jaxatari_harness.backends.radix.events import STREAM_IDLE_SECONDS, provider_error, scan
 
 
@@ -93,7 +93,7 @@ def runtime_identity(contract, python, repository):
     from ..sandbox_tools import SEATBELT
     if sys.platform != 'darwin':
         raise ValueError('Radix harness requires macOS Seatbelt')
-    if contract.get('model_route') in (HTTPS_ROUTE, GEMINI_ROUTE):
+    if contract.get('model_route') != CODEX_ROUTE:
         provider = contract['model_provider']
         if not os.environ.get(provider['env_key'], '').strip():
             raise ValueError('Missing required API key environment variable: ' + provider['env_key'])
@@ -520,13 +520,22 @@ def _roundtrip(link, token, body, response_bytes, deadline, emit, stream_idle=ST
     return Exchange(outcome, bytes(events))
 
 
-def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta, *, path=PATH):
+def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta, *, path=PATH, claude=None):
     """HTTPS POST (`stream: true`) answered by an SSE stream.
-    Used both for Codex's HTTPS fallback and directly by generic HTTPS Responses providers."""
+    Used both for Codex's HTTPS fallback and directly by generic HTTPS Responses providers. With
+    `claude` (the module `claude.py`), the body is sent as a Messages request and the stream is
+    recorded as received, followed by the terminal Responses event assembled from it."""
     link.drop()
     host, port, tls = link.endpoint
     headers = {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json',
                'Accept': 'text/event-stream'}
+    assembled = None
+    if claude is not None:
+        try:
+            body = wire(claude.request(json.loads(body)))
+        except (ValueError, KeyError, TypeError):
+            return Exchange('transport_protocol_error')
+        headers, assembled = claude.headers(token), claude.Stream()
     if meta is not None:
         headers.update(metadata.headers(meta['identity'], link.session, 'turn'))
         if link.turn_state is not None:
@@ -581,6 +590,17 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta,
                 outcome = 'response_limit'
                 break
             events += data + b'\n'
+            if assembled is not None:
+                try:
+                    terminal = assembled.feed(data)
+                except (ValueError, KeyError, TypeError, AttributeError):
+                    outcome = 'invalid_stream'
+                    break
+                if terminal is None:
+                    continue
+                if terminal is not data:  # the provider's own `error` event is already recorded
+                    events += terminal + b'\n'
+                data = terminal
             stream = scan(data)
             if stream is not None:
                 outcome = stream.outcome
@@ -723,12 +743,13 @@ def _worker():
                     result = Exchange('account_access_unavailable')
                 elif time.monotonic() >= deadline:
                     result = Exchange('not_dispatched')
-                elif api == 'gemini-interactions':
+                elif api == GEMINI_API:
                     result = _gemini(link, token, body, request['response_bytes'], deadline, emit, path, service_tier)
                 else:
                     idle = request.get('stream_idle', STREAM_IDLE_SECONDS)
                     idle = idle if type(idle) in (int, float) and 0 < idle <= STREAM_IDLE_SECONDS else STREAM_IDLE_SECONDS
-                    result = _https(link, token, body, request['response_bytes'], deadline, emit, idle, None, path=path)
+                    result = _https(link, token, body, request['response_bytes'], deadline, emit, idle, None, path=path,
+                                    claude=claude if api == CLAUDE_API else None)
             else:
                 try:
                     token = access_token(Path(home), registration, timeout=request['timeout'])

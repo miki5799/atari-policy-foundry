@@ -128,6 +128,9 @@ def _learner(config, contract):
             raise ValueError('radix harness requires an explicit Responses API model ID')
         reasoning = _choice(options['reasoning'], ('none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'),
                             'learner.reasoning')
+        if provider is not None and provider.get('api') == 'claude-messages':
+            from .backends.radix.claude import EFFORTS
+            _choice(reasoning, EFFORTS, 'learner.reasoning on the Claude route')
         if learner_profile in STUDY_PROFILES:
             if contract['tools'] != 'policy-tests' or contract['feedback'] != 'trajectory' or contract['test_mode'] != 'sync':
                 raise ValueError(learner_profile + ' requires tools="policy-tests", feedback="trajectory", tests.mode="sync"')

@@ -19,10 +19,16 @@ CODEX_ROUTE = 'siwc-responses-ws-v3'
 # Standard OpenAI Responses API over HTTPS SSE with bearer auth from a host environment
 # variable (used when `learner.provider` is set on `codex-0.160-direct`).
 HTTPS_ROUTE = 'https-responses-sse-v1'
-# Gemini's Interactions API, translated to and from Responses items (`gemini.py`);
-# selected by `learner.provider.api`.
+# Other provider APIs, translated to and from Responses items and selected by
+# `learner.provider.api`: Gemini's Interactions API (`gemini.py`) and Claude's Messages API
+# (`claude.py`).
 GEMINI_ROUTE = 'gemini-interactions-v1'
 GEMINI_API = 'gemini-interactions'
+CLAUDE_ROUTE = 'claude-messages-v1'
+CLAUDE_API = 'claude-messages'
+# `learner.provider.api` -> (route, endpoint path below `base_url`); no `api` is OpenAI's Responses.
+APIS = {None: (HTTPS_ROUTE, '/responses'), GEMINI_API: (GEMINI_ROUTE, '/interactions'),
+        CLAUDE_API: (CLAUDE_ROUTE, '/messages')}
 # Learner profiles:
 # - `codex-0.160` and `codex-0.160-direct` reproduce Codex 0.160 (reference profiles).
 # - `apf-a-native` and `apf-b-shell` are neutral-instruction study profiles using a caller-supplied
@@ -106,17 +112,19 @@ class Config:
 
     @property
     def https_route(self):
-        return self.model_route in (HTTPS_ROUTE, GEMINI_ROUTE)
+        return self.model_route != CODEX_ROUTE
 
 
 def parse_provider(value):
-    """Validate a provider block: `base_url`, `env_key` and, for Gemini, `api` and `service_tier`
-    (`flex`, the default: half price, slower and sheddable, retried like an overload; or `standard`)."""
+    """Validate a provider block: `base_url`, `env_key`, optionally `api` (`APIS`) and, for Gemini,
+    `service_tier` (`flex`, the default: half price, slower and sheddable, retried like an overload;
+    or `standard`)."""
     if not isinstance(value, dict) or set(value) - {'api', 'service_tier'} != {'base_url', 'env_key'}:
         raise ValueError('learner.provider requires base_url and env_key, and optionally api and service_tier')
-    if value.get('api', GEMINI_API) != GEMINI_API:
-        raise ValueError('learner.provider.api must be "' + GEMINI_API + '"')
-    if 'service_tier' in value and ('api' not in value or value['service_tier'] not in ('flex', 'standard')):
+    api = value.get('api')
+    if api is None and 'api' in value or api not in APIS:
+        raise ValueError('learner.provider.api must be one of ' + ', '.join(f'"{name}"' for name in APIS if name))
+    if 'service_tier' in value and (api != GEMINI_API or value['service_tier'] not in ('flex', 'standard')):
         raise ValueError('learner.provider.service_tier must be "flex" or "standard", on the Gemini route only')
     raw_url, env_key = value['base_url'], value['env_key']
     if not isinstance(raw_url, str) or not raw_url.strip():
@@ -134,23 +142,21 @@ def parse_provider(value):
     netloc = f'{host}:{port}' if port is not None else host
     if not isinstance(env_key, str) or re.fullmatch(r'[A-Z][A-Z0-9_]{0,63}', env_key) is None:
         raise ValueError('learner.provider.env_key must be an uppercase environment variable name')
-    gemini = {'api': GEMINI_API, 'service_tier': value.get('service_tier', 'flex')} if 'api' in value else {}
-    return {'base_url': f'https://{netloc}{path}', 'env_key': env_key, **gemini}
-
-
-def _api_path(api):
-    return '/interactions' if api == GEMINI_API else '/responses'
+    extra = {} if api is None else {'api': api}
+    if api == GEMINI_API:
+        extra['service_tier'] = value.get('service_tier', 'flex')
+    return {'base_url': f'https://{netloc}{path}', 'env_key': env_key, **extra}
 
 
 def endpoint_parts(base_url, api=None):
     """(host, port, tls, path) for a validated provider `base_url`."""
     parsed = urlsplit(base_url)
-    path = parsed.path.rstrip('/') + _api_path(api)
+    path = parsed.path.rstrip('/') + APIS[api][1]
     return parsed.hostname, parsed.port or 443, True, path
 
 
 def endpoint_url(base_url, api=None):
-    return base_url.rstrip('/') + _api_path(api)
+    return base_url.rstrip('/') + APIS[api][1]
 
 
 def retries(learner_profile, provider=None):
@@ -158,9 +164,7 @@ def retries(learner_profile, provider=None):
 
 
 def route(learner_profile, provider=None):
-    if provider is None:
-        return CODEX_ROUTE
-    return GEMINI_ROUTE if provider.get('api') == GEMINI_API else HTTPS_ROUTE
+    return CODEX_ROUTE if provider is None else APIS[provider.get('api')][0]
 
 
 CUSTOM_CALL = 'custom_tool_call:'
@@ -225,9 +229,10 @@ def next_actions(response, used_call_ids, codex=True, standard=False, allowed_to
                         or not isinstance(part.get('text' if part['type'] == 'output_text' else 'refusal'), str)
                         for part in content)):
                 raise InvalidResponse('Invalid assistant message')
-        elif kind == 'compaction' and not standard:
-            # Server-side compaction (`compaction.py`): an opaque item, kept in the history.
-            if not isinstance(item.get('encrypted_content'), str) or not item['encrypted_content']:
+        elif kind == 'compaction' and (not standard or 'claude' in item):
+            # Server-side compaction (`compaction.py`): an opaque item (or Claude's summary block,
+            # `claude.py`), kept in the history.
+            if not standard and (not isinstance(item.get('encrypted_content'), str) or not item['encrypted_content']):
                 raise InvalidResponse('Invalid compaction item')
         elif kind == 'function_call':
             call_id, arguments = item.get('call_id'), item.get('arguments')
@@ -302,23 +307,25 @@ def request(config, history, session, identity=None, *, instructions=None, tools
     summary request, which declares no tools (`compaction.py`)."""
     from .codex_context import base_instructions
     if config.https_route:
-        if summarize is not None:
-            effective_tools = []
-        elif tools is None:
+        if tools is None:
             from .unified_exec import STANDARD_TOOLS as effective_tools
         else:
             effective_tools = list(tools)
+        # Claude rejects a history with tool calls but no tools, and its thinking is bound to them:
+        # its summary requests keep the tools and disable them (`claude.py`).
+        keep = summarize is None or config.model_route == CLAUDE_ROUTE
         effective_instructions = (base_instructions(config.model, allow_fallback=True)
                                   if instructions is None else instructions)
         return {
             'model': config.model,
             'instructions': effective_instructions,
             'input': list(history),
-            'tools': effective_tools,
-            'tool_choice': 'auto', 'parallel_tool_calls': False,
+            'tools': effective_tools if keep else [],
+            'tool_choice': 'auto' if summarize is None else 'none' if keep else 'auto', 'parallel_tool_calls': False,
             'store': False, 'stream': True,
             'reasoning': {'effort': config.reasoning_effort},
             'prompt_cache_key': session,
+            **({} if context_management is None else {'context_management': context_management}),
         }
     if summarize is not None:
         effective_tools = []

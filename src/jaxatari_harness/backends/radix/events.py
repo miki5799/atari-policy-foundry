@@ -21,6 +21,7 @@ ERRORS = {
     'subscription_sharing_usage_unavailable': 'account_usage_unavailable',
     'insufficient_scope': 'account_permission_missing',
     'invalid_token': 'account_auth_rejected',
+    'refusal': 'model_refusal',  # Claude's `stop_reason: refusal` (`claude.py`)
 }
 
 
@@ -216,8 +217,8 @@ def retry_delay(exchange, retry, *, provider=False):
         if code in ('rate_limit_exceeded', 'slow_down') and found:
             value = float(found.group(1))
             return value / 1000 if found.group(2).lower() == 'ms' else value
-    if provider and exchange.http_status == 503:
-        # A provider at capacity (Gemini Flex sheds load with 503): wait as for an overload,
+    if provider and exchange.http_status in (503, 529):
+        # A provider at capacity (Gemini Flex sheds load with 503, Anthropic answers 529): wait as for an overload,
         # 1, 2, 4 ... minutes up to OVERLOAD_MAX_DELAY, so 7 retries span about an hour.
         return min(60.0 * 2 ** (retry - 1), OVERLOAD_MAX_DELAY)
     if provider:
