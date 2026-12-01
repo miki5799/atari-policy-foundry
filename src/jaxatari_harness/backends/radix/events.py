@@ -201,8 +201,8 @@ def retry_delay(exchange, retry, *, provider=False):
     event = _last_event(exchange)
     if isinstance(event, dict):
         source = event.get('response') if event.get('type') == 'response.failed' else event
-        code, _, _ = _error_fields(source)
-        if code == OVERLOADED:
+        code, kind, _ = _error_fields(source)
+        if code == OVERLOADED or kind == 'overloaded_error':  # Anthropic's mid-stream overload (HTTP 200)
             advised = exchange.retry_after if getattr(exchange, 'retry_after', None) is not None \
                 else _advised_wait(event)
             if advised is None:

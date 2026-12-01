@@ -157,6 +157,8 @@ that uses each of these qualifies it.
   20 fresh starts (sd 634; gpt-6.1-sol on this arm: 118K-182K), about $0.40, 97% of input
   cached. Context peaked at 153K tokens, so not exercised live: compaction inside a run,
   the missing-summary fallback, refusals and 529 retries.
+  Design position (1 December): compaction counts as part of what a provider offers, so a
+  route prefers its provider's native compaction and `opencode` is the fallback.
 - **New games not yet run** on `jaxtari-v1`: Asteroids, Bank Heist, Breakout,
   Enduro, Gravitar, Phoenix, Skiing and Venture, plus Asterix. An offline smoke
   (all actions, 3,000 random decisions, projected boxes against the render)
