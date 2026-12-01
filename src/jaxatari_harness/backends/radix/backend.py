@@ -204,7 +204,8 @@ class Agent:
             while (result := probe.poll()) is None:
                 time.sleep(.005)
             if result['exit_code'] != 0 or result['captured'] != b'sandbox probe ok\n':
-                raise RuntimeError('radix public Python, protected-path or network preflight failed')
+                raise RuntimeError('radix public Python, protected-path or network preflight failed: exit '
+                                   f"{result['exit_code']}, {result['reason']}, {result['captured'][-600:]!r}")
         finally:
             if probe is not None:
                 probe.close('probe_cleanup')
