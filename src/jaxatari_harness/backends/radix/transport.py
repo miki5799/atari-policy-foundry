@@ -629,8 +629,11 @@ def _gemini(link, token, body, response_bytes, deadline, emit, path, service_tie
         if answer.status != 200:
             if answer.status not in (429, 503):
                 link.last = None
-            return _rejected(wsclient.Rejected(answer.status, data[:16384]),
-                             retry_after=_retry_after(answer.getheader('Retry-After')))
+            retry_after = _retry_after(answer.getheader('Retry-After'))
+            if incremental and answer.status == 400 and b'interaction' in data[:16384].lower():
+                return Exchange('http_rejected', http_status=400, error_code='previous_response_not_found',
+                                retry_after=retry_after)
+            return _rejected(wsclient.Rejected(answer.status, data[:16384]), retry_after=retry_after)
     except socket.timeout:
         link.last = None
         return Exchange('stream_idle_timeout')

@@ -118,6 +118,8 @@ def _status_retry(status, code, *, retry_429=False):
     """Codex's mapping of an HTTP status (handshake or wrapped WebSocket error) to a retry.
     Standard HTTPS Responses providers (`retry_429=True`) also retry transient 429 rate limits
     unless the body carries a terminal quota/spend code."""
+    if code in RETRIED_CODES:
+        return STREAM
     if code in TERMINAL_CODES or status in (400, 401):
         # 400 invalid request; 401 needs a forced token refresh, which SIWC permits only at
         # its refresh time.
