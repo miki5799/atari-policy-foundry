@@ -366,3 +366,21 @@ class RadixLifecycle(unittest.TestCase):
                          ['function_call', 'compaction', 'function_call_output'])
         self.assertEqual(transport.requests[0]['context_management'], [{'type': 'compaction', 'compact_threshold': 100}])
         self.assertEqual([row['method'] for row in rows], ['server', 'server'])
+
+        # Claude pauses after its summary: the run goes on from the opening and that summary; a
+        # missing summary is followed by an `opencode` one, asked with the tools disabled.
+        claude = {'profile': 'codex-0.160-direct', 'provider': {
+            'base_url': 'https://api.anthropic.com/v1', 'env_key': 'ANTHROPIC_API_KEY', 'api': 'claude-messages'}}
+        plain = {**call('a', 'true'), 'namespace': None}
+        paused = response({'type': 'compaction', 'claude': {'type': 'compaction', 'content': 'state S'}})
+        transport, rows = self._compacting('claude', response(plain), paused, response(said('done')), **claude)
+        opening, after = transport.requests[0]['input'], transport.requests[2]['input']
+        self.assertEqual(after[:-1], opening)
+        self.assertIn('state S', after[-1]['content'][0]['text'])
+        self.assertEqual([row['method'] for row in rows], ['server'])
+        missing = response({'type': 'compaction', 'claude': {'type': 'compaction', 'content': None}})
+        transport, rows = self._compacting('claude-missing', response(plain), missing,
+                                           response(said('## Objective\n- A')), response(said('done')), **claude)
+        self.assertEqual((transport.requests[2]['tool_choice'], len(transport.requests[2]['tools']) > 0), ('none', True))
+        self.assertIn('- A', transport.requests[3]['input'][-1]['content'][0]['text'])
+        self.assertEqual([(row['method'], row['server_summary_missing']) for row in rows], [('opencode', 2)])
