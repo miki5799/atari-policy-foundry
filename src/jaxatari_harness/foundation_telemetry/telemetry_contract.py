@@ -34,10 +34,12 @@ def profile(frames, *, log_bytes=None, event_slots=None, streams=32, radix_trans
     if type(frames) is not int or frames <= 0:
         raise ValueError("Positive native-frame budget required")
     # Event volume follows learner activity over wall time, not frames: a 100K-frame,
-    # two-hour run wrote 54,601 events, and each admitted event reserves 16 KiB.
+    # two-hour run wrote 54,601 events, and a shell learner driving the game sent 21,800
+    # requests (109,260 events, about 1.5 KB each) in 39 minutes. Slots bound the count and
+    # `log_bytes` the bytes actually written; a slot does not reserve `max_event_bytes`.
     scale = max(1, (frames + 999_999) // 1_000_000)
     log_bytes = 2048 * MiB * min(scale, 8) if log_bytes is None else log_bytes
-    event_slots = log_bytes // 16384 if event_slots is None else event_slots
+    event_slots = 2**21 * min(scale, 8) if event_slots is None else event_slots
     if type(log_bytes) is not int or not 3*16384 <= log_bytes <= 16*1024*MiB:
         raise ValueError("Explicit bounded telemetry log bytes required")
     if type(event_slots) is not int or not 3 <= event_slots <= 2**31-1:
@@ -108,7 +110,7 @@ def ensure_disk(private, selected, storage_config):
 def validate_record(record, selected):
     if not isinstance(record,dict) or record.get("contract") != selected or record.get("contract_sha256") != identity(selected):
         raise TelemetryQuotaError("Original telemetry profile changed")
-    for key, maximum in (("streams",selected["streams"]),("admitted_slots",min(selected["event_slots"],selected["log_bytes"]//selected["max_event_bytes"]))):
+    for key, maximum in (("streams",selected["streams"]),("admitted_slots",selected["event_slots"])):
         if type(record.get(key)) is not int or not 0 <= record[key] <= maximum:
             raise TelemetryQuotaError("Invalid monotone telemetry admission")
     return record
@@ -215,7 +217,7 @@ class FileBudget:
         if type(count) is not int or count < 1: raise ValueError("Positive bounded event admission required")
         with self.locked():
             record = self.read(); total = record["admitted_slots"]+count
-            if total > self.selected["event_slots"] or total*self.selected["max_event_bytes"] > self.selected["log_bytes"]:
+            if total > self.selected["event_slots"]:
                 raise TelemetryQuotaError("Independent telemetry event/byte quota exhausted")
             ensure_disk(self.private, self.selected, self.storage_config)
             record["admitted_slots"] = total;self.save(record)
@@ -228,7 +230,7 @@ class FileBudget:
             record=self.read();path=self.directory/"events.jsonl"
             if path.is_symlink(): raise TelemetryQuotaError("Telemetry log alias refused")
             size=path.stat().st_size if path.exists() else 0
-            if size+len(data) > min(self.selected["log_bytes"],record["admitted_slots"]*self.selected["max_event_bytes"]):
+            if size+len(data) > self.selected["log_bytes"]:
                 raise TelemetryQuotaError("Physical telemetry bytes exceed admission")
             descriptor=os.open(path,os.O_WRONLY|os.O_APPEND|os.O_CREAT|os.O_NOFOLLOW,0o600)
             with os.fdopen(descriptor,"ab") as stream:
