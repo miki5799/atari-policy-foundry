@@ -141,8 +141,18 @@ class GitHubEvaluator:
         if self.detach and run.get('status') != 'completed':
             raise DispatchedRemote({'provider': 'github-actions', 'runner': self.runner,
                                     'ref': self.ref, 'database_id': run['databaseId'], 'run_url': run['url']})
-        if run.get('status') != 'completed':
-            gh('run', 'watch', str(run['databaseId']), '--exit-status', '--interval', '30', stdout=sys.stderr)
+        while run.get('status') != 'completed':
+            # `gh run watch` can exit nonzero on a dropped connection while the job goes on, so
+            # its exit says nothing; the job's own status and conclusion decide.
+            subprocess.run(['gh', 'run', 'watch', str(run['databaseId']), '--interval', '30'],
+                           cwd=root, stdout=sys.stderr, check=False)
+            try:
+                run = json.loads(gh('run', 'view', str(run['databaseId']), '--json',
+                                    'databaseId,status,conclusion,url', capture_output=True))
+            except subprocess.CalledProcessError:
+                time.sleep(30)
+        if run.get('conclusion') != 'success':
+            raise RuntimeError(f"remote evaluation {run['url']} ended {run.get('status')}/{run.get('conclusion')}")
         with tempfile.TemporaryDirectory() as downloaded:
             gh('run', 'download', str(run['databaseId']), '--name', 'evaluation', '--dir', downloaded)
             return import_remote_bundle(downloaded, output, database_id=run['databaseId'], run_url=run['url'])
