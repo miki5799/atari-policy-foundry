@@ -141,7 +141,7 @@ that a provider overload is retried:
 
 | Failure | Handling |
 |---|---|
-| Disconnect, reset, protocol violation or timeout after dispatch; no event for 300 s while streaming; retryable `response.failed`/error events (5xx, connection limit, `previous_response_not_found`, rate limits) | Stream retry: at most 5 per request, 0.2 s doubling with jitter, or the server's suggested delay (`learner.provider`: see above) |
+| Disconnect, reset, protocol violation or timeout after dispatch; no response headers within 60 s of an HTTPS request, or no event for 300 s while streaming; retryable `response.failed`/error events (5xx, connection limit, `previous_response_not_found`, rate limits) | Stream retry: at most 5 per request, 0.2 s doubling with jitter, or the server's suggested delay (`learner.provider`: see above) |
 | Connection cannot be opened (including a handshake over 15 s) | Connection retry: unlimited, 5 s doubling to 60 s |
 | `server_is_overloaded` (Codex stops here) | Stream retry after the server's `retry-after` (at most 900 s), else 60 s doubling |
 | Context, quota and plan-usage codes, policy codes, `invalid_prompt`, SIWC account codes, status 400, 401 (after one token renewal) and 429 | The learner stops with that stop reason (outcome `failed`, below) |
