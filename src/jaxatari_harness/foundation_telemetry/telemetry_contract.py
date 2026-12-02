@@ -156,7 +156,11 @@ class FileBudget:
         with self.locked():
             state = self.directory / "budget.json"
             if resume:
-                record = self.read()
+                # A resume may run from later code whose telemetry limits differ: the run continues
+                # under the new limits, with its admitted slots and streams carried over.
+                record = json.loads(state.read_bytes())
+                record.update(contract=selected, contract_sha256=identity(selected))
+                record = validate_record(record, selected)
             else:
                 if state.exists(): raise TelemetryQuotaError("Existing telemetry admission record")
                 record = {"contract":selected,"contract_sha256":identity(selected),"admitted_slots":0,"streams":0}
