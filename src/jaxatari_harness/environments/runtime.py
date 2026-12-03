@@ -86,6 +86,11 @@ def make_advance(wrapped_step, project, frameskip=4):
 
 
 class Runtime:
+    """One game, compiled on first use. JAX keeps every Runtime's compiled code until the
+    process ends, also after the Runtime is gone, so build one per process (more episodes:
+    `fork`). A script that sweeps games or mods starts a process per Runtime or calls
+    `jax.clear_caches()` after each; otherwise it grows by hundreds of MB per game or mod."""
+
     def __init__(self, game, *, training=False, max_decisions=27000, sticky_probability=0.25,
                  startup=None, mods=None, simulator='jaxtari-v1'):
         from ..configuration import startup_protocol
