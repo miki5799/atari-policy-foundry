@@ -671,7 +671,8 @@ class Agent:
             call_id=actions[0][0] if actions else None)
         caller.event('request_completed', admission=lease, boundary='http_attempt',
             correlation=correlation, http_status=exchange.http_status, outcome=stop or reason or completed,
-            reported_usage=observed_usage, succeeded=stop is None and reason in (None, 'model_stopped'))
+            reported_usage=observed_usage, succeeded=stop is None and reason in (None, 'model_stopped'),
+            first_event_seconds=exchange.first_event_seconds, max_gap_seconds=exchange.max_gap_seconds)
         return stop, reason, items, actions, exchange
 
     def _pump(self):

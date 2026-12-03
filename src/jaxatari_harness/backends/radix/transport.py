@@ -67,6 +67,10 @@ class Exchange:
     # forced token renewal: transport, connection, HTTP status and size of what was sent.
     rejected_attempts: tuple = ()
     retry_after: float | None = None
+    # Seconds from sending an HTTPS request to its first streamed event, and the longest pause
+    # between two events (until the end or the idle timeout): what tells a slow stream from a hung one.
+    first_event_seconds: float | None = None
+    max_gap_seconds: float | None = None
 
 
 def _account_runtime(home):
@@ -278,13 +282,13 @@ class PendingExchange:
             code = header.get('error_code')
             if code is not None and (not isinstance(code, str) or not CODE.fullmatch(code)):
                 return 'bad'
-            retry_after = header.get('retry_after')
-            if retry_after is not None and (type(retry_after) not in (int, float) or retry_after < 0):
+            timing = [header.get('retry_after'), header.get('first_event_seconds'), header.get('max_gap_seconds')]
+            if any(value is not None and (type(value) not in (int, float) or value < 0) for value in timing):
                 return 'bad'
             self.result = Exchange(header['outcome'], body, header.get('http_status'), self.sent,
                                    (self.dispatch or {}).get('connection'), (self.dispatch or {}).get('incremental'),
                                    code, (self.dispatch or {}).get('transport'), self.warmup, self.warmup_sent or b'',
-                                   tuple(self.rejected), retry_after)
+                                   tuple(self.rejected), *timing)
             return 'done'
 
     def poll(self):
@@ -558,15 +562,18 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta,
           'transport': 'https'}, body)
     events = bytearray()
     outcome = 'stream_interrupted'
+    sent = first = last = None
+    gap = 0.0
     try:
         connection.request('POST', path, body, headers)
+        sent = time.monotonic()
         # A provider that accepts the request but never answers (TUDA GPT, 2 December) is retried after HEADER_SECONDS
         sock.settimeout(max(0.001, min(deadline - time.monotonic(), waited)))
         try:
             answer = connection.getresponse()
         except socket.timeout:
             if time.monotonic() < deadline:
-                return Exchange('stream_idle_timeout')
+                return Exchange('stream_idle_timeout', max_gap_seconds=round(time.monotonic() - sent, 3))
             raise
         if answer.status != 200:
             return _rejected(wsclient.Rejected(answer.status, answer.read(16384)),
@@ -588,6 +595,9 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta,
                 break
             line = line.rstrip(b'\r\n')
             if line.startswith(b'data:'):
+                now = time.monotonic()
+                first = now - sent if first is None else first
+                gap, last = max(gap, now - (last or now)), now
                 pending.append(line[5:].lstrip(b' '))
             if line or not pending:
                 continue
@@ -627,7 +637,10 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta,
         outcome = 'transport_uncertain'
     finally:
         connection.close()
-    return Exchange(outcome, bytes(events))
+    if sent is not None and outcome != 'terminal_response':  # the pause the stream ended in counts too
+        gap = max(gap, time.monotonic() - (last or sent))
+    return Exchange(outcome, bytes(events), first_event_seconds=None if first is None else round(first, 3),
+                    max_gap_seconds=None if sent is None else round(gap, 3))
 
 
 GEMINI_REQUEST_SECONDS = 1800  # one unstreamed Interactions call (Flex targets 1-15 min); a hung call is retried after it
@@ -798,6 +811,7 @@ def _worker():
                         link.drop()
             emit({'frame': 'result', 'outcome': result.outcome, 'http_status': result.http_status,
                   'error_code': result.error_code, 'retry_after': result.retry_after,
+                  'first_event_seconds': result.first_event_seconds, 'max_gap_seconds': result.max_gap_seconds,
                   'length': len(result.payload)}, result.payload)
     finally:
         link.drop()
