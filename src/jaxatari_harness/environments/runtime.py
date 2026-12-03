@@ -171,7 +171,7 @@ class Runtime:
                 raise ValueError("unknown action") from None
         if isinstance(action, bool) or not isinstance(action, (int, np.integer)) or not 0 <= action < 18:
             raise ValueError("action must be an integer 0..17 or an action name")
-        self._state, output = self._advance(self._state, jnp.int32(action))
+        self._state, output = self._advance(self._state, np.int32(action))
         packed = np.asarray(output)
         reward, terminal, frames, decision, frame_number = packed[-5:]
         terminated = bool(terminal)
