@@ -42,7 +42,9 @@ WIRE_SLACK = 32 * 1024
 # connection handshake and the startup prewarm of the codex-0.160 profile. A timed-out connect is a
 # connection failure and is retried as one.
 CONNECT_SECONDS = 15
-HEADER_SECONDS = 60  # from sending a streamed request to its response headers
+# From sending a request to its response headers. TUDA GPT buffers a whole response before its
+# headers (3 December), so this bounds generation: L1 answers of 40,000 tokens take about 5 minutes.
+HEADER_SECONDS = 600
 CODE = re.compile(r'[A-Za-z0-9_.-]{1,64}')
 IDLE_POLL = 0.5  # seconds between checks for server pings while no request is in flight
 
