@@ -1,4 +1,4 @@
-# Donkey Kong by Nintendo
+# Donkey Kong: manual
 
 Plays, sounds and scores like DONKEY KONG arcade game!
 

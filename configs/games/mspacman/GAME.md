@@ -1,52 +1,13 @@
-# Ms. Pac-Man
-
-Console switches, game selection and two-player controls are not exposed by this
-interface.
-
-  MS. PAC-MAN *
-
-                                         {picture credited to GUS ALLEN}
-
-* MS. PAC-MAN and characters are trademark of Bally Midway Mfg. Co.
-  sublicensed to Atari, Inc. by Namco-America, Inc.
-
-ATARI welcomes your comments. Please address all correspondence to:
-
-                               ATARI, CORP
-                           Sunnyvale, CA 94086
-
-NOTE: Always turn the console POWER switch OFF before inserting or removing
-an ATARI (R) Game Program (TM) cartridge. This will protect the electronic
-components and prolong the life of your ATARI 2600 (TM) Video Computer
-System (TM) game.
-
-(C) 1987 ATARI, CORP. ALL RIGHTS RESERVED
-
-
-TABLE OF CONTENTS
-
-1. THE BEAUTY QUEEN OF VIDEO GAMES
-2. GAME PLAY
-3. USING THE CONTROLLER
-4. CONSOLE CONTROLS
-5. GAME VARIATIONS
-6. SCORING
-7. HINTS FOR SURVIVAL
-8. YOUR BEST GAME SCORES
-
+# Ms. Pac-Man: manual
 
                     1. THE BEAUTY QUEEN OF VIDEO GAMES
 
-{picture credited to GUS ALLEN}
-
 By now you've probably spent some time playing the master of mazes --
-PAC-MAN *. Well, lookout PAC-MAN lovers, ATARI is proud to bring you the
+PAC-MAN. Well, lookout PAC-MAN lovers, ATARI is proud to bring you the
 "femme fatale" of computer video game world -- MS. PAC-MAN!
 
 That's right, she's here in all her shining glory. MS. PAC-MAN is sure to
 steal your heart with her grace and charm.
-
-* Trademark of Bally Midway Mfg. Co. licensed by Namco-America, Inc.
 
 And she's all dolled up with a ribbon in her hair. Just like the arcade
 MS. PAC-MAN, this ATARI home version has multiple mazes, floating fruit,
@@ -74,7 +35,6 @@ she passes over dots, she gobbles them up, and you score points. If she
 eats all the dots on the screen, the maze flashes momentarily, and you
 start playing on a new maze.
 
-Figure 1 {picture of the game screen}
 
 MS. PAC-MAN encounters floating fruit and pretzels while traveling around
 the maze. Gobble up these munchies, and you score bonus points. But watch
@@ -95,66 +55,35 @@ their original colors.
 
                          3. USING THE CONTROLLER
 
-Use one Joystick Controller with the ATARI Game Program cartridge. Be sure
-to plug the controller cable firmly into the LEFT CONTROLLER jack at the
-back of your ATARI 2600 Video Computer System console. Hold the controller
-with the red button to your upper left, toward the television screen.
-(See your Owner's Manual for further details.)
+Hold the controller with the red button to your upper left, toward the
+television screen.
 
 Use the Joystick to maneuver MS. PAC-MAN up, down, right and left around the
 maze. Use it also to slide MS. PAC-MAN in and out of tunnels on both sides
 of the maze.
 
-Figure 2 {pointing out all four tunnels}
 
 If MS. PAC-MAN exits on the right, she re-enters on the left; if she exits
 on the left, she re-enters on the right (see Figure 2).
 
                            4. CONSOLE CONTROLS
 
-GAME SELECT SWITCH
-
-Use the GAME SELECT switch to choose the game variation you want to play.
-Press this switch and the game variation changes as indicated by the number
-in the lower right corner of the screen. Read Section 5, GAME VARIATIONS,
-for more information about different game variations. (See Figure 3.)
-
-Figure 3 {pointing out game number}
-
 GAME RESET SWITCH
 
-Once you have selected the game variation you want to play, press the
-GAME RESET switch to start the game. Pressing the red controller button
+Press the GAME RESET switch to start the game. Pressing the red controller button
 also starts the game.
 
 DIFFICULTY SWITCHES
 
 RIGHT and LEFT DIFFICULTY switches are not used in this game.
 
-TV TYPE SWITCH
-
-Set this switch to COLOR if you're playing on a color television set.
-Set it to B-W to play the game on a black and white television.
-
                             5. GAME VARIATIONS
-
-The ATARI MS. PAC-MAN includes the following four game variations:
 
 CHERRIES:
 An arcade version MS. PAC-MAN. Just like the original game, MS. PAC-MAN
 is pursued by four ghosts.
 
-ONE BEAR:
-A good choice for beginners. MS. PAC-MAN is pursued by only one ghost.
-
-TWO BEARS:
-A novice player's choice. MS. PAC-MAN is pursued by only two ghosts.
-
-THREE BEARS:
-An intermediate player's choice. MS. PAC-MAN is pursued by only three
-ghosts.
-
-All four game variations start at the easiest level, cherries. Games then
+Games start at the easiest level, cherries. Games then
 progress to the highest level, banana. If you survive the banana level,
 the mazes alternate between maze three and maze four. Every two times the
 maze is cleared of dots, the fruits are randomly selected, and the time
@@ -166,7 +95,6 @@ You begin the game with three MS. PAC-MAN lives which are indicated at
 the lower left side of the screen. Your score is displayed at the bottom
 center of the screen (see Figure 4).
 
-Figure 4 {pointing out score}
 
 You earn a bonus MS. PAC-MAN life after the first 10,000 points you score.
 
