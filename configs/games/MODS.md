@@ -52,10 +52,8 @@ observation change (Bank Heist `2_police_cars`, Ms. Pac-Man `speed_frenzy`, Seaq
 `three_swords`, Bank Heist `fuel_for_banks`, Seaquest `slow_oxygen_drain`); and
 Ms. Pac-Man `cozy_start` (ghosts are released after 500 steps).
 
-Gravitar's mods are blocked until the mod path keeps game over
-([fork issue #1](https://github.com/miki5799/JAXAtari/issues/1)). In Ms. Pac-Man an
-episode under any mod can end one decision later than in the unmodified game
-([manuals](README.md)); qualify its mod results accordingly.
+In Ms. Pac-Man an episode under any mod can end one decision later than in the
+unmodified game ([manuals](README.md)); qualify its mod results accordingly.
 
 Identical for the learner: Kangaroo `chickens`, `snakes` and `polarbears` are
 `no_thrown_coconut` with another sprite, and `dragons` is
@@ -94,7 +92,7 @@ game has one. Fix the set evaluated before looking at any mod results.
 | **Bank Heist** | ★`random_spawns`, ★`random_city` | ★`moving_banks`, `double_speed` | ★`no_police` | `2_police_cars`, `fuel_for_banks`, `revisit_city` |
 | **Asteroids** | ★`shift_initial_rocks` | ★`slow_asteroids` | — | |
 | **Venture** | — | ★`fast_enemies`/`slow_enemies` | ★`remove_overworld_mobs` | |
-| **Gravitar** (after the fix) | — | `zero_gravity`/`hyper_gravity`, `anti_gravity`, `high_speed`, `fuel_crisis`, `rapid_fire`, `slow_enemies` | — | `long_range_tractor`, `valuable_reactor` |
+| **Gravitar** | — | `zero_gravity`/`hyper_gravity`, `anti_gravity`, `high_speed`, `fuel_crisis`, `rapid_fire`, `slow_enemies` | — | `long_range_tractor`, `valuable_reactor` |
 
 Enduro's track and car order are fixed when the game is built (seeds 42), so its
 start-state mods are its strongest test of a memorised route.

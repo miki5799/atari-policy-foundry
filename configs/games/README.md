@@ -89,7 +89,7 @@ our policies is in [MODS.md](MODS.md).
 | Donkey Kong | none |
 | Enduro | filled_road, hud |
 | Frostbite | change_sprites, dark_night, lightblue_ice, recolored_obstacles, tiger, white_igloo |
-| Gravitar | grayscale, inverted_colors, neon_mode, red_alert (see below) |
+| Gravitar | grayscale, inverted_colors, neon_mode, red_alert |
 | Kangaroo | chains, collectable_coins, collectable_diamonds, render_debug_info, replace_bell_with_cactus, replace_bell_with_danger_sign, replace_bell_with_flame, replace_child_with_monkey, ropes, tanks |
 | Montezuma's Revenge | debug_hud, ladder, reveal_map |
 | Ms. Pac-Man | invisible_dots (pellets stay in the observation), matrix_theme, set_maze_1 (the default maze) |
@@ -104,10 +104,6 @@ Two mods change only the reward, not what the learner sees: Skiing's
 `sword_kill_bonus`. Kangaroo's `lethal_flame` differs from the invisible
 `replace_bell_with_flame` by making the bell lethal.
 
-The mod path differs from the unmodified game at the end of an episode in two games,
-with any mod: in Gravitar the game over is missed, so the episode continues and the
-score reset counts as a negative reward; in Ms. Pac-Man an episode can end one
-decision later. JAXtari's mod wrapper recomputes `done` and the reward from the state
-after the step, and Gravitar's state no longer carries the game over. Mod evaluations
-of Gravitar are not valid until this is fixed
-([fork issue #1](https://github.com/miki5799/JAXAtari/issues/1)).
+With any mod, an episode of Ms. Pac-Man can end one decision later than in the
+unmodified game: JAXtari's mod wrapper recomputes `done` and the reward from the state
+after the step.

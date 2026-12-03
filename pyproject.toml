@@ -8,7 +8,7 @@ dependencies = [
     # the package in between, so both fit in one environment. New learners use jaxtari
     # (upstream dev plus game fixes from the fork); jaxatari evaluates the runs that
     # learned on it.
-    "jaxtari @ git+https://github.com/miki5799/JAXAtari@d48cd0b07f91b110f9788b81541ce46629fed32e",
+    "jaxtari @ git+https://github.com/miki5799/JAXAtari@4c8e344515560bac61184d27c180a9185340158e",
     "jaxatari @ git+https://github.com/k4ntz/JAXtari@c805a3db961c9d1a503af5791b320965d337b02c",
     "jax",
     "numpy",
