@@ -260,9 +260,13 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
                 attempts[-1].update(state='interrupted', finished_at=_now())
             if not prior_completed and (status.get('state') != 'reserved' or (directory / 'episodes').exists()):
                 _archive_prior_attempt(directory, attempts)
-            if prior_completed:
-                # The completed attempt keeps its copy; a rerun must not reattach to its job.
-                (directory / 'private/remote.json').unlink(missing_ok=True)
+            if prior_completed and (directory / 'private/remote.json').is_file():
+                # A rerun must not reattach to the completed attempt's job; that attempt keeps the record.
+                kept = Path(attempts[-1]['path']) / 'remote.json' if attempts else None
+                if kept is not None and not kept.is_file():
+                    shutil.move(directory / 'private/remote.json', kept)
+                else:
+                    (directory / 'private/remote.json').unlink()
             attempt_num = len(attempts) + 1
             attempt_id = f'attempt-{attempt_num:02d}'
             attempt_dir = directory / 'attempts' / attempt_id
