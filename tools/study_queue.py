@@ -385,12 +385,13 @@ class Queue:
             self.collect()
             self.resume_if_usable()
             pending = self.pending()  # a cell with a running learner is not pending
+            stagger = self.plan.get('stagger', STAGGER)
             if (pending and self.pause_until is None and self.learners() < self.plan.get('parallel', 2)
-                    and free_run_slots() > 0 and time.monotonic() - self.last_launch >= STAGGER):
-                wait_until_ready()
+                    and free_run_slots() > 0 and time.monotonic() - self.last_launch >= stagger):
+                wait_until_ready(min(60, stagger))
                 cell = self.next_cell(pending)
                 if cell is None:
-                    self.last_launch = time.monotonic()  # gates closed: look again after STAGGER
+                    self.last_launch = time.monotonic()  # gates closed: look again after stagger
                 elif free_run_slots() > 0:
                     self.learn(cell)
             time.sleep(15)
