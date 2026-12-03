@@ -41,23 +41,40 @@ reach the main process, transcript, telemetry or logs.
 [Sign-in](https://developers.openai.com/siwc/token-sharing-open-source/sign-in),
 [token reference](https://developers.openai.com/siwc/token-sharing-open-source/token-reference).
 
-### OpenAI-compatible HTTPS Responses providers
+### OpenAI-compatible HTTPS providers
 
 With `learner.provider` (`base_url` and `env_key`) on
-`learner.profile: "codex-0.160-direct"`, the harness uses the standard OpenAI
-Responses API over HTTPS SSE (`model_route: "https-responses-sse-v1"`,
-`POST <base_url>/responses`) authenticated with the named host environment
-variable (`Authorization: Bearer $<env_key>`). No SIWC registration or separate
-SIWC venv is needed; the transport worker runs in the run's reserved Python
-interpreter, the Seatbelt preflight asserts that `<env_key>` is absent from the
-capsule environment, and `credential_echo` aborts if the token ever appears in a
-response stream. On this route a stream retry also follows a transient HTTP 429,
-and every stream retry waits longer than Codex's: at most 7 per request, 1 s
-doubling to 64 s (about 2 minutes in all), or the server's suggested delay, so a
-gateway model that answers 503 for a while does not end the run. See
-[seaquest-radix-tudagpt.json](../../configs/runs/seaquest-radix-tudagpt.json)
-for an example configuration. Without `learner.provider`, `codex-0.160` and
-`codex-0.160-direct` continue to use the SIWC route unchanged.
+`learner.profile: "codex-0.160-direct"`, the harness calls the provider over HTTPS,
+authenticated with the named host environment variable (`Authorization: Bearer $<env_key>`).
+No SIWC registration or separate SIWC venv is needed; the transport worker runs in the run's
+reserved Python interpreter, the Seatbelt preflight asserts that `<env_key>` is absent from
+the capsule environment, and `credential_echo` aborts if the token ever appears in a response
+stream. On this route a stream retry also follows a transient HTTP 429, and every stream
+retry waits longer than Codex's: at most 7 per request, 1 s doubling to 64 s (about
+2 minutes in all), or the server's suggested delay, so a gateway model that answers 503 for
+a while does not end the run. See
+[seaquest-radix-tudagpt.json](../../configs/runs/seaquest-radix-tudagpt.json) for an example
+configuration. Without `learner.provider`, `codex-0.160` and `codex-0.160-direct` continue
+to use the SIWC route unchanged.
+
+By default the provider is reached through Chat Completions (`model_route:
+"chat-completions-v1"`, `POST <base_url>/chat/completions`, streamed, `radix/chat.py`).
+`learner.provider.api: "responses"` selects the Responses API instead
+(`"https-responses-sse-v1"`, `POST <base_url>/responses`); runs recorded before 3 December
+have no `api` and keep that route when resumed. TUDA GPT's gateway (LiteLLM) wraps Chat
+Completions in its Responses endpoint, which sends nothing until an answer is complete and
+gives up with HTTP 504 after about 10 minutes; Chat Completions streams reasoning, text and
+tool calls token by token.
+
+The history stays in Responses items, and each request is translated as the gateway's
+wrapper translates it: the instructions as the system message, each model turn as one
+assistant message with its reasoning as `reasoning_content`, each tool output as a `tool`
+message, tools with their `strict` flag. On 3 December the prompt tokens of six recorded
+study requests (conditions B, D and L1, up to 153,018 tokens) matched those through the
+Responses endpoint exactly. The run's session ID is sent as `user`, which keys the gateway's
+response cache, so one run's answers never reach another. A Chat Completions request without
+response headers for 60 s or without a streamed event for 60 s is retried; the transcript
+keeps each assembled answer, not its chunks.
 
 ### Claude Messages API
 

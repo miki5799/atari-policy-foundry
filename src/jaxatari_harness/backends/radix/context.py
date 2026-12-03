@@ -20,15 +20,17 @@ CODEX_ROUTE = 'siwc-responses-ws-v3'
 # variable (used when `learner.provider` is set on `codex-0.160-direct`).
 HTTPS_ROUTE = 'https-responses-sse-v1'
 # Other provider APIs, translated to and from Responses items and selected by
-# `learner.provider.api`: Gemini's Interactions API (`gemini.py`) and Claude's Messages API
-# (`claude.py`).
+# `learner.provider.api`: Gemini's Interactions API (`gemini.py`), Claude's Messages API
+# (`claude.py`) and OpenAI Chat Completions (`chat.py`, streamed where a gateway's Responses is not).
 GEMINI_ROUTE = 'gemini-interactions-v1'
 GEMINI_API = 'gemini-interactions'
 CLAUDE_ROUTE = 'claude-messages-v1'
 CLAUDE_API = 'claude-messages'
+CHAT_ROUTE = 'chat-completions-v1'
+CHAT_API = 'chat-completions'
 # `learner.provider.api` -> (route, endpoint path below `base_url`); no `api` is OpenAI's Responses.
 APIS = {None: (HTTPS_ROUTE, '/responses'), GEMINI_API: (GEMINI_ROUTE, '/interactions'),
-        CLAUDE_API: (CLAUDE_ROUTE, '/messages')}
+        CLAUDE_API: (CLAUDE_ROUTE, '/messages'), CHAT_API: (CHAT_ROUTE, '/chat/completions')}
 # Learner profiles:
 # - `codex-0.160` and `codex-0.160-direct` reproduce Codex 0.160 (reference profiles).
 # - The `apf-*` profiles are neutral-instruction study profiles using a caller-supplied tool surface:
@@ -123,14 +125,19 @@ class Config:
 
 
 def parse_provider(value):
-    """Validate a provider block: `base_url`, `env_key`, optionally `api` (`APIS`) and, for Gemini,
+    """Validate a provider block: `base_url`, `env_key`, optionally `api` and, for Gemini,
     `service_tier` (`flex`, the default: half price, slower and sheddable, retried like an overload;
-    or `standard`)."""
+    or `standard`). An OpenAI-compatible provider is reached through Chat Completions unless `api` is
+    `responses`: gateways such as TUDA GPT stream only there. A recorded provider without `api` (runs
+    before 3 December) keeps the Responses route."""
     if not isinstance(value, dict) or set(value) - {'api', 'service_tier'} != {'base_url', 'env_key'}:
         raise ValueError('learner.provider requires base_url and env_key, and optionally api and service_tier')
-    api = value.get('api')
-    if api is None and 'api' in value or api not in APIS:
-        raise ValueError('learner.provider.api must be one of ' + ', '.join(f'"{name}"' for name in APIS if name))
+    api = value.get('api', CHAT_API)
+    if api == 'responses':
+        api = None
+    elif api is None or api not in APIS:
+        raise ValueError('learner.provider.api must be one of "responses", '
+                         + ', '.join(f'"{name}"' for name in APIS if name))
     if 'service_tier' in value and (api != GEMINI_API or value['service_tier'] not in ('flex', 'standard')):
         raise ValueError('learner.provider.service_tier must be "flex" or "standard", on the Gemini route only')
     raw_url, env_key = value['base_url'], value['env_key']

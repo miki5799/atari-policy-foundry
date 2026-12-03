@@ -406,3 +406,30 @@ class RadixLifecycle(unittest.TestCase):
         with patch('jaxatari_harness.backends.radix.codex_context.compaction_limit', return_value=100):
             execute(recipe, run)
         return backend.agent.transport
+
+
+class ChatRoute(unittest.TestCase):
+    def test_streamed_turn_goes_back_as_the_same_assistant_message(self):
+        # What the gateway's Responses wrapper sends (prompt tokens matched exactly on 3 December):
+        # reasoning returns as `reasoning_content`, beside the turn's text and tool calls.
+        from jaxatari_harness.backends.radix import chat
+        stream, chunks = chat.Stream(), [
+            {'id': 'c1', 'choices': [{'index': 0, 'delta': {'role': 'assistant', 'reasoning_content': 'think'}}]},
+            {'id': 'c1', 'choices': [{'index': 0, 'delta': {'content': 'Looking.'}}]},
+            {'id': 'c1', 'choices': [{'index': 0, 'delta': {'tool_calls': [
+                {'index': 0, 'id': 'call-1', 'type': 'function', 'function': {'name': 'get_status', 'arguments': '{'}}]}}]},
+            {'id': 'c1', 'choices': [{'index': 0, 'delta': {'tool_calls': [{'index': 0, 'function': {'arguments': '}'}}]},
+                                      'finish_reason': 'tool_calls'}]},
+            {'id': 'c1', 'choices': [], 'usage': {'prompt_tokens': 9, 'completion_tokens': 4,
+                                                  'completion_tokens_details': {'reasoning_tokens': 1}}}]
+        for chunk in chunks:
+            self.assertIsNone(stream.feed(json.dumps(chunk).encode()))
+        response = json.loads(stream.feed(b'[DONE]'))['response']
+        self.assertEqual(response['usage']['output_tokens_details'], {'reasoning_tokens': 1})
+        history = [{'type': 'message', 'role': 'user', 'content': [{'type': 'input_text', 'text': 'go'}]},
+                   *response['output'], {'type': 'function_call_output', 'call_id': 'call-1', 'output': 'ok'}]
+        self.assertEqual(chat.messages(history, 'rules'), [
+            {'role': 'system', 'content': 'rules'}, {'role': 'user', 'content': 'go'},
+            {'role': 'assistant', 'content': 'Looking.', 'reasoning_content': 'think', 'tool_calls': [
+                {'id': 'call-1', 'type': 'function', 'function': {'name': 'get_status', 'arguments': '{}'}}]},
+            {'role': 'tool', 'tool_call_id': 'call-1', 'content': 'ok'}])
