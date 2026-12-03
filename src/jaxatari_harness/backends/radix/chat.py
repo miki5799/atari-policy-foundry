@@ -89,8 +89,12 @@ def request(body):
 
 
 def usage(reported):
+    """Responses usage for the stream's usage chunk, or None without both counts: a missing count
+    is unknown, not zero, so the context estimate for compaction is kept."""
     reported = reported if isinstance(reported, dict) else {}
-    found = {'input_tokens': reported.get('prompt_tokens') or 0, 'output_tokens': reported.get('completion_tokens') or 0}
+    found = {'input_tokens': reported.get('prompt_tokens'), 'output_tokens': reported.get('completion_tokens')}
+    if not all(type(count) is int and count >= 0 for count in found.values()):
+        return None
     found['total_tokens'] = found['input_tokens'] + found['output_tokens']
     cached = (reported.get('prompt_tokens_details') or {}).get('cached_tokens')
     if type(cached) is int:
@@ -133,6 +137,7 @@ class Stream:
 
     def terminal(self):
         found = usage(self.usage)
+        found = {} if found is None else {'usage': found}
         if self.finish in ('stop', 'tool_calls'):
             output, name = [], self.id or 'chat'
             if self.reasoning:
@@ -146,10 +151,10 @@ class Stream:
                 output.append({'type': 'function_call', 'id': f'fc_{name}_{index}', 'call_id': call['id'],
                                'name': call['name'], 'arguments': call['arguments'], 'status': 'completed'})
             return {'type': 'response.completed', 'response': {'id': name, 'status': 'completed', 'output': output,
-                                                               'usage': found}}
+                                                               **found}}
         if self.finish in ('length', 'content_filter'):
             reason = 'max_output_tokens' if self.finish == 'length' else 'content_filter'
             return {'type': 'response.incomplete', 'response': {
-                'status': 'incomplete', 'incomplete_details': {'reason': reason}, 'usage': found}}
+                'status': 'incomplete', 'incomplete_details': {'reason': reason}, **found}}
         return {'type': 'response.failed', 'response': {
-            'status': 'failed', 'error': {'code': 'chat_' + str(self.finish), 'message': ''}, 'usage': found}}
+            'status': 'failed', 'error': {'code': 'chat_' + str(self.finish), 'message': ''}, **found}}

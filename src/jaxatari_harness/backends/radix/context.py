@@ -127,17 +127,15 @@ class Config:
 def parse_provider(value):
     """Validate a provider block: `base_url`, `env_key`, optionally `api` and, for Gemini,
     `service_tier` (`flex`, the default: half price, slower and sheddable, retried like an overload;
-    or `standard`). An OpenAI-compatible provider is reached through Chat Completions unless `api` is
-    `responses`: gateways such as TUDA GPT stream only there. A recorded provider without `api` (runs
-    before 3 December) keeps the Responses route."""
+    or `standard`). Without `api` an OpenAI-compatible provider is reached through Chat Completions,
+    an infrastructure choice rather than a setting: gateways such as TUDA GPT stream only there and
+    send the model the same prompt. A recorded provider without `api` (runs before 3 December) keeps
+    the Responses route when resumed."""
     if not isinstance(value, dict) or set(value) - {'api', 'service_tier'} != {'base_url', 'env_key'}:
         raise ValueError('learner.provider requires base_url and env_key, and optionally api and service_tier')
+    if 'api' in value and value['api'] not in (GEMINI_API, CLAUDE_API):
+        raise ValueError(f'learner.provider.api must be "{GEMINI_API}" or "{CLAUDE_API}"')
     api = value.get('api', CHAT_API)
-    if api == 'responses':
-        api = None
-    elif api is None or api not in APIS:
-        raise ValueError('learner.provider.api must be one of "responses", '
-                         + ', '.join(f'"{name}"' for name in APIS if name))
     if 'service_tier' in value and (api != GEMINI_API or value['service_tier'] not in ('flex', 'standard')):
         raise ValueError('learner.provider.service_tier must be "flex" or "standard", on the Gemini route only')
     raw_url, env_key = value['base_url'], value['env_key']

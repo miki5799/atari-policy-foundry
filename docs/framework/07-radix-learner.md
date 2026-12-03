@@ -57,11 +57,11 @@ a while does not end the run. See
 configuration. Without `learner.provider`, `codex-0.160` and `codex-0.160-direct` continue
 to use the SIWC route unchanged.
 
-By default the provider is reached through Chat Completions (`model_route:
-"chat-completions-v1"`, `POST <base_url>/chat/completions`, streamed, `radix/chat.py`).
-`learner.provider.api: "responses"` selects the Responses API instead
-(`"https-responses-sse-v1"`, `POST <base_url>/responses`); runs recorded before 3 December
-have no `api` and keep that route when resumed. TUDA GPT's gateway (LiteLLM) wraps Chat
+The provider is reached through Chat Completions (`model_route: "chat-completions-v1"`,
+`POST <base_url>/chat/completions`, streamed, `radix/chat.py`). This is infrastructure, not a
+run setting: the model sees the same prompt as through the Responses API, so learners on either
+endpoint are compared as one condition. Runs recorded before 3 December have no `api` and keep
+the Responses route (`"https-responses-sse-v1"`, `POST <base_url>/responses`) when resumed. TUDA GPT's gateway (LiteLLM) wraps Chat
 Completions in its Responses endpoint, which sends nothing until an answer is complete and
 gives up with HTTP 504 after about 10 minutes; Chat Completions streams reasoning, text and
 tool calls token by token.

@@ -612,6 +612,8 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta,
                     break
                 if terminal is None:
                     continue
+                if token.encode() in terminal:  # assembled from deltas the check above saw only in parts
+                    return Exchange('credential_echo')
                 if terminal is not data:  # the provider's own `error` event is already recorded
                     events += terminal + b'\n'
                 data = terminal
