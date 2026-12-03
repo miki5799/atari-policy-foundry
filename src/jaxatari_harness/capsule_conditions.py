@@ -141,6 +141,50 @@ def tools(contract):
                   'evidence_refs=[...])` using measured receipts from after declaration. '
                   'Retrieve records with `lab.request("context", op="research", id=...)`, '
                   'or omit the ID for recent evidence.']
+    if contract.get('learner_profile') == 'codex-0.160-v2':
+        has_val = bool(contract['panels'].get('validation'))
+        chosen = contract['test_frames'] == 'chosen'
+        test_sig = ('`lab.test(policy=None, train=None'
+                    + (', validation=False' if has_val else '')
+                    + (', decisions=None' if chosen else '')
+                    + ')`')
+        lines += [
+            '',
+            '## Policy and observations',
+            '',
+            '- Policy source must be nonempty UTF-8 (<= 200,000 bytes) using Python 3.12 and the '
+            'Python standard library only (no third-party packages, network, subprocesses, or filesystem access).',
+            '- `act(observation)` receives `{"objects": [...], "episode_step": int}` and returns an '
+            'integer action ID (`0..17`) or exact uppercase ALE action name.',
+            '- Each entry of `objects` is a dict with keys `category`, `x`, `y`, `width`, `height`, '
+            '`hud`, `orientation` and `value`. Only active objects are listed. Game objects (`hud` False) '
+            'have an integer box and `value` None; HUD entries (`hud` True) have a zero-size box at (0, 0) '
+            'and their number in `value`. `orientation` is None unless SCHEMA.md names a facing.',
+            '- Each episode creates a fresh isolated policy instance and calls `reset()` before step 0. '
+            'Stateful instance attributes persist between decisions of that episode. During isolated '
+            'evaluation the policy receives only observations and its own instance state.',
+            '',
+            '## Python API and result formats',
+            '',
+            '- `lab.status()` returns remaining budget (`seconds_remaining`, `native_frame_budget`, '
+            '`charged_native_frames`), `development_folds`, and history storage usage.',
+            f'- {test_sig} evaluates a frozen copy of `policy.py` (or the given path) on Train start IDs '
+            '(`train=[0, 1]` or `train="all"`)'
+            + (' or a protected Validation panel (`validation=True`)' if has_val else '')
+            + (', with `decisions=N`.' if chosen else ' at the fixed run test length.')
+            + ' CLI commands (`python lab.py status`, `python lab.py test ...`, `python finish.py`) '
+            'print the complete JSON response.',
+            '- Test results return `fold`, `status`, `policy_sha256`, `episodes`, `scoring`, '
+            '`max_decisions` and `budget`. Each episode reports `status`, `scoring_eligible`, `return`, '
+            '`return_scope`, and (when available) `decisions`, `native_frames`, `episode_end`, `error`, '
+            '`seed` (for Train) and a `history` handle. `scoring.valid_n` counts valid episodes and '
+            '`scoring.primary_mean` is their mean when all planned episodes are valid, otherwise null.',
+            '- `reports.history_rows(handle, start=0, stop=None, fields=None)` yields every public row '
+            'of a completed history; `reports.history_page(handle, start=0, limit=16, max_bytes=8192)` '
+            'returns one bounded page. Row 0 is the reset record (`initial_observation` and startup costs); '
+            'later rows have `observation`, `action`, `next_observation`, `reward`, `terminated`, '
+            '`truncated` and `native_frames`.',
+        ]
     return '\n'.join(lines) + '\n'
 
 

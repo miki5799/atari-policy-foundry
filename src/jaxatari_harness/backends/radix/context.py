@@ -36,11 +36,12 @@ APIS = {None: (HTTPS_ROUTE, '/responses'), GEMINI_API: (GEMINI_ROUTE, '/interact
 #   non-login UnifiedExec shell, C A plus native game tools, D C plus the shell.
 STUDY_PROFILES = ('apf-l0-prior', 'apf-l1-iterative', 'apf-a-native', 'apf-b-shell',
                   'apf-c-native-game', 'apf-d-shell-game')
-PROFILES = ('codex-0.160', 'codex-0.160-direct', *STUDY_PROFILES)
+PROFILES = ('codex-0.160', 'codex-0.160-v2', 'codex-0.160-direct', *STUDY_PROFILES)
 DEFAULT_PROFILE = 'codex-0.160'
 # The tool surface of a profile, recorded in the contract as `learner_tools`.
 LEARNER_TOOLS = {
     'codex-0.160': 'codex-0.160-code-mode-v1',
+    'codex-0.160-v2': 'codex-0.160-code-mode-v1',
     'codex-0.160-direct': 'codex-0.160-direct-v2',
     'apf-a-native': 'apf-a-native-v1',
     'apf-b-shell': 'apf-b-shell-v1',
@@ -107,11 +108,11 @@ class Config:
 
     @property
     def uses_codex_context(self):
-        return self.profile in ('codex-0.160', 'codex-0.160-direct')
+        return self.profile in ('codex-0.160', 'codex-0.160-v2', 'codex-0.160-direct')
 
     @property
     def allow_shell(self):
-        return self.profile in ('codex-0.160', 'codex-0.160-direct', 'apf-b-shell', 'apf-d-shell-game')
+        return self.profile in ('codex-0.160', 'codex-0.160-v2', 'codex-0.160-direct', 'apf-b-shell', 'apf-d-shell-game')
 
     @property
     def allow_login_shell(self):
