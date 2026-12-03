@@ -14,45 +14,65 @@ from .installation import environment_python, simulator
 from .scoring import CHECKPOINT_FRAMES, score_panel
 
 
-def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_factory=None):
+def _setup(contract, runtime_factory, policy_factory):
     if runtime_factory is None:
         from .environments.runtime import Runtime
         runtime_factory = Runtime
     if policy_factory is None:
         from .policies.policy_process import PolicyProcess
         policy_factory = PolicyProcess
+    mods = {'mods': contract['mods']} if contract.get('mods') else {}
+    runtime = lambda: runtime_factory(contract['game'], training=False, max_decisions=contract['final_max_decisions'],
+                                      sticky_probability=contract['sticky_probability'], startup=contract['startup'],
+                                      simulator=simulator(contract), **mods)
+    return runtime, lambda source: policy_factory(source, policy_contract=contract['policy_format'])
+
+
+def _record(result, contract, decision, transition, native_frames):
+    """Count one decision; True once the episode is over."""
+    result['return'] += transition['reward']
+    result.update(decisions=decision, native_frames=native_frames)
+    if transition['terminated']:
+        result.update(status='completed', outcome='game_over')
+        return True
+    if transition['truncated'] or decision == contract['final_max_decisions']:
+        limit = 'cap_reached' if contract['evaluation_contract']['metric'] == 'episode_return' else 'frame_horizon'
+        outcome = limit if decision == contract['final_max_decisions'] else transition['termination_reason']
+        result.update(status='completed', outcome=outcome)
+        return True
+    if decision * contract['action_repeat'] in CHECKPOINT_FRAMES:
+        result.setdefault('checkpoint_returns', {})[str(decision * contract['action_repeat'])] = result['return']
+    return False
+
+
+def _close(result, worker, started, output):
+    if worker is not None:
+        try:
+            worker.close()
+        except Exception:
+            result['cleanup_error'] = 'policy cleanup failed'
+    result['seconds'] = time.monotonic() - started
+    write_json(output, result)
+
+
+def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_factory=None):
     contract = recipe.contract
-    max_decisions = contract['final_max_decisions']
-    limit_outcome = ('cap_reached' if contract['evaluation_contract']['metric'] == 'episode_return'
-                     else 'frame_horizon')
+    make_runtime, make_policy = _setup(contract, runtime_factory, policy_factory)
     result = {'seed': seed, 'environment_seed': seed, 'status': 'running', 'return': 0.0, 'decisions': 0}
     write_json(output, result)
     started = time.monotonic()
     worker = rt = None
     try:
-        mods = {'mods': contract['mods']} if contract.get('mods') else {}
-        rt = runtime_factory(contract['game'], training=False, max_decisions=max_decisions,
-                             sticky_probability=contract['sticky_probability'], startup=contract['startup'],
-                             simulator=simulator(contract), **mods)
-        worker = policy_factory(source, policy_contract=contract['policy_format'])
+        rt = make_runtime()
+        worker = make_policy(source)
         worker.reset()
         observation = rt.reset(seed)
         result.update(**rt.startup, native_frames=rt.total_native_frames)
-        for decision in range(1, max_decisions + 1):
+        for decision in range(1, contract['final_max_decisions'] + 1):
             transition = rt.step(worker.act(observation))
             observation = transition['observation']
-            result['return'] += transition['reward']
-            result.update(decisions=decision, native_frames=rt.total_native_frames)
-            if transition['terminated']:
-                result.update(status='completed', outcome='game_over')
+            if _record(result, contract, decision, transition, rt.total_native_frames):
                 break
-            if transition['truncated'] or decision == max_decisions:
-                outcome = limit_outcome if decision == max_decisions else transition['termination_reason']
-                result.update(status='completed', outcome=outcome)
-                break
-            if decision * contract['action_repeat'] in CHECKPOINT_FRAMES:
-                result.setdefault('checkpoint_returns', {})[
-                    str(decision * contract['action_repeat'])] = result['return']
             if decision % 1000 == 0:
                 write_json(output, result)
     except Exception as exc:
@@ -60,19 +80,66 @@ def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_
         if rt is not None:
             result.update(**rt.startup, native_frames=rt.total_native_frames)
     finally:
-        if worker is not None:
-            try:
-                worker.close()
-            except Exception:
-                result['cleanup_error'] = 'policy cleanup failed'
-        result['seconds'] = time.monotonic() - started
-        write_json(output, result)
+        _close(result, worker, started, output)
     return result
 
 
+def final_episodes(recipe, source, seeds, output, runtime):
+    """The episodes of these starts at once, each with its own policy process, on one
+    compiled game (`Runtime.batch`); the same results as `final_episode` per start."""
+    contract = recipe.contract
+    _, make_policy = _setup(contract, None, None)
+    targets = [Path(output) / f'seed-{seed}.json' for seed in seeds]
+    results = [{'seed': seed, 'environment_seed': seed, 'status': 'running', 'return': 0.0, 'decisions': 0}
+               for seed in seeds]
+    for target, result in zip(targets, results):
+        write_json(target, result)
+    started = time.monotonic()
+    workers = [None] * len(seeds)
+    batch = runtime.batch(seeds)
+    lanes, observations = batch.lanes, list(batch.observations)
+
+    def fail(i, exc):
+        batch.stop(i)
+        results[i].update(status='failed', error=type(exc).__name__ + ': ' + str(exc)[:300])
+        _close(results[i], workers[i], started, targets[i])
+        workers[i] = None
+
+    for i, lane in enumerate(lanes):
+        results[i].update(**lane.startup, native_frames=lane.total_native_frames)
+        try:
+            workers[i] = make_policy(source)
+            workers[i].reset()
+        except Exception as exc:
+            fail(i, exc)
+    for decision in range(1, contract['final_max_decisions'] + 1):
+        actions = [None] * len(seeds)
+        for i, lane in enumerate(lanes):
+            if not lane._done:
+                try:
+                    actions[i] = workers[i].act(observations[i])
+                except Exception as exc:
+                    fail(i, exc)
+        if all(lane._done for lane in lanes):
+            break
+        for i, transition in enumerate(batch.step(actions)):
+            if transition is None:
+                continue
+            observations[i] = transition['observation']
+            if _record(results[i], contract, decision, transition, lanes[i].total_native_frames):
+                batch.stop(i)
+                _close(results[i], workers[i], started, targets[i])
+                workers[i] = None
+            elif decision % 1000 == 0:
+                write_json(targets[i], results[i])
+    return results
+
+
 class SubprocessFinalEvaluator:
-    def __init__(self, python=None):
+    def __init__(self, python=None, batch=None):
+        """batch: starts played side by side (`final_episodes`); by default one at a time."""
         self.python=Path(python) if python else environment_python()
+        self.batch=batch
 
     def evaluate(self, recipe, frozen, seeds, output):
         output=Path(output);output.mkdir(exist_ok=False)
@@ -95,51 +162,70 @@ class SubprocessFinalEvaluator:
                 return json.loads((output/f'seed-{seed}.json').read_text()).get('status') in ('completed','failed')
             except (FileNotFoundError, ValueError):
                 return False
-        # One process plays the panel's episodes in turn from one compiled game, each with a
-        # fresh game state and policy process. An episode over the time limit or a crashed
-        # process loses only the episode at hand; a new process continues with the rest. The
-        # cache spares such a restart the compilation.
+        timeout = contract['final_timeout_seconds']
+        # One process plays the panel's episodes from one compiled game, each with a fresh game
+        # state and policy process. The cache spares a restarted process the compilation.
         cache = tempfile.mkdtemp(prefix='jax-cache-')
         env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[1]),
                    JAX_COMPILATION_CACHE_DIR=cache, JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS='0',
                    JAX_PERSISTENT_CACHE_MIN_ENTRY_SIZE_BYTES='0')
-        pending, timed_out = list(seeds), set()
+
+        def play(width, starts):
+            """A process plays `starts`, `width` at a time, until done, dead or over time. One at
+            a time, the episode at hand may take `final_timeout_seconds`, and the start it ran
+            over is returned. Side by side, the process may take that per start in all, a guard
+            against a hung process rather than a per-episode limit."""
+            command=[str(self.python),'-m','jaxatari_harness.evaluation',str(recipe_file),frozen.path,str(output),
+                     str(width),*map(str, starts)]
+            with (output/'episodes.log').open('a') as log:
+                proc=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,env=env,start_new_session=True)
+                try:
+                    begun = time.monotonic()
+                    head = since = None
+                    while True:
+                        left = [seed for seed in starts if not terminal(seed)]
+                        if not left or proc.poll() is not None:
+                            return None
+                        if width > 1:
+                            if time.monotonic() - begun > timeout * len(starts):
+                                return None
+                        else:
+                            if left[0] != head:
+                                head, since = left[0], time.monotonic()
+                            if time.monotonic() - since > timeout:
+                                return head
+                        time.sleep(1)
+                finally:
+                    if all(map(terminal, starts)):  # all episodes written; let the process end by itself
+                        try:proc.wait(timeout=60)
+                        except subprocess.TimeoutExpired:pass
+                    # Only this owned episode group, including its policy children. macOS
+                    # refuses to signal a group of exited processes (EPERM).
+                    try:os.killpg(proc.pid,signal.SIGKILL)
+                    except (ProcessLookupError, PermissionError):pass
+                    proc.wait(timeout=5)
+
+        timed_out, alone = set(), []
+        pending = list(seeds)
         try:
+            if (self.batch or 1) > 1:
+                play(self.batch, pending)
+                # A process that died or ran over loses no finished episode; the unfinished
+                # ones start over one at a time, under their own time limit.
+                pending = alone = [seed for seed in pending if not terminal(seed)]
+                for seed in alone:  # their rows start over with the episode
+                    (output/f'seed-{seed}.json').unlink(missing_ok=True)
             while pending:
-                command=[str(self.python),'-m','jaxatari_harness.evaluation',str(recipe_file),frozen.path,str(output),
-                         *map(str, pending)]
                 first = pending[0]
-                with (output/'episodes.log').open('a') as log:
-                    proc=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,env=env,start_new_session=True)
-                    try:
-                        since = None
-                        while True:
-                            while pending and terminal(pending[0]):
-                                pending.pop(0); since = None
-                            if not pending or proc.poll() is not None:
-                                break
-                            since = since or time.monotonic()
-                            if time.monotonic() - since > contract['final_timeout_seconds']:
-                                timed_out.add(pending[0])
-                                break
-                            time.sleep(1)
-                    finally:
-                        if not pending:  # all episodes written; let the process end by itself
-                            try:proc.wait(timeout=60)
-                            except subprocess.TimeoutExpired:pass
-                        # Only this owned episode group, including its policy child. macOS
-                        # refuses to signal a group of exited processes (EPERM).
-                        try:os.killpg(proc.pid,signal.SIGKILL)
-                        except (ProcessLookupError, PermissionError):pass
-                        proc.wait(timeout=5)
-                # Lost is only the episode at hand: the one that timed out or that the process died
-                # in. A result written by the deadline stands; a start the process never reached is
-                # kept, unless it was the process's first (a process that cannot start any episode).
-                at_hand = pending[0] if pending else None
-                while pending and terminal(pending[0]):
-                    timed_out.discard(pending.pop(0))
-                if pending and pending[0] == at_hand and (
-                        at_hand in timed_out or at_hand == first or (output/f'seed-{at_hand}.json').exists()):
+                over = play(1, pending)
+                pending = [seed for seed in pending if not terminal(seed)]
+                if over in pending:
+                    timed_out.add(over)
+                    pending.remove(over)
+                elif pending and over is None and (
+                        pending[0] == first or (output/f'seed-{pending[0]}.json').exists()):
+                    # Its process died in it, or could not start any episode. A start the process
+                    # never reached is kept for the next one.
                     pending.pop(0)
         finally:
             shutil.rmtree(cache, ignore_errors=True)
@@ -152,21 +238,29 @@ class SubprocessFinalEvaluator:
                 row.update(status='failed',error='episode process failed before a terminal result')
             write_json(target,row)
             rows.append(row)
-        return score_panel(rows, seeds, metric=config['metric'], frames=config.get('frames'),
-                           cap_frames=config.get('cap_frames'))
+        result = score_panel(rows, seeds, metric=config['metric'], frames=config.get('frames'),
+                             cap_frames=config.get('cap_frames'))
+        result['execution'] = {'batch': self.batch or 1, 'restarted_alone': alone}
+        return result
 
 
 if __name__=='__main__':
     import sys
     from .environments.runtime import Runtime
     from .recipes import ResolvedRecipe, canonical
-    config,policy,output,*seeds=sys.argv[1:]
+    config,policy,output,batch,*seeds=sys.argv[1:]
+    recipe = ResolvedRecipe(canonical(json.loads(Path(config).read_text())))
+    source = Path(policy).read_bytes().decode('utf-8')
     compiled = []
     def runtime(*args, **kwargs):
         if not compiled:
             compiled.append(Runtime(*args, **kwargs))
         return compiled[0].fork()
-    recipe = ResolvedRecipe(canonical(json.loads(Path(config).read_text())))
-    source = Path(policy).read_bytes().decode('utf-8')
-    for seed in seeds:
-        final_episode(recipe, source, int(seed), Path(output)/f'seed-{seed}.json', runtime_factory=runtime)
+    if int(batch) == 1:
+        for seed in seeds:
+            final_episode(recipe, source, int(seed), Path(output)/f'seed-{seed}.json', runtime_factory=runtime)
+    else:
+        make_runtime = _setup(recipe.contract, runtime, None)[0]
+        for start in range(0, len(seeds), int(batch)):
+            final_episodes(recipe, source, [int(seed) for seed in seeds[start:start + int(batch)]], output,
+                           make_runtime())

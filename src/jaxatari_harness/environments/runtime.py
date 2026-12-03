@@ -85,6 +85,17 @@ def make_advance(wrapped_step, project, frameskip=4):
     return advance
 
 
+def action_id(action):
+    if isinstance(action, str):
+        try:
+            action = ACTION_NAMES.index(action.upper())
+        except ValueError:
+            raise ValueError("unknown action") from None
+    if isinstance(action, bool) or not isinstance(action, (int, np.integer)) or not 0 <= action < 18:
+        raise ValueError("action must be an integer 0..17 or an action name")
+    return action
+
+
 class Runtime:
     """One game, compiled on first use. JAX keeps every Runtime's compiled code until the
     process ends, also after the Runtime is gone, so build one per process (more episodes:
@@ -143,6 +154,7 @@ class Runtime:
             StartPress(self._env, self._action_map, activation), sticky_actions=sticky_probability,
             episodic_life=False, first_fire=False, noop_max=noop_max, max_frames_per_episode=2**31 - 1)
         self._advance = make_advance(self._wrapped.step, lambda atari: self._pack(atari.env_state))
+        self._batched = jax.jit(jax.vmap(self._advance))
 
     def fork(self):
         """Independent mutable episode state, shared pure JIT kernel and sensor."""
@@ -169,15 +181,14 @@ class Runtime:
     def step(self, action):
         if self._done or self._state is None:
             raise RuntimeError("reset or restore a nonterminal snapshot before step")
-        if isinstance(action, str):
-            try:
-                action = ACTION_NAMES.index(action.upper())
-            except ValueError:
-                raise ValueError("unknown action") from None
-        if isinstance(action, bool) or not isinstance(action, (int, np.integer)) or not 0 <= action < 18:
-            raise ValueError("action must be an integer 0..17 or an action name")
-        self._state, output = self._advance(self._state, np.int32(action))
-        packed = np.asarray(output)
+        self._state, output = self._advance(self._state, np.int32(action_id(action)))
+        return self._transition(np.asarray(output))
+
+    def batch(self, seeds):
+        """Episodes from these starts side by side, advanced by one compiled call."""
+        return Batch(self, seeds)
+
+    def _transition(self, packed):
         reward, terminal, frames, decision, frame_number = packed[-5:]
         terminated = bool(terminal)
         truncated = not terminated and self.max_decisions is not None and int(decision) >= self.max_decisions
@@ -201,3 +212,51 @@ class Runtime:
             raise PermissionError("activate is learning-only")
         self._state, self._done, self.max_decisions, startup = saved
         self.startup = dict(startup)
+
+
+class Batch:
+    """Episodes of one Runtime side by side. Each lane is a `fork` with its own start; one
+    compiled call advances the lanes and gives each the transition its own `step` would.
+    After 10,000 decisions, once at most half of the lanes still play, the finished ones are
+    dropped, and the last one or two continue alone: a batch of one or two is slower than
+    single steps. Each new width compiles anew, which only long episodes repay."""
+
+    def __init__(self, runtime, seeds):
+        self.lanes = [runtime.fork() for _ in seeds]
+        self.observations = [lane.reset(seed) for lane, seed in zip(self.lanes, seeds)]
+        self._state = jax.tree.map(lambda *leaves: jnp.stack(leaves), *(lane._state for lane in self.lanes))
+        self._advance = runtime._batched
+        self._active = list(range(len(self.lanes)))  # lanes in the batched state
+        self._decisions = 0
+
+    def step(self, actions):
+        """One action per lane; a transition per lane, None for a lane already done."""
+        live = [i for i, lane in enumerate(self.lanes) if not lane._done]
+        if not live:
+            raise RuntimeError("every lane is done")
+        self._decisions += 1
+        if self._active and self._decisions > 10_000 and len(live) <= len(self._active) // 2:
+            rows = [self._active.index(i) for i in live]
+            if len(live) <= 2:
+                for i, row in zip(live, rows):
+                    self.lanes[i]._state = jax.tree.map(lambda leaf: leaf[row], self._state)
+                self._active = []
+            else:
+                self._state = jax.tree.map(lambda leaf: leaf[np.array(rows)], self._state)
+                self._active = live
+        transitions = [None] * len(self.lanes)
+        if self._active:
+            ids = np.array([0 if self.lanes[i]._done else action_id(actions[i]) for i in self._active],
+                           dtype=np.int32)
+            self._state, output = self._advance(self._state, ids)
+            for i, row in zip(self._active, np.asarray(output)):
+                if not self.lanes[i]._done:
+                    transitions[i] = self.lanes[i]._transition(row)
+        else:
+            for i in live:
+                transitions[i] = self.lanes[i].step(actions[i])
+        return transitions
+
+    def stop(self, lane):
+        """End a lane early, e.g. when its policy failed."""
+        self.lanes[lane]._done = True
