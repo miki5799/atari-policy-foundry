@@ -9,6 +9,8 @@ under `docs/source/introduction/Environments/`, and the plugin classes in
 Mods that leave the learner's observation unchanged are listed in
 [README.md](README.md#game-modifications) and are not repeated here. Asterix and
 King Kong have no mods.
+Screenshots of the main mods for Seaquest, Frostbite, Kangaroo, Donkey Kong,
+Ms. Pac-Man and Montezuma's Revenge are in [docs/mods](../../docs/mods/README.md).
 
 ## Filter
 
@@ -37,8 +39,10 @@ Excluded:
 4. **A changed native action set**, which breaks our action mapping: Pong
    `no_fire`, Asteroids `instant_turn`.
 
-Groups 3 and 4 fail by construction. They become interesting only in a few-shot
-repair ablation, and only if policies survive the chosen subset.
+Group 4 cannot run: the action mapping no longer fits. Group 3 changes dynamics or
+roles without a cue in the observation; a robust policy may still cope, but a drop
+there is not a failure to generalise from what the policy sees. Report it apart
+from the map below, if at all; it fits a few-shot repair ablation better.
 
 Kept: mods that remove enemies, threats or objects (the observation changes);
 mods that run correctly even if extreme (Seaquest `no_divers`, `only_sharks`;
@@ -49,7 +53,9 @@ observation change (Bank Heist `2_police_cars`, Ms. Pac-Man `speed_frenzy`, Seaq
 Ms. Pac-Man `cozy_start` (ghosts are released after 500 steps).
 
 Gravitar's mods are blocked until the mod path keeps game over
-([fork issue #1](https://github.com/miki5799/JAXAtari/issues/1)).
+([fork issue #1](https://github.com/miki5799/JAXAtari/issues/1)). In Ms. Pac-Man an
+episode under any mod can end one decision later than in the unmodified game
+([manuals](README.md)); qualify its mod results accordingly.
 
 Identical for the learner: Kangaroo `chickens`, `snakes` and `polarbears` are
 `no_thrown_coconut` with another sprite, and `dragons` is
@@ -70,7 +76,7 @@ the changed element actually appears; a mod for a level or room a policy never
 reaches shows nothing.
 
 ★ marks a primary set of about five per game, with one removal mod wherever the
-game has one.
+game has one. Fix the set evaluated before looking at any mod results.
 
 | Game | Layout or start | Dynamics or behaviour | Removal | Other |
 |---|---|---|---|---|
@@ -92,3 +98,9 @@ game has one.
 
 Enduro's track and car order are fixed when the game is built (seeds 42), so its
 start-state mods are its strongest test of a memorised route.
+
+Two ★ mods change something the observation does not show, so they are partially
+observed interventions, not visible layout shifts; report them apart from those: Donkey Kong's ladder mods (`shifted_ladders`, `center_ladders`) move
+the game's ladders, but the observed `Ladder` objects come from fixed JAXtari
+constants and stay where they were; Frostbite's `left_igloo` moves the igloo, whose
+position the observation does not contain.
