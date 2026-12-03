@@ -62,8 +62,9 @@ HTTPS_RETRIES = 'https-responses-v2'
 # `unified_exec.py` reproduces. Its context is bounded by the model's token window
 # (`codex_context.compaction_limit`), where it compacts (`compaction.py`). The private
 # transcript is bounded for the host's disk like Codex's own learner event stream, by the fixed
-# telemetry ceiling below, not by a limit of the learner.
-CODEX_TRANSCRIPT_BYTES = 256 * 1024**2  # `native_stdout_bytes` of the telemetry profile
+# telemetry ceiling below, not by a limit of the learner. Every request is recorded in full, so a
+# fast model fills it quadratically: King Kong C (3 December) reached 256 MiB after 41 minutes.
+CODEX_TRANSCRIPT_BYTES = 2 * 1024**3
 
 
 class InvalidResponse(ValueError):

@@ -54,7 +54,7 @@ def profile(frames, *, log_bytes=None, event_slots=None, streams=32, radix_trans
         "write_failure":"terminal-poison-preserve-accounted-effects",
         "disk_admission":"conservative-current-free-space-not-exclusive-reservation"}
     if radix_transcript_bytes is not None:
-        if type(radix_transcript_bytes) is not int or not 4096 <= radix_transcript_bytes <= 512*MiB:
+        if type(radix_transcript_bytes) is not int or not 4096 <= radix_transcript_bytes <= 4*1024*MiB:
             raise ValueError("Explicit bounded radix harness transcript bytes required")
         selected["radix_transcript_bytes"] = radix_transcript_bytes
     return selected

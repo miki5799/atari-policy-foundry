@@ -261,8 +261,8 @@ output since, bytes / 4); at Codex's threshold, 90 % of the catalog window (244,
 of 272,000 tokens), it is [compacted](#compaction). The study profiles compact every
 model at this same 244,800 tokens, independent of the catalog, so context does not
 differ between models (newer Codex catalogs give gpt-6.1-sol, gpt-6.2-sol and
-gpt-6.1-terra 500,000 tokens). The private transcript is capped
-at 256 MiB (`transcript_limit`).
+gpt-6.1-terra 500,000 tokens). The private transcript, which records
+every request in full, is capped at 2 GiB (`transcript_limit`) to protect the host's disk.
 
 `budget.seconds` bounds every run. The SIWC preview does not support
 `max_output_tokens`, so provider consumption can exceed what local limits bound.
