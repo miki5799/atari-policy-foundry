@@ -54,7 +54,7 @@ def profile(frames, *, log_bytes=None, event_slots=None, streams=32, radix_trans
         "write_failure":"terminal-poison-preserve-accounted-effects",
         "disk_admission":"conservative-current-free-space-not-exclusive-reservation"}
     if radix_transcript_bytes is not None:
-        if type(radix_transcript_bytes) is not int or not 4096 <= radix_transcript_bytes <= 512*MiB:
+        if type(radix_transcript_bytes) is not int or not 4096 <= radix_transcript_bytes <= 4*1024*MiB:
             raise ValueError("Explicit bounded radix harness transcript bytes required")
         selected["radix_transcript_bytes"] = radix_transcript_bytes
     return selected
@@ -156,7 +156,11 @@ class FileBudget:
         with self.locked():
             state = self.directory / "budget.json"
             if resume:
-                record = self.read()
+                # A resume may run from later code whose telemetry limits differ: the run continues
+                # under the new limits, with its admitted slots and streams carried over.
+                record = json.loads(state.read_bytes())
+                record.update(contract=selected, contract_sha256=identity(selected))
+                record = validate_record(record, selected)
             else:
                 if state.exists(): raise TelemetryQuotaError("Existing telemetry admission record")
                 record = {"contract":selected,"contract_sha256":identity(selected),"admitted_slots":0,"streams":0}

@@ -106,8 +106,8 @@ oder direkte Kompilieren dieser Dateien nicht aus.
 
 ```json
 {
-  "metric": "horizon_return",
-  "frames": 800000,
+  "metric": "episode_return",
+  "cap_frames": 800000,
   "starts": {"fresh": 20}
 }
 ```

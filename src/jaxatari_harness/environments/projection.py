@@ -175,7 +175,7 @@ class Projector:
 
     def decode(self, packed, episode_step):
         objects = []
-        for cat, x, y, w, h, active, ori, value, is_hud in packed.reshape(-1, 9):
+        for cat, x, y, w, h, active, ori, value, is_hud in packed.reshape(-1, 9).tolist():
             if active:
                 objects.append(dict(category=CATEGORIES[int(cat)], x=int(x), y=int(y),
                     width=int(w), height=int(h), hud=bool(is_hud),

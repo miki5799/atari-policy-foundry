@@ -48,10 +48,14 @@ class Transcript:
         else:
             # A resumed run appends; a record torn by the interruption is cut off first.
             descriptor = os.open(self.path, os.O_RDWR | os.O_NOFOLLOW)
-            data = os.pread(descriptor, os.fstat(descriptor).st_size, 0)
-            os.ftruncate(descriptor, data.rfind(b'\n') + 1)
+            size, end = os.fstat(descriptor).st_size, -1
+            while end < 0 and size > 0:  # the last newline, read backwards without loading the file
+                start = max(0, size - 1024**2)
+                found = os.pread(descriptor, size - start, start).rfind(b'\n')
+                end, size = (start + found, size) if found >= 0 else (-1, start)
+            os.ftruncate(descriptor, end + 1)
             os.lseek(descriptor, 0, os.SEEK_END)
-            self.used = data.rfind(b'\n') + 1
+            self.used = end + 1
         self.stream = os.fdopen(descriptor, 'wb')
         return self
 

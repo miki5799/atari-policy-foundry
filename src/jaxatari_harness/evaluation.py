@@ -1,10 +1,12 @@
-"""Run one subprocess per reserved start and score the resulting panel."""
+"""Play the reserved starts of a panel in owned subprocesses and score the result."""
 import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import signal
 import subprocess
+import tempfile
 import time
 
 from .broker import write_json
@@ -88,37 +90,83 @@ class SubprocessFinalEvaluator:
             panel['mods'] = list(contract['mods'])
         panel['evaluation'] = config
         write_json(output/'panel.json',panel)
-        def launch(seed):
+        def terminal(seed):
+            try:
+                return json.loads((output/f'seed-{seed}.json').read_text()).get('status') in ('completed','failed')
+            except (FileNotFoundError, ValueError):
+                return False
+        # One process plays the panel's episodes in turn from one compiled game, each with a
+        # fresh game state and policy process. An episode over the time limit or a crashed
+        # process loses only the episode at hand; a new process continues with the rest. The
+        # cache spares such a restart the compilation.
+        cache = tempfile.mkdtemp(prefix='jax-cache-')
+        env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[1]),
+                   JAX_COMPILATION_CACHE_DIR=cache, JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS='0',
+                   JAX_PERSISTENT_CACHE_MIN_ENTRY_SIZE_BYTES='0')
+        pending, timed_out = list(seeds), set()
+        try:
+            while pending:
+                command=[str(self.python),'-m','jaxatari_harness.evaluation',str(recipe_file),frozen.path,str(output),
+                         *map(str, pending)]
+                first = pending[0]
+                with (output/'episodes.log').open('a') as log:
+                    proc=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,env=env,start_new_session=True)
+                    try:
+                        since = None
+                        while True:
+                            while pending and terminal(pending[0]):
+                                pending.pop(0); since = None
+                            if not pending or proc.poll() is not None:
+                                break
+                            since = since or time.monotonic()
+                            if time.monotonic() - since > contract['final_timeout_seconds']:
+                                timed_out.add(pending[0])
+                                break
+                            time.sleep(1)
+                    finally:
+                        if not pending:  # all episodes written; let the process end by itself
+                            try:proc.wait(timeout=60)
+                            except subprocess.TimeoutExpired:pass
+                        # Only this owned episode group, including its policy child. macOS
+                        # refuses to signal a group of exited processes (EPERM).
+                        try:os.killpg(proc.pid,signal.SIGKILL)
+                        except (ProcessLookupError, PermissionError):pass
+                        proc.wait(timeout=5)
+                # Lost is only the episode at hand: the one that timed out or that the process died
+                # in. A result written by the deadline stands; a start the process never reached is
+                # kept, unless it was the process's first (a process that cannot start any episode).
+                at_hand = pending[0] if pending else None
+                while pending and terminal(pending[0]):
+                    timed_out.discard(pending.pop(0))
+                if pending and pending[0] == at_hand and (
+                        at_hand in timed_out or at_hand == first or (output/f'seed-{at_hand}.json').exists()):
+                    pending.pop(0)
+        finally:
+            shutil.rmtree(cache, ignore_errors=True)
+        rows = []
+        for seed in seeds:
             target=output/f'seed-{seed}.json'
-            command=[str(self.python),'-m','jaxatari_harness.evaluation',str(recipe_file),frozen.path,str(seed),str(target)]
-            env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[1]))
-            with (output/f'seed-{seed}.log').open('w') as log:
-                proc=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,env=env,start_new_session=True)
-                timed_out=False
-                try:
-                    proc.wait(timeout=contract['final_timeout_seconds'])
-                except subprocess.TimeoutExpired:
-                    timed_out=True
-                finally:
-                    # Only this owned episode group, including its policy child.
-                    try:os.killpg(proc.pid,signal.SIGKILL)
-                    except ProcessLookupError:pass
-                    proc.wait(timeout=5)
             row=json.loads(target.read_text()) if target.exists() else {'seed':seed}
-            if timed_out:row.update(status='censored',outcome='operational_timeout')
-            elif proc.returncode or row.get('status') not in ('completed','failed'):
+            if seed in timed_out:row.update(status='censored',outcome='operational_timeout')
+            elif row.get('status') not in ('completed','failed'):
                 row.update(status='failed',error='episode process failed before a terminal result')
             write_json(target,row)
-            return row
-        # Sequential owned episodes avoid multiplying JAX compilation memory.
-        rows = [launch(seed) for seed in seeds]
+            rows.append(row)
         return score_panel(rows, seeds, metric=config['metric'], frames=config.get('frames'),
                            cap_frames=config.get('cap_frames'))
 
 
 if __name__=='__main__':
     import sys
+    from .environments.runtime import Runtime
     from .recipes import ResolvedRecipe, canonical
-    config,policy,seed,output=sys.argv[1:]
-    final_episode(ResolvedRecipe(canonical(json.loads(Path(config).read_text()))),
-                  Path(policy).read_bytes().decode('utf-8'),int(seed),Path(output))
+    config,policy,output,*seeds=sys.argv[1:]
+    compiled = []
+    def runtime(*args, **kwargs):
+        if not compiled:
+            compiled.append(Runtime(*args, **kwargs))
+        return compiled[0].fork()
+    recipe = ResolvedRecipe(canonical(json.loads(Path(config).read_text())))
+    source = Path(policy).read_bytes().decode('utf-8')
+    for seed in seeds:
+        final_episode(recipe, source, int(seed), Path(output)/f'seed-{seed}.json', runtime_factory=runtime)

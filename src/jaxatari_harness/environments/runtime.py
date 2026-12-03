@@ -86,6 +86,11 @@ def make_advance(wrapped_step, project, frameskip=4):
 
 
 class Runtime:
+    """One game, compiled on first use. JAX keeps every Runtime's compiled code until the
+    process ends, also after the Runtime is gone, so build one per process (more episodes:
+    `fork`). A script that sweeps games or mods starts a process per Runtime or calls
+    `jax.clear_caches()` after each; otherwise it grows by hundreds of MB per game or mod."""
+
     def __init__(self, game, *, training=False, max_decisions=27000, sticky_probability=0.25,
                  startup=None, mods=None, simulator='jaxtari-v1'):
         from ..configuration import startup_protocol
@@ -171,7 +176,7 @@ class Runtime:
                 raise ValueError("unknown action") from None
         if isinstance(action, bool) or not isinstance(action, (int, np.integer)) or not 0 <= action < 18:
             raise ValueError("action must be an integer 0..17 or an action name")
-        self._state, output = self._advance(self._state, jnp.int32(action))
+        self._state, output = self._advance(self._state, np.int32(action))
         packed = np.asarray(output)
         reward, terminal, frames, decision, frame_number = packed[-5:]
         terminated = bool(terminal)

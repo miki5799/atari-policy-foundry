@@ -90,6 +90,10 @@ These are defaults, not rules; a task may have good reasons to differ.
   GitHub-hosted runner (`tools/evaluate.py … --remote RUNNER`, see
   [SETUP.md](docs/SETUP.md)) with the reserved commit pushed; reservations,
   seeds and run records stay on the local machine.
+- One game `Runtime` per process: JAX keeps each one's compiled code until the
+  process exits. Scripts that sweep games or mods use a process per `Runtime` or
+  `jax.clear_caches()` after each. On 3 December five mod sweeps that kept all their
+  `Runtime`s in one process each took 0.7–1.4 GB of the 8 GB machine and kept growing.
 - `.local/jaxatari/run-registry.json` is authoritative for run IDs and seeds. Never
   recreate it as empty. Claimed IDs and seeds should not be reused, also after a
   run is deleted.

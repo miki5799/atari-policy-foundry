@@ -260,6 +260,13 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
                 attempts[-1].update(state='interrupted', finished_at=_now())
             if not prior_completed and (status.get('state') != 'reserved' or (directory / 'episodes').exists()):
                 _archive_prior_attempt(directory, attempts)
+            if prior_completed and (directory / 'private/remote.json').is_file():
+                # A rerun must not reattach to the completed attempt's job; that attempt keeps the record.
+                kept = Path(attempts[-1]['path']) / 'remote.json' if attempts else None
+                if kept is not None and not kept.is_file():
+                    shutil.move(directory / 'private/remote.json', kept)
+                else:
+                    (directory / 'private/remote.json').unlink()
             attempt_num = len(attempts) + 1
             attempt_id = f'attempt-{attempt_num:02d}'
             attempt_dir = directory / 'attempts' / attempt_id
@@ -370,6 +377,9 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
 
 def execute(directory, *, remote=None, detach=False, rerun=False, evaluator=None, identity_provider=None):
     """`remote` names a remote runner (`ubuntu-24.04`, `macos-15`, or `colab`) that plays the episodes."""
+    if rerun and detach:
+        # A later --rerun would start another attempt rather than collect the detached one.
+        raise ValueError('a reproducibility rerun cannot be detached; watch it to the end')
     from contextlib import nullcontext
     from .operations import run_lease, capacity
     from .preparation import REPOSITORY

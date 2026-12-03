@@ -1,7 +1,7 @@
 {
+  "metric": "episode_return",
+  "cap_frames": 800000,
   "starts": {
     "development": 1
-  },
-  "frames": 800000,
-  "metric": "horizon_return"
+  }
 }

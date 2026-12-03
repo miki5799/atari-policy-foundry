@@ -1,6 +1,6 @@
 {
-  "metric": "horizon_return",
-  "frames": 800000,
+  "metric": "episode_return",
+  "cap_frames": 800000,
   "starts": {
     "fresh": 20
   }

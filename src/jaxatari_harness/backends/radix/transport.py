@@ -42,6 +42,9 @@ WIRE_SLACK = 32 * 1024
 # connection handshake and the startup prewarm of the codex-0.160 profile. A timed-out connect is a
 # connection failure and is retried as one.
 CONNECT_SECONDS = 15
+# From sending a request to its response headers. TUDA GPT buffers a whole response before its
+# headers (3 December), so this bounds generation: L1 answers of 40,000 tokens take about 5 minutes.
+HEADER_SECONDS = 600
 CODE = re.compile(r'[A-Za-z0-9_.-]{1,64}')
 IDLE_POLL = 0.5  # seconds between checks for server pings while no request is in flight
 
@@ -554,7 +557,14 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta,
     outcome = 'stream_interrupted'
     try:
         connection.request('POST', path, body, headers)
-        answer = connection.getresponse()
+        # A provider that accepts the request but never answers (TUDA GPT, 2 December) is retried after HEADER_SECONDS
+        sock.settimeout(max(0.001, min(deadline - time.monotonic(), HEADER_SECONDS)))
+        try:
+            answer = connection.getresponse()
+        except socket.timeout:
+            if time.monotonic() < deadline:
+                return Exchange('stream_idle_timeout')
+            raise
         if answer.status != 200:
             return _rejected(wsclient.Rejected(answer.status, answer.read(16384)),
                              retry_after=_retry_after(answer.getheader('Retry-After')))

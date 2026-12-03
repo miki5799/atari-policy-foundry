@@ -141,7 +141,7 @@ that a provider overload is retried:
 
 | Failure | Handling |
 |---|---|
-| Disconnect, reset, protocol violation or timeout after dispatch; no event for 300 s while streaming; retryable `response.failed`/error events (5xx, connection limit, `previous_response_not_found`, rate limits) | Stream retry: at most 5 per request, 0.2 s doubling with jitter, or the server's suggested delay (`learner.provider`: see above) |
+| Disconnect, reset, protocol violation or timeout after dispatch; no response headers within 600 s of an HTTPS request (a provider may send them only with the finished response), or no event for 300 s while streaming; retryable `response.failed`/error events (5xx, connection limit, `previous_response_not_found`, rate limits) | Stream retry: at most 5 per request, 0.2 s doubling with jitter, or the server's suggested delay (`learner.provider`: see above) |
 | Connection cannot be opened (including a handshake over 15 s) | Connection retry: unlimited, 5 s doubling to 60 s |
 | `server_is_overloaded` (Codex stops here) | Stream retry after the server's `retry-after` (at most 900 s), else 60 s doubling |
 | Context, quota and plan-usage codes, policy codes, `invalid_prompt`, SIWC account codes, status 400, 401 (after one token renewal) and 429 | The learner stops with that stop reason (outcome `failed`, below) |
@@ -261,8 +261,8 @@ output since, bytes / 4); at Codex's threshold, 90 % of the catalog window (244,
 of 272,000 tokens), it is [compacted](#compaction). The study profiles compact every
 model at this same 244,800 tokens, independent of the catalog, so context does not
 differ between models (newer Codex catalogs give gpt-6.1-sol, gpt-6.2-sol and
-gpt-6.1-terra 500,000 tokens). The private transcript is capped
-at 256 MiB (`transcript_limit`).
+gpt-6.1-terra 500,000 tokens). The private transcript, which records
+every request in full, is capped at 2 GiB (`transcript_limit`) to protect the host's disk.
 
 `budget.seconds` bounds every run. The SIWC preview does not support
 `max_output_tokens`, so provider consumption can exceed what local limits bound.
