@@ -237,12 +237,13 @@ The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
   cross-platform episode parity, completing all 54/54 groups of the 27 October
   panels and all 18/18 groups of the 16 November follow-up panels
   ([record](research/jaxatari/evaluations/mod-transfer-remote-20261117/README.md)).
-  The [batched evaluator](research/jaxatari/analyses/batched-evaluator-20261027/REPORT.md)
-  analysis remains an unimplemented proposal.
   Since 3 December one process plays an evaluation's episodes from one compiled game
-  (`749b9333`); episodes reproduce exactly, locally and on `ubuntu-24.04`. Not yet run on
+  (`f8e9a0fb`); episodes reproduce exactly, locally and on `ubuntu-24.04`. Not yet run on
   `macos-15` or Colab. Evaluations pinned to an older commit, such as the six-condition
-  study's (`04a3c1f3`), still start a process and compile per episode.
+  study's (`04a3c1f3`), still start a process and compile per episode. A batch width
+  (`SubprocessFinalEvaluator(batch=N)`, #78) plays a panel's starts side by side in one
+  compiled call; it is opt-in and nothing uses it yet. Before scientific runs use it, a
+  paired run with and without batching on `ubuntu-24.04` is still open.
 - **Backlog notes (15 November).**
   - External evaluation compute: GitHub Actions evaluation and interrupted-job
     recovery are on `main` (see SETUP.md); the Colab CLI adapter is wired to the
