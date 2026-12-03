@@ -99,6 +99,10 @@ def main():
     policy_contract = sys.argv[2]
     if policy_contract not in ("python-bundle", "single-file"):
         raise ValueError("Invalid policy contract")
+    # Linux's ru_maxrss keeps the spawning process's peak across exec, so a worker started
+    # by a large evaluator would start over budget. There the worker's own peak is VmHWM,
+    # read through a descriptor opened before the sandbox closes /proc.
+    status = os.open("/proc/self/status", os.O_RDONLY | os.O_CLOEXEC) if sys.platform == "linux" else None
     (seal_linux if sys.platform == "linux" else seal_macos)(sys.argv[1])
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
@@ -116,8 +120,12 @@ def main():
             raise RuntimeError("Oversized protocol request")
         category = None
         try:
-            # ru_maxrss is in bytes on macOS and in KiB on Linux.
-            if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (1024 if sys.platform == "linux" else 1) > 512 * 1024**2:
+            if status is None:
+                peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss  # bytes on macOS
+            else:
+                hwm = next(l for l in os.pread(status, 4096, 0).split(b"\n") if l.startswith(b"VmHWM:"))
+                peak = int(hwm.split()[1]) * 1024
+            if peak > 512 * 1024**2:
                 raise MemoryError("Policy exceeded resident memory budget")
             request = json.loads(line)
             with contextlib.redirect_stdout(sys.stderr):
