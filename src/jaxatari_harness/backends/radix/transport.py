@@ -24,8 +24,8 @@ if not __package__:
 from jaxatari_harness.backends.radix.siwc import (
     AccountError, SETUP_REQUIREMENTS, access_token, account_home, authorized_connection,
 )
-from jaxatari_harness.backends.radix import claude, metadata, wsclient
-from jaxatari_harness.backends.radix.context import CLAUDE_API, CODEX_ROUTE, GEMINI_API, endpoint_parts, endpoint_url, wire
+from jaxatari_harness.backends.radix import chat, claude, metadata, wsclient
+from jaxatari_harness.backends.radix.context import CHAT_API, CLAUDE_API, CODEX_ROUTE, GEMINI_API, endpoint_parts, endpoint_url, wire
 from jaxatari_harness.backends.radix.events import STREAM_IDLE_SECONDS, provider_error, scan
 
 
@@ -523,22 +523,25 @@ def _roundtrip(link, token, body, response_bytes, deadline, emit, stream_idle=ST
     return Exchange(outcome, bytes(events))
 
 
-def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta, *, path=PATH, claude=None):
+def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta, *, path=PATH, translate=None):
     """HTTPS POST (`stream: true`) answered by an SSE stream.
     Used both for Codex's HTTPS fallback and directly by generic HTTPS Responses providers. With
-    `claude` (the module `claude.py`), the body is sent as a Messages request and the stream is
-    recorded as received, followed by the terminal Responses event assembled from it."""
+    `translate` (the module `claude.py` or `chat.py`), the body is sent in that API's form and the
+    stream (Claude's; not Chat Completions' per-token chunks) is recorded, followed by the terminal
+    Responses event assembled from it."""
     link.drop()
     host, port, tls = link.endpoint
     headers = {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json',
                'Accept': 'text/event-stream'}
-    assembled = None
-    if claude is not None:
+    assembled, waited = None, HEADER_SECONDS
+    if translate is not None:
         try:
-            body = wire(claude.request(json.loads(body)))
+            body = wire(translate.request(json.loads(body)))
         except (ValueError, KeyError, TypeError):
             return Exchange('transport_protocol_error')
-        headers, assembled = claude.headers(token), claude.Stream()
+        headers, assembled = translate.headers(token), translate.Stream()
+        waited = getattr(translate, 'HEADER_SECONDS', HEADER_SECONDS)
+        stream_idle = min(stream_idle, getattr(translate, 'IDLE_SECONDS', stream_idle))
     if meta is not None:
         headers.update(metadata.headers(meta['identity'], link.session, 'turn'))
         if link.turn_state is not None:
@@ -558,7 +561,7 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta,
     try:
         connection.request('POST', path, body, headers)
         # A provider that accepts the request but never answers (TUDA GPT, 2 December) is retried after HEADER_SECONDS
-        sock.settimeout(max(0.001, min(deadline - time.monotonic(), HEADER_SECONDS)))
+        sock.settimeout(max(0.001, min(deadline - time.monotonic(), waited)))
         try:
             answer = connection.getresponse()
         except socket.timeout:
@@ -589,7 +592,7 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta,
             if line or not pending:
                 continue
             data, pending = b'\n'.join(pending), []
-            if data == b'[DONE]':
+            if data == b'[DONE]' and translate is not chat:  # Chat Completions ends with it
                 break
             if b'\n' in data:
                 outcome = 'invalid_stream'
@@ -599,7 +602,8 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta,
             if response_bytes is not None and len(events) + len(data) + 1 > response_bytes:
                 outcome = 'response_limit'
                 break
-            events += data + b'\n'
+            if translate is not chat:  # a chat chunk per token would fill the transcript; its answer is kept
+                events += data + b'\n'
             if assembled is not None:
                 try:
                     terminal = assembled.feed(data)
@@ -608,6 +612,8 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta,
                     break
                 if terminal is None:
                     continue
+                if token.encode() in terminal:  # assembled from deltas the check above saw only in parts
+                    return Exchange('credential_echo')
                 if terminal is not data:  # the provider's own `error` event is already recorded
                     events += terminal + b'\n'
                 data = terminal
@@ -762,7 +768,7 @@ def _worker():
                     idle = request.get('stream_idle', STREAM_IDLE_SECONDS)
                     idle = idle if type(idle) in (int, float) and 0 < idle <= STREAM_IDLE_SECONDS else STREAM_IDLE_SECONDS
                     result = _https(link, token, body, request['response_bytes'], deadline, emit, idle, None, path=path,
-                                    claude=claude if api == CLAUDE_API else None)
+                                    translate={CLAUDE_API: claude, CHAT_API: chat}.get(api))
             else:
                 try:
                     token = access_token(Path(home), registration, timeout=request['timeout'])
