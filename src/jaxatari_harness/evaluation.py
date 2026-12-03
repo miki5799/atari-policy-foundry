@@ -3,8 +3,10 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import signal
 import subprocess
+import tempfile
 import time
 
 from .broker import write_json
@@ -91,7 +93,9 @@ class SubprocessFinalEvaluator:
         def launch(seed):
             target=output/f'seed-{seed}.json'
             command=[str(self.python),'-m','jaxatari_harness.evaluation',str(recipe_file),frozen.path,str(seed),str(target)]
-            env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[1]))
+            env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[1]),
+                       JAX_COMPILATION_CACHE_DIR=cache, JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS='0',
+                       JAX_PERSISTENT_CACHE_MIN_ENTRY_SIZE_BYTES='0')
             with (output/f'seed-{seed}.log').open('w') as log:
                 proc=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,env=env,start_new_session=True)
                 timed_out=False
@@ -110,8 +114,13 @@ class SubprocessFinalEvaluator:
                 row.update(status='failed',error='episode process failed before a terminal result')
             write_json(target,row)
             return row
-        # Sequential owned episodes avoid multiplying JAX compilation memory.
-        rows = [launch(seed) for seed in seeds]
+        # Sequential owned episodes avoid multiplying JAX compilation memory. The first
+        # compiles; the others load its code from a cache that lives for this panel only.
+        cache = tempfile.mkdtemp(prefix='jax-cache-')
+        try:
+            rows = [launch(seed) for seed in seeds]
+        finally:
+            shutil.rmtree(cache, ignore_errors=True)
         return score_panel(rows, seeds, metric=config['metric'], frames=config.get('frames'),
                            cap_frames=config.get('cap_frames'))
 
