@@ -1,6 +1,4 @@
-# Montezuma’s Revenge
-
-Console setup/reset instructions do not override the tool API.
+# Montezuma's Revenge: manual
 
 Montezuma's Revenge Featuring Panama Joe
 By  Parker Brothers
@@ -15,13 +13,9 @@ OBJECT
 To help PANAMA JOE safely reach Montezuma's fantastic treasure by guiding him through a maze of death-dealing chambers within the emperor's fortress.  Along the way, PANAMA JOE must avoid an array of deadly creatures while he collects valuables and tools which can aid him in mastering the evils of the fortress and eventually, escaping with the  loot!
 
 SETTING THE CONTROLS
-1.        Place the cartridge firmly into the cartridge slot.
-2.        Turn the ON/OFF switch to ON.
-3.        The first screen to appear will feature PANAMA JOE in the center of the first chamber.  Now, you're ready to start the action.
+The first screen to appear will feature PANAMA JOE in the center of the first chamber.  Now, you're ready to start the action.
 
 THE JOYSTICK
-Because this is a one-player game, plug the joystick firmly into the LEFT jack only.
-
 Use your joystick to move PANAMA JOE through the emperor's fortress.  To make PANAMA JOE walk left or right, move the joystick in those directions.  To make him climb up a ladder or chain, push forward on the joystick; to climb down, pull backwards on the joystick.
 
 NOTE:  you'll discover that a combination of left/right and backwards/forwards joystick movements will make guiding PANAMA JOE on and off ladders and chains easier

@@ -3,22 +3,23 @@
 The original code, documentation and result summaries in this repository are
 released under the [MIT License](LICENSE), with the exceptions below.
 
-- The environment dependency is [JAXAtari](https://github.com/k4ntz/JAXAtari).
-- Historical object-based experiments use [OCAtari](https://github.com/k4ntz/OC_Atari)
-  and ALE. Those environment implementations and Atari ROMs are not bundled.
+- The environment dependency is [JAXtari](https://github.com/k4ntz/JAXtari), used
+  through the author's fork pinned in `uv.lock`. Historical object-based
+  experiments used [OCAtari](https://github.com/k4ntz/OC_Atari) and ALE. None of
+  these, Atari ROMs or game sprites are bundled.
 - The vendored Codex installer keeps its [own license](vendor/codex/LICENSE).
+- The game manuals (`configs/games/*/GAME.md`) are excerpts of the original
+  booklets as transcribed by AtariAge. They remain the copyright of their
+  publishers and are not covered by the MIT License. Sources are listed in
+  [configs/games/README.md](configs/games/README.md).
 - Images and animations of third-party games are not covered by the MIT License.
-- Game names and depicted games belong to their respective rights holders.
-  Verbatim game manuals and downloaded research papers are excluded from the
-  curated default tree. Historical branches preserve the original provenance.
-- Selected author material formerly stored in NUDGE is no longer in the current
-  tree. Its copy with the original MIT LICENSE files remains at
-  [published main `32f24def`](https://github.com/miki5799/atari-policy-foundry/tree/32f24def43c638ed712a70247b07219a3529e55c/archive/nudge-foundry).
-  Those notices apply to their original sources.
-- The author's JAXAtari fork changes (Frostbite and Montezuma's Revenge fidelity)
-  are no longer in the current tree. Their source/patch manifests with the
-  original license remain at
-  [published main `8f1b19b3`](https://github.com/miki5799/atari-policy-foundry/tree/8f1b19b3d9c0ecf4c76575761fb6e660796b8b06/archive/source-workspaces/jaxatari-fidelity).
+  Game names and depicted games belong to their respective rights holders.
+- Material removed from the current tree keeps its original notices at the
+  published commits where it remains: NUDGE author material at
+  [`32f24def`](https://github.com/miki5799/atari-policy-foundry/tree/32f24def43c638ed712a70247b07219a3529e55c/archive/nudge-foundry),
+  earlier JAXAtari fidelity patches at
+  [`8f1b19b3`](https://github.com/miki5799/atari-policy-foundry/tree/8f1b19b3d9c0ecf4c76575761fb6e660796b8b06/archive/source-workspaces/jaxatari-fidelity).
 
-A public release still needs a review of third-party material in the historical
-branches.
+Open release questions, including the manuals' license and third-party material
+in historical branches, are tracked in
+[issue #50](https://github.com/miki5799/atari-policy-foundry/issues/50).

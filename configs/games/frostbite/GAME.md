@@ -9,10 +9,7 @@ temperature.
 
 The difficulty switches are not used.
 
-    Game 1 - Regular      Game 2 - Regular, Two Players
-    Game 3 - Advanced     Game 4 - Advanced, Two Players
-
-Regular games start at level 1. Advanced games start at level 5.
+Regular games start at level 1.
 
 The Joystick Controller is held with the red button in the upper left position.
 
@@ -76,8 +73,6 @@ Scoring remains constant after the ninth level.
 - Fish are worth 200 points each.
 - Each degree remaining when Frostbite Bailey enters his igloo will add points
   to your score as follows: `10 * Degree * Level Number`.
-
-Scoring 40,000 points or more qualifies for the Arctic Architects emblem.
 
 ## Tips from Steve Cartwright, designer of Frostbite
 
