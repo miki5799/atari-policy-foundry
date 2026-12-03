@@ -135,9 +135,12 @@ def final_episodes(recipe, source, seeds, output, runtime):
     return results
 
 
+DEFAULT_BATCH = 20
+
+
 class SubprocessFinalEvaluator:
-    def __init__(self, python=None, batch=None):
-        """batch: starts played side by side (`final_episodes`); by default one at a time."""
+    def __init__(self, python=None, batch=DEFAULT_BATCH):
+        """batch: starts played side by side (`final_episodes`); pass 1 for one at a time."""
         self.python=Path(python) if python else environment_python()
         self.batch=batch
 
