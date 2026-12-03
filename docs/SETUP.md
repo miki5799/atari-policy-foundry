@@ -167,8 +167,9 @@ startup and before any submitted source is read.
   filter admits x86-64 system calls only and denies `socket` and `io_uring_setup`.
 - **Other hosts** are refused. There is no unsandboxed fallback.
 
-The worker also checks its own resident memory against 512 MiB, using the
-correct unit per platform (`ru_maxrss` is KiB on Linux).
+The worker also checks its own peak resident memory against 512 MiB: `ru_maxrss`
+on macOS, `VmHWM` on Linux, where `ru_maxrss` would include the peak of the process
+that started the worker.
 
 Limits: the two mechanisms are not equivalent. On Linux the existence of files
 can still be probed with `stat`, and fork and signals within the worker's own
