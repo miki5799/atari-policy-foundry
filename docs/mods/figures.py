@@ -116,14 +116,22 @@ def background(frame, rows):
 
 def boxes(a, b, rows):
     """Boxes (x0, y0, x1, y1, shown) around differences of b from a; shown: b has an
-    object there, not just background where a had one."""
+    object there, a colour its surroundings in b lack or more non-background pixels
+    than a."""
     from scipy import ndimage
     mask = (a != b).any(-1)
     mask[:rows[0]] = mask[rows[1]:] = False
     labels, _ = ndimage.label(ndimage.binary_dilation(mask, iterations=3))
-    shown = mask & (b != background(b, rows)).any(-1)
-    return [(s[1].start + 1, s[0].start + 1, s[1].stop - 1, s[0].stop - 1, bool(shown[s].any()))
-            for s in ndimage.find_objects(labels)]
+    in_a, in_b = (mask & (f != background(f, rows)).any(-1) for f in (a, b))
+    found = []
+    for n, s in enumerate(ndimage.find_objects(labels), 1):
+        region = labels[s] == n
+        changed, ring = region & mask[s], region & ~mask[s]
+        scenery = {tuple(c) for c in b[s][ring]}
+        shown = (any(tuple(c) not in scenery for c in b[s][changed])
+                 or in_b[s][region].sum() > in_a[s][region].sum())
+        found.append((s[1].start + 1, s[0].start + 1, s[1].stop - 1, s[0].stop - 1, shown))
+    return found
 
 
 def rectangle(draw, box, solid):

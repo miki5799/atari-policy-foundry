@@ -71,7 +71,7 @@ stops them all at x = 68, off centre.
 `no_enemies` removes the bear, geese, crabs and clams but keeps the fish: here a
 goose's slot holds a fish, observed as `Fish`. `early_bear` brings the polar bear
 from level 1 instead of later levels; standing still on the shore, the player in
-this run loses all lives to it within 250 decisions.
+this run loses its three reserve lives to it within 250 decisions.
 
 ## Kangaroo
 
@@ -97,7 +97,8 @@ coconut dropped from above stays.
 
 `lethal_flame` draws the bell as a flame and makes touching it lethal. The
 observation still reports a `Bell` with the same box, so the change is visible in
-the pixels only.
+the pixels only. It is shown as an example of MODS.md's group 3, not as a
+candidate variant.
 
 `high_thrown_coconuts` makes monkeys always throw at head height; in a 355-decision
 episode without input it produced no difference, so it has no figure.
@@ -161,5 +162,6 @@ enemies after each step (the first frame still shows the skull).
 ![Montezuma's Revenge fast player](montezumarevenge/fast_player.png)
 
 `fast_player` sets the player speed to 2. Four decisions into climbing down the
-first ladder, the faster player is already at its foot; in this run only climbing
-was faster (8 instead of 4 px per decision), walking on the conveyor stayed at 2 px.
+first ladder, the faster player is already at its foot: it climbs 8 instead of 4 px
+per decision. Walking speed is not exercised here; on the conveyor below, the
+conveyor carries both at 2 px per decision.
