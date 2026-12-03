@@ -78,7 +78,8 @@ sprite files or render code, and three random-action episodes per mod (2,000
 decisions, seeds 0 to 2) gave the same observations and rewards as the unmodified
 game, on `jaxtari-v1` (pin `d48cd0b0`). Every other mod changes dynamics, layout or
 reward, even where random play did not reach the changed part. JAXtari's internal
-`_`-prefixed building blocks are not listed.
+`_`-prefixed building blocks are not listed. Which of the visible mods are meaningful variants for
+our policies is in [MODS.md](MODS.md).
 
 | Game | Mods invisible to learners |
 |---|---|
