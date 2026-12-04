@@ -14,9 +14,13 @@ every loop, so cells and their order can be edited while it runs. Progress and l
                 "run_id": "radix-seaquest-free-20261120-a01", "backend": "radix",
                 "commit": "<40-char-sha>", "python": ".venv/bin/python"}]}
 
-`parallel` and `evaluation` are optional (`"evaluation": null` skips evaluation).
+`parallel` and `evaluation` are optional (`"evaluation": null` skips evaluation); a cell's own
+`evaluation` object overrides the plan's fields for that cell. With `"open": true` the queue waits
+for new cells instead of ending when the plan is done.
 `commit` and `python` are per-cell and per-evaluation fields (not top-level plan fields):
-`python` defaults to `.venv/bin/python` and `commit` defaults to committed local `main`.
+`commit` defaults to committed local `main`, and `python` to the environment of that commit's
+`uv.lock` (`.local/jaxatari/environments/`, created on first use). A pin moved on main therefore
+reaches only the cells that start from it; running learners keep their own environment.
 
 Usage gates (all optional): a cell starts only while at least `min_remaining` percent of the
 5-hour usage window is left after reserving the plan's `reserve_per_learner` (default 15) for each
@@ -56,7 +60,7 @@ import time
 ROOT = Path(os.environ.get('JAXATARI_INSTALLATION_ROOT', Path(__file__).resolve().parents[1])).resolve()
 CODEX = ROOT / '.local/codex/packages/standalone/releases/0.160.0-aarch64-apple-darwin/bin/codex'
 CODEX_HOME = Path.home() / '.codex'
-EVALUATION = {'config': 'eval.json', 'python': '.venv/bin/python', 'runner': 'ubuntu-24.04'}
+EVALUATION = {'config': 'eval.json', 'runner': 'ubuntu-24.04'}
 STAGGER = 120  # seconds between learner launches
 PROBE_EVERY = 1800  # seconds between usage probes when no reset time is known
 QUOTA_STOPS = {'account_usage_limit', 'account_usage_unavailable'}
@@ -294,13 +298,14 @@ class Queue:
         self.children[run_id] = (process, row, log, cell, time.time(), time.monotonic())
 
     def learn(self, cell):
-        python = ROOT / cell.get('python', '.venv/bin/python')
         run_id = cell['run_id'].rsplit('-a', 1)[0] + f"-a{len(self.tries(cell)) + 1:02d}"
         commit = ['--commit', cell['commit']] if cell.get('commit') else []
         args = [self.study / cell['config'], '--run-id', run_id]
         if cell['backend'] == 'codex':
             args += ['--learner', CODEX, '--learner-auth-home', CODEX_HOME]
-        command = [python, '-B', ROOT / 'tools/run.py', *commit, 'start', *args, '--python', python]
+        if cell.get('python'):
+            args += ['--python', ROOT / cell['python']]
+        command = [sys.executable, '-B', ROOT / 'tools/run.py', *commit, 'start', *args]
         self.start('learn', cell, run_id, command, ROOT / '.runs' / cell['game'] / run_id)
         self.last_launch = time.monotonic()
 
@@ -309,13 +314,13 @@ class Queue:
         settings = plan.get('evaluation', EVALUATION)
         if settings is None:
             return
-        settings = {**EVALUATION, **settings}
-        python = ROOT / settings['python']
+        settings = {**EVALUATION, **settings, **cell.get('evaluation', {})}
         commit = ['--commit', settings['commit']] if settings.get('commit') else []
         run_id = parent['run_id'] + '-eval'
-        command = [python, '-B', ROOT / 'tools/evaluate.py', *commit, 'start',
-                   self.study / settings['config'], '--run', parent['directory'],
-                   '--evaluation-id', run_id, '--python', python]
+        command = [sys.executable, '-B', ROOT / 'tools/evaluate.py', *commit, 'start',
+                   self.study / settings['config'], '--run', parent['directory'], '--evaluation-id', run_id]
+        if settings.get('python'):
+            command += ['--python', ROOT / settings['python']]
         if settings.get('runner'):
             command += ['--remote', settings['runner']]
         self.start('evaluate', cell, run_id, command, Path(parent['directory']).parent / run_id)
@@ -381,7 +386,7 @@ class Queue:
     def run(self):
         self.state['complete'] = False
         self.save()
-        while (self.pending() and self.launching()) or self.children:
+        while (self.pending() and self.launching()) or self.children or self.plan.get('open'):
             self.collect()
             self.resume_if_usable()
             pending = self.pending()  # a cell with a running learner is not pending

@@ -5,10 +5,15 @@ creates the environment. Sprite assets live in each simulator's own user data
 directory and are installed once by hand (see docs/SETUP.md).
 """
 from pathlib import Path
+import fcntl
+import hashlib
 import importlib.metadata
 import json
 import os
 import re
+import shutil
+import subprocess
+import sys
 import tomllib
 
 
@@ -27,9 +32,29 @@ def local_root():
     return Path(os.environ.get("JAXATARI_INSTALL_ROOT", str(install_root() / ".local/jaxatari"))).resolve()
 
 
-def environment_python():
-    """The interpreter of the environment that `uv sync` creates in the installation."""
-    return install_root() / '.venv/bin/python'
+def environment_python(lock=LOCK):
+    """The interpreter of the environment for `lock`. Each lock has its own environment, so
+    moving a pin on main leaves the runs and queued cells of earlier commits on theirs."""
+    digest = hashlib.sha256(Path(lock).read_bytes()).hexdigest()[:12]
+    return local_root() / 'environments' / digest / 'bin/python'
+
+
+def ensure_environment(source):
+    """Create the environment for the snapshot `source`'s `uv.lock` on first use, with the
+    interpreter build that `.venv` uses, and return its interpreter."""
+    python = environment_python(Path(source) / 'uv.lock')
+    if python.is_file():
+        return python
+    environment = python.parents[1]
+    environment.parent.mkdir(parents=True, exist_ok=True)
+    with (environment.parent / (environment.name + '.lock')).open('a') as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        if not python.is_file():
+            uv = shutil.which('uv') or str(Path.home() / '.local/bin/uv')
+            base = Path(sys.base_prefix) / 'bin' / f'python{sys.version_info[0]}.{sys.version_info[1]}'
+            subprocess.run([uv, 'sync', '--locked', '--project', str(source), '--python', str(base)],
+                           check=True, env=dict(os.environ, UV_PROJECT_ENVIRONMENT=str(environment)))
+    return python
 
 
 def _normal(name):

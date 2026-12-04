@@ -18,10 +18,13 @@ cd atari-policy-foundry
 uv sync --locked
 ```
 
-`uv sync` creates `.venv/` in the checkout. Runs use the environment of the
-primary checkout (the one that owns `.local/jaxatari/`); worktrees resolve to it.
-The launcher's default interpreter is `.venv/bin/python` there; `--python`
-selects another one explicitly. uv uses any available Python 3.12; the exact
+`uv sync` creates `.venv/` in the checkout for development and scripts. Runs and
+evaluations start from a snapshot of a commit and, unless `--python` selects an
+interpreter, use the environment of that commit's `uv.lock`:
+`.local/jaxatari/environments/<lock hash>/` in the primary checkout (the one that
+owns `.local/jaxatari/`), which the launcher creates with `uv sync --locked` on
+first use, with the Python 3.12 build it runs under. Moving a pin on main
+therefore never changes the environment of a running or reserved run. The exact
 interpreter build is not pinned.
 
 ## Sprite assets

@@ -22,10 +22,9 @@ import subprocess
 import sys
 import time
 
-from ..installation import environment_python
 
 ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_PYTHON = environment_python()
+DEFAULT_PYTHON = Path(sys.executable)  # the worker runs isolated (-I -S): only the interpreter matters
 
 
 class PolicyError(RuntimeError):

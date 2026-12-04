@@ -6,11 +6,12 @@ from pathlib import Path
 import shutil
 import signal
 import subprocess
+import sys
 import tempfile
 import time
 
 from .broker import write_json
-from .installation import environment_python, simulator
+from .installation import simulator
 from .scoring import CHECKPOINT_FRAMES, score_panel
 
 
@@ -141,7 +142,7 @@ DEFAULT_BATCH = 20
 class SubprocessFinalEvaluator:
     def __init__(self, python=None, batch=DEFAULT_BATCH):
         """batch: starts played side by side (`final_episodes`); pass 1 for one at a time."""
-        self.python=Path(python) if python else environment_python()
+        self.python=Path(python) if python else Path(sys.executable)
         self.batch=batch
 
     def evaluate(self, recipe, frozen, seeds, output):

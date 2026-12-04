@@ -2,7 +2,6 @@
 import json
 from pathlib import Path
 import subprocess
-import sys
 
 from . import storage
 from .runtime_package import MANIFEST, available, select
@@ -43,12 +42,11 @@ def dispatch(repository, script, arguments, *, commit=None, reserved=None, pytho
         available(source, commit=row['source_commit'])
     else:
         source, _ = select(root, commit, repository=repository)
-    from .installation import framework_environment
+    from .installation import ensure_environment, framework_environment
     if reserved is not None and commit is None: python = row['python']
-    selected_python = Path(python).absolute() if python else root / '.venv/bin/python'
+    selected_python = Path(python).absolute() if python else ensure_environment(source)
     if not selected_python.is_file():
-        if python: raise ValueError('Selected Python unavailable')
-        selected_python = Path(sys.executable)
+        raise ValueError('Selected Python unavailable')
     result = subprocess.run([str(selected_python), '-B', str(source / 'tools' / script), *_without_commit(arguments)],
                             env=framework_environment(root, packaged=True))
     if result.returncode:
