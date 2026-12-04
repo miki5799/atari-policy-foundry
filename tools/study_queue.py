@@ -18,9 +18,11 @@ every loop, so cells and their order can be edited while it runs. Progress and l
 `evaluation` object overrides the plan's fields for that cell. With `"open": true` the queue waits
 for new cells instead of ending when the plan is done.
 `commit` and `python` are per-cell and per-evaluation fields (not top-level plan fields):
-`commit` defaults to committed local `main`, and `python` to the environment of that commit's
-`uv.lock` (`.local/jaxatari/environments/`, created on first use). A pin moved on main therefore
-reaches only the cells that start from it; running learners keep their own environment.
+a cell's `commit` defaults to committed local `main` when it starts, an evaluation's to the commit
+its learner ran on, and `python` to the environment of that commit's `uv.lock`
+(`.local/jaxatari/environments/`, created on first use). Leave `commit` out of pending cells and a
+pin moved on main reaches each of them when it starts; running learners keep their own commit and
+environment. Pin `commit` only where a cell must not follow main.
 
 Usage gates (all optional): a cell starts only while at least `min_remaining` percent of the
 5-hour usage window is left after reserving the plan's `reserve_per_learner` (default 15) for each
@@ -31,8 +33,7 @@ from the Codex app-server (no model call), and nothing starts while it cannot be
 weekly window is above the plan's `max_weekly_used`, or after the plan's `launch_until` (ISO time).
 A learner that ends without a policy after the machine slept for over a minute during it is
 retried like a usage-limit stop.
-Pin an explicit commit SHA on every cell and evaluation in controlled studies so advancing
-`main` mid-study cannot change the runtime. Legacy `"package"` keys are rejected; replace
+Legacy `"package"` keys are rejected; replace
 each with `"commit"` set to the commit SHA recorded in `.local/jaxatari/packages/<tag>.json`.
 At most `parallel` learners run at once, also counting other queues through the shared run slots
 (`.local/jaxatari/operations.json`), started at least `STAGGER` apart once the machine is awake
@@ -315,7 +316,9 @@ class Queue:
         if settings is None:
             return
         settings = {**EVALUATION, **settings, **cell.get('evaluation', {})}
-        commit = ['--commit', settings['commit']] if settings.get('commit') else []
+        # Without a pinned commit, a policy is evaluated from the commit it learned on.
+        source = settings.get('commit') or read(Path(parent['directory']) / 'reservation.json').get('source_commit')
+        commit = ['--commit', source] if source else []
         run_id = parent['run_id'] + '-eval'
         command = [sys.executable, '-B', ROOT / 'tools/evaluate.py', *commit, 'start',
                    self.study / settings['config'], '--run', parent['directory'], '--evaluation-id', run_id]
