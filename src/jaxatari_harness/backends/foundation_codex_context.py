@@ -9,8 +9,6 @@ from . import process_tree
 from .learner_runtime import sha
 
 
-SOURCE_COMMIT = "9e4afc0452305f2cf712a25a36833309c4c8a6ac"
-KIND = "isolated-codex-foundation-telemetry-9e4"
 TERMINATION_CONTRACT = "verified-known-owned-tree-9e4"
 SESSION_PROTOCOL = "persistent-private-session-v1"
 CLI_VERSION = "codex-cli 0.160.0"

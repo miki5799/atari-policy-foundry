@@ -16,9 +16,6 @@ import threading
 from ..foundation_storage import storage_contract as storage
 from .telemetry import EventWriter
 
-REVISION = "a3.2-bounded-telemetry.1"
-SCAFFOLD_REVISION = "jaxatari-baseline-A3.2-foundation-telemetry.1"
-FIELDS = ("telemetry_revision", "telemetry_contract", "telemetry_contract_sha256", "telemetry_source_closure")
 MiB = 1024**2
 
 
