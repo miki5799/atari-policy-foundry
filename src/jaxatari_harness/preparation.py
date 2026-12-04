@@ -166,8 +166,8 @@ def load_reserved(directory, *, resume=False):
             import sys
             from .backends.radix.transport import runtime_identity
             current = runtime_identity(recipe.contract, reservation['python'], root)
-            if (Path(sys.executable).absolute() != Path(reservation['python'])
-                    or reservation['radix_runtime'] != current and not resume):
+            if not resume and (Path(sys.executable).absolute() != Path(reservation['python'])
+                               or reservation['radix_runtime'] != current):
                 raise ValueError('reserved radix runtime changed')
         else:
             executable_fields.insert(0, ('learner_executable', 'learner_sha256'))
