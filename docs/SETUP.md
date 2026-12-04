@@ -23,7 +23,7 @@ evaluations start from a snapshot of a commit and, unless `--python` selects an
 interpreter, use the environment of that commit's `uv.lock`:
 `.local/jaxatari/environments/<lock hash>/` in the primary checkout (the one that
 owns `.local/jaxatari/`), which the launcher creates with `uv sync --locked` on
-first use, with the Python 3.12 build it runs under. Moving a pin on main
+first use, with the interpreter `.venv` uses. Moving a pin on main
 therefore never changes the environment of a running or reserved run. The exact
 interpreter build is not pinned.
 

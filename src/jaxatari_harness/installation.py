@@ -13,7 +13,6 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 import tomllib
 
 
@@ -41,7 +40,7 @@ def environment_python(lock=LOCK):
 
 def ensure_environment(source):
     """Create the environment for the snapshot `source`'s `uv.lock` on first use, with the
-    interpreter build that `.venv` uses, and return its interpreter."""
+    interpreter that `.venv` uses, and return its interpreter."""
     python = environment_python(Path(source) / 'uv.lock')
     if python.is_file():
         return python
@@ -51,8 +50,9 @@ def ensure_environment(source):
         fcntl.flock(handle, fcntl.LOCK_EX)
         if not python.is_file():
             uv = shutil.which('uv') or str(Path.home() / '.local/bin/uv')
-            base = Path(sys.base_prefix) / 'bin' / f'python{sys.version_info[0]}.{sys.version_info[1]}'
-            subprocess.run([uv, 'sync', '--locked', '--project', str(source), '--python', str(base)],
+            base = install_root() / '.venv/bin/python'
+            interpreter = ['--python', str(base.resolve())] if base.is_file() else []
+            subprocess.run([uv, 'sync', '--locked', '--project', str(source), *interpreter],
                            check=True, env=dict(os.environ, UV_PROJECT_ENVIRONMENT=str(environment)))
     return python
 
