@@ -114,8 +114,7 @@ class Evaluations:
     def _schedule(self):
         if self.closed:
             return
-        if getattr(self.broker, "telemetry", None) is not None:
-            self.broker.require_telemetry()
+        self.broker.require_telemetry()
         # Global cap, round-robin across jobs. Do not prequeue eight episodes
         # from one job ahead of a newly submitted alternative candidate.
         while sum(len(j["tasks"]) for j in self.jobs.values()) < self.WORKERS:
@@ -128,8 +127,7 @@ class Evaluations:
             job["tasks"][seed] = self.pool.submit(self._episode, job, seed)
 
     def _check(self, job):
-        if getattr(self.broker, "telemetry", None) is not None:
-            self.broker.require_telemetry()
+        self.broker.require_telemetry()
         if job["stop"].is_set():
             raise EvaluationInterrupted(job["stop_reason"])
         if time.time() >= self.broker.deadline:
@@ -270,11 +268,10 @@ class Evaluations:
                     self.broker.experiments.db.execute("INSERT INTO evaluations VALUES (?,?)",
                                                        (job["id"], json.dumps(result, allow_nan=False)))
                     self.broker.experiments.db.commit()
-                    if hasattr(self.broker, "record_candidate_outcome"):
-                        self.broker.record_candidate_outcome(result)
+                    self.broker.record_candidate_outcome(result)
                     self.broker.event(dict(type="evaluation_completed", request=job["request"], **result))
                 finally:
-                    if self.broker.telemetry is not None and not job["synchronous"]:
+                    if not job["synchronous"]:
                         self.broker.release_telemetry_admission(job["request"])
                     del self.jobs[job["id"]]
         self._schedule()

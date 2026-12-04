@@ -114,8 +114,6 @@ class CandidateEvaluator:
         _require(broker.frame_budget == self._limits.learning_frames and broker.budget_ledger is not None
                  and broker.runtime_identity,
                  "one Broker with the named frame budget and a frozen identity required")
-        _require(broker.storage_contract is not None and broker.telemetry_contract is not None,
-                 "bounded native admission contracts required")
         _require(broker.development_folds.reusable == expected.reusable
                  and broker.development_folds.protected == expected.protected
                  and not any(broker.development_folds.used.values()),

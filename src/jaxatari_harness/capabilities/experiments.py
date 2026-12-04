@@ -43,8 +43,7 @@ class Experiments(PublicHistory):
                     action_chunk=self.ACTION_CHUNK, history_page=self.PAGE_SIZE)
 
     def _deadline(self):
-        if getattr(self.broker, "telemetry", None) is not None:
-            self.broker.require_telemetry()
+        self.broker.require_telemetry()
         if time.time() >= self.broker.deadline:
             raise ExperimentError("learning deadline reached")
 
