@@ -550,8 +550,10 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta,
         headers.update(metadata.headers(meta['identity'], link.session, 'turn'))
         if link.turn_state is not None:
             headers[metadata.TURN_STATE] = link.turn_state
+    # Connecting and sending wait at most as long as the headers may take: after a network outage a
+    # connection that stalls before the request is sent otherwise waits until the deadline (4 December).
     connection = (http.client.HTTPSConnection if tls else http.client.HTTPConnection)(
-        host, port, timeout=max(0.001, deadline - time.monotonic()))
+        host, port, timeout=max(0.001, min(deadline - time.monotonic(), waited)))
     try:
         connection.connect()
     except OSError:
