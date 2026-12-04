@@ -113,7 +113,6 @@ class Broker:
             from .policies.policy_process import PolicyProcess
             policy_factory = lambda source: PolicyProcess(source, policy_contract=self.contract["policy_format"])
         self.policy_factory = policy_factory
-        self.development_seeds = self.development_folds.reusable
         self.mailbox = self.capsule / "mailbox"
         for part in ("requests", "responses"):
             (self.mailbox / part).mkdir(parents=True, exist_ok=True)
