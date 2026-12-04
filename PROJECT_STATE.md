@@ -45,9 +45,10 @@ review.
   change game rules (Gravitar fuel ends the game, Asteroids' 100k score wrap,
   Phoenix lives). [SETUP](docs/SETUP.md#changing-dependencies) asks for a new name
   in that case. The study's cells learned on the old games and were evaluated on
-  both (`-eval`, `-pin16e8-eval`); Asteroids C scores 37.5 on the old game and
-  1,469,677.5 on the new one, so the old Asteroids reward was broken in the
-  learner's own feedback. Decide: rename (for example `jaxtari-v2` for these
+  both (`-eval`, `-pin16e8-eval`). The old score wrap distorts any Asteroids
+  policy that passes 100,000 points, also in the learner's own feedback: Asteroids
+  C scores 37.5 on the old game and 1,469,677.5 on the new one, while A and B score
+  lower on the new one. Decide: rename (for example `jaxtari-v2` for these
   games) or keep the name and treat the old-game cells as their own cohort. The
   queue's evaluation commit (`41e1d693`) plays these games on the new pin, so any
   further cell of them mixes games unless its evaluation names its learning commit.
@@ -77,9 +78,12 @@ review.
   gateways (TUDA GPT; the default since 3 December, prompt tokens equal to the
   Responses route on six recorded requests), Gemini Interactions (Flex tier,
   `budget.seconds: 86400`, watched by hand; open: cost per run, effort mapping,
-  unpinned wire format) and Claude Messages (one Seaquest B run, Haiku 5.5;
-  compaction, the missing-summary fallback, refusals and 529 retries not exercised
-  live). Whether a gateway honours `learner.reasoning` is not checked per route.
+  unpinned wire format; first run: Seaquest B, Hydrogen `xhigh`, 307 turns without
+  a submission until the prepaid credit ran out, about $13, last candidate 62,798
+  held-out, diagnostic only) and Claude Messages (first run
+  `20261201-141016-3ae9b4be`: Seaquest B, Haiku 5.5 `high`, submitted after 64
+  requests, held-out mean 1,406, about $0.40; compaction, the missing-summary
+  fallback, refusals and 529 retries not exercised live). Whether a gateway honours `learner.reasoning` is not checked per route.
 - **New games** on `jaxtari-v1` (Asteroids, Bank Heist, Breakout, Enduro,
   Gravitar, Phoenix, Skiing, Venture, Asterix) passed an offline smoke and have
   learners in the TUDA cohort. Asterix B–D and L1 reach the 800,000-frame cap at

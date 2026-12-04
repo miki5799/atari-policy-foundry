@@ -96,13 +96,19 @@ evaluations are in the run store and `.runs/_studies/<study>/`.
 - Scores span four orders of magnitude between games (Asterix B–D and L1 reach the
   800,000-frame cap at about 4.0–4.5 million, Skiing is negative), so a pooled
   analysis needs a per-game normalization or ranks and a test across games.
-- Learning commits within one game differ only in provider transport and telemetry
-  according to their messages; check that recorded prompt, tool and recipe hashes
-  agree across arms before pooling.
+- Learning commits within one game differ in provider transport and telemetry, not
+  in study texts, tools or games (`git diff` of `study_prompts.py`,
+  `capsule_conditions.py`, `apf_tools.py`, `backends/radix/` and `configs/`).
+  Gravitar B and C learned on `cdf0c6a4` through the gateway's Responses endpoint,
+  its A, D, L0 and L1 through Chat Completions, which sent the same prompt tokens on
+  six recorded requests. Compare recorded prompt, tool and recipe hashes across arms
+  before pooling.
 - Gravitar, Asteroids and Phoenix changed under the simulator name `jaxtari-v1` on
   4 December (`0f242740`). Their cells learned on the old games and have two
   evaluations: `-eval` on the learning simulator, `-pin16e8-eval` on the new one
-  (also batched). The learning-simulator evaluation is the primary result.
+  (also batched). Which of them is the primary result is an open decision
+  ([project state](../../../../PROJECT_STATE.md)); the old Asteroids score wrap
+  distorts any policy that passes 100,000 points.
 - Games whose starts vary only by NOOP count give about 14 distinct episodes per
   20-start panel and may replay Train starts (see
   [directions](../../../DIRECTIONS.md#constraints-every-study-design-must-respect)).
