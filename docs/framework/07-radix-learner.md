@@ -74,7 +74,10 @@ study requests (conditions B, D and L1, up to 153,018 tokens) matched those thro
 Responses endpoint exactly. The run's session ID is sent as `user`, which keys the gateway's
 response cache, so one run's answers never reach another. A Chat Completions request without
 response headers for 60 s or without a streamed event for 60 s is retried; the transcript
-keeps each assembled answer, not its chunks.
+keeps each assembled answer, not its chunks. Each HTTPS request's `request_completed`
+telemetry event records `first_event_seconds` (from sending to the first streamed event) and
+`max_gap_seconds` (the longest pause between events, including the one a stream ended in),
+which tell a slow stream from a hung one.
 
 ### Claude Messages API
 
