@@ -41,12 +41,26 @@ class DispatchedRemote(RuntimeError):
         self.remote_info = remote_info
 
 
+def _job(recipe, frozen, seeds):
+    return {'recipe': recipe.as_dict(), 'policy': Path(frozen.path).read_text(),
+            'policy_sha256': frozen.sha256, 'policy_format': frozen.format,
+            'seeds': list(seeds), 'sprites_sha256': sprites_sha256(recipe.contract)}
+
+
+def _encode(job):
+    return base64.b64encode(gzip.compress(json.dumps(job).encode())).decode()
+
+
 def build_job_bundle(recipe, frozen, seeds):
     """Provider-neutral gzip+base64 job input for `python -m jaxatari_harness.remote`."""
-    job = {'recipe': recipe.as_dict(), 'policy': Path(frozen.path).read_text(),
-           'policy_sha256': frozen.sha256, 'policy_format': frozen.format,
-           'seeds': list(seeds), 'sprites_sha256': sprites_sha256(recipe.contract)}
-    return base64.b64encode(gzip.compress(json.dumps(job).encode())).decode()
+    return _encode(_job(recipe, frozen, seeds))
+
+
+def build_batch_bundle(entries):
+    """One job input for several evaluations: `entries` are (name, recipe, frozen, seeds);
+    the runner plays each into `out/<name>/`."""
+    return _encode({'batch': [{'name': name, 'job': _job(recipe, frozen, seeds)}
+                              for name, recipe, frozen, seeds in entries]})
 
 
 def import_remote_bundle(downloaded_dir, output, **host_fields):
@@ -89,6 +103,52 @@ def remote_runs(limit=50):
          '--json', 'databaseId,displayTitle,url,status,conclusion'],
         cwd=storage.install_root(), check=True, text=True, capture_output=True).stdout
     return json.loads(out)
+
+
+def _gh(*args, **kwargs):
+    from . import storage
+    return subprocess.run(['gh', *args], cwd=storage.install_root(), check=True, text=True, **kwargs).stdout
+
+
+def run_batch(entries, runner, title, downloaded, ref='main'):
+    """Play several reserved evaluations in one GitHub job and download its artifact to
+    `downloaded/` (one subdirectory per entry name). Returns the job's id and URL."""
+    from .preparation import qualified_source
+    payload = build_batch_bundle(entries)
+    existing = {r['databaseId'] for r in remote_runs(50)}
+    _gh('workflow', 'run', WORKFLOW, '--ref', ref, '-f', 'evaluation=' + title,
+        '-f', 'commit=' + qualified_source()[1], '-f', 'runner=' + runner, '-f', 'job=' + payload)
+    run = None
+    while run is None:
+        time.sleep(5)
+        run = next((r for r in remote_runs(50) if r['displayTitle'] == title
+                    and r['databaseId'] not in existing), None)
+    print(f"batch job {run['url']}", file=sys.stderr, flush=True)
+    while run.get('status') != 'completed':
+        subprocess.run(['gh', 'run', 'watch', str(run['databaseId']), '--interval', '30'],
+                       cwd=Path(downloaded).parent, stdout=sys.stderr, check=False)
+        try:
+            run = json.loads(_gh('run', 'view', str(run['databaseId']), '--json',
+                                 'databaseId,status,conclusion,url', capture_output=True))
+        except subprocess.CalledProcessError:
+            time.sleep(30)
+    if run.get('conclusion') != 'success':
+        raise RuntimeError(f"remote batch {run['url']} ended {run.get('status')}/{run.get('conclusion')}")
+    _gh('run', 'download', str(run['databaseId']), '--name', 'evaluation', '--dir', str(downloaded))
+    return {'database_id': run['databaseId'], 'run_url': run['url']}
+
+
+class PrefetchedEvaluator:
+    """Imports one entry of a finished batch job as the result of an evaluation."""
+
+    def __init__(self, directory, **host_fields):
+        self.directory, self.host_fields = Path(directory), host_fields
+
+    def evaluate(self, recipe, frozen, seeds, output):
+        played = json.loads((self.directory / 'job.json').read_text())
+        if played != {'policy_sha256': frozen.sha256, 'seeds': list(seeds)}:
+            raise ValueError('batch entry played another policy or other seeds')
+        return import_remote_bundle(self.directory, output, **self.host_fields)
 
 
 class GitHubEvaluator:
@@ -195,18 +255,27 @@ class ColabEvaluator:
 
 
 def main(job_file, out):
-    """Runner side: play the episodes of one job into `out/`."""
-    from .evaluation import SubprocessFinalEvaluator
-    from .execution import FrozenPolicy
-    from .installation import LOCK, require_locked_environment
-    from .recipes import ResolvedRecipe, canonical
+    """Runner side: play the episodes of one job into `out/`, or of a batch into `out/<name>/`."""
+    from .installation import require_locked_environment
     job = json.loads(gzip.decompress(base64.b64decode(Path(job_file).read_text())))
     require_locked_environment()
+    if 'batch' not in job:
+        return _play(job, Path(out))
+    Path(out).mkdir()
+    for entry in job['batch']:
+        _play(entry['job'], Path(out) / entry['name'])
+
+
+def _play(job, out):
+    from .evaluation import SubprocessFinalEvaluator
+    from .execution import FrozenPolicy
+    from .installation import LOCK
+    from .recipes import ResolvedRecipe, canonical
     sprites = sprites_sha256(job['recipe']['contract'])
     if sprites != job['sprites_sha256']:
         raise SystemExit('runner sprite assets differ from the reserving installation')
-    out = Path(out)
     out.mkdir()
+    (out / 'job.json').write_text(json.dumps({'policy_sha256': job['policy_sha256'], 'seeds': job['seeds']}))
     policy = Path(tempfile.mkdtemp()) / 'policy.py'
     policy.write_text(job['policy'])
     result = SubprocessFinalEvaluator().evaluate(
