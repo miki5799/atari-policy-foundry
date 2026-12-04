@@ -124,14 +124,17 @@ def run_batch(entries, runner, title, downloaded, ref='main'):
         run = next((r for r in remote_runs(50) if r['displayTitle'] == title
                     and r['databaseId'] not in existing), None)
     print(f"batch job {run['url']}", file=sys.stderr, flush=True)
+    from . import storage
     while run.get('status') != 'completed':
         subprocess.run(['gh', 'run', 'watch', str(run['databaseId']), '--interval', '30'],
-                       cwd=Path(downloaded).parent, stdout=sys.stderr, check=False)
+                       cwd=storage.install_root(), stdout=subprocess.DEVNULL, check=False)
         try:
             run = json.loads(_gh('run', 'view', str(run['databaseId']), '--json',
                                  'databaseId,status,conclusion,url', capture_output=True))
         except subprocess.CalledProcessError:
-            time.sleep(30)
+            pass
+        if run.get('status') != 'completed':
+            time.sleep(30)  # a watch that fails at once must not turn this into a busy loop
     if run.get('conclusion') != 'success':
         raise RuntimeError(f"remote batch {run['url']} ended {run.get('status')}/{run.get('conclusion')}")
     _gh('run', 'download', str(run['databaseId']), '--name', 'evaluation', '--dir', str(downloaded))
