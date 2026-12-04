@@ -110,10 +110,10 @@ Upload is enabled by `.local/jaxatari/hf-archive.json` (a private Hugging Face
 dataset, with a storage ceiling). It sends the gzip files of all runs a call
 handles together, in as few commits as the `hf` CLI needs (the Hub caps commits
 per repository and hour), except the radix transcript, saves the pinned locator next to each file as
-`<file>.gz.manifest.json` and removes the local gzip. `tools/sqlite_runs.py`
-queries an uploaded SQLite history by downloading it on demand; other files come
-back with `hf download <repo_id> <remote.path> --revision <remote.revision>
---repo-type dataset` and `gunzip`. Without that file, archives stay local.
+`<file>.gz.manifest.json` and removes the local gzip. Uploaded files, SQLite
+histories included, come back with `hf download <repo_id> <remote.path> --revision
+<remote.revision> --repo-type dataset` and `gunzip`. Without that file, archives
+stay local.
 
 Optional `.local/jaxatari/operations.json` sets `max_parallel_runs` (default one).
 The same capacity lease covers learning and evaluation. Storage/cache capacities
@@ -142,8 +142,7 @@ Record external source changes with exact bases, patches and manifests.
 
 `storage.resolve_path`, generated overview files and existing dashboards keep
 reading old records, relocations and compressed archives. SQLite readers use a
-bounded temporary cache and download uploaded histories; uploaded JSON/JSONL
-is fetched by hand (see above). Historical methods/results keep their original meaning. Dated
+bounded temporary cache; uploaded files are fetched by hand (see above). Historical methods/results keep their original meaning. Dated
 study launch scripts are historical evidence, not supported new start commands.
 Family/game routing files in an existing installation are no longer consulted by
 the new entry. They are retained on disk for existing processes and historical

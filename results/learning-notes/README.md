@@ -16,7 +16,8 @@ or learning outcome at freeze. They complement final policies/results but do not
 replace the local raw development history. Events, conversations, databases,
 environments and runtime installations remain excluded. No experiment is run.
 
-[Standard-library exporter](../../tools/export_learning_notes.py) preserves existing
+The exporter (`tools/export_learning_notes.py`, removed on 4 December 2026 and
+kept in Git history, since current capsules write none of these notes) preserved existing
 snapshots and creates a separate snapshot for changed source evidence. It only
 writes this collection and its index; existing run artifacts and authored result
 pages remain unchanged. Credential-pattern scanning found no matches in this export.
