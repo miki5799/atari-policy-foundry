@@ -155,7 +155,7 @@ Whether the game manual helps (it ships with every run; making it a condition
 changes information access), whether the instrument, repair and hypothesis
 materials help, and how the presentation of the same information matters are
 empirical. They belong in
-[optional investigations](../../../OPTIONAL_INVESTIGATIONS.md). The
+[optional investigations](../../../DIRECTIONS.md). The
 materials stay shipped and unqualified until a study uses them.
 
 ## Part B: documentation language

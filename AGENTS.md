@@ -60,6 +60,9 @@ directions, weigh them against the research goal and say how you decided.
 - **PROJECT_STATE.md** is working memory: what is open and in progress. Remove an
   item when it is resolved.
 - **docs/** describes what the system does now, as present-tense fact.
+- **research/DIRECTIONS.md** holds the research question, the current study and
+  undecided ideas; each study keeps its design and cohorts in its own record under
+  `research/jaxatari/studies/`.
 - Reports, analyses, archives and historical run directories may be edited,
   consolidated, migrated to the current format or deleted. Git history is the log.
 
@@ -83,7 +86,9 @@ These are defaults, not rules; a task may have good reasons to differ.
 
 ## Runs
 
-- New runs start with `tools/run.py` ([run storage](docs/RUN_STORAGE.md)). Real
+- New runs start with `tools/run.py` ([run storage](docs/RUN_STORAGE.md)). A study's
+  plan and cell configs are committed under `research/jaxatari/studies/<study>/`
+  before its runs start; they are its design record. Real
   game, model or evaluation runs need the user's mandate and the designated local
   machine.
 - Learning runs locally. The episodes of a reserved evaluation may run on a

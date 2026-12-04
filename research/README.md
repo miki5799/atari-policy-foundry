@@ -6,7 +6,7 @@
 | Selected episode results | [Results](../results/README.md) |
 | Records for all central runs | [Run artifacts](../results/runs/README.md) |
 | Lessons from the exploratory runs | [EXPLORATORY_LESSONS](EXPLORATORY_LESSONS.md) |
-| Ideas for studies, none decided | [OPTIONAL_INVESTIGATIONS](OPTIONAL_INVESTIGATIONS.md) |
+| Research question, the current study and undecided ideas | [DIRECTIONS](DIRECTIONS.md) |
 | Studies and their contracts | `jaxatari/studies/` |
 | Evaluations of frozen policies, including transfer | `jaxatari/evaluations/` |
 | Analyses still in use (compute proposals, simulator fidelity, reward alignment) | `jaxatari/analyses/` |
@@ -21,9 +21,10 @@ record answers its own question within its recorded scope. Whether runs form a
 controlled comparison depends on the design actually executed, its controls,
 replication and analysis, not on a contract's stated intent.
 
-- **Current study contracts.** `studies/interactive-access-20261116/` is the
-  S1/S2 contract and the plan of its first block, which is finished. Run records
-  cite these paths, so they stay where they are.
+- **Study records.** `studies/six-condition-20261128/` is the current study.
+  `studies/interactive-access-20261116/` is the S1/S2 contract and the plan of its
+  first block, which is finished. Run records cite these paths, so they stay where
+  they are.
 - **Exploratory October studies.** `studies/experiment-design-v1/`,
   `fixed-seed0-v1/` and `seedbreadth-access-v1/` hold the contracts and launch
   records of the October 2026 A3.2-era cohorts (one learner per cell). Migrated

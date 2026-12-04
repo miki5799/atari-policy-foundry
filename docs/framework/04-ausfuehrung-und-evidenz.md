@@ -88,8 +88,9 @@ konfigurierbaren wissenschaftlichen Rezeptachsen.
 Jeder Lauf verwendet unabhängig vom Backend dieselbe dauerhafte Abrechnung und
 Telemetrie. Ein Frame gilt als abgeschlossen, sobald seine Anfrage abgerechnet
 ist. Eine fehlgeschlagene Anfrage behält ihre volle Reservierung als Belastung.
-Ein abgebrochener Lauf wird nicht fortgesetzt, deshalb gibt es keine
-Wiederholungsprotokolle einzelner Anfragen. Alle Learner erhalten denselben öffentlichen Status:
+Ein abgebrochener Lauf wird nicht fortgesetzt; nur ein unterbrochener Radix-Lauf
+kann mit `tools/run.py resume` weiterlaufen
+([Radix](07-radix-learner.md#resuming-an-interrupted-run)). Alle Learner erhalten denselben öffentlichen Status:
 verbleibende Sekunden, verrechnete und abgeschlossene Frames, Framebudget,
 Entwicklungsfolds sowie belegte und erlaubte History-Bytes. Interne
 Betriebsfelder bleiben privat. Ein Standardlauf mit einer Million Frames
@@ -129,7 +130,9 @@ flowchart LR
 
 Bei expliziter Abgabe wird die Quelle privat erfasst. Ohne Abgabe wird beim
 regulären Ende beziehungsweise Deadline-Stopp die zuletzt gespeicherte Auswahl
-geprüft. Es gibt keinen Rückgriff auf eine frühere erfolgreiche Policy. Ein
+geprüft. Es gibt keinen Rückgriff auf eine frühere erfolgreiche Policy, außer unter
+den Radix-Studienprofilen: Endet dort das Lernen ohne Abgabe, wird die zuletzt
+getestete Policy eingefroren ([Radix](07-radix-learner.md#learner-profiles-and-tools)). Ein
 unerwartet fehlgeschlagener Learner vor Abgabe ist nicht einfach ein normaler
 Abschluss. Fehlende, mehrdeutige oder strukturell ungültige Quellen ergeben
 keine auswertbare Policy. Journal und benutzte Validation sind keine Pflicht.
