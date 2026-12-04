@@ -237,7 +237,13 @@ class Agent:
         allowed_tools = None
         if config.uses_codex_context:
             self.mode = 'code' if config.code_mode else 'direct'
-            history = opening(config.model, capsule, identity, allow_fallback=self.standard)
+            today = None
+            if self.resume:
+                first_launch = json.loads((private / 'learner-launch.json').read_text())
+                started_ms = (first_launch.get('request_identity') or {}).get('started_ms')
+                if started_ms is not None:
+                    today = time.strftime('%Y-%m-%d', time.localtime(started_ms / 1000))
+            history = opening(config.model, capsule, identity, allow_fallback=self.standard, today=today)
             # Our Codex runs set `allow_login_shell=false`; the direct profile keeps its login shell.
             self.unified = UnifiedExec(capsule, profile, allow_login_shell=config.allow_login_shell)
             self.patcher = apply_patch.ApplyPatch(capsule, profile, private, identity,
