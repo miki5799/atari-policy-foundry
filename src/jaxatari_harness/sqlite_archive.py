@@ -1,13 +1,8 @@
-"""Lossless closed-run SQLite archives and bounded, scoped read-only access."""
-from contextlib import contextmanager
-import fcntl
+"""Lossless closed-run SQLite archives."""
 import gzip
 import hashlib
-import json
 import os
 from pathlib import Path
-import shutil
-import sqlite3
 import tempfile
 
 from . import storage
@@ -108,60 +103,3 @@ def compress_sqlite(directory, *, writers_closed):
             records.append(record)
     return records
 
-
-@contextmanager
-def open_sqlite(path, *, repository=None, cache_root=None, max_bytes=2 * 1024**3):
-    """Read-only connection. Gzip is inflated on demand, streamed, then removed.
-
-    One cache lease at a time bounds disk occupancy. No retained database copy.
-    Old gzip archives without receipts remain readable (gzip CRC verified).
-    """
-    resolved = storage.resolve_path(path, repository, allow_remote=True)
-    if resolved.suffix != '.gz':
-        connection = sqlite3.connect(resolved.as_uri() + '?mode=ro', uri=True)
-        try:
-            connection.execute('PRAGMA query_only=ON')
-            yield connection
-        finally:
-            connection.close()
-        return
-    cache = Path(cache_root) if cache_root else storage.install_root(repository) / '.local/jaxatari/sqlite-read-cache'
-    cache.mkdir(parents=True, exist_ok=True, mode=0o700)
-    if cache.is_symlink():
-        raise ValueError('Symlink cache directory')
-    with (cache / 'lease.lock').open('a+b') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        # Exclusive lease means files from an interrupted prior reader are stale.
-        for stale in cache.glob('reader-*'):
-            if stale.is_dir() and not stale.is_symlink():
-                shutil.rmtree(stale)
-        with tempfile.TemporaryDirectory(prefix='reader-', dir=cache) as folder:
-            target = Path(folder) / 'history.sqlite'
-            manifest_path = Path(str(resolved) + '.manifest.json')
-            manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else None
-            available = shutil.disk_usage(cache).free - 128 * CHUNK
-            limit = min(max_bytes, available)
-            download_bytes = manifest['compressed_bytes'] if not resolved.exists() and manifest else 0
-            if manifest and manifest['original_bytes'] + download_bytes > limit:
-                raise ValueError('SQLite exceeds read-cache or available-disk limit')
-            if not resolved.exists():
-                from .hf_archive import download_verified
-                resolved = download_verified(manifest, Path(folder) / 'download')
-            digest = hashlib.sha256()
-            size = 0
-            with gzip.open(resolved, 'rb') as source, target.open('wb') as out:
-                for block in iter(lambda: source.read(CHUNK), b''):
-                    size += len(block)
-                    if size + download_bytes > limit:
-                        raise ValueError('SQLite exceeds read-cache or available-disk limit')
-                    digest.update(block)
-                    out.write(block)
-            if manifest and (size != manifest['original_bytes'] or digest.hexdigest() != manifest['sha256']):
-                raise ValueError('SQLite archive identity mismatch')
-            ensure_standalone(target)
-            connection = sqlite3.connect(target.as_uri() + '?mode=ro&immutable=1', uri=True)
-            try:
-                connection.execute('PRAGMA query_only=ON')
-                yield connection
-            finally:
-                connection.close()

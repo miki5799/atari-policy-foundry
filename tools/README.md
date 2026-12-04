@@ -29,8 +29,6 @@ launch learners or evaluate policies.
   their archives, recording each run's stage and errors in `terminal-report.json`.
   `run.py` and the study queue start it in the background after each completed run;
   `--compress-only` frees disk without uploading.
-- `sqlite_runs.py <database> <sql>` queries a run's SQLite history read-only,
-  downloading it if it was uploaded.
 - `export_learning_notes.py --source-repo <research-checkout>` preserves the
   small reports already present in frozen run artifacts. It verifies recorded
   hashes and keeps their exact bytes; it exports no raw conversations or databases.
