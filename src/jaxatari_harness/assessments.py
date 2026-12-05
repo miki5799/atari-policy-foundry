@@ -167,8 +167,9 @@ def incomplete(root=None):
     return rows
 
 
-def _archive_prior_attempt(directory, attempts):
-    """Preserve any existing top-level episode/result files under attempts/ before a retry."""
+def _archive_prior_attempt(directory, attempts, keep_remote=False):
+    """Preserve any existing top-level episode/result files under attempts/ before a retry;
+    `keep_remote` leaves the remote job in place for the retry to reattach to."""
     prev_num = max(1, len(attempts))
     prev_id = f'attempt-{prev_num:02d}'
     prev_dir = directory / 'attempts' / prev_id
@@ -184,7 +185,7 @@ def _archive_prior_attempt(directory, attempts):
         src = directory / 'private' / name
         if src.is_file() and not (prev_dir / name).exists():
             shutil.copy2(src, prev_dir / name)
-    if (directory / 'private/remote.json').is_file():
+    if (directory / 'private/remote.json').is_file() and not keep_remote:
         (directory / 'private/remote.json').unlink()
     if not attempts:
         prev_status = _read(directory / 'private/status.json')
@@ -259,8 +260,13 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
         else:
             if attempts and attempts[-1].get('state') in ('evaluating', 'dispatched'):
                 attempts[-1].update(state='interrupted', finished_at=_now())
+            # A failed attempt whose remote job was dispatched retries that job: the evaluator
+            # downloads it when it succeeded (a dropped connection lost only the download) and
+            # dispatches a new one otherwise.
+            reattach = (not prior_completed and bool(attempts) and attempts[-1].get('state') == 'failed'
+                        and not (directory / 'episodes').exists())
             if not prior_completed and (status.get('state') != 'reserved' or (directory / 'episodes').exists()):
-                _archive_prior_attempt(directory, attempts)
+                _archive_prior_attempt(directory, attempts, keep_remote=reattach)
             if prior_completed and (directory / 'private/remote.json').is_file():
                 # A rerun must not reattach to the completed attempt's job; that attempt keeps the record.
                 kept = Path(attempts[-1]['path']) / 'remote.json' if attempts else None

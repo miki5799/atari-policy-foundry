@@ -110,6 +110,20 @@ def _gh(*args, **kwargs):
     return subprocess.run(['gh', *args], cwd=storage.install_root(), check=True, text=True, **kwargs).stdout
 
 
+def download(database_id, directory, tries=5):
+    """Download a finished job's `evaluation` artifact; a dropped connection (a laptop waking
+    up, a VPN reconnecting) is retried after a pause."""
+    for attempt in range(tries):
+        try:
+            return _gh('run', 'download', str(database_id), '--name', 'evaluation', '--dir', str(directory))
+        except subprocess.CalledProcessError:
+            if attempt == tries - 1:
+                raise
+            for partial in Path(directory).glob('*'):  # gh refuses to overwrite a partial download
+                shutil.rmtree(partial) if partial.is_dir() else partial.unlink()
+            time.sleep(60)
+
+
 def run_batch(entries, runner, title, downloaded, ref='main'):
     """Play several reserved evaluations in one GitHub job and download its artifact to
     `downloaded/` (one subdirectory per entry name). Returns the job's id and URL."""
@@ -137,7 +151,7 @@ def run_batch(entries, runner, title, downloaded, ref='main'):
             time.sleep(30)  # a watch that fails at once must not turn this into a busy loop
     if run.get('conclusion') != 'success':
         raise RuntimeError(f"remote batch {run['url']} ended {run.get('status')}/{run.get('conclusion')}")
-    _gh('run', 'download', str(run['databaseId']), '--name', 'evaluation', '--dir', str(downloaded))
+    download(run['databaseId'], downloaded)
     return {'database_id': run['databaseId'], 'run_url': run['url']}
 
 
@@ -217,7 +231,7 @@ class GitHubEvaluator:
         if run.get('conclusion') != 'success':
             raise RuntimeError(f"remote evaluation {run['url']} ended {run.get('status')}/{run.get('conclusion')}")
         with tempfile.TemporaryDirectory() as downloaded:
-            gh('run', 'download', str(run['databaseId']), '--name', 'evaluation', '--dir', downloaded)
+            download(run['databaseId'], downloaded)
             return import_remote_bundle(downloaded, output, database_id=run['databaseId'], run_url=run['url'])
 
 
