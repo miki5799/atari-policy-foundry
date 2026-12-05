@@ -27,6 +27,9 @@ SHELL = '/bin/zsh'  # the login shell of the machine Codex runs on; Codex launch
 MIN_YIELD_MS, MAX_YIELD_MS, MIN_EMPTY_YIELD_MS = 250, 30_000, 5_000
 MAX_EMPTY_YIELD_MS = 300_000  # DEFAULT_MAX_BACKGROUND_TERMINAL_TIMEOUT_MS
 EXEC_YIELD_MS, WRITE_YIELD_MS = 10_000, 250
+# Neutral study profiles (`apf-b-shell`, `apf-d-shell-game`) wait longer before yielding so
+# multi-second shell/test commands do not force repeated `write_stdin` polling turns.
+STUDY_EXEC_YIELD_MS, STUDY_MAX_YIELD_MS, STUDY_EMPTY_YIELD_MS = 60_000, 300_000, 60_000
 DEFAULT_MAX_OUTPUT_TOKENS = 10_000
 POLICY_TOKENS = 10_000  # catalog truncation_policy {"mode": "tokens", "limit": 10000}
 BUFFER_BYTES = 1024 * 1024  # UNIFIED_EXEC_OUTPUT_MAX_BYTES, kept as head and tail
@@ -64,11 +67,15 @@ _APPROVALS = {
 _OUTPUT_TOKENS = _number('Output token budget. Defaults to 10000 tokens; larger requests may be capped by policy.')
 
 
-def exec_command_tool(allow_login_shell, *, include_approvals=True):
+def exec_command_tool(allow_login_shell, *, include_approvals=True, study=False):
     """`create_exec_command_tool` (macOS: shell parameter, no permission requests). Our Codex
     backend runs with `allow_login_shell=false`, which removes the `login` parameter. Neutral
-    study profiles also omit Codex-only approval/escalation fields (`include_approvals=False`)."""
+    study profiles also omit Codex-only approval/escalation fields (`include_approvals=False`)
+    and use a longer default/maximum yield window (`study=True`)."""
     login = {'login': _boolean('True runs the shell with -l/-i semantics; false disables them. Defaults to true.')}
+    yield_desc = (f'Wait before yielding output. Defaults to {STUDY_EXEC_YIELD_MS} ms; effective range is '
+                  f'{MIN_YIELD_MS}-{STUDY_MAX_YIELD_MS} ms.' if study else
+                  'Wait before yielding output. Defaults to 10000 ms; effective range is 250-30000 ms.')
     return {
         'type': 'function', 'name': 'exec_command',
         'description': 'Runs a command in a PTY, returning output or a session ID for ongoing interaction.',
@@ -77,8 +84,7 @@ def exec_command_tool(allow_login_shell, *, include_approvals=True):
             'cmd': _string('Shell command to execute.'),
             'workdir': _string('Working directory for the command. Defaults to the turn cwd.'),
             'tty': _boolean('True allocates a PTY for the command; false or omitted uses plain pipes.'),
-            'yield_time_ms': _number('Wait before yielding output. Defaults to 10000 ms; effective range is '
-                                     '250-30000 ms.'),
+            'yield_time_ms': _number(yield_desc),
             'max_output_tokens': _OUTPUT_TOKENS,
             'shell': _string("Shell binary to launch. Defaults to the user's default shell."),
             **(login if allow_login_shell else {}),
@@ -86,20 +92,28 @@ def exec_command_tool(allow_login_shell, *, include_approvals=True):
     }
 
 
+def write_stdin_tool(*, study=False):
+    yield_desc = (f'Wait before yielding output. Non-empty writes default to 250 ms and cap at 30000 ms; '
+                  f'empty polls default to {STUDY_EMPTY_YIELD_MS} ms (range {MIN_EMPTY_YIELD_MS}-'
+                  f'{MAX_EMPTY_YIELD_MS} ms).' if study else
+                  'Wait before yielding output. Non-empty writes default to 250 ms and cap at 30000 ms; '
+                  'empty polls wait 5000-300000 ms by default.')
+    return {
+        'type': 'function', 'name': 'write_stdin',
+        'description': 'Writes characters to an existing unified exec session and returns recent output.',
+        'strict': False,
+        'parameters': _object({
+            'session_id': _number('Identifier of the running unified exec session.'),
+            'chars': _string('Bytes to write to stdin. Defaults to empty, which polls without writing.'),
+            'yield_time_ms': _number(yield_desc),
+            'max_output_tokens': _OUTPUT_TOKENS}, ['session_id']),
+    }
+
+
 # The `codex-0.160-direct` profile keeps the login parameter it was introduced with; the
 # code-mode profile matches our Codex runs (`allow_login_shell=false`).
 EXEC_COMMAND = exec_command_tool(True)
-WRITE_STDIN = {
-    'type': 'function', 'name': 'write_stdin',
-    'description': 'Writes characters to an existing unified exec session and returns recent output.',
-    'strict': False,
-    'parameters': _object({
-        'session_id': _number('Identifier of the running unified exec session.'),
-        'chars': _string('Bytes to write to stdin. Defaults to empty, which polls without writing.'),
-        'yield_time_ms': _number('Wait before yielding output. Non-empty writes default to 250 ms and cap at '
-                                 '30000 ms; empty polls wait 5000-300000 ms by default.'),
-        'max_output_tokens': _OUTPUT_TOKENS}, ['session_id']),
-}
+WRITE_STDIN = write_stdin_tool()
 # Codex's Responses Lite form puts plain function tools and freeform tools into the `functions`
 # namespace (`create_tools_json_for_responses_lite`), in registration order: unified exec, then
 # `apply_patch` (`tools/spec_plan.rs`).
@@ -356,9 +370,10 @@ class UnifiedExec:
     is Codex's config of the same name: False (our Codex runs, the code-mode profile) runs `zsh -c`
     and rejects `login: true`; True (the `codex-0.160-direct` profile) defaults to `zsh -lc`."""
 
-    def __init__(self, capsule, profile, *, allow_login_shell=True):
+    def __init__(self, capsule, profile, *, allow_login_shell=True, study=False):
         self.capsule, self.profile = Path(capsule), profile
         self.allow_login_shell = allow_login_shell
+        self.study = study
         self.sessions = {}
 
     def parse(self, name, arguments):
@@ -391,7 +406,9 @@ class UnifiedExec:
         login = args.get('login')
         login = self.allow_login_shell if login is None else login
         argv = [shell, '-lc' if login else '-c', args['cmd']]
-        yield_ms = min(max(args.get('yield_time_ms', EXEC_YIELD_MS), MIN_YIELD_MS), MAX_YIELD_MS)
+        default_yield = STUDY_EXEC_YIELD_MS if self.study else EXEC_YIELD_MS
+        max_yield = STUDY_MAX_YIELD_MS if self.study else MAX_YIELD_MS
+        yield_ms = min(max(args.get('yield_time_ms', default_yield), MIN_YIELD_MS), max_yield)
         tokens = args.get('max_output_tokens')
         self._prune()
         try:
@@ -413,7 +430,8 @@ class UnifiedExec:
                 session.write(chars)
             except ToolError as error:
                 raise ToolError(f'write_stdin failed: {error}') from None
-        requested = max(args.get('yield_time_ms', WRITE_YIELD_MS), MIN_YIELD_MS)
+        default_yield = STUDY_EMPTY_YIELD_MS if (self.study and not chars) else WRITE_YIELD_MS
+        requested = max(args.get('yield_time_ms', default_yield), MIN_YIELD_MS)
         yield_ms = min(max(requested, MIN_EMPTY_YIELD_MS), MAX_EMPTY_YIELD_MS) if not chars \
             else min(requested, MAX_YIELD_MS)
         tokens = args.get('max_output_tokens')

@@ -249,7 +249,7 @@ def next_actions(response, used_call_ids, codex=True, standard=False, allowed_to
                 raise InvalidResponse('Invalid compaction item')
         elif kind == 'function_call':
             call_id, arguments = item.get('call_id'), item.get('arguments')
-            if ((actions and not standard) or item.get('status', 'completed') != 'completed'
+            if ((actions and not standard and allowed_tools is None) or item.get('status', 'completed') != 'completed'
                     or not isinstance(call_id, str) or re.fullmatch(r'[A-Za-z0-9_-]{1,128}', call_id) is None
                     or call_id in seen_ids or not isinstance(arguments, str)):
                 raise InvalidResponse('Invalid or nonserial function call')
@@ -272,7 +272,7 @@ def next_actions(response, used_call_ids, codex=True, standard=False, allowed_to
             actions.append((call_id, item['name'], text))
         elif kind == 'custom_tool_call' and allowed_tools is not None:
             call_id, name, text = item.get('call_id'), item.get('name'), item.get('input')
-            if ((actions and not standard) or item.get('status', 'completed') != 'completed'
+            if ((actions and not standard and allowed_tools is None) or item.get('status', 'completed') != 'completed'
                     or not isinstance(call_id, str) or re.fullmatch(r'[A-Za-z0-9_-]{1,128}', call_id) is None
                     or call_id in seen_ids or not isinstance(name, str) or not name or not isinstance(text, str)):
                 raise InvalidResponse('Invalid or nonserial custom tool call')
@@ -334,7 +334,8 @@ def request(config, history, session, identity=None, *, instructions=None, tools
             'instructions': effective_instructions,
             'input': list(history),
             'tools': effective_tools if keep else [],
-            'tool_choice': 'auto' if summarize is None else 'none' if keep else 'auto', 'parallel_tool_calls': False,
+            'tool_choice': 'auto' if summarize is None else 'none' if keep else 'auto',
+            'parallel_tool_calls': bool(tools) if (tools is not None and summarize is None) else False,
             'store': False, 'stream': True,
             'reasoning': {'effort': config.reasoning_effort},
             'prompt_cache_key': session,
@@ -353,7 +354,9 @@ def request(config, history, session, identity=None, *, instructions=None, tools
     effective_instructions = base_instructions(config.model) if instructions is None else instructions
     return {
         'model': config.model, 'input': [*_prefix(effective_instructions, effective_tools, session), *history],
-        'tool_choice': 'auto', 'parallel_tool_calls': False, 'store': False, 'stream': True,
+        'tool_choice': 'auto',
+        'parallel_tool_calls': bool(tools) if (tools is not None and summarize is None) else False,
+        'store': False, 'stream': True,
         'reasoning': {'effort': config.reasoning_effort, 'context': 'all_turns'},
         'include': ['reasoning.encrypted_content'], 'prompt_cache_key': session,
         'text': {'verbosity': 'low'},

@@ -24,7 +24,7 @@ import uuid
 from ..learner_runtime import python_identity, sha
 from ..sandbox_tools import CapsuleCommand, sandbox_profile
 from . import apply_patch, claude, code_mode, code_mode_host, code_mode_tools, compaction, context, metadata, patch_tool
-from .unified_exec import Collect, ToolError, UnifiedExec, WRITE_STDIN, exec_command_tool
+from .unified_exec import Collect, ToolError, UnifiedExec, exec_command_tool, write_stdin_tool
 from .evidence import Transcript, TranscriptLimit, encoded_payload, payload_room, write_json
 from .events import (CONNECTION, PROVIDER_STREAM_RETRIES, STREAM, STREAM_MAX_RETRIES, completed_response, connection_delay,
                      response_usage, retry_delay, retry_kind)
@@ -257,9 +257,10 @@ class Agent:
             self.mode = 'surface'
             history = list(prompt_bundle['opening_items'])
             effective_instructions = prompt_bundle['system_instructions']
-            self.unified = (UnifiedExec(capsule, profile, allow_login_shell=config.allow_login_shell)
+            self.unified = (UnifiedExec(capsule, profile, allow_login_shell=config.allow_login_shell, study=True)
                             if config.allow_shell else None)
-            shell_tools = ([exec_command_tool(config.allow_login_shell, include_approvals=False), WRITE_STDIN]
+            shell_tools = ([exec_command_tool(config.allow_login_shell, include_approvals=False, study=True),
+                            write_stdin_tool(study=True)]
                            if config.allow_shell else [])
             effective_tools = [*tool_surface.definitions, *shell_tools]
             allowed_tools = frozenset(tool['name'] for tool in effective_tools)
