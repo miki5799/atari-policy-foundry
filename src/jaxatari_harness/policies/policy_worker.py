@@ -103,7 +103,8 @@ def main():
     # by a large evaluator would start over budget. There the worker's own peak is VmHWM,
     # read through a descriptor opened before the sandbox closes /proc.
     status = os.open("/proc/self/status", os.O_RDONLY | os.O_CLOEXEC) if sys.platform == "linux" else None
-    (seal_linux if sys.platform == "linux" else seal_macos)(sys.argv[1])
+    if sys.argv[1] != "unsandboxed":
+        (seal_linux if sys.platform == "linux" else seal_macos)(sys.argv[1])
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
     # macOS rejects finite RLIMIT_DATA/RLIMIT_AS on this host. Check the RSS

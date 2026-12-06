@@ -28,7 +28,8 @@ def install_root(repository=None):
 
 def local_root():
     # Shared run registry, packages and caches; never the Python environment.
-    return Path(os.environ.get("JAXATARI_INSTALL_ROOT", str(install_root() / ".local/jaxatari"))).resolve()
+    given = os.environ.get("JAXATARI_INSTALL_ROOT")
+    return Path(given or install_root() / ".local/jaxatari").resolve()
 
 
 def environment_python(lock=LOCK):

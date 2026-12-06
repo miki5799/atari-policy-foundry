@@ -83,7 +83,11 @@ class PolicyProcess:
             raise ValueError("Invalid policy response timeout")
         if not isinstance(source, str) or len(source.encode()) > 1024**2:
             raise ValueError("Policy source must be a string of at most 1 MiB")
-        if sys.platform == "darwin" and Path("/usr/bin/sandbox-exec").is_file():
+        if os.environ.get("APF_UNSANDBOXED_POLICY") == "1":
+            # Set only by the Colab evaluation bootstrap: its kernel lacks Landlock, and a frozen
+            # policy under evaluation is not confined there. Learning never sets it.
+            rules = lambda *_: "unsandboxed"
+        elif sys.platform == "darwin" and Path("/usr/bin/sandbox-exec").is_file():
             rules = sandbox_profile
         elif sys.platform == "linux" and platform.machine() == "x86_64":
             rules = landlock_rules
