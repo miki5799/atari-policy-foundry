@@ -51,18 +51,23 @@ that uses each of these qualifies it.
   `s1-s2-20261116`, whose installation is removed. Further blocks use a newer
   package and need a new plan; the study's plan and scheduler no longer run.
   The shared run store records attempts, evaluations and operational holds.
-- **Locked environment.** All work uses `.venv` from `uv sync --locked`
-  ([setup](docs/SETUP.md)). It holds two simulators; new learners use
+- **Locked environments & dynamic commits.** Development uses `.venv` from
+  `uv sync --locked` ([setup](docs/SETUP.md)); dispatched runs use per-`uv.lock`
+  environments in `.local/jaxatari/environments/` (`0bc1c10f`, `df46ba3b`).
+  `tools/study_queue.py` defaults omitted `commit` to committed local `main` at
+  launch time, evaluates on the learner's commit (`07b4be8d`), and resumes
+  interrupted radix runs in place when a transcript exists. New learners use
   `jaxtari-v1`, and evaluations default to the parent's.
 - **Six-condition study** ([#64](https://github.com/miki5799/atari-policy-foundry/issues/64)):
   baselines L0 (`apf-l0-prior`, one tool-free reply) and L1 (`apf-l1-iterative`,
   host-tested revisions) and the 2×2 factorial A–D (shell × interactive game; C/D
   `apf-c-native-game`/`apf-d-shell-game` with checkpoints and policy rollouts in
-  both). L0, L1, C and D are validated on Montezuma's Revenge
-  (`apf6*`, 28–30 November). Real runs per arm are next, on the user's
-  mandate. A/B's prompts and tools are byte-identical
-  to the 27 November runs (23 learners with identical prompt, tool and recipe hashes per
-  arm, game and model). L1's 64 KB report still covers only the last 20–70
+  both). L0, L1, C and D are validated on Montezuma's Revenge (`apf6*`, 28–30
+  November), and an 8-game `gpt-6.1-sol xhigh` L0 wave completed on 5 December
+  (`asterix` 4.87M cap, `seaquest` 22.5k, `frostbite` 7.7k, `kangaroo` 1.7k,
+  `mspacman` 1.2k; `donkeykong`/`kingkong`/`montezumarevenge` 0). Since
+  `31b3a6a9`, radix study profiles enable serial multi-tool calls and a 60s
+  default shell yield. L1's 64 KB report still covers only the last 20–70
   decisions of the worst episode; a limitation to state.
 - **Progressive capability study** (PR #45): arms A (native tools) and B (A plus
   shell). One smoke run per arm qualified the pipeline at `f021a012`; later
@@ -170,7 +175,8 @@ that uses each of these qualifies it.
   Design position (1 December): compaction counts as part of what a provider offers, so a
   route prefers its provider's native compaction and `opencode` is the fallback.
 - **New games not yet run** on `jaxtari-v1`: Asteroids, Bank Heist, Breakout,
-  Enduro, Gravitar, Phoenix, Skiing and Venture, plus Asterix. An offline smoke
+  Enduro, Phoenix, Skiing and Venture (Gravitar ran in the six-condition study;
+  Asterix ran L0 on 5 December). An offline smoke
   (all actions, 3,000 random decisions, projected boxes against the render)
   passed; the first learner run of each qualifies it. Native variation is absent
   in Breakout, Enduro and Skiing and cosmetic in Phoenix, so their starts differ
@@ -191,12 +197,6 @@ that uses each of these qualifies it.
   will not retry it. The queue resumed on 19 November with package r3
   (`c2b31776`). Linux-vs-macOS scoring parity with the Codex reference
   evaluations is unchecked. See the study README.
-  Finished: S1 free-tools learners for Frostbite, Donkey Kong
-  and King Kong, Codex reference and radix, two learners in parallel
-  ([s1-free-games-20261119](research/jaxatari/studies/s1-free-games-20261119/README.md)).
-
-The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
-`git revert -m 1 1a3f035f`.
 
 ## Open
 
@@ -238,12 +238,11 @@ The redesign is adopted on `main` (merge `1a3f035f`, PR #8). Rollback is
   panels and all 18/18 groups of the 16 November follow-up panels
   ([record](research/jaxatari/evaluations/mod-transfer-remote-20261117/README.md)).
   Since 3 December one process plays an evaluation's episodes from one compiled game
-  (`f8e9a0fb`); episodes reproduce exactly, locally and on `ubuntu-24.04`. Not yet run on
-  `macos-15` or Colab. Evaluations pinned to an older commit, such as the six-condition
-  study's (`04a3c1f3`), still start a process and compile per episode. A batch width
-  (`SubprocessFinalEvaluator(batch=N)`, #78) plays a panel's starts side by side in one
-  compiled call; it is opt-in and nothing uses it yet. Before scientific runs use it, a
-  paired run with and without batching on `ubuntu-24.04` is still open.
+  (`f8e9a0fb`), and since 4 December (`fc5e16be`) `SubprocessFinalEvaluator` defaults
+  to batched evaluation (`DEFAULT_BATCH = 20`, #78) after paired `ubuntu-24.04`
+  validation across 4 Seaquest policies (80/80 bit-for-bit exact parity, 0.9×–1.5×
+  CPU speedup, 960–986 MiB RSS). Not yet run on `macos-15` or Colab. Evaluations
+  pinned to older commits still use those commits' evaluators.
 - **Backlog notes (15 November).**
   - External evaluation compute: GitHub Actions evaluation and interrupted-job
     recovery are on `main` (see SETUP.md); the Colab CLI adapter is wired to the
