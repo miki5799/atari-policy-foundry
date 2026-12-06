@@ -33,8 +33,9 @@ def start():
     owned = dict(os.environ, JAXATARI_CONFIRM_OWNERSHIP='1', JAXTARI_CONFIRM_OWNERSHIP='1')
     for simulator in ('jaxtari', 'jaxatari'):
         _run(python, '-m', simulator + '.install_sprites', env=owned)
-    # Colab's kernel has no Landlock: policies play unconfined here (recorded in result['host']).
-    play = (f'PYTHONPATH=src APF_REMOTE_PROVIDER=colab APF_UNSANDBOXED_POLICY=1 {python} -m jaxatari_harness.remote '
+    # The archive has no .git, so the install root is given. Colab's kernel has no Landlock:
+    # policies play unconfined here (recorded in result['host']).
+    play = (f'PYTHONPATH=src JAXATARI_INSTALL_ROOT={ROOT}/.local/jaxatari APF_REMOTE_PROVIDER=colab APF_UNSANDBOXED_POLICY=1 {python} -m jaxatari_harness.remote '
             f'/content/job.b64 {OUT}; code=$?; tar czf /content/out.tar.gz -C /content out; '
             f'echo $code > {EXIT}')
     with open(LOG, 'w') as log:
