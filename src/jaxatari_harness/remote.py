@@ -313,7 +313,8 @@ def _play(job, out):
     host = {'provider': os.environ.get('APF_REMOTE_PROVIDER', 'github-actions'), 'image': os.environ.get('ImageOS', '') + ' ' + os.environ.get('ImageVersion', ''),
             'platform': platform.platform(), 'machine': platform.machine(), 'cpus': os.cpu_count(),
             'python': sys.version, 'lock_sha256': hashlib.sha256(LOCK.read_bytes()).hexdigest(),
-            'sprites_sha256': sprites, 'peak_episode_rss_mib': round(
+            'sprites_sha256': sprites,
+            'policy_sandbox': 'none' if os.environ.get('APF_UNSANDBOXED_POLICY') == '1' else 'enforced', 'peak_episode_rss_mib': round(
                 resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / (1024 if sys.platform == 'linux' else 1024**2))}
     (out / 'result.json').write_text(json.dumps({'result': result, 'host': host}, indent=2))
 

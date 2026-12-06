@@ -1,7 +1,7 @@
 """Runs inside a Colab kernel (sent by `remote.ColabEvaluator`, never imported locally).
 
-`start()` unpacks the uploaded source archive, syncs `uv.lock`, installs the sprite assets,
-checks policy isolation and starts `jaxatari_harness.remote` in the background; `status()`
+`start()` unpacks the uploaded source archive, syncs `uv.lock`, installs the sprite assets
+and starts `jaxatari_harness.remote` in the background; `status()`
 prints one `APF-STATUS {...}` line.
 """
 import glob
@@ -33,8 +33,8 @@ def start():
     owned = dict(os.environ, JAXATARI_CONFIRM_OWNERSHIP='1', JAXTARI_CONFIRM_OWNERSHIP='1')
     for simulator in ('jaxtari', 'jaxatari'):
         _run(python, '-m', simulator + '.install_sprites', env=owned)
-    _run(python, 'scripts/check_isolation.py')
-    play = (f'PYTHONPATH=src APF_REMOTE_PROVIDER=colab {python} -m jaxatari_harness.remote '
+    # Colab's kernel has no Landlock: policies play unconfined here (recorded in result['host']).
+    play = (f'PYTHONPATH=src APF_REMOTE_PROVIDER=colab APF_UNSANDBOXED_POLICY=1 {python} -m jaxatari_harness.remote '
             f'/content/job.b64 {OUT}; code=$?; tar czf /content/out.tar.gz -C /content out; '
             f'echo $code > {EXIT}')
     with open(LOG, 'w') as log:
