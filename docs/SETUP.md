@@ -181,7 +181,11 @@ startup and before any submitted source is read.
   libraries under `/usr/lib`, `/lib` and `/lib64`, and `/dev/null`, `/dev/urandom`
   and `/dev/random`; it grants no writes and no program execution. The seccomp
   filter admits x86-64 system calls only and denies `socket` and `io_uring_setup`.
-- **Other hosts** are refused. There is no unsandboxed fallback.
+- **Other hosts** are refused. There is no unsandboxed fallback, except on Colab
+  (below): its kernel has no Landlock, and evaluation there plays the frozen policy
+  unconfined (`APF_UNSANDBOXED_POLICY=1`, set only by the Colab bootstrap). The
+  sandbox guards learning; a frozen policy under evaluation is not confined there,
+  and `result['host']['policy_sandbox']` records `none`.
 
 The worker also checks its own peak resident memory against 512 MiB: `ru_maxrss`
 on macOS, `VmHWM` on Linux, where `ru_maxrss` would include the peak of the process
@@ -235,13 +239,6 @@ the sprites under the operator's ROM-ownership declaration (repository variable
 refuses to play unless its sprite digest equals the reserving installation's.
 It runs `scripts/check_isolation.py`, then plays the seeds with the unchanged
 `SubprocessFinalEvaluator` and the sandboxed policy worker and uploads `out/` as artifact `evaluation`.
-
-Several fresh reservations of the same package can share one job: `execute` with
-several directories sends them as one batch input, the runner plays each into its own
-subdirectory, and each is then recorded as if it had run alone (`attempts.json`,
-`result['host']` with the shared job's `database_id` and `run_url`). A batch job writes
-no `private/remote.json`, so an interrupted batch is not reattached: the reservations
-stay fresh and the batch can be dispatched again.
 
 Recorded: `private/remote.json` (runner, ref, `database_id`, `run_url`; written
 right after dispatch), `private/attempts.json` (explicit attempt provenance) and
@@ -312,6 +309,35 @@ the local and macOS episodes. End to end took 78 s, the episode 15.0 s. Host:
 image ubuntu24 20261111.127.1, x86-64, 2 CPUs, Python 3.12.3; peak episode
 process RSS 863 MiB. Limits: still one game and one seed; agreement between
 x86-64 and arm64 is shown for this episode only.
+
+## Remote evaluation (Google Colab)
+
+```sh
+tools/evaluate.py start CONFIG --run RUN --remote colab [--detach]
+tools/evaluate.py execute DIR --remote colab
+```
+
+`ColabEvaluator` (`src/jaxatari_harness/remote.py`) uses the `colab` CLI with
+`--auth=oauth2` and its own session file `~/.local/state/colab-cli/apf.sessions.json`;
+authenticate once by hand with `colab --auth=oauth2 whoami`. Per evaluation it creates
+a named CPU session (`apf-<hash>-<time>`), writes `private/remote.json` (provider,
+session, commit), uploads `git archive` of the executing commit and the same job
+bundle as GitHub Actions, and runs `colab_bootstrap.py` there: `uv sync --locked`,
+sprite installation, then `jaxatari_harness.remote` in the background with
+`JAXATARI_INSTALL_ROOT` set (the archive has no `.git`). The controller polls every
+2 minutes, downloads `out/`, imports it like a GitHub artifact and stops the session.
+An interrupted controller reattaches to a live session from `private/remote.json`.
+It uses no GitHub Actions minutes; Colab's free CPU runtime is limited by Colab's own
+quotas and idle timeouts.
+
+Qualification (6 December 2026): the 20-seed panel of
+`apf6t-seaquest-l0-s2-20261206-a01-eval` (GitHub `ubuntu-24.04`, primary mean
+2139.5), replayed on Colab as `apf6t-seaquest-l0-s2-20261206-a01-colab-parity3`,
+gave 20/20 identical episode rows (returns, decisions, native and startup frames,
+checkpoint returns, outcomes). Host: Linux 6.6 x86-64, 2 CPUs, Python 3.12.3,
+same sprite digest, peak episode RSS 876 MiB, policies unsandboxed. End to end about
+3.5 min (session, upload and setup about 1.5 min); the batched episodes took 73–83 s
+versus 35–39 s on GitHub. Limits: one policy, one game, the Colab CPU runtime only.
 
 ## Troubleshooting
 

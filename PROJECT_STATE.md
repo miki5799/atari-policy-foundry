@@ -241,12 +241,12 @@ that uses each of these qualifies it.
   (`f8e9a0fb`), and since 4 December (`fc5e16be`) `SubprocessFinalEvaluator` defaults
   to batched evaluation (`DEFAULT_BATCH = 20`, #78) after paired `ubuntu-24.04`
   validation across 4 Seaquest policies (80/80 bit-for-bit exact parity, 0.9×–1.5×
-  CPU speedup, 960–986 MiB RSS). Not yet run on `macos-15` or Colab. Evaluations
+  CPU speedup, 960–986 MiB RSS). Not yet run on `macos-15`. Evaluations
   pinned to older commits still use those commits' evaluators.
 - **Backlog notes (15 November).**
   - External evaluation compute: GitHub Actions evaluation and interrupted-job
-    recovery are on `main` (see SETUP.md); the Colab CLI adapter is wired to the
-    same remote job bundle and awaits live account qualification; sharding of
+    recovery are on `main` (see SETUP.md); Colab (`--remote colab`) is qualified
+    (6 December, 20/20 identical rows, policies unsandboxed there); sharding of
     single panels larger than one 6 h runner job remains open.
   - Sticky actions: learners have used 0.25 or none and the framework does not
     learn with sticky actions for now. Ms. Pac-Man learner runs showed unintuitive
