@@ -40,7 +40,8 @@ At most `parallel` learners run at once, also counting other queues through the 
 and online. A learner that stops on the plan's usage limit pauses launches (macOS notification)
 until a minute after the reset time Codex names, or else until an ephemeral Codex prompt succeeds
 (in a gated plan: until half of the 5-hour window is left),
-and its cell is retried with the next attempt number. Any other learner end is recorded and the
+and its cell is retried (resuming the interrupted run in place for radix when a transcript
+exists, or else starting the next attempt number). Any other learner end is recorded and the
 queue moves on; each frozen policy is evaluated in the background, on a GitHub runner by default,
 and each completed run is compressed and uploaded in the background (`maintain_runs.py`).
 """
@@ -298,9 +299,28 @@ class Queue:
                                    env=dict(os.environ, JAXATARI_INSTALLATION_ROOT=str(ROOT), JAXATARI_AFTER_RUN='off'))
         self.children[run_id] = (process, row, log, cell, time.time(), time.monotonic())
 
+    def _resumable(self, cell, tries):
+        """Return the last interrupted radix attempt if it has an uncompressed transcript to resume."""
+        if cell['backend'] != 'radix' or not tries or tries[-1]['outcome'] not in RETRIED:
+            return None
+        directory = Path(tries[-1]['directory'])
+        if ((directory / 'private/learner-launch.json').is_file()
+                and (directory / 'private/radix-transcript.jsonl').is_file()
+                and not (directory / 'private/frozen/freeze.json').is_file()):
+            return tries[-1]
+        return None
+
     def learn(self, cell):
-        run_id = cell['run_id'].rsplit('-a', 1)[0] + f"-a{len(self.tries(cell)) + 1:02d}"
+        tries = self.tries(cell)
         commit = ['--commit', cell['commit']] if cell.get('commit') else []
+        previous = self._resumable(cell, tries)
+        if previous is not None:
+            run_id, directory = previous['run_id'], Path(previous['directory'])
+            command = [sys.executable, '-B', ROOT / 'tools/run.py', *commit, 'resume', directory]
+            self.start('learn', cell, run_id, command, directory)
+            self.last_launch = time.monotonic()
+            return
+        run_id = cell['run_id'].rsplit('-a', 1)[0] + f"-a{len(tries) + 1:02d}"
         args = [self.study / cell['config'], '--run-id', run_id]
         if cell['backend'] == 'codex':
             args += ['--learner', CODEX, '--learner-auth-home', CODEX_HOME]
