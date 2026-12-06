@@ -208,7 +208,6 @@ tools/evaluate.py start CONFIG --run RUN --remote ubuntu-24.04   # Linux, x86-64
 tools/evaluate.py start CONFIG --run RUN --remote macos-15        # macOS, arm64
 tools/evaluate.py reserve ...            # then:
 tools/evaluate.py execute DIR --remote ubuntu-24.04 [--detach] [--rerun]
-tools/evaluate.py execute DIR DIR ... --remote ubuntu-24.04   # several reservations, one job
 tools/evaluate.py enqueue DIR ...
 tools/evaluate.py pull [--remote RUNNER] [--local-window 02:00-08:00] [--batch]
 tools/evaluate.py queue [DIR ...] --remote ubuntu-24.04 --max-parallel 5 --local-window 02:00-08:00
@@ -236,13 +235,6 @@ the sprites under the operator's ROM-ownership declaration (repository variable
 refuses to play unless its sprite digest equals the reserving installation's.
 It runs `scripts/check_isolation.py`, then plays the seeds with the unchanged
 `SubprocessFinalEvaluator` and the sandboxed policy worker and uploads `out/` as artifact `evaluation`.
-
-Several fresh reservations of the same package can share one job: `execute` with
-several directories sends them as one batch input, the runner plays each into its own
-subdirectory, and each is then recorded as if it had run alone (`attempts.json`,
-`result['host']` with the shared job's `database_id` and `run_url`). A batch job writes
-no `private/remote.json`, so an interrupted batch is not reattached: the reservations
-stay fresh and the batch can be dispatched again.
 
 Recorded: `private/remote.json` (runner, ref, `database_id`, `run_url`; written
 right after dispatch), `private/attempts.json` (explicit attempt provenance) and

@@ -23,8 +23,7 @@ def main():
             command.add_argument('--evaluation-id')
             command.add_argument('--python')
     command = commands.add_parser('execute')
-    command.add_argument('directory', type=Path, nargs='+',
-                         help='Several reservations of one package play in one remote job (needs --remote)')
+    command.add_argument('directory', type=Path)
     for name in ('start', 'execute'):
         commands.choices[name].add_argument(
             '--remote', metavar='RUNNER', help='GitHub-hosted runner label that plays the episodes, e.g. macos-15')
@@ -58,18 +57,12 @@ def main():
         return
     if args.command not in ('enqueue', 'pull', 'queue'):
         if dispatch(Path(__file__).resolve().parents[1], 'evaluate.py', sys.argv[1:], commit=args.commit,
-                    reserved=args.directory[0] if args.command == 'execute' else None,
+                    reserved=args.directory if args.command == 'execute' else None,
                     python=getattr(args, 'python', None)):
             return
     if args.command == 'execute':
-        if len(args.directory) > 1:
-            if not args.remote or args.detach or args.rerun:
-                parser.error('several reservations play in one remote job: give --remote, without --detach or --rerun')
-            from jaxatari_harness.assessments import execute_batch
-            print(json.dumps(execute_batch(args.directory, remote=args.remote), indent=2))
-            return
         from jaxatari_harness.assessments import execute
-        print(json.dumps(execute(args.directory[0], remote=args.remote, detach=args.detach, rerun=args.rerun), indent=2))
+        print(json.dumps(execute(args.directory, remote=args.remote, detach=args.detach, rerun=args.rerun), indent=2))
         return
     if args.command == 'enqueue':
         from jaxatari_harness.assessments import enqueue
