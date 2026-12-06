@@ -91,7 +91,8 @@ class Broker:
         self._telemetry_error = self._external_telemetry_check = None
         self._dispatch_telemetry, self._settlement_telemetry = {}, {}
         self.private.mkdir(parents=True, exist_ok=True)
-        self.deadline, self.frame_budget = deadline, self.contract["learning_native_frames"]
+        self._awake_deadline = time.monotonic() + (deadline - time.time())
+        self.frame_budget = self.contract["learning_native_frames"]
         self.budget_lock = threading.RLock()
         self._fresh_remaining = range(0)
         self._fresh_blocks = []
@@ -156,6 +157,16 @@ class Broker:
             if cleanup_errors:
                 original.add_note("Telemetry initialization cleanup errors: " + ",".join(cleanup_errors))
             raise
+
+    @property
+    def deadline(self):
+        """Unix-time wall deadline shifted forward by any local machine sleep (`time.monotonic()`
+        pauses while macOS sleeps)."""
+        return time.time() + (self._awake_deadline - time.monotonic())
+
+    @deadline.setter
+    def deadline(self, value):
+        self._awake_deadline = time.monotonic() + (value - time.time())
 
     def require_telemetry(self):
         if self._telemetry_error is None and self._external_telemetry_check is not None:

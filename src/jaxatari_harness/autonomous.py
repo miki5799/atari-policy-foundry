@@ -254,11 +254,11 @@ class AutonomousRun:
                     'evaluation': 'unavailable', 'policy_status': 'no_evaluable_policy',
                     'completion': self.completion_evidence}
         reason = self.completion_evidence['completion_reason']
-        learner_status = {'accepted_submission': 'submitted', 'budget_stop': 'deadline_interrupted',
+        learner_status = {'accepted_submission': 'submitted', 'budget_stop': 'timed_out',
                           'learner_exit': 'succeeded', 'learner_failed': 'failed'}[reason]
-        # A failed learner still yields its frozen policy; the label keeps it out of official
-        # comparisons unless the analysis decides otherwise.
-        result = {'status': 'completed_with_limitations' if reason == 'learner_failed' else 'completed',
+        # A failed or timed-out learner still yields its frozen policy; the label keeps it out of
+        # official comparisons unless the analysis decides otherwise.
+        result = {'status': 'completed_with_limitations' if reason in ('learner_failed', 'budget_stop') else 'completed',
                   'scope': 'learning-only', 'evaluation': 'separate',
                   'learner_status': learner_status, 'policy_sha256': policy.sha256}
         if self.outcome.stop_reason is not None:

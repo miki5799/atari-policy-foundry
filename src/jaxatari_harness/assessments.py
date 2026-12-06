@@ -59,11 +59,15 @@ def learner_outcome(run):
     return frozen_outcome_class(_read(Path(run) / 'private/frozen/freeze.json'))
 
 
+DIAGNOSTIC_OUTCOMES = ('failed', 'budget_stop')
+
+
 def official_score(result):
     """The analysis-time inclusion rule: the primary mean of a complete held-out panel whose
-    learner run did not fail; None otherwise. A policy frozen after a failed learner run
-    (`learner_outcome: failed`) may be evaluated, but only as a diagnostic."""
-    if result.get('learner_outcome') == 'failed' or not result.get('held_out'):
+    learner run neither failed nor timed out; None otherwise. Policies frozen after a failure
+    (`learner_outcome: failed`) or wall timeout (`learner_outcome: budget_stop`) are still
+    evaluated, but marked `diagnostic_only` unless an analysis explicitly opts them in."""
+    if result.get('learner_outcome') in DIAGNOSTIC_OUTCOMES or not result.get('held_out'):
         return None
     return result['scoring']['primary_mean']
 
@@ -75,8 +79,10 @@ def reserve(config, run, evaluation_id, *, python):
     if not run.is_relative_to((root / '.runs').resolve()):
         raise ValueError('parent must be retained in this installation')
     original, policy, policy_hash = _policy(run)
-    if learner_outcome(run) == 'failed':
-        print('note: the learner run failed; this evaluation is diagnostic only (learner_outcome: failed) '
+    outcome = learner_outcome(run)
+    if outcome in DIAGNOSTIC_OUTCOMES:
+        label = 'timed out' if outcome == 'budget_stop' else 'failed'
+        print(f'note: the learner run {label}; this evaluation is diagnostic only (learner_outcome: {outcome}) '
               'and excluded from official comparisons', file=sys.stderr)
     from .identity import snapshot
     identity = snapshot()  # the evaluator environment must match uv.lock
@@ -312,7 +318,8 @@ def _execute(directory, *, evaluator=None, identity_provider=None, rerun=False):
             result['scoring'].pop('checkpoint_means', None)
         outcome = learner_outcome(record['parent'])
         result.update(starts=start_conditions(recipe['contract'], record['evaluation_seeds']),
-                      policy_sha256=policy_hash, learner_outcome=outcome, diagnostic_only=outcome == 'failed',
+                      policy_sha256=policy_hash, learner_outcome=outcome,
+                      diagnostic_only=outcome in DIAGNOSTIC_OUTCOMES,
                       attempt=attempt_entry['attempt'], attempt_id=attempt_entry['attempt_id'])
         state = result.get('status', 'completed')
         storage.atomic_json(attempt_dir / 'result.json', result)

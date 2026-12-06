@@ -147,13 +147,14 @@ def texts(directory):
 
 
 def learner_outcome(directory):
-    """`quota` for a usage-limit stop, else `frozen` or the learner's stop reason."""
+    """`quota` for a usage-limit stop, `timed_out` for a wall-deadline freeze, else `frozen` or
+    the learner's stop reason."""
     private = directory / 'private'
     stop = read(private / 'learner-status.json').get('stop_reason')
     if stop in QUOTA_STOPS or any('usage limit' in text for text in texts(directory)):
         return 'quota'
     if (private / 'frozen/freeze.json').is_file() and read(private / 'result.json').get('policy_sha256'):
-        return 'frozen'
+        return 'timed_out' if stop == 'wall_deadline' else 'frozen'
     return stop or 'no_policy'
 
 
@@ -368,13 +369,13 @@ class Queue:
             slept = round((time.time() - wall) - (time.monotonic() - awake))
             if slept > 60:
                 row['slept_seconds'] = slept
-                if row['phase'] == 'learn' and row['outcome'] not in ('frozen', 'quota'):
+                if row['phase'] == 'learn' and row['outcome'] not in ('frozen', 'timed_out', 'quota'):
                     row['outcome'] = 'slept'
                 notify(f"{run_id} ended after the machine slept {slept} s during it: {row['outcome']}")
             row.update(exit_code=code, ended_at=now())
             self.save()
             print(f"{run_id}: {row['outcome']}", flush=True)
-            if row['phase'] == 'learn' and row['outcome'] == 'frozen':
+            if row['phase'] == 'learn' and row['outcome'] in ('frozen', 'timed_out'):
                 self.evaluate(cell, row)
             if row['phase'] == 'learn':
                 self.maintain(directory)
