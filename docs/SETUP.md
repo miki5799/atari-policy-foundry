@@ -70,6 +70,19 @@ version before starting. Upgrading
 means vendoring the new release's installer, changing the version and pinned
 hashes, and re-running the script.
 
+Sign in with the pinned binary (credentials live in `CODEX_HOME`, default
+`~/.codex`):
+
+```sh
+.local/codex/packages/standalone/releases/0.160.0-aarch64-apple-darwin/bin/codex login
+```
+
+Native Codex learners use this login directly, and `tools/study_queue.py`
+queries the same binary's `account/rateLimits/read` for Plus usage-window
+gating (for gated Radix queues, sign both Codex and
+[SIWC](framework/07-radix-learner.md#access-on-the-host-machine) into the same
+account).
+
 ## Run registry
 
 ```sh
