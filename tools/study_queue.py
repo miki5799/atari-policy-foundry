@@ -61,7 +61,7 @@ import time
 
 ROOT = Path(os.environ.get('JAXATARI_INSTALLATION_ROOT', Path(__file__).resolve().parents[1])).resolve()
 CODEX = ROOT / '.local/codex/packages/standalone/releases/0.160.0-aarch64-apple-darwin/bin/codex'
-CODEX_HOME = Path.home() / '.codex'
+CODEX_HOME = Path(os.environ.get('CODEX_HOME', Path.home() / '.codex'))
 EVALUATION = {'config': 'eval.json', 'runner': 'ubuntu-24.04'}
 STAGGER = 120  # seconds between learner launches
 PROBE_EVERY = 1800  # seconds between usage probes when no reset time is known
@@ -187,9 +187,9 @@ def usage_available():
     return result.returncode == 0 and 'usage limit' not in result.stdout + result.stderr
 
 
-def usage_windows():
-    """`(percent left of the 5-hour window, percent used of the weekly window)` from the Codex
-    app-server's `account/rateLimits/read` (no model call), or None when it cannot be read."""
+def usage_status():
+    """`(percent left of the 5-hour window, percent used of the weekly window, planType)` from the
+    Codex app-server's `account/rateLimits/read` (no model call), or None when it cannot be read."""
     requests = [{'jsonrpc': '2.0', 'id': 1, 'method': 'initialize',
                  'params': {'clientInfo': {'name': 'apf-queue', 'version': '0'}}},
                 {'jsonrpc': '2.0', 'method': 'initialized'},
@@ -211,7 +211,12 @@ def usage_windows():
             message = json.loads(line)
             if message.get('id') == 2:
                 limits = message.get('result', {}).get('rateLimits', {})
-                return 100 - limits['primary']['usedPercent'], limits['secondary']['usedPercent']
+                primary = limits.get('primary')
+                secondary = limits.get('secondary')
+                plan_type = limits.get('planType')
+                left = 100 - primary['usedPercent'] if isinstance(primary, dict) else 100
+                weekly = secondary['usedPercent'] if isinstance(secondary, dict) else 0
+                return left, weekly, plan_type
     except (OSError, ValueError, KeyError, TypeError):
         return None
     finally:
@@ -219,6 +224,12 @@ def usage_windows():
         process.kill()
         process.wait()
     return None
+
+
+def usage_windows():
+    """`(percent left of the 5-hour window, percent used of the weekly window)`, or None."""
+    status = usage_status()
+    return None if status is None else (status[0], status[1])
 
 
 def notify(message):
@@ -276,9 +287,13 @@ class Queue:
         if not self.gated():
             return pending[0]
         plan = self.plan
-        if not self.launching() or (windows := usage_windows()) is None:
+        if not self.launching() or (status := usage_status()) is None:
             return None
-        left, weekly = windows
+        left, weekly, plan_type = status
+        if plan_type is not None and plan_type != 'plus':
+            # Usage gates (5-hour window / weekly cap) apply to Plus subscriptions only.
+            print(f"{now()} usage: plan={plan_type} (gates apply to plus only): {pending[0]['name']}", flush=True)
+            return pending[0]
         if weekly > plan.get('max_weekly_used', 100):
             return None
         learners = self.learners()
@@ -397,8 +412,8 @@ class Queue:
         # Radix stops name no reset time: a gated plan waits for a fresh window (half of it or more left)
         # and reads it every 5 minutes; other plans ask the model every PROBE_EVERY.
         if self.gated():
-            windows = usage_windows()
-            usable = windows is not None and windows[0] >= 50
+            status = usage_status()
+            usable = status is not None and ((status[2] is not None and status[2] != 'plus') or status[0] >= 50)
         else:
             usable = usage_available()
         if usable:
