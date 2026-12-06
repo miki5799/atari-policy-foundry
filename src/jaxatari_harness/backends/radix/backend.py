@@ -243,7 +243,7 @@ class Agent:
                 started_ms = (first_launch.get('request_identity') or {}).get('started_ms')
                 if started_ms is not None:
                     today = time.strftime('%Y-%m-%d', time.localtime(started_ms / 1000))
-            history = opening(config.model, capsule, identity, allow_fallback=self.standard, today=today)
+            history = opening(config.model, capsule, identity, allow_fallback=True, today=today)
             # Our Codex runs set `allow_login_shell=false`; the direct profile keeps its login shell.
             self.unified = UnifiedExec(capsule, profile, allow_login_shell=config.allow_login_shell)
             self.patcher = apply_patch.ApplyPatch(capsule, profile, private, identity,
@@ -279,7 +279,7 @@ class Agent:
         used_calls = set()
         attempt = 0
         terminal = caller.admit(1)
-        context_limit = compaction_limit(config.model, allow_fallback=self.standard,
+        context_limit = compaction_limit(config.model, allow_fallback=True,
                                          study=not config.uses_codex_context)
         launch = {'model': config.model, 'route': config.model_route,
             'model_retries': config.model_retries, 'learner_profile': config.profile,

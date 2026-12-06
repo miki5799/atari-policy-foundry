@@ -24,8 +24,8 @@ from ...resources import SHARED, TRUSTED
 from .unified_exec import SHELL
 
 CATALOG = SHARED / TRUSTED['trusted/learner-model-catalog.json']
-# A model missing from the catalog on an OpenAI-compatible provider (`allow_fallback`) gets this
-# model's profile, including its context threshold.
+# A model missing from the pinned catalog (`allow_fallback`) gets this model's profile,
+# including its context threshold.
 DEFAULT_MODEL = 'gpt-6.1-sol'
 
 

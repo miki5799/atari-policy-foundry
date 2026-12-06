@@ -351,7 +351,8 @@ def request(config, history, session, identity=None, *, instructions=None, tools
         from .code_mode import TOOLS as effective_tools
     else:
         from .unified_exec import TOOLS as effective_tools
-    effective_instructions = base_instructions(config.model) if instructions is None else instructions
+    effective_instructions = (base_instructions(config.model, allow_fallback=True)
+                              if instructions is None else instructions)
     return {
         'model': config.model, 'input': [*_prefix(effective_instructions, effective_tools, session), *history],
         'tool_choice': 'auto',
