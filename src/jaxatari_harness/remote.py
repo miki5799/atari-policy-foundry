@@ -185,39 +185,105 @@ class GitHubEvaluator:
 
 
 class ColabEvaluator:
-    """Adapter for Google Colab CLI (`colab`) using the same `jaxatari_harness.remote` bundle."""
+    """Play the episodes on a Google Colab runtime through the `colab` CLI (OAuth2).
+
+    The executing package's source commit is uploaded as a `git archive`, synced with the same
+    `uv.lock` and sprite assets, and plays the job in the background; the local process polls it,
+    downloads `out/` and stops the session. `runtime` is `default` (CPU) or a Colab GPU name."""
+
+    STATE = Path.home() / '.local/state/colab-cli/apf.sessions.json'
+    BOOTSTRAP = Path(__file__).with_name('colab_bootstrap.py')
 
     def __init__(self, runtime='default', *, detach=False):
         self.runtime, self.detach = runtime, detach
 
+    def _colab(self, *args, **kwargs):
+        self.STATE.parent.mkdir(parents=True, exist_ok=True)
+        return subprocess.run(['colab', '--auth=oauth2', '--config', str(self.STATE), *args],
+                              check=True, text=True, stdin=subprocess.DEVNULL, **kwargs)
+
+    def _exec(self, session, code, timeout):
+        with tempfile.NamedTemporaryFile('w', suffix='.py', delete=False) as f:
+            f.write(code)
+        try:
+            return self._colab('exec', '-s', session, '--timeout', str(timeout), '-f', f.name,
+                               capture_output=True).stdout
+        finally:
+            os.unlink(f.name)
+
+    def _probe(self, session):
+        """The remote job's state as the bootstrap's `status` reports it, or None if unreachable."""
+        try:
+            out = self._exec(session, self.BOOTSTRAP.read_text() + '\nstatus()\n', 120)
+        except subprocess.CalledProcessError:
+            return None
+        line = next((l for l in reversed(out.splitlines()) if l.startswith('APF-STATUS ')), None)
+        return json.loads(line[len('APF-STATUS '):]) if line else None
+
     def evaluate(self, recipe, frozen, seeds, output):
         from . import storage
+        from .preparation import qualified_source
         if not shutil.which('colab'):
             raise RuntimeError('Google Colab CLI (`colab`) is not installed or on PATH')
         output = Path(output)
         directory = output.parent if (output.parent / 'reservation.json').is_file() else output.parent.parent
         record = json.loads((directory / 'reservation.json').read_text())
-        from .preparation import qualified_source
-        payload = build_job_bundle(recipe, frozen, seeds)
-        remote_info = {'provider': 'colab', 'runtime': self.runtime, 'job_id': record['run_id']}
-        storage.atomic_json(directory / 'private/remote.json', remote_info)
-        with tempfile.TemporaryDirectory() as scratch:
-            script = Path(scratch) / 'run_colab_eval.sh'
-            script.write_text(
-                f"#!/usr/bin/env bash\nset -euo pipefail\n"
-                f"git clone https://github.com/miki5799/atari-policy-foundry.git /tmp/apf && cd /tmp/apf\n"
-                f"git checkout {qualified_source()[1]}\n"
-                f"uv sync --locked\n"
-                f"JAXATARI_CONFIRM_OWNERSHIP=1 .venv/bin/python -m jaxatari.install_sprites\n"
-                f"JAXTARI_CONFIRM_OWNERSHIP=1 .venv/bin/python -m jaxtari.install_sprites\n"
-                f".venv/bin/python scripts/check_isolation.py\n"
-                f"printf '%s' '{payload}' > job.b64\n"
-                f"PYTHONPATH=src .venv/bin/python -m jaxatari_harness.remote job.b64 /tmp/apf-out\n"
-            )
-            subprocess.run(['colab', 'exec', '-f', str(script)], check=True)
-            subprocess.run(['colab', 'download', '/tmp/apf-out', str(scratch)], check=True)
-            out_dir = Path(scratch) / 'apf-out' if (Path(scratch) / 'apf-out').is_dir() else Path(scratch)
-            return import_remote_bundle(out_dir, output, provider='colab', runtime=self.runtime)
+        remote_path = directory / 'private/remote.json'
+        saved = json.loads(remote_path.read_text()) if remote_path.is_file() else {}
+        session = saved.get('session') if saved.get('provider') == 'colab' else None
+        state = self._probe(session) if session else None
+        if state is None:
+            session = 'apf-' + hashlib.sha256(record['run_id'].encode()).hexdigest()[:10] + '-' + str(int(time.time()))
+            root, commit = qualified_source()
+            new = ['new', '-s', session]
+            if self.runtime not in ('default', 'cpu'):
+                new += ['--gpu', self.runtime]
+            self._colab(*new)
+            # Written before bootstrapping: an interrupted local process leaves the session findable.
+            info = {'provider': 'colab', 'runtime': self.runtime, 'session': session, 'commit': commit}
+            storage.atomic_json(remote_path, info)
+            try:
+                with tempfile.TemporaryDirectory() as scratch:
+                    archive, job = Path(scratch) / 'apf.tar.gz', Path(scratch) / 'job.b64'
+                    subprocess.run(['git', 'archive', '--format=tar.gz', '-o', str(archive), commit],
+                                   cwd=root, check=True)
+                    job.write_text(build_job_bundle(recipe, frozen, seeds))
+                    self._colab('upload', '-s', session, str(archive), '/content/apf.tar.gz')
+                    self._colab('upload', '-s', session, str(job), '/content/job.b64')
+                out = self._exec(session, self.BOOTSTRAP.read_text() + '\nstart()\n', 1800)
+                print(out[-2000:], file=sys.stderr)
+            except BaseException:
+                self._stop(session)
+                raise
+            state = self._probe(session)
+        if self.detach and not (state or {}).get('finished'):
+            raise DispatchedRemote({'provider': 'colab', 'runtime': self.runtime, 'session': session})
+        misses = 0
+        while not (state or {}).get('finished'):
+            time.sleep(120)
+            state = self._probe(session)
+            misses = misses + 1 if state is None else 0
+            if misses >= 5:
+                raise RuntimeError(f'Colab session {session} unreachable; it may have been reclaimed')
+            if state:
+                print(f"colab {session}: {state.get('episodes')} episode rows, alive={state.get('alive')}",
+                      file=sys.stderr, flush=True)
+        try:
+            if not state.get('result'):
+                raise RuntimeError(f'Colab evaluation ended without a result:\n{state.get("log_tail")}')
+            with tempfile.TemporaryDirectory() as downloaded:
+                self._colab('download', '-s', session, '/content/out.tar.gz', downloaded + '/out.tar.gz')
+                subprocess.run(['tar', 'xzf', 'out.tar.gz'], cwd=downloaded, check=True)
+                return import_remote_bundle(Path(downloaded) / 'out', output, provider='colab',
+                                            runtime=self.runtime, session=session)
+        finally:
+            self._stop(session)
+
+    def _stop(self, session):
+        try:
+            self._colab('stop', '-s', session, capture_output=True)
+        except subprocess.CalledProcessError as exc:
+            print(f'could not stop Colab session {session}: {exc.stderr}', file=sys.stderr)
 
 
 def main(job_file, out):
@@ -244,7 +310,7 @@ def _play(job, out):
         ResolvedRecipe(canonical(job['recipe'])),
         FrozenPolicy(str(policy), job['policy_sha256'], job['policy_format']),
         job['seeds'], out / 'episodes')
-    host = {'provider': 'github-actions', 'image': os.environ.get('ImageOS', '') + ' ' + os.environ.get('ImageVersion', ''),
+    host = {'provider': os.environ.get('APF_REMOTE_PROVIDER', 'github-actions'), 'image': os.environ.get('ImageOS', '') + ' ' + os.environ.get('ImageVersion', ''),
             'platform': platform.platform(), 'machine': platform.machine(), 'cpus': os.cpu_count(),
             'python': sys.version, 'lock_sha256': hashlib.sha256(LOCK.read_bytes()).hexdigest(),
             'sprites_sha256': sprites, 'peak_episode_rss_mib': round(
