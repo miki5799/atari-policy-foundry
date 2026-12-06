@@ -208,7 +208,6 @@ tools/evaluate.py start CONFIG --run RUN --remote ubuntu-24.04   # Linux, x86-64
 tools/evaluate.py start CONFIG --run RUN --remote macos-15        # macOS, arm64
 tools/evaluate.py reserve ...            # then:
 tools/evaluate.py execute DIR --remote ubuntu-24.04 [--detach] [--rerun]
-tools/evaluate.py execute DIR DIR ... --remote ubuntu-24.04   # several reservations, one job
 tools/evaluate.py enqueue DIR ...
 tools/evaluate.py pull [--remote RUNNER] [--local-window 02:00-08:00] [--batch]
 tools/evaluate.py queue [DIR ...] --remote ubuntu-24.04 --max-parallel 5 --local-window 02:00-08:00

@@ -418,44 +418,6 @@ def execute(directory, *, remote=None, detach=False, rerun=False, evaluator=None
         return _execute(directory, evaluator=evaluator, identity_provider=identity_provider, rerun=rerun)
 
 
-def execute_batch(directories, *, remote):
-    """Play several reserved evaluations of one package in a single GitHub job, then record
-    each through `_execute` as if it had run alone. Runs inside the reserving package."""
-    from .execution import FrozenPolicy
-    from .operations import run_lease
-    from .recipes import ResolvedRecipe, canonical
-    from .remote import PrefetchedEvaluator, parse_remote_spec, run_batch
-    provider, runner = parse_remote_spec(remote)
-    if provider != 'github-actions':
-        raise ValueError('a batch runs on a GitHub-hosted runner only')
-    directories = [Path(d).absolute() for d in directories]
-    entries = []
-    for directory in directories:
-        record = _read(directory / 'reservation.json')
-        if record['source_package'] != _package_identity():
-            raise ValueError('a batch takes evaluations reserved by the executing package only')
-        if _read(directory / 'private/status.json').get('state') != 'reserved':
-            raise ValueError(f'{directory.name} is not a fresh reservation')
-        recipe = _read(directory / 'recipe.json')
-        _, policy, policy_hash = _policy(record['parent'])
-        entries.append((record['run_id'], ResolvedRecipe(canonical(recipe)),
-                        FrozenPolicy(str(policy), policy_hash, recipe['contract']['policy_format']),
-                        record['evaluation_seeds']))
-    title = 'batch-' + datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')
-    results = {}
-    with tempfile.TemporaryDirectory() as scratch:
-        downloaded = Path(scratch) / 'out'
-        job = run_batch(entries, runner, title, downloaded)
-        for directory, (name, *_rest) in zip(directories, entries):
-            evaluator = PrefetchedEvaluator(downloaded / name, **job)
-            with run_lease(directory):
-                result = _execute(directory, evaluator=evaluator)
-            results[name] = {'status': result.get('status', 'completed'),
-                             'primary_mean': result['scoring']['primary_mean'],
-                             'valid_n': result['scoring']['valid_n']}
-    return {'job': job, 'evaluations': results}
-
-
 DEFAULT_QUEUE_PATH = '.runs/_control/evaluation-queue.json'
 
 
