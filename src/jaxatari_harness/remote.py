@@ -238,7 +238,16 @@ class ColabEvaluator:
             new = ['new', '-s', session]
             if self.runtime not in ('default', 'cpu'):
                 new += ['--gpu', self.runtime]
-            self._colab(*new)
+            # The account runs few sessions at once (3 on 7 December 2026); a refused one waits for a slot.
+            for wait in [120] * 90 + [None]:
+                try:
+                    self._colab(*new)
+                    break
+                except subprocess.CalledProcessError:
+                    if wait is None:
+                        raise
+                    print(f'Colab refused session {session}; retrying in {wait} s', file=sys.stderr, flush=True)
+                    time.sleep(wait)
             # Written before bootstrapping: an interrupted local process leaves the session findable.
             info = {'provider': 'colab', 'runtime': self.runtime, 'session': session, 'commit': commit}
             storage.atomic_json(remote_path, info)

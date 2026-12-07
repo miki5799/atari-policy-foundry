@@ -305,7 +305,8 @@ sprite installation, then `jaxatari_harness.remote` in the background with
 2 minutes, downloads `out/`, imports it like a GitHub artifact and stops the session.
 An interrupted controller reattaches to a live session from `private/remote.json`.
 It uses no GitHub Actions minutes; Colab's free CPU runtime is limited by Colab's own
-quotas and idle timeouts. Colab is the default evaluation route of `tools/study_queue.py`
+quotas and idle timeouts. The account ran at most 3 sessions at once (7 December 2026);
+a refused session is retried every 2 minutes for up to 3 hours. Colab is the default evaluation route of `tools/study_queue.py`
 (a plan's `evaluation.runner` can name a GitHub runner instead).
 
 A 20-seed panel takes about 3.5 min end to end (session, upload and setup about
