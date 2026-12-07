@@ -26,7 +26,7 @@ def main():
     command.add_argument('directory', type=Path)
     for name in ('start', 'execute'):
         commands.choices[name].add_argument(
-            '--remote', metavar='RUNNER', help='GitHub-hosted runner label that plays the episodes, e.g. macos-15')
+            '--remote', metavar='RUNNER', help='Where the episodes play: colab, or a GitHub-hosted runner label such as ubuntu-24.04')
         commands.choices[name].add_argument(
             '--detach', action='store_true', help='Dispatch remote job and return without waiting')
     command.add_argument('--rerun', action='store_true', help='Reproducibility rerun on an already completed panel')

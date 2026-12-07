@@ -9,7 +9,7 @@ every loop, so cells and their order can be edited while it runs. Progress and l
 `.runs/_studies/<study>/`. A plan looks like:
 
     {"parallel": 2,
-     "evaluation": {"config": "eval.json", "commit": "<40-char-sha>", "runner": "ubuntu-24.04"},
+     "evaluation": {"config": "eval.json", "commit": "<40-char-sha>", "runner": "colab"},
      "cells": [{"name": "radix-seaquest-free", "game": "seaquest", "config": "radix-seaquest-free.json",
                 "run_id": "radix-seaquest-free-20261120-a01", "backend": "radix",
                 "commit": "<40-char-sha>", "python": ".venv/bin/python"}]}
@@ -62,7 +62,7 @@ import time
 ROOT = Path(os.environ.get('JAXATARI_INSTALLATION_ROOT', Path(__file__).resolve().parents[1])).resolve()
 CODEX = ROOT / '.local/codex/packages/standalone/releases/0.160.0-aarch64-apple-darwin/bin/codex'
 CODEX_HOME = Path(os.environ.get('CODEX_HOME', Path.home() / '.codex'))
-EVALUATION = {'config': 'eval.json', 'runner': 'ubuntu-24.04'}
+EVALUATION = {'config': 'eval.json', 'runner': 'colab'}
 STAGGER = 120  # seconds between learner launches
 PROBE_EVERY = 1800  # seconds between usage probes when no reset time is known
 QUOTA_STOPS = {'account_usage_limit', 'account_usage_unavailable'}
