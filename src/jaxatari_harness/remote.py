@@ -193,13 +193,15 @@ class ColabEvaluator:
 
     STATE = Path.home() / '.local/state/colab-cli/apf.sessions.json'
     BOOTSTRAP = Path(__file__).with_name('colab_bootstrap.py')
+    # uv installs the CLI to ~/.local/bin, which a launchd or caffeinate PATH (the study queue's) lacks.
+    CLI = shutil.which('colab') or str(Path.home() / '.local/bin/colab')
 
     def __init__(self, runtime='default', *, detach=False):
         self.runtime, self.detach = runtime, detach
 
     def _colab(self, *args, **kwargs):
         self.STATE.parent.mkdir(parents=True, exist_ok=True)
-        return subprocess.run(['colab', '--auth=oauth2', '--config', str(self.STATE), *args],
+        return subprocess.run([self.CLI, '--auth=oauth2', '--config', str(self.STATE), *args],
                               check=True, text=True, stdin=subprocess.DEVNULL, **kwargs)
 
     def _exec(self, session, code, timeout):
@@ -223,7 +225,7 @@ class ColabEvaluator:
     def evaluate(self, recipe, frozen, seeds, output):
         from . import storage
         from .preparation import qualified_source
-        if not shutil.which('colab'):
+        if not Path(self.CLI).is_file():
             raise RuntimeError('Google Colab CLI (`colab`) is not installed or on PATH')
         output = Path(output)
         directory = output.parent if (output.parent / 'reservation.json').is_file() else output.parent.parent
