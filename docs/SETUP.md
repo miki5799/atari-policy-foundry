@@ -274,13 +274,6 @@ report. The reservation is not edited; each attempt in `private/attempts.json` c
 is the local controller's; for a remote run the runner's interpreter is in the
 result's `host`. A remote runner plays the executing revision's commit.
 
-Parity check (19 November 2026): the frozen policy of `s1-b1-seaquest-tests-20261116-a02`
-on seeds 0, 1 and 2 with an 8,000-frame cap, played by `s1-s2-20261116` (legacy
-venv) and by `mod-transfer-remote-20261117` (`.venv`), gave identical episode
-rows (returns 13870, 8940, 12040; 2000 decisions each; same native frames and
-startup frames; outcome `cap_reached`) and the same primary mean. Limits: one
-policy, three seeds, no episode ended by game over.
-
 **Dynamic local + remote scheduling:** `tools/evaluate.py enqueue` adds reserved
 evaluations to a lock-protected persistent queue (`.runs/_control/evaluation-queue.json`
 or `--status-file`). Both `tools/evaluate.py queue` and on-demand workers
@@ -291,24 +284,8 @@ under `flock`, preventing duplicate execution across local, GitHub Actions
 idle local capacity runs evaluations in a `caffeinate`-protected child process
 in parallel with remote jobs and stops claiming new local work at window end.
 
-Qualification (16 November 2026): a development evaluation of policy
-`frostbite-foundation-20261115-01`, seed 0, 4,000 frames (horizon_return), gave
-identical episodes locally (`remote-probe-20261116-local`) and on `macos-15`
-(`remote-probe-20261116-remote`, image macos15 20261104.0514.1, arm64, 3 CPUs):
-return 5080, 1000 decisions, 4029 native frames, outcome `frame_horizon`. Remote
-end to end took 78 s (setup about 50 s including about 29 s sprite download;
-episode 13.9 s versus 15.3 s locally). Limits: one episode on one game; peak
-memory not measured on macOS; macOS minutes on private repositories are billed
-at a multiple of Linux minutes.
-
-Linux qualification (16 November 2026), run through the CLI (`tools/evaluate.py
---package remote-probe-20261116-linux start ... --remote ubuntu-24.04`): the same
-policy, seed and frames gave evaluation `remote-probe-20261116-linux` with return
-5080, 1000 decisions, 4029 native frames, outcome `frame_horizon`, identical to
-the local and macOS episodes. End to end took 78 s, the episode 15.0 s. Host:
-image ubuntu24 20261111.127.1, x86-64, 2 CPUs, Python 3.12.3; peak episode
-process RSS 863 MiB. Limits: still one game and one seed; agreement between
-x86-64 and arm64 is shown for this episode only.
+A remote panel adds about a minute of setup; macOS minutes on private repositories
+are billed at a multiple of Linux minutes.
 
 ## Remote evaluation (Google Colab)
 
@@ -330,14 +307,8 @@ An interrupted controller reattaches to a live session from `private/remote.json
 It uses no GitHub Actions minutes; Colab's free CPU runtime is limited by Colab's own
 quotas and idle timeouts.
 
-Qualification (6 December 2026): the 20-seed panel of
-`apf6t-seaquest-l0-s2-20261206-a01-eval` (GitHub `ubuntu-24.04`, primary mean
-2139.5), replayed on Colab as `apf6t-seaquest-l0-s2-20261206-a01-colab-parity3`,
-gave 20/20 identical episode rows (returns, decisions, native and startup frames,
-checkpoint returns, outcomes). Host: Linux 6.6 x86-64, 2 CPUs, Python 3.12.3,
-same sprite digest, peak episode RSS 876 MiB, policies unsandboxed. End to end about
-3.5 min (session, upload and setup about 1.5 min); the batched episodes took 73–83 s
-versus 35–39 s on GitHub. Limits: one policy, one game, the Colab CPU runtime only.
+A 20-seed panel takes about 3.5 min end to end (session, upload and setup about
+1.5 min); its episodes run about twice as long as on a GitHub `ubuntu-24.04` runner.
 
 ## Troubleshooting
 
