@@ -195,8 +195,7 @@ that uses each of these qualifies it.
   Open for that study: `s1-b1-mspacman-tests` has no eligible attempt (a01
   and the manual retry a02 both stopped on account failures), and the queue
   will not retry it. The queue resumed on 19 November with package r3
-  (`c2b31776`). Linux-vs-macOS scoring parity with the Codex reference
-  evaluations is unchecked. See the study README.
+  (`c2b31776`). See the study README.
 
 ## Open
 
@@ -233,20 +232,18 @@ that uses each of these qualifies it.
   `#22`) shared across remote runners, idle local time windows (`--local-window`)
   and a provider-neutral bundle adapter for Google Colab (`colab`). All 15
   remaining Frostbite / Ms. Pac-Man mod-transfer evaluations completed through
-  this queue on `ubuntu-24.04` with 0 failures and 199/199 bit-for-bit
-  cross-platform episode parity, completing all 54/54 groups of the 27 October
+  this queue on `ubuntu-24.04` with 0 failures, completing all 54/54 groups of the 27 October
   panels and all 18/18 groups of the 16 November follow-up panels
   ([record](research/jaxatari/evaluations/mod-transfer-remote-20261117/README.md)).
   Since 3 December one process plays an evaluation's episodes from one compiled game
   (`f8e9a0fb`), and since 4 December (`fc5e16be`) `SubprocessFinalEvaluator` defaults
   to batched evaluation (`DEFAULT_BATCH = 20`, #78) after paired `ubuntu-24.04`
-  validation across 4 Seaquest policies (80/80 bit-for-bit exact parity, 0.9×–1.5×
-  CPU speedup, 960–986 MiB RSS). Not yet run on `macos-15`. Evaluations
+  validation across 4 Seaquest policies (0.9×–1.5× CPU speedup, 960–986 MiB RSS). Evaluations
   pinned to older commits still use those commits' evaluators.
 - **Backlog notes (15 November).**
   - External evaluation compute: GitHub Actions evaluation and interrupted-job
-    recovery are on `main` (see SETUP.md); Colab (`--remote colab`) is qualified
-    (6 December, 20/20 identical rows, policies unsandboxed there); sharding of
+    recovery are on `main` (see SETUP.md); Colab (`--remote colab`) works
+    (policies unsandboxed there); sharding of
     single panels larger than one 6 h runner job remains open.
   - Sticky actions: learners have used 0.25 or none and the framework does not
     learn with sticky actions for now. Ms. Pac-Man learner runs showed unintuitive
