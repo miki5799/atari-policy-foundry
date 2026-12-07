@@ -1,0 +1,9 @@
+{
+  "metric": "episode_return",
+  "cap_frames": 800000,
+  "simulator": "jaxtari-v1",
+  "startup": "noops",
+  "starts": {
+    "fresh": 20
+  }
+}
