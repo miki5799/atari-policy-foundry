@@ -330,7 +330,8 @@ reach older reservations.
 **Held games.** Evaluations of games in `HELD_GAMES` (`configuration.py`; currently Venture) are
 refused by `tools/evaluate.py reserve|start|execute` and skipped by the queue (state `held`). An
 explicit request passes `--allow-held` with an evaluation config written for the game
-(`"game": "venture"`); older configs, which lack that key, are not accepted. The check runs in the
+(`"game": "venture"`); older configs, which lack that key, are not accepted for new reservations.
+Executing a reservation that already exists needs only `--allow-held`. The check runs in the
 working tree, so it also covers evaluations pinned to older commits.
 
 A 20-seed panel takes about 3.5 min end to end (session, upload and setup about

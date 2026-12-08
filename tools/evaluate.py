@@ -68,7 +68,7 @@ def main():
         reservation = json.loads((args.directory / 'reservation.json').read_text())
         recorded = args.directory / 'config.json'
         check_held(reservation.get('game'), json.loads(recorded.read_text()).get('evaluation')
-                   if recorded.is_file() else None, args.allow_held)
+                   if recorded.is_file() else None, args.allow_held, reserved=True)
     elif args.command in ('reserve', 'start'):
         if args.command == 'reserve' and args.enqueue and not args.evaluation_id:
             parser.error('--enqueue needs --evaluation-id')

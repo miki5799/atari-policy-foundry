@@ -38,9 +38,11 @@ def _positive(value, name):
 HELD_GAMES = {'venture': 'slow policies outlive the per-episode timeout; cap and timeout are undecided'}
 
 
-def check_held(game, config, allow):
-    """Refuse an evaluation of a held game unless explicitly requested with a config naming it."""
-    if game not in HELD_GAMES:
+def check_held(game, config, allow, *, reserved=False):
+    """Refuse an evaluation of a held game unless explicitly requested with a config naming it.
+
+    Executing an existing reservation (`reserved`) needs only the explicit request."""
+    if game not in HELD_GAMES or (reserved and allow):
         return
     if not allow:
         raise SystemExit(f'{game} evaluations are held ({HELD_GAMES[game]}); request one explicitly '
