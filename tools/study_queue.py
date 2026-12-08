@@ -69,7 +69,8 @@ STAGGER = 120  # seconds between learner launches
 PROBE_EVERY = 1800  # seconds between usage probes when no reset time is known
 QUOTA_STOPS = {'account_usage_limit', 'account_usage_unavailable'}
 RETRIED = {'quota', 'slept', 'interrupted', 'not_started'}  # learner outcomes whose cell is tried again
-# `interrupted` is set by hand for a learner stopped by an operator mistake; like `slept` it is resumed.
+# `interrupted` is set by hand for a learner stopped by an operator mistake or a provider outage; like
+# `slept` it is resumed (a run maintenance already compressed is restored first).
 START_TRIES = 3  # a cell whose learner never started (e.g. a busy machine) gets this many attempts
 RESERVE = 15  # percent of the 5-hour window kept back per running learner
 RESET = re.compile(r'try again at (\d{1,2}:\d{2} [AP]M)\.')  # Codex names a later day with its date
@@ -282,8 +283,9 @@ class Queue:
                                                 time.time(), time.monotonic())
             elif row['phase'] == 'learn':
                 outcome = learner_outcome(directory)
-                # The records cannot tell a slept or interrupted learner from one without a policy.
-                if not (outcome == 'no_policy' and row['outcome'] in ('slept', 'interrupted')):
+                # The records cannot tell a slept or interrupted learner from one without a policy;
+                # an operator marks a provider stop `interrupted` to have it resumed.
+                if outcome in ('frozen', 'timed_out') or row['outcome'] not in ('slept', 'interrupted'):
                     row['outcome'] = outcome
             elif row['outcome'] == 'running':
                 row['outcome'] = evaluation_outcome(directory)
@@ -359,7 +361,7 @@ class Queue:
             return None
         directory = Path(tries[-1]['directory'])
         if ((directory / 'private/learner-launch.json').is_file()
-                and (directory / 'private/radix-transcript.jsonl').is_file()
+                and any((directory / f'private/radix-transcript.jsonl{gz}').is_file() for gz in ('', '.gz'))
                 and not (directory / 'private/frozen/freeze.json').is_file()):
             return tries[-1]
         return None
