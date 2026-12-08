@@ -517,6 +517,9 @@ def _sync_queue_state(queue_path, directories=(), *, remote=None, max_parallel=N
             elif item.get('state') == 'active' and _claim_age(item) > 120:
                 # No process watches this Colab session any more; executing again reattaches to it.
                 item.update(state='pending', worker=None)
+        elif item.get('state') == 'active' and st == 'failed' and _claim_age(item) > 120:
+            # Its process ended without the queue seeing it (the queue restarted): try again.
+            item.update(state='pending', worker=None)
         elif item.get('state') == 'active' and st in ('reserved', None):
             # Keep a freshly claimed slot active for up to 120s while its worker initializes.
             if _claim_age(item) > 120:
@@ -652,7 +655,9 @@ def pull(*, remote=None, local_window=None, batch=False, status_file=None):
 
 COLAB_HOST = 'colab.research.google.com'
 TRIES = 3  # attempts per queued evaluation before it is marked failed
-STEP_SECONDS = 600  # local evaluations run this long at normal memory pressure before one more starts
+STEP_SECONDS = 600  # local evaluations run this long below critical memory pressure before one more starts
+# Failure messages that mean Colab itself is unavailable (no CLI, no session, session lost).
+UNREACHABLE = ('not installed', "'new'", 'unreachable')
 
 
 def _colab_reachable():
@@ -677,14 +682,27 @@ def _memory_pressure():
         return 1
 
 
+def _current_commit(root, directory):
+    """Committed main when its uv.lock matches the reservation's commit, else None.
+
+    A remote evaluation then gets main's fixes to remote handling (the reserving snapshot may predate them);
+    `_execute` still checks that the evaluation played is the reserved one."""
+    source = _read(Path(directory) / 'reservation.json').get('source_commit')
+    head = subprocess.run(['git', 'rev-parse', 'main'], cwd=root, capture_output=True, text=True).stdout.strip()
+    same = source and head and subprocess.run(['git', 'diff', '--quiet', source, head, '--', 'uv.lock'],
+                                              cwd=root, capture_output=True).returncode == 0
+    return head if same else None
+
+
 def _spawn(root, directory, remote=None):
     """Execute one queued evaluation in a child process, keeping the Mac awake while it runs."""
     log_path = directory / 'private/local-queue.log'
     log_path.parent.mkdir(parents=True, exist_ok=True)
+    commit = _current_commit(root, directory) if remote else None
     with log_path.open('ab') as log_stream:
         proc = subprocess.Popen(
-            [sys.executable, '-B', str(root / 'tools/evaluate.py'), 'execute', str(directory),
-             *(['--remote', remote] if remote else [])],
+            [sys.executable, '-B', str(root / 'tools/evaluate.py'), *(['--commit', commit] if commit else []),
+             'execute', str(directory), *(['--remote', remote] if remote else [])],
             stdin=subprocess.DEVNULL, stdout=log_stream, stderr=subprocess.STDOUT, cwd=root, start_new_session=True)
     awake = None
     if sys.platform == 'darwin' and Path('/usr/bin/caffeinate').is_file():
@@ -748,9 +766,9 @@ def queue(directories=(), *, remote=None, max_parallel=4, local_window=None,
                 with _queue_lock(queue_path):
                     tries = next((i.get('tries', 0) for i in _sync_queue_state(queue_path)['items']
                                   if i['directory'] == d_str), 0) + 1
-                if child['remote'] == 'colab' and time.monotonic() - child['started'] < 1200:
-                    setup_failures.append(time.monotonic())
                 error = status.get('message') or f'exit {code}'
+                if child['remote'] == 'colab' and any(k in str(error) for k in UNREACHABLE):
+                    setup_failures.append(time.monotonic())
                 _mark_queue_item(queue_path, d_str, state='pending' if tries < TRIES else 'failed', tries=tries,
                                  error=str(error)[:500], worker=None, claimed_at=None, finished_at=_now())
                 log(f"{d_path.name}: failed on {child['remote'] or 'local'} (try {tries}/{TRIES}): {str(error)[:200]}")
@@ -814,10 +832,10 @@ def queue(directories=(), *, remote=None, max_parallel=4, local_window=None,
             if level >= 4 and local_limit > 1:
                 local_limit, last_step = max(1, local - 1), time.monotonic()
                 log(f'memory pressure critical; at most {local_limit} local evaluations')
-            elif (level == 1 and local >= local_limit < max_local
+            elif (level < 4 and local >= local_limit < max_local
                   and time.monotonic() - last_step >= STEP_SECONDS):
                 local_limit, last_step = local_limit + 1, time.monotonic()
-                log(f'memory pressure normal; trying {local_limit} local evaluations')
+                log(f'memory pressure below critical; trying {local_limit} local evaluations')
         allowed = (not remote or (colab and not colab_ok)
                    or (bool(local_window) and _in_local_window(local_window)))
         while allowed and local < local_limit and _local_slot_free():

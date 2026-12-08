@@ -321,9 +321,11 @@ It runs one Colab session per evaluation, at most `--max-parallel` at once; a se
 on the same queue file exits at once. A failed evaluation returns to the queue until it has had 3
 attempts. While Colab is unreachable (no CLI or network, or two evaluations failing in setup within
 an hour) the queue evaluates locally for 30 minutes at a time: games with the shortest recent
-evaluations first, one at a time, adding one more after 10 minutes at normal memory pressure
+evaluations first, one at a time, adding one more after 10 minutes below critical memory pressure
 (`kern.memorystatus_vm_pressure_level`) up to `--max-local` (4), and lowering the limit at critical
-pressure. Local evaluations also share the run slots with learners.
+pressure. Local evaluations also share the run slots with learners. Colab evaluations run from
+committed `main` when its `uv.lock` matches the reserving commit, so fixes to remote handling
+reach older reservations.
 
 **Held games.** Evaluations of games in `HELD_GAMES` (`configuration.py`; currently Venture) are
 refused by `tools/evaluate.py reserve|start|execute` and skipped by the queue (state `held`). An
