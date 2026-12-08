@@ -816,7 +816,11 @@ def queue(directories=(), *, remote=None, max_parallel=4, local_window=None,
                     _mark_queue_item(queue_path, d, state='failed', error=str(exc), finished_at=_now())
 
         # 4. Colab: one session per evaluation, at most max_parallel at once.
-        sessions = sum(1 for c in children.values() if c['remote'] == 'colab')
+        with _queue_lock(queue_path):
+            state = _sync_queue_state(queue_path)
+        # Sessions of an earlier queue process count too: their evaluations hold the lease.
+        sessions = max(sum(1 for c in children.values() if c['remote'] == 'colab'),
+                       sum(1 for i in state['items'] if i.get('state') == 'active' and i.get('worker') == 'colab'))
         while colab_ok and sessions < max_parallel:
             d = claim_next(worker='colab', status_file=queue_path)
             if d is None:
