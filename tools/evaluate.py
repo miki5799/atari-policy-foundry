@@ -63,13 +63,16 @@ def main():
         from jaxatari_harness.assessments import incomplete
         print(json.dumps(incomplete(), indent=2))
         return
-    # Held games are checked here, in the working tree, so the rule also covers pinned older commits.
-    if args.command == 'execute':
+    # Held games are checked here, in the working tree, so the rule also covers pinned older commits;
+    # a runtime snapshot (which has a manifest) was entered through this check already.
+    from jaxatari_harness.runtime_package import MANIFEST
+    snapshot = (Path(__file__).resolve().parents[1] / MANIFEST).is_file()
+    if not snapshot and args.command == 'execute':
         reservation = json.loads((args.directory / 'reservation.json').read_text())
         recorded = args.directory / 'config.json'
         check_held(reservation.get('game'), json.loads(recorded.read_text()).get('evaluation')
                    if recorded.is_file() else None, args.allow_held, reserved=True)
-    elif args.command in ('reserve', 'start'):
+    elif not snapshot and args.command in ('reserve', 'start'):
         if args.command == 'reserve' and args.enqueue and not args.evaluation_id:
             parser.error('--enqueue needs --evaluation-id')
         check_held(json.loads((args.run / 'reservation.json').read_text()).get('game'),
