@@ -208,8 +208,9 @@ class ColabEvaluator:
         with tempfile.NamedTemporaryFile('w', suffix='.py', delete=False) as f:
             f.write(code)
         try:
+            # The CLI's own timeout does not cover a connection lost while the Mac slept: such a call hung for 10 h.
             return self._colab('exec', '-s', session, '--timeout', str(timeout), '-f', f.name,
-                               capture_output=True).stdout
+                               capture_output=True, timeout=timeout + 300).stdout
         finally:
             os.unlink(f.name)
 
@@ -217,7 +218,7 @@ class ColabEvaluator:
         """The remote job's state as the bootstrap's `status` reports it, or None if unreachable."""
         try:
             out = self._exec(session, self.BOOTSTRAP.read_text() + '\nstatus()\n', 120)
-        except subprocess.CalledProcessError:
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
             return None
         line = next((l for l in reversed(out.splitlines()) if l.startswith('APF-STATUS ')), None)
         return json.loads(line[len('APF-STATUS '):]) if line else None
