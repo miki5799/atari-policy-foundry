@@ -490,7 +490,7 @@ def _sync_queue_state(queue_path, directories=(), *, remote=None, max_parallel=N
         d_path = Path(d_str)
         status = _read(d_path / 'private/status.json') if (d_path / 'private/status.json').is_file() else {}
         st = status.get('state')
-        if st == 'completed' and (d_path / 'private/result.json').is_file():
+        if st in ('completed', 'completed_with_limitations') and (d_path / 'private/result.json').is_file():
             res = _read(d_path / 'private/result.json')
             item.update(state='completed', primary_mean=res['scoring']['primary_mean'],
                         host=(res.get('host') or {}).get('provider', 'local'))
