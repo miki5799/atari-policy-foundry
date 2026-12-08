@@ -319,8 +319,8 @@ tools/evaluate.py queue --remote colab --max-parallel 3 --open
 
 It runs one Colab session per evaluation, at most `--max-parallel` at once; a second queue process
 on the same queue file exits at once. A failed evaluation returns to the queue until it has had 3
-attempts. While Colab is unreachable (no CLI or network, or two evaluations failing in setup within
-an hour) the queue evaluates locally for 30 minutes at a time: games with the shortest recent
+attempts. While Colab is unreachable (no CLI or network for three polls in a row, or two evaluations
+failing in setup within an hour) the queue evaluates locally for 30 minutes at a time: games with the shortest recent
 evaluations first, one at a time, adding one more after 10 minutes below critical memory pressure
 (`kern.memorystatus_vm_pressure_level`) up to `--max-local` (4), and lowering the limit at critical
 pressure. Local evaluations also share the run slots with learners. Colab evaluations run from

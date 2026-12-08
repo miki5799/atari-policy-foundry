@@ -716,8 +716,8 @@ def queue(directories=(), *, remote=None, max_parallel=4, local_window=None,
     """Run the shared evaluation queue; one process owns it (a second one returns at once).
 
     With `remote='colab'` the queue keeps up to `max_parallel` Colab sessions busy, one evaluation
-    each. While Colab is unreachable (no CLI or network, or two evaluations failing in setup within an
-    hour) it evaluates locally instead, fastest games first, starting with one at a time and adding one
+    each. While Colab is unreachable (no CLI or network for three polls in a row, or two evaluations failing
+    in setup within an hour) it evaluates locally instead, fastest games first, starting with one at a time and adding one
     after every STEP_SECONDS at normal memory pressure, up to `max_local`; critical pressure lowers
     the limit again. A failed evaluation returns to the queue until it has had TRIES attempts.
     `local_window` (HH:MM-HH:MM) also allows local evaluations inside that daily window."""
@@ -735,7 +735,7 @@ def queue(directories=(), *, remote=None, max_parallel=4, local_window=None,
     children = {}  # d_str -> _spawn() record
     root = storage.install_root()
     colab = remote == 'colab'
-    colab_down_until, setup_failures = 0.0, []
+    colab_down_until, setup_failures, misses = 0.0, [], 0
     local_limit, last_step = 1, time.monotonic()
 
     def log(message):
@@ -776,8 +776,10 @@ def queue(directories=(), *, remote=None, max_parallel=4, local_window=None,
         # 2. Colab health: fall back to local evaluation for 30 minutes when it looks unreachable.
         if colab and time.monotonic() >= colab_down_until:
             setup_failures = [t for t in setup_failures if time.monotonic() - t < 3600]
-            if len(setup_failures) >= 2 or not _colab_reachable():
-                colab_down_until, setup_failures = time.monotonic() + 1800, []
+            # One failed connection is a blip (12:52 on 8 December); three polls in a row are an outage.
+            misses = 0 if _colab_reachable() else misses + 1
+            if len(setup_failures) >= 2 or misses >= 3:
+                colab_down_until, setup_failures, misses = time.monotonic() + 1800, [], 0
                 log('Colab unreachable; evaluating locally for 30 min')
         colab_ok = colab and time.monotonic() >= colab_down_until
 
