@@ -199,6 +199,11 @@ that uses each of these qualifies it.
 
 ## Open
 
+- **Venture evaluations are held** (`HELD_GAMES`, SETUP.md). Its slowest policies plan with
+  pure-Python pixel search (100–350 ms per decision) and survive indefinitely in the hallway,
+  so episodes hit the 2-hour episode timeout before the 800k-frame cap. Undecided: score at
+  the 108k checkpoint, a timeout consistent with the cap, and whether learners are told the
+  compute budget. A Venture evaluation config then needs `"game": "venture"`.
 - **Known limits carried into the first study.** Results report a mean with
   per-episode returns but no dispersion and no replicate concept; a single
   run's mean is not a condition's score. Feedback is a real axis only for
