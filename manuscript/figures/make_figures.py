@@ -1,7 +1,7 @@
 """Figures for the manuscript skeleton.
 
     python manuscript/figures/make_figures.py extract   # local run store -> data.json
-    python manuscript/figures/make_figures.py           # data.json -> fig*.pdf / fig*.png
+    python manuscript/figures/make_figures.py           # data.json -> *.pdf / *.png
 
 `extract` reads the untracked run store of the main checkout (`.runs/`) and the
 committed records under `research/`; plotting needs only the committed data.json.
