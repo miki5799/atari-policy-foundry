@@ -32,7 +32,8 @@ lower `min_remaining`) fill the end of a window. With any gate in the plan the w
 from the Codex app-server (no model call), and nothing starts while it cannot be read, while the
 weekly window is above the plan's `max_weekly_used`, or after the plan's `launch_until` (ISO time).
 A learner that ends without a policy after the machine slept for over a minute during it is
-retried like a usage-limit stop.
+retried like a usage-limit stop; a run that fails before its learner launches gets a fresh
+attempt, up to `START_TRIES`. A restarted queue follows learners an earlier queue left running.
 Legacy `"package"` keys are rejected; replace
 each with `"commit"` set to the commit SHA recorded in `.local/jaxatari/packages/<tag>.json`.
 At most `parallel` learners run at once, also counting other queues through the shared run slots
@@ -67,7 +68,8 @@ EVALUATION = {'config': 'eval.json', 'runner': 'colab'}
 STAGGER = 120  # seconds between learner launches
 PROBE_EVERY = 1800  # seconds between usage probes when no reset time is known
 QUOTA_STOPS = {'account_usage_limit', 'account_usage_unavailable'}
-RETRIED = {'quota', 'slept'}  # learner outcomes whose cell is tried again
+RETRIED = {'quota', 'slept', 'not_started'}  # learner outcomes whose cell is tried again
+START_TRIES = 3  # a cell whose learner never started (e.g. a busy machine) gets this many attempts
 RESERVE = 15  # percent of the 5-hour window kept back per running learner
 RESET = re.compile(r'try again at (\d{1,2}:\d{2} [AP]M)\.')  # Codex names a later day with its date
 
@@ -149,8 +151,10 @@ def texts(directory):
 
 def learner_outcome(directory):
     """`quota` for a usage-limit stop, `timed_out` for a wall-deadline freeze, else `frozen` or
-    the learner's stop reason."""
+    the learner's stop reason; `not_started` when the run failed before its learner launched."""
     private = directory / 'private'
+    if directory.is_dir() and not (private / 'learner-launch.json').is_file():
+        return 'not_started'
     stop = read(private / 'learner-status.json').get('stop_reason')
     if stop in QUOTA_STOPS or any('usage limit' in text for text in texts(directory)):
         return 'quota'
@@ -239,19 +243,46 @@ def notify(message):
                    check=False)
 
 
+class Running:
+    """A learner started by an earlier queue process, seen through its run's execution lease."""
+
+    def __init__(self, directory):
+        self.lock = Path(directory) / '.execution.lock'
+
+    def poll(self):
+        if not self.lock.is_file():
+            return 0
+        with self.lock.open('a+') as handle:
+            try:
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return None
+            fcntl.flock(handle, fcntl.LOCK_UN)
+            return 0
+
+    @staticmethod
+    def close():
+        pass
+
+
 class Queue:
     def __init__(self, study):
         self.study, self.state_dir = study, ROOT / '.runs/_studies' / study.name
         self.path = self.state_dir / 'progress.json'
         validate_plan(read(self.study / 'plan.json'))
         self.state = read(self.path) or {'attempts': []}
+        self.children = {}  # run_id -> (process, row, log, cell, wall and monotonic start)
+        cells = {c['name']: c for c in self.plan.get('cells', [])}
         for row in self.state['attempts']:  # reconcile from the records, including unfinished rows
             directory = Path(row['directory'])
-            if row['phase'] == 'learn':
+            if row['phase'] == 'learn' and row['outcome'] == 'running' and Running(directory).poll() is None:
+                # A learner left running by an earlier queue process is followed to its end.
+                self.children[row['run_id']] = (Running(directory), row, Running, cells.get(row['cell']),
+                                                time.time(), time.monotonic())
+            elif row['phase'] == 'learn':
                 row['outcome'] = learner_outcome(directory)
             elif row['outcome'] == 'running':
                 row['outcome'] = evaluation_outcome(directory)
-        self.children = {}  # run_id -> (process, row, log, cell, wall and monotonic start)
         self.last_launch = -STAGGER
         self.pause_until = None
         learned = [r for r in self.state['attempts'] if r['phase'] == 'learn']
@@ -271,8 +302,9 @@ class Queue:
         return [r for r in self.state['attempts'] if r['phase'] == 'learn' and r['cell'] == cell['name']]
 
     def pending(self):
-        """Cells whose learners so far all stopped on the usage limit (or that have none)."""
-        return [c for c in self.plan.get('cells', []) if all(r['outcome'] in RETRIED for r in self.tries(c))]
+        """Cells whose learners so far all stopped on the usage limit, slept or never started (or that have none)."""
+        return [c for c in self.plan.get('cells', []) if all(r['outcome'] in RETRIED for r in self.tries(c))
+                and sum(r['outcome'] == 'not_started' for r in self.tries(c)) < START_TRIES]
 
     def gated(self):
         plan = self.plan
