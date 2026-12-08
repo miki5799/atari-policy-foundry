@@ -416,7 +416,7 @@ def execute(directory, *, remote=None, detach=False, rerun=False, evaluator=None
     if remote:
         from .remote import remote_evaluator
         evaluator = remote_evaluator(remote, detach=detach)
-    with run_lease(directory), (nullcontext() if remote else capacity()):
+    with run_lease(directory), (nullcontext() if remote else capacity(kind='evaluation')):
         return _execute(directory, evaluator=evaluator, identity_provider=identity_provider, rerun=rerun)
 
 
@@ -461,22 +461,9 @@ def _lease_held(directory):
 
 
 def _local_slot_free():
-    """Return True when at least one local run slot is free (no active learner/evaluation)."""
-    root = storage.install_root() / '.local/jaxatari'
-    path = root / 'operations.json'
-    settings = json.loads(path.read_text()) if path.is_file() else {}
-    count = settings.get('max_parallel_runs', 1)
-    for i in range(max(1, count)):
-        slot = root / f'run-slot-{i}.lock'
-        slot.parent.mkdir(parents=True, exist_ok=True)
-        with slot.open('a+') as handle:
-            try:
-                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                fcntl.flock(handle, fcntl.LOCK_UN)
-                return True
-            except BlockingIOError:
-                continue
-    return False
+    """Return True when a local evaluation slot is free; learners have their own slots."""
+    from .operations import free_slots
+    return free_slots('evaluation') > 0
 
 
 def _claim_age(item):

@@ -204,6 +204,9 @@ that uses each of these qualifies it.
   so episodes hit the 2-hour episode timeout before the 800k-frame cap. Undecided: score at
   the 108k checkpoint, a timeout consistent with the cap, and whether learners are told the
   compute budget. A Venture evaluation config then needs `"game": "venture"`.
+  `apf6t-venture-l0-s2` was stopped after 65 min locally (15/20 episodes, 5 still running at
+  52k decisions) and is marked `cancelled` with a warning: its slowness is a genuine result,
+  not a failure, so it is not re-run.
 - **Known limits carried into the first study.** Results report a mean with
   per-episode returns but no dispersion and no replicate concept; a single
   run's mean is not a condition's score. Feedback is a real axis only for

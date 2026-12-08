@@ -115,8 +115,9 @@ queries an uploaded SQLite history by downloading it on demand; other files come
 back with `hf download <repo_id> <remote.path> --revision <remote.revision>
 --repo-type dataset` and `gunzip`. Without that file, archives stay local.
 
-Optional `.local/jaxatari/operations.json` sets `max_parallel_runs` (default one).
-The same capacity lease covers learning and evaluation. Storage/cache capacities
+Optional `.local/jaxatari/operations.json` sets `max_parallel_runs` (learning runs)
+and `max_parallel_evaluations` (local evaluations), each default one. Learning and
+evaluation hold separate slots, so local evaluations never keep a learner waiting. Storage/cache capacities
 are generated centrally from the effective frame budget; they are not recipe
 options. Resource-induced experiment failures remain visible for investigation.
 
