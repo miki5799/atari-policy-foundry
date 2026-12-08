@@ -2,16 +2,18 @@
 
 Draft, 8 December 2026. This is the argument in one to two pages.
 [EVIDENCE.md](EVIDENCE.md) holds the runs, hashes, numbers, limitations and open
-work behind each claim (C1–C11).
+work behind each claim (C1–C11). [figures/FIGURES.md](figures/FIGURES.md) holds
+Figures 1–7 with their captions.
 
-All runs are exploratory, with one learner per cell. *prelim.* marks intervention
-results that no committed record holds yet.
+All runs are exploratory, with one learner per cell. Intervention results come from
+the committed P1 record: a researcher harness on diagnostic starts, one policy per
+intervention. *pilot* marks the four-start Phoenix cells.
 
 ## Setting
 
 A language model with fixed weights writes `policy.py`; the program then plays the
 game without the model. The learner can revise the program between tests, and the
-program can update its own state during play.
+program can update its own state during play (Figure 1).
 
 | Condition | How the program is made |
 |---|---|
@@ -29,8 +31,8 @@ the contribution has to lie in the findings.
 1. Coding agents that could probe the game wrote standalone controllers that cycle
    through entire games. The program changes that came before their qualitative
    jumps encode facts the learner established itself, for example:
-   - the igloo door's position in Frostbite (training score 155 → 4,490 from one
-     constant);
+   - the igloo door's position in Frostbite (three constants; training score
+     160 → 5,560 on the same start);
    - a hidden laser clock in Montezuma's Revenge, read from the skull's start
      position.
 
@@ -38,18 +40,20 @@ the contribution has to lie in the findings.
 2. Because those facts sit in readable code, the game and the program can be
    changed separately. The first such interventions show two things:
    - controllers with similar scores can encode different rules;
-   - a correctly identified change in dynamics can still lower the score.
+   - a correctly identified change in dynamics can still lower the score; in a
+     pilot on another program, where the estimate drives the planner's motion
+     model, it raised the score.
 
-   (C6, C7)
+   (C6, C7, C10)
 
 ## Pillars
 
 | Pillar | Verdict |
 |---|---|
 | Language models construct agents rather than act. | The setting, not a claim. |
-| Coding agents produce competent controllers. | An observation for four GPT-6.1-sol D policies, from nearly deterministic starts, with no matched baselines yet (C8, C9). |
+| Coding agents produce competent controllers. | An observation for four of the eight GPT-6.1-sol D policies, from nearly deterministic starts, with no matched baselines yet (C8, C9). |
 | Experience transforms the mechanisms of competence. | Restate as: experience changes how a program is built, not an existing program (C2–C5). |
-| *Added:* executable policies allow diagnosis at the level of mechanisms. | Two interventions, *prelim.* (C6, C7). |
+| *Added:* executable policies allow diagnosis at the level of mechanisms. | Three interventions, each on one policy; one is a *pilot* (C6, C7, C10). |
 
 ## Terms
 
@@ -103,7 +107,7 @@ mean little without R0–R4.
   - 0 on all starts in Donkey Kong, King Kong and Montezuma's Revenge;
   - the cap in Asterix (4.87M).
 - **Evidence.** C1: 17 GPT-6.1-sol and 47 DeepSeek L0 policies; 24 read against a
-  rubric.
+  rubric (Figure 7).
 - **Takeaway.** Having a suitable algorithm does not predict return. Hypothesis:
   - L0 succeeds where the unknowns can be estimated from the first frames of
     ordinary play, such as the speeds in Asterix and Phoenix;
@@ -120,15 +124,16 @@ mean little without R0–R4.
 - **Observation.**
   - *Frostbite D*:
     - Before its first candidate, it measured floor rows and air time by probing.
-    - It then fixed the igloo door's position from a checkpoint: training score
-      155 → 4,490, both candidates 76 lines, both episodes ending in game over.
+    - It then isolated the igloo door's position from a checkpoint and changed
+      three constants (candidates 2 → 4, 76 lines each): on the same training
+      start, 160 → 5,560, both episodes ending in game over.
     - It found that inferring the level from score deltas saturates at level 9,
       and added a runtime speed estimate, `airmaxv` (candidate 15 of 20).
   - *Montezuma's Revenge D*:
     - Its laser plans failed on other starts, because startup NOOPs shift a
       hidden 128-frame laser clock.
-    - The final program reads the phase from the skull's start position:
-      `self.offset = 4*(90-sk)`.
+    - The final program reads the phase from the skull's start position (L17–18,
+      first in candidate 7 of 18).
   - *Donkey Kong D*:
     - It replaced zig-zag climbing on the rivet screen with a column-by-column
       `rivet()` state machine (candidate 19 of 28).
@@ -140,12 +145,14 @@ mean little without R0–R4.
     - The final program scores 4.45M (the cap), against a median of 1.8k for
       DeepSeek L0 (n = 8).
     - GPT-6.1-sol's L0 program already had this lane structure, from its prior.
-- **Evidence.** C2, C3: candidate files and the test records in the transcripts.
+- **Evidence.** C2, C3: candidate files and the test records in the transcripts
+  (Figures 2, 3).
 - **Takeaway.** Large gains came with facts about specific unknowns, often
   together with a change of representation rather than tuning of the first
   design.
 - **Limitation.**
-  - Montezuma's history is an agent's summary of the transcript.
+  - Montezuma's test history is an agent's summary of the transcript; its
+    candidate order comes from the files.
   - Test lengths differ around the Frostbite estimator and the Donkey Kong state
     machine, so only the door fix is a like-for-like gain.
   - Whether each fact is necessary is untested (C11).
@@ -165,7 +172,7 @@ mean little without R0–R4.
     - Enduro B's steering, which the base game halves during its snow phase.
   - The six reconstructed feedback runs grow from 8–99 to 170–537 lines. None
     prunes an L0-like program.
-- **Evidence.** C4, C5.
+- **Evidence.** C4, C5 (Figure 3).
 - **Takeaway** (interpretation). With experience, the learner resolves
   time-invariant unknowns by experiment instead of leaving them to the program.
   Runtime estimation stays where the unknown varies.
@@ -176,25 +183,38 @@ mean little without R0–R4.
   - Whether a quantity is static or varying was checked against the source only
     for Enduro.
 
-### R3 Identification without benefit: Enduro B in snow (*prelim.*)
+### R3 Identification without benefit: Enduro B in snow
 
 - **Question.** Does a runtime estimate help when its quantity actually changes?
-- **Observation.**
+- **Observation** (intervention, one policy).
   - Under permanent snow, steering is halved in the game code. The estimate
     follows the change: 5.15 → 2.81, about 2.6 expected.
-  - The policy then scores 519. Frozen at its dry-road value, it scores 937.
+  - The policy then scores 519. Frozen at its dry-road value, it scores 937,
+    better on 17 of 20 starts.
   - On the original game:
     - adaptive and frozen at the calibrated value score alike, 1,096 and 1,050;
-    - frozen at its initial guess of 2.0, it scores 466.
-- **Evidence.** C6: one DeepSeek policy, six cells of 20 shared starts.
-- **Takeaway.** The estimator pays off by calibrating a poor initial guess, not
-  by adapting.
+    - frozen at its initial guess of 2.0, it scores 466; the adaptive version is
+      better on all 20 starts.
+  - *Contrast, pilot.* Phoenix L0 (GPT-6.1-sol) estimates the player's speed and
+    uses it as the step of its planner's motion model. With the player's speed
+    doubled, the estimate converges to the new speed, and the one-step
+    prediction error falls from 1.82 px (frozen) to 0.70 px. Its return
+    interaction is positive on four starts.
+- **Evidence.** C6: one DeepSeek policy, six cells of 20 shared starts. C10: four
+  starts per cell, 24k frames (Figure 4).
+- **Takeaway.** In Enduro the estimator pays off by calibrating a poor initial
+  guess, not by adapting.
   - Identifying a change and acting well on it are separate properties.
   - Here the estimate divides the lane-change cost
     (`tmove = |Δx| / steer`), so a lower estimate makes dodging look expensive.
+  - Interpretation: whether identification helps depends on how the estimate
+    enters the decision.
 - **Limitation.**
-  - One modification.
+  - One modification per game; two programs from different models and
+    conditions.
   - The loss mechanism is read from the code, not isolated.
+  - The Phoenix return difference rests on two game overs of the frozen
+    version; n = 20 is open.
 
 ### R4 Same competence, different rules: Seaquest
 
@@ -204,18 +224,22 @@ mean little without R0–R4.
   - One policy falls from 171,800 to 1,782. It leaves the surface only when
     oxygen rises (`oxygen > self.last_oxygen`, L30).
   - Another tests depth alone and rises from 209,019 to 463,571.
-  - A one-line change to L30 removes the collapse (1,896 → 125,373, *prelim.*).
-    Every original-game return stays identical.
+  - On the simulator the policy learned on (`jaxatari` 0.1.0), a one-line change
+    to L30 removes the collapse: 1,787 → 266,892 with oxygen pinned, 50 % above
+    its original-game score of 177,642. Every original-game return stays
+    identical. The share of decisions spent returning to the surface falls from
+    98.5 % to 2.9 %.
+  - On `jaxtari-v1` the same patch gives 1,896 → 125,373.
 - **Evidence.** C7: modification evaluations of 10 policies; a 2×2 intervention
-  on one.
+  on one, on both simulators (Figure 5).
 - **Takeaway.**
   - Return in the training game does not determine what a program encodes.
   - A proxy that matches the intended rule in the original game decides behaviour
     once the game changes.
   - In readable code, a single edit can test the proxy.
 - **Limitation.**
-  - The 2×2 ran on `jaxtari-v1`, but the policy learned on `jaxatari` 0.1.0:
-    base 14,340 against 171,800. The matched run is pending.
+  - On `jaxtari-v1` the policy scores only 14,340 in the original game, so the
+    matched `jaxatari` run is the primary result.
   - The fix is the researcher's. It shows that the cause can be diagnosed, not a
     capability of the learner.
 
@@ -234,10 +258,10 @@ mean little without R0–R4.
 
   - Within 800k frames, Donkey Kong D clears 124 rounds and Montezuma's Revenge D
     clears the pyramid about 55 times.
-  - With sticky actions (*prelim.*):
+  - With sticky actions, on 20 new starts, against the held-out 108k score:
     - Donkey Kong keeps 97 % at p = 0.05 and 29 % at p = 0.25;
     - Montezuma keeps 6 % and 2 %.
-- **Evidence.** C8, C9.
+- **Evidence.** C8, C9 (Figure 6).
 - **Takeaway.**
   - These programs cycle through entire games.
   - Donkey Kong's competence survives small execution noise; Montezuma's depends
@@ -252,8 +276,8 @@ mean little without R0–R4.
 ## Claims we do not make
 
 - That experience transforms an L0 program. No run starts from one.
-- That runtime adaptation helps under change. Enduro shows the opposite, and
-  Phoenix is pending (C10).
+- That runtime adaptation helps under change in general. It lowered Enduro B's
+  score in snow and helped Phoenix L0 with a faster player (pilot, C10).
 - That the programs learn from reward during play.
 - Effects of the model or the condition. There is one learner per cell, and D
   bundles shell, play, checkpoints and budget.

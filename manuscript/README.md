@@ -7,6 +7,7 @@ last, so that the narrative follows the evidence and not the other way round.
 |---|---|
 | [SKELETON.md](SKELETON.md) | The argument: the contribution in two sentences, operational terms, and each result as Question → Observation → Evidence → Takeaway → Limitation. |
 | [EVIDENCE.md](EVIDENCE.md) | One entry per claim, with run IDs, policy hashes, lines, numbers, sample sizes, type, status and limitations. |
+| [figures/FIGURES.md](figures/FIGURES.md) | Figures 1–7 with captions, and `make_figures.py`, which draws them from the run store and the committed records. |
 
 ## Order of work
 
@@ -30,4 +31,5 @@ last, so that the narrative follows the evidence and not the other way round.
   that hold it) to an abstract description of it.
 - Delete any paragraph that does not advance the argument.
 - A claim moves from EVIDENCE.md into the manuscript only once its status is
-  *established* or *preliminary* with the limitation stated next to it.
+  *established*, or *preliminary* or *pilot* with the limitation stated next to
+  it.

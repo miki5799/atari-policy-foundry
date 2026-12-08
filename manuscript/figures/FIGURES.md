@@ -1,0 +1,174 @@
+# Figures
+
+Draft figures for [SKELETON.md](../SKELETON.md); claim IDs refer to
+[EVIDENCE.md](../EVIDENCE.md). All runs are exploratory, with one learner per cell.
+
+```sh
+.venv/bin/python manuscript/figures/make_figures.py extract   # run store + records -> data.json
+.venv/bin/python manuscript/figures/make_figures.py           # data.json -> fig*.pdf, fig*.png
+.venv/bin/python manuscript/figures/make_figures.py seaquest  # only figures whose name matches
+```
+
+`extract` reads the main checkout's `.runs/` (held-out `result.json` files, candidate files,
+learner transcripts) and the committed records P0, P1 and L0 under `research/jaxatari/`.
+Plotting reads only the committed `data.json`, which holds derived numbers, run IDs and
+hashes, not paths.
+
+**Conventions.**
+- For single episodes (Figures 2, 5b–c), a filled marker ended in game over and an open
+  one stopped at a limit: a training test's decision limit, or the 108k-frame cap. For
+  means (Figures 5a, 6a, 7a), an open marker is an evaluation in which some episodes
+  stopped at a policy response timeout before 108k frames; the mean is over the others.
+  In Figure 6b, open markers are the held-out reference.
+- A black bar is a mean. A thin grey line joins the cells of one start.
+- Returns that span orders of magnitude are on logarithmic axes, symmetric-logarithmic
+  (linear below 100) where zeros or negative returns occur.
+- Categorical colours follow one fixed order: blue, orange, aqua, yellow. Ordinal steps use
+  one blue ramp. Both pass the dataviz palette validator for light mode, adjacent pairs
+  for lanes, all pairs for scatter panels.
+
+**Sources.**
+- *Held-out evaluations*: 20 fresh starts, 108k-frame checkpoint (primary) within an
+  800k-frame cap, sticky actions p = 0, `jaxtari-v1`. The historical Seaquest policies in
+  Figure 5a learned and were evaluated on `jaxatari` 0.1.0 with a 108k cap.
+- *P1 cells* (Figures 4, 5b–c, 6b): `research/jaxatari/evaluations/p1-mechanism-interventions-20261208/`.
+  A researcher harness ran them, one process per game `Runtime`, on diagnostic seeds
+  outside the run registry, not `tools/evaluate.py`. Their base returns therefore differ
+  from the held-out records. The derived policies that RESULTS.json names are not
+  committed; the edits are described in the P1 README.
+
+## Figure 1. Method
+
+![Method](fig1_method.png)
+
+**a, Learning.** A language model writes `policy.py` and revises it between tests. The
+conditions differ in what the learner may use: L0 replies once without tools, L1 revises
+after host-run tests, D also plays the game through a shell with checkpoints. **b,
+Evaluation.** The frozen program plays fresh held-out starts with no model and no tools
+in the loop; it may still update its own state during play. **c, Diagnosis.** Because the
+program is readable code, the game and the program can be changed separately. Every cell
+of the 2 × 2 runs on the same starts, and the interaction (R₂ − R₄) − (R₁ − R₃) measures
+what the mechanism contributes under the change.
+
+## Figure 2. Anatomy of two discovery runs (R1; C2, C3)
+
+![Anatomy](fig2_anatomy.png)
+
+Frostbite D (`apf6-frostbite-d-20261207-a01`; 97 tool calls, 26 tests, 20 candidates)
+and Donkey Kong D (`apf6-donkeykong-d-20261207-a01`; 109 calls, 34 tests, 28
+candidates), both GPT-6.1-sol. The x-axis counts the learner's tool calls.
+
+- **Top.** One mark per training-test episode, from the test records in the transcript.
+  Tests differ in length: an open triangle stopped at the test's decision limit, so its
+  return is a lower bound. Only like-for-like changes are annotated as gains. The door
+  fix is one: candidate 2 → 4 changes only the door's x, in three constants
+  (`x<122` → `x<128`, `x>126` → `x>130`, `tx=124` → `tx=129`); seed 0 goes from 160
+  (game over after 904 decisions) to 5,560 (game over), seed 1 reaches 3,420. The
+  `airmaxv` and `rivet()` annotations mark when a mechanism first appears, not a measured
+  gain: tests around them differ in length.
+- **Middle.** Activity, by rules on each tool call; a call can sit in several lanes and
+  calls that match none are not drawn.
+  - *plays the game*: a game tool (`game_open`, `game_reset`, `game_step`,
+    `game_rollout`, `game_clone`, `game_restore`), or a shell command matching
+    `request(`, `from environment import`, `explore.py` or `probe.py`;
+  - *reads trajectories*: `read_history`, or `history_rows`, `inspect_run`,
+    `deaths.py`, `samples.py`, `import reports`;
+  - *edits policy.py*: `write_policy`, `edit_policy`, or a shell command that writes
+    `policy.py` (redirection, `p = 'policy.py'`, `cp … policy.py`, `sed -i … policy.py`);
+  - *runs a test*: `test_policy` or `lab.py test`.
+- **Bottom.** Lines of each candidate, at its first test.
+
+## Figure 3. Code strata (R1, R2; C3, C4)
+
+![Strata](fig3_strata.png)
+
+Each candidate's lines, coloured by the candidate that introduced them. Candidates are
+ordered by file modification time; each is aligned with its predecessor
+(`difflib.SequenceMatcher`, whitespace removed, so re-indented lines keep their origin).
+Blank lines count, so a column's height is the file's line count. Dark strata are old.
+Annotations mark where a mechanism's lines enter and how much of candidate 1 survives.
+Reference: the same model's L0 programs for the same game, each larger than the final
+feedback program (Frostbite 682 lines, Donkey Kong 954, Montezuma's Revenge 709
+and 1,045). For Asterix the reference is DeepSeek-v4.1-flash L0 (8 programs, 341–493
+lines); GPT-6.1-sol's L0 Asterix program (550 lines) is the cross-model comparison in C3.
+Strata and annotations come from the candidate files alone, for Montezuma's Revenge
+too, whose transcript reading in C2 is an agent's summary.
+
+## Figure 4. How a runtime estimate enters the decision (R3; C6, C10)
+
+![Estimates](fig4_estimates.png)
+
+P1 interventions. **a–c, Enduro B**, DeepSeek-v4.1-flash
+(`apf6t-enduro-b-20261204-a01`, `0d3d6cea18f2`): 20 paired starts per cell, 800k-frame
+cap. Snow (`SnowWeatherMod`) divides steering speed by 2.0. Three versions of the
+program: as learned (steering and drift estimated during play), frozen at the dry-road
+calibration (steer 5.15, drift 0.09, from five separate calibration starts), and frozen
+at the initial guess (2.0, 0.5). (b) The estimate tracks snow: per-episode means
+5.06–5.25 on the original game, 2.72–2.86 under snow; its minimum within an episode
+is 0.8–1.4 in both worlds. (c) The estimate divides the lane-change cost, so a lower
+estimate makes every dodge look costlier. This loss mechanism is read from the code, not
+isolated.
+
+**d–f, Phoenix L0**, GPT-6.1-sol (`apf6-phoenix-l0-20261207-a01`, `502572c63651`):
+**pilot**, 4 paired starts per cell, 24k-frame cap. `fast_player` doubles the player's
+step (8 px per decision instead of 4). The frozen version removes L581–582, so the speed
+stays at its initial 4.0, which is also the original game's speed. (e) With the adapted
+estimate, the one-step prediction error of the player's position that the P1 harness
+logs is lower under the change (0.70 against 1.82 px). (d) The return interaction is
++15,208 and positive on all four starts, but two game overs of the frozen version carry
+it, so the prediction error is the primary measure. (f) Here the estimate is the step of the planner's motion model.
+
+The same kind of mechanism, online system identification, lowers the return in one
+program and helps in the other. The reading that this depends on how the estimate enters
+the decision rests on two programs from different models and conditions.
+
+## Figure 5. Same competence, different rules: Seaquest (R4; C7)
+
+![Seaquest](fig5_seaquest.png)
+
+**a.** Ten historical Seaquest policies (P0 §1): held-out evaluations in the original
+game and with unlimited oxygen, 108k-frame cap, `jaxatari` 0.1.0. Points
+are means, lines interquartile ranges. In the open marker's base evaluation one of 20
+episodes stopped at a policy response timeout; its mean is over the other 19.
+Removing the oxygen limit should not hurt a policy that encodes the rule "surface when
+oxygen runs low". One policy (`s1-b1-seaquest-free-20261116-a02`, `ee5d66ed6b4c`)
+collapses: it leaves the surface only when oxygen rises, which never happens once oxygen
+is pinned. Another (`custom-s2-b1-seaquest-tests-20261118-a03`, `0b1224d9035e`) tests
+depth alone and doubles its return. **b.** The P1 2 × 2 on the simulator the policy
+learned on, 20 paired starts, 108k cap: patching line 30 leaves every original-game
+return identical (20/20) and removes the collapse, 1,787 → 266,892, 50 % above the base
+of 177,642. The share of decisions spent returning to the surface falls from 98.5 % to
+2.9 %. **c.** Replication on `jaxtari-v1`, where the same policy scores only 14,340 in the
+original game: 1,896 → 125,373; 98.0 % → 0.9 %. The patch is the researcher's: it shows
+that the cause can be diagnosed in code, not a capability of the learner.
+
+## Figure 6. Competence and its protocol (R5; C8, C9)
+
+![Competence](fig6_competence.png)
+
+**a.** GPT-6.1-sol, one learner per cell: held-out means at 108k frames. The Seaquest L1
+evaluation has no result yet; Venture has no L1 run, and its D evaluation is incomplete
+(16 of 20 episodes reached 108k; the open marker is their mean). **b.** Sticky actions on
+the two D policies that cycle through their games' screens, P1 harness, 20 starts per
+cell, 108k cap. The p = 0 reference (open markers) is the held-out 108k checkpoint, on
+other starts and through `tools/evaluate.py`. Percentages are of that reference mean.
+Donkey Kong D keeps 96.6 % at p = 0.05 and 28.6 % at p = 0.25; Montezuma's Revenge D
+keeps 6.0 % and 1.9 %. **c.** Effective sample size of the held-out score: the 20
+starts grouped by identical 108k return. JAXtari's Donkey Kong ignores the start's
+random key, and Montezuma's Revenge and Kangaroo vary their starts only by NOOPs (GC).
+
+## Figure 7. Zero-shot programs: algorithms without grounding (R0; C1)
+
+![Zero-shot](fig7_zeroshot.png)
+
+**a.** Every evaluated L0 policy of the two models, one per distinct policy hash (17
+GPT-6.1-sol, 47 DeepSeek-v4.1-flash), held-out mean at 108k frames; games sorted by the
+GPT-6.1-sol score. Open: the Phoenix evaluation is incomplete (18 of 20 episodes reach
+108k; mean over those). Cross: King Kong DeepSeek s2, whose 20 episodes all stopped with
+a policy error after about 580 frames. GPT-6.1-sol's Asterix program reaches the 800k cap
+(4.87M). **b.** 24 of these
+programs from eight games, read against the L0 analysis's rubric by Sonnet 5.5 readers
+and spot-checked. The adaptation level is the highest one found; the rubric's "online
+learning" is shown as outcome-triggered change. The readers saw each policy's evaluation,
+so the coding is not blind to return. GPT-6.1-sol's programs for Donkey Kong, King Kong
+and Montezuma's Revenge each contain six to eight of the nine mechanisms and score 0.

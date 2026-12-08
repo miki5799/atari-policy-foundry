@@ -220,14 +220,20 @@ def extract() -> None:
 
     # Ten historical Seaquest policies under the unlimited-oxygen modification (P0 section 1).
     table = p0_seaquest_table()
+
+    def scored(name: str) -> list[dict]:
+        # Episodes that count: one base episode of an incomplete evaluation hit a policy timeout.
+        eps = json.loads((runs / 'seaquest' / name / 'private' / 'result.json').read_text())['episodes']
+        return [e for e in eps if e.get('scoring_eligible', True)]
+
     for run in SEAQUEST10:
-        base = evaluation(runs, 'seaquest', run)
-        mod = json.loads((runs / 'seaquest' / f'{run}-mod-unlimited-oxygen' / 'private' / 'result.json').read_text())
+        base = evaluation(runs, 'seaquest', run, episodes=False)
+        mod = scored(f'{run}-mod-unlimited-oxygen')
         data['seaquest10'].append({
             'run': run, 'sha': base['sha'], 'status': base['status'], **table.get(run, {}),
-            'base': base['returns'],
-            'unlimited': [e.get('return') for e in mod['episodes']],
-            'unlimited_outcomes': [e.get('outcome') for e in mod['episodes']]})
+            'base': [e.get('return') for e in scored(f'{run}-eval')],
+            'unlimited': [e.get('return') for e in mod],
+            'unlimited_outcomes': [e.get('outcome') for e in mod]})
 
     # Rubric-coded zero-shot policies (L0 analysis), with their held-out score.
     for name in ('coded-search-games.json', 'coded-sequential-games.json'):
@@ -890,6 +896,10 @@ def fig_seaquest(plt, d) -> None:
         if label:
             ax.annotate(f'{label}\n{num(x)} → {num(y)}', (x, y), xytext=off, textcoords='offset points',
                         fontsize=5.8, ha='right', va='bottom')
+        if not filled:
+            ax.annotate(f'base evaluation incomplete:\n{len(s["base"])} of 20 episodes', (x, y),
+                        xytext=(2.2e4, 2.0e5), fontsize=5.6, color=INK2, ha='left', va='bottom',
+                        arrowprops=dict(arrowstyle='-', color=INK3, lw=0.5, shrinkA=1, shrinkB=3))
     log_ticks(ax, 'x', (3e4, 1e5, 3e5))
     log_ticks(ax, 'y', (1e3, 1e4, 1e5, 1e6))
     ax.set_xlabel('return, original game')
@@ -915,9 +925,9 @@ def fig_seaquest(plt, d) -> None:
     axk.text(0.0, 0.85, '% above a cell: share of decisions with the policy’s return-to-surface flag set',
              fontsize=5.6, color=INK2, va='top')
     fig.legend(handles=[
-        Line2D([], [], ls='none', marker='o', ms=4.2, mfc=INK2, mec='white', mew=0.5, label='game over'),
+        Line2D([], [], ls='none', marker='o', ms=4.2, mfc=INK2, mec='white', mew=0.5, label='game over (b, c)'),
         Line2D([], [], ls='none', marker='o', ms=4.0, mfc='white', mec=INK2, mew=0.8,
-               label='reached the 108k-frame cap'),
+               label='reached the 108k-frame cap (b, c)'),
         Line2D([], [], color=INK, lw=1.6, label='mean'),
         Line2D([], [], color=RULE, lw=0.8, label='one start (b, c); interquartile range (a)')],
         loc='lower center', bbox_to_anchor=(0.5, -0.06), ncol=4, handletextpad=0.4, columnspacing=1.6)

@@ -10,6 +10,7 @@ This file holds one entry per claim in [SKELETON.md](SKELETON.md).
 **Status**
 - *Established*: the committed records support it.
 - *Preliminary*: measured, but no committed record holds it yet.
+- *Pilot*: committed, but below the planned sample size.
 - *Hypothesis*: not yet tested.
 - *Pending*: the experiment is not finished.
 
@@ -25,11 +26,19 @@ This file holds one entry per claim in [SKELETON.md](SKELETON.md).
   - *L0*: `l0-policy-mechanisms-20261208`
   - *GC*: `game-challenges-20261208`
 
-**Intervention cells (P1).** These ran in a researcher harness outside
-`tools/evaluate.py`. It runs in-process, on `jaxtari-v1`, with fresh seeds
-outside the run registry. Its base returns therefore differ from the held-out
-records. Every P1 number is *preliminary* until the policies, diffs, seeds and
-results are committed as an analysis.
+**Intervention cells (P1).** The record is
+`research/jaxatari/evaluations/p1-mechanism-interventions-20261208/` (README and
+RESULTS.json). A researcher harness outside `tools/evaluate.py` ran the cells, one
+game `Runtime` per process, on diagnostic seeds outside the run registry:
+200000101–105 (Enduro calibration), 200001001–020 (Enduro), 200002001–020
+(Seaquest), 200003001–020 (sticky actions), 200004001–004 (Phoenix). Its base
+returns therefore differ from the held-out records. Each intervention is on one
+policy; the Phoenix cells are a four-start pilot. RESULTS.json names the derived
+policies by paths in another session's scratch space; they are not committed, and
+the README describes each edit.
+
+**Figures.** [figures/FIGURES.md](figures/FIGURES.md) shows the claims as
+Figures 1–7.
 
 ## C1 Zero-shot programs contain algorithms but score from 0 to the cap
 
@@ -45,10 +54,12 @@ results are committed as an analysis.
   | King Kong | `apf6-kingkong-l0-20261205-a01` | `201ac4458e0b`, 848 LOC | 0 | |
   | Montezuma's Revenge | `apf6-montezumarevenge-l0-20261205-a01` | `8f1b8ce09199`, 709 LOC | 0 | game over at 706–886 frames |
   | Asterix | `apf6-asterix-l0-20261205-a01` | `e79b7c6909a8`, 550 LOC | 4,869,595 | cap; discrete-lane mode at L232–253 (P0 §2.3) |
-  | Phoenix | `apf6-phoenix-l0-20261207-a01` | `502572c63651`, 655 LOC | 552,723 | status `completed_with_limitations` |
+  | Phoenix | `apf6-phoenix-l0-20261207-a01` | `502572c63651`, 655 LOC | 584,398.75 over 16 of 20 | incomplete; 368,879 at 108k over the 18 that reach it |
   | Ms. Pac-Man | `apf6-mspacman-l0-20261205-a01` | `f8e503379735` | 1,236.5 | DeepSeek L0: 2,004 |
 
-  - The Phoenix mean includes 4 incomplete-prefix episodes (360k–496k).
+  - Phoenix: 4 of 20 episodes stopped at policy response timeouts after
+    360k–496k points; the scoring reports no primary mean. The earlier figure of
+    552,723 averaged their prefixes in.
   - The 17 GPT-6.1-sol L0 policies are 429–1,045 lines long, median 722.
   - 24 policies from eight games were read against the rubric (L0 analysis).
   - A static scan of all 64 L0 policies (17 GPT-6.1-sol, 47 DeepSeek) found an
@@ -64,27 +75,32 @@ results are committed as an analysis.
 ## C2 Feedback learners measure unknowns and write them into the program
 
 - **Type.** Observation.
-- **Status.** Established for Frostbite D. Montezuma D's sequence rests on an
-  agent's summary of its transcript.
+- **Status.** Established for Frostbite D. Montezuma D's test history rests on
+  an agent's summary of its transcript; its candidate order is from the files.
 - **Evidence.**
   - **Frostbite D:** `apf6-frostbite-d-20261207-a01`, `35783d46e27a`, 216 LOC.
     - Score 326,122.5 (sd 72,346), 324,509 at 108k frames, 20/20 game over.
     - Before candidate 1 it probes with `game_step` and measures floors
       `[56, 84, 109, 134, 159]` and air time 8 (P0 §2.2). Floors are hard-coded
       at L156.
-    - Candidate 1, `2b8c105bc365`: training returns 150 and 160. Both are game
-      overs, after about 904 decisions.
-    - Candidate 4, `cdc44fbf46aa`, also 76 LOC: training returns 5,560 and 3,420.
-      Both are game overs, after 1,000 and 821 decisions. It sets the door's x
-      after isolating it from a checkpoint.
-    - Both episodes end naturally, so this gain is like for like. Checked in the
-      transcript's test records.
+    - Candidate 1, `2b8c105bc365`: 150 and 160 on training starts 0 and 1, both
+      game over after about 904 decisions.
+    - Candidate 2, `4210c403f323`, changes only `progress>=15` to `progress>=16`:
+      160 on start 0, game over after 904 decisions.
+    - Candidate 4, `cdc44fbf46aa`, also 76 LOC, differs from candidate 2 only in
+      three door constants, set after isolating the door from a checkpoint:
+      `x<122` → `x<128`, `x>126` → `x>130`, `tx=124` → `tx=129`. It scores 5,560
+      on start 0 and 3,420 on start 1, game over after 1,000 and 821 decisions.
+    - On start 0, 160 → 5,560 is like for like: same start, both natural endings
+      within the test limit, and only the door constants differ. Checked in the
+      transcript's test records and the candidate files.
   - **Montezuma's Revenge D:** `apf6-montezumarevenge-d-20261207-a01`,
     `83469650ffdc`, 537 LOC.
     - Score 1,326,090, 188,700 at 108k frames, 20/20 cap.
-    - L17–18: `self.offset = 4*(90 - sk)` and
-      `phase = (offset + 4*episode_step) % 128`. The skull's x position at step 0
-      fixes the laser phase.
+    - L17–18: `self.offset=4*(90-(sk if sk is not None else 85))` and
+      `phase=(self.offset+o['episode_step']*4)%128`. The skull's x position at
+      step 0 fixes the laser phase. Both lines first appear in candidate 7 of 18,
+      `3df0eb8b98aa` (candidate files).
     - The candidate-level history comes from the learner's work files in the
       capsule (`dfs_laser.py`, `beforeclock.py`, `baseline*.py`) and an agent's
       summary of the transcript.
@@ -134,8 +150,9 @@ results are committed as an analysis.
     - Candidate 1, `f1a412dc584c` (159 LOC): a continuous greedy dx/dy
       controller.
     - Candidate 12 of 14, `32ee5cb861b9` (304 LOC), first adds `_LANE0 = 33`,
-      `_LDY = 16`, `_NL = 8`, `_lane_of`, a lane dynamic program and
-      `self.speed`. The frozen file has `_H = 60` (L17).
+      `_LDY = 16`, `_NL = 8`, the horizon `_H`, a lane dynamic program and
+      `self.speed`. The frozen file has `_H = 60` (L17). A `_lane_of` helper
+      appeared once before, in candidate 2, and was dropped in candidate 3.
     - Eight DeepSeek Asterix L0 policies score 268–10,485, median 1.8k.
     - GPT-6.1-sol L0 has a discrete lane mode without feedback (C1). The same
       structure came from the prior in one model and from feedback in the other.
@@ -145,9 +162,10 @@ results are committed as an analysis.
   - The revision and the gain coincide in time; the revision is not shown to
     cause the gain.
 - **Would change it.** Evaluate the candidates just before and just after each
-  revision on the same held-out starts. This is cheap, and it turns a
-  coincidence in time into a before/after comparison. It needs evaluation runs,
-  so it needs a mandate.
+  revision on the same starts. This turns a coincidence in time into a
+  before/after comparison. Approved on 8 December but deferred: the machine was
+  busy with the study and evaluation queues, and `tools/evaluate.py` evaluates
+  only a run's frozen policy, so candidates need a P1-style harness.
 
 ## C4 Feedback runs build up from small prototypes
 
@@ -197,9 +215,10 @@ results are committed as an analysis.
 ## C6 Enduro B under snow: identification without benefit
 
 - **Type.** Intervention, 2 games × 3 settings of the estimate.
-- **Status.** Preliminary (P1).
-- **Evidence.** Policy `0d3d6cea18f2`. The calibrated value is steer 5.15, drift
-  0.09, from separate starts whose per-episode means were 5.01–5.20.
+- **Status.** Established for this policy (P1).
+- **Evidence.** Policy `0d3d6cea18f2`, 20 paired starts per cell, 800k-frame cap.
+  The calibrated value is steer 5.15, drift 0.09, from five calibration starts
+  whose per-episode means were 5.01–5.20.
 
   | Cell | Mean | Spin-out | ≥ 1,000 |
   |---|---:|---:|---:|
@@ -213,7 +232,13 @@ results are committed as an analysis.
   - Snow: `SnowWeatherMod` holds the weather at snow, and
     `steering_speed / steering_snow_factor` (2.0) halves steering. The expected
     estimate is therefore about 2.6.
-  - The decision rule is `tmove = abs(cp - p_c) / self.steer` (L167).
+  - Paired differences on the same starts:
+    - adaptive − fixed at 2.0, original: +629.7, adaptive better on 20/20;
+    - adaptive − fixed at calibrated, original: +45.9, adaptive better on 13/20;
+    - adaptive − fixed at calibrated, snow: −417.9, fixed better on 17/20.
+  - The estimate is updated at L136 (`self.steer = 0.75 * self.steer + 0.25 * eff`)
+    and divides the lane-change cost: `tmove = abs(cp - p_c) / self.steer`
+    (L176).
 - **Limitations.**
   - One policy, one model, one modification.
   - The cause of the loss (an inflated lane-change cost) is read from code, not
@@ -226,8 +251,8 @@ results are committed as an analysis.
 - **Type.** Observation (the divergence); intervention (the predicate).
 - **Status.**
   - The divergence is established.
-  - The predicate intervention is preliminary (P1), and its simulator does not
-    match the one the policy learned on.
+  - The predicate intervention is established for this policy, on the simulator
+    it learned on and on `jaxtari-v1` (P1).
 - **Evidence.**
   - P0 §1, modification evaluations of 10 policies, all with a 108k-frame cap:
     - `s1-b1-seaquest-free-20261116-a02`, `ee5d66ed6b4c`, 151 LOC: 171,800 →
@@ -237,21 +262,28 @@ results are committed as an analysis.
       209,019 → 463,571; 12 cap, 8 game over. L56–57 test `y <= 46` alone.
     - `custom-s1-b1-seaquest-tests-20261118-a01`: `oxygen >= 64`, 283,447 →
       267,669.
-  - P1, 2×2 on `jaxtari-v1`, 108k cap, 20 starts. The patched L30 reads
-    `(oxygen > self.last_oxygen or oxygen >= 64)`:
+  - P1, 2×2 on both simulators, 108k cap, the same 20 starts. The patched L30
+    reads `if y <= 46 and (oxygen > self.last_oxygen or oxygen >= 64):`. In
+    parentheses, the share of decisions with `returning` set:
 
-    | Policy | Original game | Unlimited oxygen |
-    |---|---:|---:|
-    | original | 14,340 | 1,896 (98.0 % of decisions held in `returning`) |
-    | patched | 14,340, returns bit-identical | 125,373 (0.9 % of decisions) |
+    | Simulator | Policy | Original game | Unlimited oxygen |
+    |---|---|---:|---:|
+    | `jaxatari` 0.1.0, learned on | original | 177,641.5 (12.1 %) | 1,787 (98.5 %); 20 cap |
+    | | patched | 177,641.5, bit-identical on 20/20 | 266,892 (2.9 %); 20 game over |
+    | `jaxtari-v1` | original | 14,340 (2.6 %) | 1,896 (98.0 %); 20 cap |
+    | | patched | 14,340, bit-identical on 20/20 | 125,373 (0.9 %); 20 cap |
+
+    On `jaxatari` the patched policy scores 50.2 % more with oxygen pinned than
+    in the original game.
 
 - **Limitations.**
-  - The policy learned and was evaluated on `jaxatari` 0.1.0 (source commit
-    `dce3c480`). The P1 base of 14,340 against 171,800 is most likely that
-    difference.
+  - The policy learned and was evaluated on `jaxatari` 0.1.0 (upstream commit
+    `c805a3db`). On `jaxtari-v1` it scores 14,340 in the original game, so the
+    matched run is the primary result.
   - The patch was written by the researcher.
   - The modification changes a rule (oxygen is pinned), not dynamics.
-- **Would change it.** The same 2×2 on `jaxatari` (pending).
+- **Would change it.** The same diagnosis on a second policy, or a learner that
+  finds and repairs the predicate itself.
 
 ## C8 Competence of the best feedback controllers
 
@@ -266,15 +298,20 @@ results are committed as an analysis.
   | Frostbite D | `apf6-frostbite-d-20261207-a01` | `35783d46e27a` | 324,509 | 326,122.5 | |
   | Kangaroo D | `apf6-kangaroo-d-20261207-a01` | `bdd973ab2cba` | 123,900 | 916,700 | three screens in a loop, no punch farming (P0 §3) |
 
-  The same model's L0 programs score 0 in Donkey Kong and Montezuma's Revenge
-  (C1).
+  - The same model's L0 programs score 0 in Donkey Kong and Montezuma's Revenge
+    (C1).
+  - These are four of the eight GPT-6.1-sol D policies of 7 December. At 108k
+    frames the others score 4,809.75 (King Kong), 18,327 (Ms. Pac-Man) and
+    60,722 (Seaquest); Venture D's evaluation is incomplete (8,956 over the 16
+    of 20 episodes without a policy response timeout).
 - **Limitations.**
-  - Effective sample size:
+  - Effective sample size (distinct returns of 20 episodes at 108k frames:
+    Kangaroo 1, Donkey Kong 2, Montezuma's Revenge 14, Frostbite 20):
     - Donkey Kong ignores `state.random_key`. Its `-eval` and `-r1-eval`
       evaluations use disjoint seeds, but their 40 episodes give 2 distinct
       returns.
     - Montezuma's Revenge and Kangaroo start from NOOPs only (GC): 15 and 1
-      distinct returns over 20 episodes.
+      distinct returns over 20 episodes at 800k frames.
   - One learner per game.
   - JAXtari departs from the ALE in documented ways (GC: Montezuma's reward
     amounts, King Kong's missing rescue bonus). Published ALE scores are
@@ -285,8 +322,9 @@ results are committed as an analysis.
 ## C9 Robustness to sticky actions
 
 - **Type.** Intervention on execution noise.
-- **Status.** Preliminary (P1).
-- **Evidence.** 108k frames, 20 starts per cell:
+- **Status.** Established for these two policies (P1).
+- **Evidence.** 108k frames, 20 starts per cell; percentages are of the held-out
+  108k score:
 
   | Policy | p = 0.05 | p = 0.25 |
   |---|---|---|
@@ -294,24 +332,36 @@ results are committed as an analysis.
   | Montezuma's Revenge D | 11,255 (6.0 % of 188,700); range 600–74,100 | 3,635 (1.9 %); range 0–7,100, 13 game over |
 
 - **Limitations.**
-  - The P1 harness, compared against the held-out base.
+  - The p = 0 reference is the held-out 108k checkpoint: other starts, and
+    `tools/evaluate.py` instead of the P1 harness.
   - p = 0.25 is the ALE standard (Machado et al. 2018).
 
-## C10 Phoenix L0 under `fast_player` (pending)
+## C10 Phoenix L0 under `fast_player`: identification that helps (pilot)
 
-- **Type.** Intervention.
-- **Status.** Pending.
-- **Evidence.** P1 pilot: 4 starts, 24k frames.
+- **Type.** Intervention, 2 games × 2 settings of the estimate.
+- **Status.** Pilot (P1): 4 paired starts per cell, 24k frames.
+- **Evidence.** `apf6-phoenix-l0-20261207-a01`, `502572c63651`. `fast_player`
+  doubles the player's step from 4 to 8 px per decision. The fixed version
+  removes L581–582, so `self.speed` stays at its initial 4.0, the original
+  game's speed. The estimate is the step of the planner's motion model
+  (L343–345).
 
-  | Cell | Mean | Estimate | Prediction error | Deaths |
-  |---|---:|---|---:|---:|
-  | adaptive, original | 66,477.5 | 4.0 | 0.34 px | 0–2 |
-  | fixed, original | 67,925 | 4.0 | | |
-  | adaptive, `fast_player` | 76,812.5 | 8.0 in 3 of 4; 4.25 in 1 | about 0.69 px | 3–4 |
-  | fixed, `fast_player` | not run | | | |
+  | Cell | Mean | Per start | Final estimate | Prediction error | Deaths |
+  |---|---:|---|---:|---:|---:|
+  | adaptive, original | 66,477.5 | 64,470 / 68,570 / 66,490 / 66,380; 4 cap | 4.00 | 0.35 px | 3 |
+  | fixed, original | 67,925 | 69,650 / 67,410 / 69,190 / 65,450; 4 cap | 4.00 | 0.24 px | 2 |
+  | adaptive, `fast_player` | 76,812.5 | 79,290 / 68,750 / 79,540 / 79,670; 3 cap, 1 game over | 8.0 on 3 starts, 4.25 on 1 | 0.70 px | 15 |
+  | fixed, `fast_player` | 63,052.5 | 40,710 / 52,830 / 80,600 / 78,070; 2 cap, 2 game over | 4.00 | 1.82 px | 13 |
 
-- **Note.** Return rises under the modification, so return does not
-  discriminate. Lead with the estimate, the prediction error and deaths.
+  - Interaction (R₂ − R₄) − (R₁ − R₃): +15,207.5; per start +43,760, +14,760,
+    +1,640, +670.
+- **Interpretation.** Lead with the prediction error: the return interaction
+  rests on the two starts where the fixed version ended in game over. Against
+  C6, the same kind of mechanism helps here and hurts in Enduro B; the
+  difference is plausibly where the estimate enters the decision.
+- **Limitations.** Four starts and 24k frames; one policy; a different model and
+  condition from C6.
+- **Would change it.** The same cells on 20 starts at 108k frames.
 
 ## C11 Montezuma's Revenge D laser-phase ablation (pending)
 
@@ -322,20 +372,16 @@ results are committed as an analysis.
 
 ## Open work
 
-1. **C7, Seaquest.** Run all four cells on the simulator the policy learned on,
-   `jaxatari`.
-2. **C10, Phoenix L0 under `fast_player`.** The fixed-estimate cell decides.
-   - On the original game, fixed and adaptive score alike: 67,925 and 66,478.
-   - Return rises under the modification, so return alone cannot settle it.
-3. **C11, Montezuma phase ablation.** A separate session is running it.
-4. **C3, before and after each revision.** Evaluate the candidates just before
-   and just after each revision on the same held-out starts. This needs a
-   mandate, because these are evaluation runs.
-5. **P1 record.** Commit a record of all intervention cells: policies, diffs,
-   seeds and results. Until then, every P1 number is preliminary.
-6. **Baselines.**
-   - Reference: agents trained in JAXtari, or published ALE numbers with the
-     simulator differences stated.
-   - Protocol: 108k frames, sticky actions at p = 0.25.
+1. **C10, Phoenix L0 under `fast_player`.** Scale the pilot to 20 starts at 108k
+   frames.
+2. **C11, Montezuma phase ablation.** A separate session is running it.
+3. **C3, before and after each revision.** Approved; deferred until the machine
+   is free and a P1-style harness can evaluate candidates (C3).
+4. **Baselines.** Protocol decided: 108k frames primary, sticky actions at
+   p = 0.25 as the robustness check. The reference is open: agents trained in
+   JAXtari, or published ALE numbers with the simulator differences stated.
+5. **Seaquest L1 (GPT-6.1-sol).** Its evaluation has no result yet (Figure 6a).
+6. **P1 derived policies.** RESULTS.json points to policies in another session's
+   scratch space. Commit them, or the diffs, if a reader needs to rerun a cell.
 7. **Optional, C5.** For four or five matched L0/D pairs, tabulate where each
    unknown is resolved. This turns R2 from cases into counts.
