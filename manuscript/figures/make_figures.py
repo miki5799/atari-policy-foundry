@@ -24,6 +24,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DATA = HERE / 'data.json'
 P1 = ROOT / 'research/jaxatari/evaluations/p1-mechanism-interventions-20261208/RESULTS.json'
+LASER = ROOT / 'research/jaxatari/evaluations/montezuma-phase-ablation-20261208'
+BASELINES = ROOT / 'research/jaxatari/analyses/matched-protocol-baselines-20261208/RESULTS.json'
 P0 = ROOT / 'research/jaxatari/analyses/p0-mechanism-verification-20261208/README.md'
 L0 = ROOT / 'research/jaxatari/analyses/l0-policy-mechanisms-20261208'
 
@@ -83,6 +85,7 @@ def evaluation(runs: Path, game: str, run: str, episodes: bool = True) -> dict |
         out['r108'] = r108
         out['returns'] = [e.get('return') for e in eps]
         out['outcomes'] = [e.get('outcome') for e in eps]
+        out['frames'] = [e.get('native_frames') for e in eps]
     return out
 
 
@@ -256,6 +259,29 @@ def extract() -> None:
                       'telemetry': [e.get('telemetry') for e in v['episodes']]}
                   for k, v in r.items()}
 
+    # Montezuma's Revenge D: the laser-phase ablation (committed record).
+    sweeps = json.loads((LASER / 'phase_sweeps_6k.json').read_text())
+    held = json.loads((LASER / 'eval20_27000.json').read_text())
+    keep = ('seed', 'native_noop', 'effective_noop', 'return', 'first_kl_clean', 'laser_deaths')
+    data['laser'] = {name: {cond: [{k: row[k] for k in keep} for row in cells[cond]['rows']]
+                            for cond in ('original', 'ablated')}
+                     for name, cells in (('noop', sweeps['native_0_30']), ('cycle', sweeps['cycle_128']),
+                                         ('heldout', held['eval_20']))}
+
+    # Sticky actions at p = 0.25 (matched-protocol record), against the held-out 108k returns.
+    b = json.loads(BASELINES.read_text())
+    featured = {f['run_id']: f for f in b['featured_policies']}
+    data['sticky'] = []
+    for cell in b['matched_evaluations'].values():
+        if cell['sticky'] != 0.25:
+            continue
+        run = cell['policy'].split('/')[2]
+        f = featured[run]
+        ref = evaluation(runs, cell['game'], run)
+        assert ref['sha'] == f['policy_sha256_12'] and abs(ref['mean108'] - f['sticky0_108k_mean']) < 1
+        data['sticky'].append({'game': cell['game'], 'run': run, 'model': f['model'], 'arm': f['arm'],
+                               'sha': ref['sha'], 'returns': cell['returns'], 'ref': ref['r108']})
+
     DATA.write_text(json.dumps(data, separators=(',', ':')) + '\n')
     print(f'wrote {DATA.relative_to(ROOT)} ({DATA.stat().st_size // 1024} KiB)')
 
@@ -343,7 +369,7 @@ def code(ax, x, y, lines, size=5.6, step=1.45, **kw):
                     solid_capstyle='butt', **({'transform': kw['transform']} if 'transform' in kw else {}))
 
 
-# --- Figure 1: method ---------------------------------------------------------
+# --- method ---------------------------------------------------------
 
 def fig_method(plt, d) -> None:
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon
@@ -458,11 +484,11 @@ def fig_method(plt, d) -> None:
                            'programs: estimate frozen, rule patched',
                            'every cell on the same starts']):
         t(108, 8.0 - i * 2.9, '• ' + s, fontsize=5.4, color=INK)
-    save(fig, 'fig1_method')
+    save(fig, 'method')
     plt.close(fig)
 
 
-# --- Figure 2: anatomy of two discovery runs ----------------------------------
+# --- anatomy of two discovery runs ----------------------------------
 
 LANE_ORDER = [('probe', 'plays the game', BLUE), ('analyse', 'reads trajectories', ORANGE),
               ('edit', 'edits policy.py', AQUA), ('test', 'runs a test', YELLOW)]
@@ -568,11 +594,11 @@ def fig_anatomy(plt, d) -> None:
         axc.set_xlabel('learner turn (one tool call each)')
         if col == 0:
             axc.set_ylabel('lines of\npolicy.py')
-    save(fig, 'fig2_anatomy')
+    save(fig, 'anatomy')
     plt.close(fig)
 
 
-# --- Figure 3: code stratigraphy --------------------------------------------------
+# --- code stratigraphy --------------------------------------------------
 
 STRATA_NOTES = {
     'frostbite': [(14, 'airmaxv (cand. 15)')],
@@ -645,11 +671,129 @@ def fig_strata(plt, d) -> None:
     cb.outline.set_visible(False)
     cax.tick_params(length=0, labelsize=6)
     cax.set_title('line introduced in', fontsize=6.3, color=INK)
-    save(fig, 'fig3_strata')
+    save(fig, 'strata')
     plt.close(fig)
 
 
-# --- Figure 4: how a runtime estimate enters the decision -------------------------
+# --- the laser clock: one measured fact, removed --------------------------------
+
+def crossings(ax, xs, ys, rows, colour, s=16, **kw):
+    """A dot where the first laser gate was crossed cleanly, a cross where the player died at it."""
+    clean = [r['first_kl_clean'] for r in rows]
+    for keep, style in ((True, {'marker': 'o', 'edgecolor': 'white', 'lw': 0.5}),
+                        (False, {'marker': 'x', 'lw': 1.0})):
+        ax.scatter([x for x, c in zip(xs, clean) if c == keep], [y for y, c in zip(ys, clean) if c == keep],
+                   s=s, color=colour, zorder=3, **style, **kw)
+
+
+def fig_laserclock(plt, d) -> None:
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    L = d['laser']
+    fig = plt.figure(figsize=(7.2, 4.4))
+    gs = fig.add_gridspec(2, 3, width_ratios=[1.3, 1.0, 1.0], height_ratios=[1.2, 0.8], hspace=0.62,
+                          wspace=0.55)
+    versions = (('original', BLUE), ('ablated', ORANGE))
+
+    # a. Start delays around one laser period, and whether the first laser gate is crossed.
+    ax = fig.add_subplot(gs[:, 0], projection='polar')
+    ax.set_theta_zero_location('N')
+    ax.set_theta_direction(-1)
+
+    def ang(frames):
+        return 2 * math.pi * frames / 128
+    ax.bar([ang(15)], [1.32], width=ang(31), bottom=0, color=MID, edgecolor='none', zorder=0)
+    for (cond, colour), r in zip(versions, (1.0, 0.72)):
+        ax.plot([ang(f) for f in range(129)], [r] * 129, color=RULE, lw=0.5, zorder=1)
+        rows = L['cycle'][cond]
+        crossings(ax, [ang(row['effective_noop']) for row in rows], [r] * len(rows), rows, colour, s=15)
+    works = [row['native_noop'] for row in L['noop']['ablated'] if row['first_kl_clean']]
+    ax.plot([ang(f) for f in range(min(works), max(works) + 1)], [0.6] * (max(works) - min(works) + 1),
+            color=ORANGE, lw=1.6, solid_capstyle='butt')
+    ax.annotate(f'fixed offset\ncrosses only\nfor {min(works)}–{max(works)}', (ang(22), 0.56), xytext=(0, 0),
+                textcoords='data', ha='center', va='center', fontsize=5.6, color=INK,
+                arrowprops={'arrowstyle': '-', 'color': INK2, 'lw': 0.5, 'shrinkA': 12, 'shrinkB': 1})
+    for f in (0, 32, 64, 96):
+        ax.text(ang(f), 1.17, str(f), ha='center', va='center', fontsize=5.8, color=INK2)
+    ax.set_ylim(0, 1.32)
+    ax.set_yticks([])
+    ax.set_xticks([])
+    ax.grid(False)
+    ax.spines['polar'].set_visible(False)
+    ax.set_anchor('N')
+    head(ax, 'a', 'start delay (frames) on the laser clock', dx=-6)
+    ax.legend(handles=[Line2D([], [], ls='none', marker='o', ms=4.2, mfc=BLUE, mec='white', mew=0.5,
+                              label='outer ring: offset measured\nfrom the skull (as learned)'),
+                       Line2D([], [], ls='none', marker='o', ms=4.2, mfc=ORANGE, mec='white', mew=0.5,
+                              label='inner ring: offset fixed at 20'),
+                       Line2D([], [], ls='none', marker='o', ms=4.2, mfc=INK2, mec='white', mew=0.5,
+                              label='first laser gate crossed'),
+                       Line2D([], [], ls='none', marker='x', ms=4.2, mec=INK2, mew=1.0,
+                              label='died at it'),
+                       Patch(facecolor=MID, edgecolor='none', label='start-up NOOPs of the\nevaluation’s starts, 0–30')],
+              loc='upper center', bbox_to_anchor=(0.5, -0.02), ncol=1, handletextpad=0.4)
+
+    # b. The evaluation's start range, 31 delays.
+    ax = fig.add_subplot(gs[0, 1])
+    for (cond, colour), dx in zip(versions, (-0.15, 0.15)):
+        rows = L['noop'][cond]
+        crossings(ax, [r['native_noop'] + dx for r in rows], [r['return'] for r in rows], rows, colour, s=10)
+    fails = [r['native_noop'] for r in L['noop']['ablated'] if not r['first_kl_clean']]
+    ax.annotate(f'fixed at 20: dies at the first\nlaser gate for {min(fails)}–{max(fails)} frames '
+                f'({len(fails)} of 31)', (0, 4000), xytext=(-0.5, 22000), fontsize=5.6, color=INK2)
+    ax.set_xlim(-1.2, 31.2)
+    ax.set_xticks([0, 10, 20, 30])
+    ax.set_ylim(-2500, 65000)
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(human))
+    ax.grid(axis='x', visible=False)
+    ax.set_xlabel('start-up NOOP frames')
+    ax.set_ylabel('return at 24k frames')
+    head(ax, 'b', 'the evaluation’s start range', dx=-26)
+
+    # c. The 20 held-out starts.
+    ax = fig.add_subplot(gs[0, 2])
+    o, a = L['heldout']['original'], L['heldout']['ablated']
+    for u, v in zip(o, a):
+        ax.plot([0, 1], [u['return'], v['return']], color=RULE, lw=0.5, zorder=1)
+    for x, rows, colour in ((0, o, BLUE), (1, a, ORANGE)):
+        crossings(ax, [x + (i - 9.5) * 0.012 for i in range(len(rows))], [r['return'] for r in rows], rows,
+                  colour, s=10)
+        m = statistics.mean(r['return'] for r in rows)
+        ax.plot([x - 0.2, x + 0.2], [m, m], color=INK, lw=1.6, zorder=4, solid_capstyle='butt')
+        ax.annotate(f'{m:,.0f}', (x + 0.22, m), xytext=(2, 0), textcoords='offset points', fontsize=5.6,
+                    va='center')
+    lost = sorted(r['native_noop'] for r in a if not r['first_kl_clean'])
+    ax.annotate('NOOP ' + ', '.join(map(str, lost)), (1, 500), xytext=(0.55, 26000), fontsize=5.6,
+                color=INK2, ha='center')
+    ax.set_xticks([0, 1])
+    ax.set_xticklabels(['measured', 'fixed at 20'])
+    ax.set_xlim(-0.45, 1.6)
+    ax.set_ylim(-5000, 215000)
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(human))
+    ax.grid(axis='x', visible=False)
+    ax.set_ylabel('return at 108k frames')
+    head(ax, 'c', 'the 20 held-out starts', dx=-26)
+
+    # d. The two lines.
+    ax = fig.add_subplot(gs[1, 1:])
+    ax.axis('off')
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 10)
+    ax.text(0, 10, 'policy.py (83469650ffdc), first in candidate 7 of 18', fontsize=6.2, color=INK2, va='top')
+    code(ax, 0.3, 8.5, [('L17  if self.offset is None: self.offset=4*(90-(sk if sk is not None else 85))', BLUE),
+                        "L18  phase=(self.offset+o['episode_step']*4)%128",
+                        'L151 if phase!=64:return 0'], size=5.4, step=1.25)
+    code(ax, 0.3, 4.4, [('L17  self.offset=20                              # ablated', ORANGE)], size=5.4)
+    ax.text(0, 2.6, 'sk is the skull’s x at the first decision. The skull walks left 1 px every 4 frames from '
+            'x = 90,\nso 4·(90 − sk) recovers the start-up delay to within 3 frames, modulo 128. Before every '
+            'laser\nsprint the program waits for phase 64 (L151–160, L261). 20 is the line’s own value for '
+            'sk = 85.', fontsize=5.8, va='top', linespacing=1.35)
+    head(ax, 'd', 'the measured fact and its ablation', dx=0)
+    save(fig, 'laserclock')
+    plt.close(fig)
+
+
+# --- how a runtime estimate enters the decision -------------------------
 
 def paired(ax, groups, colours, seeds_line=RULE, ms=13):
     """groups: list of (x positions, list of per-cell return lists); lines join one start's cells."""
@@ -722,36 +866,42 @@ def fig_estimates(plt, d) -> None:
             va='top', color=INK)
     head(ax, 'c', 'where the estimate enters', dx=0)
 
-    # d. Phoenix returns (pilot)
+    # d. Phoenix returns: a four-start pilot and sixteen confirmation starts, 20 paired starts per cell.
+    def phoenix(ctrl, world, field):
+        cells = [p[f'phoenix_{part}_{ctrl}_{world}'] for part in ('pilot', 'confirm16')]
+        return [v for _, v in sorted((s, v) for c in cells for s, v in zip(c['seeds'], c[field]))]
+
     ax = fig.add_subplot(gs[1, 0])
     worlds = [('orig', 0.0, 'original game'), ('fast', 2.9, 'fast player: speed doubled')]
     ctrl = [('fixed', 'fixed\n4.0', ORANGE), ('adapt', 'adap-\ntive', BLUE)]
-    groups = [([x0, x0 + 1], [p[f'phoenix_pilot_{c}_{w}']['returns'] for c, _, _ in ctrl])
-              for w, x0, _ in worlds]
-    paired(ax, groups, [c for _, _, c in ctrl], ms=16)
+    groups = [([x0, x0 + 1], [phoenix(c, w, 'returns') for c, _, _ in ctrl]) for w, x0, _ in worlds]
+    paired(ax, groups, [c for _, _, c in ctrl], ms=9)
+    r1, r3, r2, r4 = (phoenix(c, w, 'returns') for w in ('orig', 'fast') for c in ('adapt', 'fixed'))
+    did = [(b - dd) - (a - c) for a, b, c, dd in zip(r1, r2, r3, r4)]
     ax.set_xticks([x0 + i for _, x0, _ in worlds for i in range(2)])
     ax.set_xticklabels([l for _ in worlds for _, l, _ in ctrl], fontsize=5.8)
     for w, x0, label in worlds:
-        ax.text(x0 + 0.5, 90500, label, ha='center', fontsize=6.3, color=INK)
-    ax.set_ylim(30000, 95000)
+        ax.text(x0 + 0.5, 92500, label, ha='center', fontsize=6.3, color=INK)
+    ax.set_ylim(0, 97000)
     ax.set_xlim(-0.6, 4.5)
     ax.yaxis.set_major_formatter(plt.FuncFormatter(human))
     ax.grid(axis='x', visible=False)
     ax.set_ylabel('return (24k-frame cap)')
-    ax.annotate('interaction (R₂ − R₄) − (R₁ − R₃):\n+15,208, positive on 4/4 starts', (-0.45, 33000),
-                fontsize=5.6, ha='left', color=INK2)
-    head(ax, 'd', 'Phoenix L0 · GPT-6.1-sol · pilot, 4 starts per cell', dx=-24)
+    ax.annotate(f'interaction (R₂ − R₄) − (R₁ − R₃):\n{statistics.mean(did):+,.0f}, positive on '
+                f'{sum(x > 0 for x in did)}/{len(did)} starts', (-0.45, 4000), fontsize=5.6, ha='left',
+                color=INK2)
+    head(ax, 'd', 'Phoenix L0 · GPT-6.1-sol · 20 starts per cell', dx=-24)
 
     # e. Phoenix prediction error
     ax = fig.add_subplot(gs[1, 1])
     for i, w in enumerate(('orig', 'fast')):
-        f = [t['mean_pred_err_px'] for t in p[f'phoenix_pilot_fixed_{w}']['telemetry']]
-        a = [t['mean_pred_err_px'] for t in p[f'phoenix_pilot_adapt_{w}']['telemetry']]
+        f = [t['mean_pred_err_px'] for t in phoenix('fixed', w, 'telemetry')]
+        a = [t['mean_pred_err_px'] for t in phoenix('adapt', w, 'telemetry')]
         x0 = i * 1.6
         for u, v in zip(f, a):
-            ax.plot([x0, x0 + 0.7], [u, v], color=RULE, lw=0.5, zorder=1)
-        ax.scatter([x0] * 4, f, s=14, color=ORANGE, edgecolor='white', lw=0.5, zorder=2)
-        ax.scatter([x0 + 0.7] * 4, a, s=14, color=BLUE, edgecolor='white', lw=0.5, zorder=2)
+            ax.plot([x0, x0 + 0.7], [u, v], color=RULE, lw=0.4, zorder=1)
+        ax.scatter([x0] * len(f), f, s=9, color=ORANGE, edgecolor='white', lw=0.4, zorder=2)
+        ax.scatter([x0 + 0.7] * len(a), a, s=9, color=BLUE, edgecolor='white', lw=0.4, zorder=2)
     ax.set_xticks([0, 0.7, 1.6, 2.3])
     ax.set_xticklabels(['fixed', 'adap.', 'fixed', 'adap.'], fontsize=5.8)
     ax.text(0.35, 2.3, 'original', ha='center', fontsize=6.0)
@@ -786,11 +936,11 @@ def fig_estimates(plt, d) -> None:
                   Line2D([], [], color=RULE, lw=0.8, label='one start')],
                loc='lower center', bbox_to_anchor=(0.5, -0.04), ncol=5, handletextpad=0.4,
                columnspacing=1.6)
-    save(fig, 'fig4_estimates')
+    save(fig, 'estimates')
     plt.close(fig)
 
 
-# --- Figure 5: Seaquest, same competence, different rules ------------------------
+# --- Seaquest, same competence, different rules ------------------------
 
 SEAQUEST_MARKED = {
     'ee5d66ed6b4c': ('leaves the surface only\nwhen oxygen rises (L30)', BLUE, (-10, 2)),
@@ -931,11 +1081,11 @@ def fig_seaquest(plt, d) -> None:
         Line2D([], [], color=INK, lw=1.6, label='mean'),
         Line2D([], [], color=RULE, lw=0.8, label='one start (b, c); interquartile range (a)')],
         loc='lower center', bbox_to_anchor=(0.5, -0.06), ncol=4, handletextpad=0.4, columnspacing=1.6)
-    save(fig, 'fig5_seaquest')
+    save(fig, 'seaquest')
     plt.close(fig)
 
 
-# --- Figure 6: competence and its protocol ----------------------------------------
+# --- competence and its protocol ----------------------------------------
 
 LADDER_COLOURS = {'l0': RAMP[250], 'l1': RAMP[450], 'd': RAMP[700]}
 
@@ -952,11 +1102,11 @@ def cell_value(c):
 def fig_competence(plt, d) -> None:
     from matplotlib.lines import Line2D
     from matplotlib.patches import Rectangle
-    fig = plt.figure(figsize=(7.2, 2.75))
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.3, 1.05, 0.95], wspace=0.42)
+    fig = plt.figure(figsize=(7.2, 5.5))
+    gs = fig.add_gridspec(2, 2, width_ratios=[1.15, 1.0], height_ratios=[1.0, 1.1], hspace=0.62, wspace=0.42)
 
     # a. Same model, one learner per cell: L0 → L1 → D.
-    ax = fig.add_subplot(gs[0])
+    ax = fig.add_subplot(gs[0, 0])
     games = sorted(d['ladder'], key=lambda g: -(cell_value(d['ladder'][g].get('d'))[0] or 0))
     for i, g in enumerate(games):
         cells = d['ladder'][g]
@@ -992,39 +1142,95 @@ def fig_competence(plt, d) -> None:
               loc='lower right', ncol=3, handletextpad=0.2, columnspacing=0.9)
     head(ax, 'a', 'GPT-6.1-sol, one learner per cell', dx=-70)
 
-    # b. Sticky actions.
-    ax = fig.add_subplot(gs[1])
-    p = d['p1']
-    series = [('donkeykong', 'dk_d', BLUE, -0.17), ('montezumarevenge', 'mr_d', ORANGE, 0.17)]
-    for g, key, colour, off in series:
-        base = d['ladder'][g]['d']['r108']
-        ref = statistics.mean(base)
-        for j, (vals, hollow) in enumerate(((base, True), (p[f'{key}_sticky005']['returns'], False),
-                                             (p[f'{key}_sticky025']['returns'], False))):
-            x = j + off
-            jit = [x + (i - 9.5) * 0.009 for i in range(len(vals))]
-            ax.scatter(jit, vals, s=8, lw=0.6 if hollow else 0.3, zorder=2,
-                       facecolor='white' if hollow else colour, edgecolor=colour if hollow else 'white')
-            m = statistics.mean(vals)
-            ax.plot([x - 0.12, x + 0.12], [m, m], color=INK, lw=1.4, zorder=3, solid_capstyle='butt')
-            if j:
-                ax.annotate(f'{100 * m / ref:.1f} %', (x, max(vals)), xytext=(0, 3), textcoords='offset points',
-                            fontsize=5.6, ha='center', va='bottom')
-    symlog(ax, linthresh=100, ticks=(0, 1e2, 1e3, 1e4, 1e5))
-    ax.set_ylim(-20, 1.5e6)
-    ax.set_xticks([0, 1, 2])
-    ax.set_xticklabels(['0\nheld-out', '0.05', '0.25'])
-    ax.set_xlabel('sticky-action probability')
-    ax.set_xlim(-0.55, 2.55)
-    ax.grid(axis='x', visible=False)
-    ax.set_ylabel('return at 108k frames')
-    ax.legend(handles=[Line2D([], [], ls='none', marker='o', ms=4.2, mfc=c, mec='white', mew=0.5, label=l)
-                       for c, l in ((BLUE, 'Donkey Kong D'), (ORANGE, "Montezuma's Revenge D"))],
-              loc='lower left', handletextpad=0.2)
-    head(ax, 'b', 'execution noise; % of held-out mean', dx=-30)
+    # b. Return against frames played: the 108k score is a rate times a horizon.
+    ax = fig.add_subplot(gs[0, 1])
+    ratios = {}
+    ends = {}
+    for g in ('donkeykong', 'montezumarevenge', 'kangaroo', 'frostbite'):
+        c = d['ladder'][g]['d']
+        eps = list(zip(c['r108'], c['returns'], c['frames'], c['outcomes']))
+        for r108, ret, f, outcome in eps:
+            xs, ys = ([0, 108000, f], [0, r108, ret]) if f > 108000 else ([0, f], [0, ret])
+            ax.plot(xs, ys, color=RAMP[700], lw=0.5, alpha=0.6, zorder=2)
+            ax.scatter([f], [ret], s=9, zorder=3, lw=0.6,
+                       facecolor=RAMP[700] if outcome == 'game_over' else 'white', edgecolor=RAMP[700])
+        late = [(r108, ret, f) for r108, ret, f, _ in eps if f > 108000]
+        if g != 'frostbite':
+            ratios[g] = (statistics.mean((ret - r108) / (f - 108000) for r108, ret, f in late)
+                         / statistics.mean(r108 / 108000 for r108, _, _ in late))
+        ends[g] = (statistics.mean(f for _, _, f, _ in eps), statistics.mean(ret for _, ret, _, _ in eps),
+                   sum(f <= 108000 for _, _, f, _ in eps))
+    x, y, _ = ends['donkeykong']
+    ax.annotate('Donkey Kong D\ngame over in round 125', (x, y), xytext=(-7, 0), textcoords='offset points',
+                fontsize=5.6, ha='right', va='center')
+    for g, name in (('montezumarevenge', "Montezuma's\nRevenge D"), ('kangaroo', 'Kangaroo D')):
+        x, y, _ = ends[g]
+        ax.annotate(name + '\nat the cap', (x, y), xytext=(7, 0), textcoords='offset points', fontsize=5.6,
+                    ha='left', va='center')
+    x, y, early = ends['frostbite']
+    ax.annotate(f'Frostbite D: {early} of 20\nend before 108k', (x, y), xytext=(125000, 1000000),
+                fontsize=5.6, ha='left', va='bottom',
+                arrowprops={'arrowstyle': '-', 'color': INK2, 'lw': 0.5, 'shrinkA': 1, 'shrinkB': 4})
+    for x, label, dx, ha in ((108000, 'primary score', 10000, 'left'), (800000, 'cap', -10000, 'right')):
+        ax.axvline(x, color=INK2, lw=0.6, ls=(0, (2, 2)), zorder=1)
+        ax.text(x + dx, 1.55e6, label, fontsize=5.6, color=INK2, ha=ha, va='center')
+    short = {'donkeykong': 'Donkey Kong', 'montezumarevenge': "Montezuma's Revenge", 'kangaroo': 'Kangaroo'}
+    ax.text(380000, 20000, 'rate after 108k ÷ rate before:\n' + '\n'.join(
+        f'{short[g]} {v:.2f}' for g, v in ratios.items()), fontsize=5.6, color=INK2, va='bottom')
+    ax.set_xlim(0, 990000)
+    ax.set_ylim(0, 1.6e6)
+    ax.set_xticks([0, 108000, 400000, 800000])
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(human))
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(human))
+    ax.set_xlabel('frames played')
+    ax.set_ylabel('return')
+    head(ax, 'b', 'the score grows with the horizon', dx=-26)
 
-    # c. How many different returns twenty starts produce.
-    ax = fig.add_subplot(gs[2])
+    # c. Sticky actions at the ALE standard, p = 0.25, as % of the held-out 108k mean.
+    ax = fig.add_subplot(gs[1, 0])
+    p = d['p1']
+    rows = [(s['game'], s['arm'], s['model'], s['returns'], statistics.mean(s['ref']), None) for s in d['sticky']]
+    for g, key in (('donkeykong', 'dk_d'), ('montezumarevenge', 'mr_d')):
+        rows.append((g, 'D', 'gpt-6.1-sol', p[f'{key}_sticky025']['returns'],
+                     statistics.mean(d['ladder'][g]['d']['r108']), p[f'{key}_sticky005']['returns']))
+    rows.sort(key=lambda r: -statistics.mean(r[3]) / r[4])
+    for i, (g, arm, model, rets, ref, low) in enumerate(rows):
+        colour = BLUE if model == 'gpt-6.1-sol' else ORANGE
+        pct = [100 * v / ref for v in rets]
+        ax.scatter(pct, [i + (j - 9.5) * 0.018 for j in range(len(pct))], s=7, color=colour,
+                   edgecolor='white', lw=0.3, zorder=2)
+        m = statistics.mean(pct)
+        ax.plot([m, m], [i - 0.3, i + 0.3], color=INK, lw=1.5, zorder=3, solid_capstyle='butt')
+        ax.text(1.01, i, f'{m:.1f} %', fontsize=5.8, va='center', ha='left', transform=ax.get_yaxis_transform())
+        if low:
+            m5 = 100 * statistics.mean(low) / ref
+            ax.scatter([m5], [i], s=16, marker='D', facecolor='white', edgecolor=INK, lw=0.7, zorder=4)
+            ax.annotate(f'p = 0.05: {m5:.1f} %', (m5, i), xytext=(6, 0), textcoords='offset points',
+                        fontsize=5.4, color=INK2, va='center',
+                        bbox={'facecolor': 'white', 'edgecolor': 'none', 'pad': 0.6})
+    ax.axvline(100, color=INK2, lw=0.7, zorder=1)
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([f'{GAME[g]} {arm}' + (' · DeepSeek' if model != 'gpt-6.1-sol' else '')
+                        for g, arm, model, *_ in rows])
+    ax.set_ylim(len(rows) - 0.4, -0.6)
+    ax.set_xlim(-4, 170)
+    ax.set_xticks([0, 25, 50, 75, 100, 125, 150])
+    ax.grid(axis='y', visible=False)
+    ax.tick_params(axis='y', length=0)
+    ax.set_xlabel('return at 108k frames, % of the held-out mean at p = 0')
+    loops = [i for i, r in enumerate(rows) if r[0] in ('donkeykong', 'montezumarevenge', 'kangaroo')]
+    ax.annotate('', (1.12, min(loops) - 0.3), xytext=(1.12, max(loops) + 0.3), xycoords=('axes fraction', 'data'),
+                arrowprops={'arrowstyle': '-', 'color': INK2, 'lw': 0.7})
+    ax.text(1.14, (min(loops) + max(loops)) / 2, 'cycle\nthrough\ntheir\nscreens', transform=ax.get_yaxis_transform(),
+            fontsize=5.6, color=INK2, va='center')
+    ax.legend(handles=[Line2D([], [], ls='none', marker='o', ms=3.6, mfc=c, mec='white', mew=0.4, label=l)
+                       for c, l in ((BLUE, 'GPT-6.1-sol'), (ORANGE, 'DeepSeek-v4.1-flash'))]
+              + [Line2D([], [], color=INK, lw=1.5, label='mean, p = 0.25')],
+              loc='upper center', bbox_to_anchor=(0.5, -0.2), ncol=3, handletextpad=0.3, columnspacing=1.2)
+    head(ax, 'c', 'sticky actions, p = 0.25, 20 new starts', dx=-70)
+
+    # d. How many different returns twenty starts produce.
+    ax = fig.add_subplot(gs[1, 1])
     four = ['kangaroo', 'donkeykong', 'montezumarevenge', 'frostbite']
     for i, g in enumerate(four):
         r = sorted(d['ladder'][g]['d']['r108'])
@@ -1052,12 +1258,12 @@ def fig_competence(plt, d) -> None:
     ax.grid(visible=False)
     for s in ('left',):
         ax.spines[s].set_visible(False)
-    head(ax, 'c', 'effective sample size', dx=-8)
-    save(fig, 'fig6_competence')
+    head(ax, 'd', 'effective sample size', dx=-8)
+    save(fig, 'competence')
     plt.close(fig)
 
 
-# --- Figure 7: zero-shot programs -------------------------------------------------
+# --- zero-shot programs -------------------------------------------------
 
 MECHANISMS = [('conditional_rules', 'if-then rules'), ('threat_or_utility_scoring', 'threat/utility'),
               ('persistent_memory', 'memory'), ('finite_state_machine', 'state machine'),
@@ -1183,13 +1389,13 @@ def fig_zeroshot(plt, d) -> None:
                + [Rectangle((0, 0), 1, 1, facecolor=colour, lw=0, label=label) for _, label, colour in LEVELS],
                loc='lower center', bbox_to_anchor=(0.66, -0.065), ncol=3, handlelength=0.9, handleheight=0.9,
                handletextpad=0.4, columnspacing=1.2)
-    save(fig, 'fig7_zeroshot')
+    save(fig, 'zeroshot')
     plt.close(fig)
 
 
 # MAIN
-FIGURES = [fig_method, fig_anatomy, fig_strata, fig_estimates, fig_seaquest, fig_competence,
-           fig_zeroshot]
+FIGURES = [fig_method, fig_zeroshot, fig_anatomy, fig_strata, fig_laserclock, fig_estimates, fig_seaquest,
+           fig_competence]
 
 
 def plot(only: list[str]) -> None:

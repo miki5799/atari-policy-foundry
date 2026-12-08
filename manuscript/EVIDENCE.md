@@ -25,20 +25,37 @@ This file holds one entry per claim in [SKELETON.md](SKELETON.md).
   - *P0*: `p0-mechanism-verification-20261208`
   - *L0*: `l0-policy-mechanisms-20261208`
   - *GC*: `game-challenges-20261208`
+  - *Baselines*: `matched-protocol-baselines-20261208`
 
 **Intervention cells (P1).** The record is
 `research/jaxatari/evaluations/p1-mechanism-interventions-20261208/` (README and
 RESULTS.json). A researcher harness outside `tools/evaluate.py` ran the cells, one
 game `Runtime` per process, on diagnostic seeds outside the run registry:
 200000101–105 (Enduro calibration), 200001001–020 (Enduro), 200002001–020
-(Seaquest), 200003001–020 (sticky actions), 200004001–004 (Phoenix). Its base
-returns therefore differ from the held-out records. Each intervention is on one
-policy; the Phoenix cells are a four-start pilot. RESULTS.json names the derived
-policies by paths in another session's scratch space; they are not committed, and
-the README describes each edit.
+(Seaquest), 200003001–020 (sticky actions), 200004001–020 (Phoenix: a four-start
+pilot, then 16 confirmation starts). Its base returns therefore differ from the
+held-out records. Each intervention is on one policy. RESULTS.json names the
+derived policies by paths in another session's scratch space; they are not
+committed, and the README describes each edit.
+
+**Phase ablation (C11).** The record is
+`research/jaxatari/evaluations/montezuma-phase-ablation-20261208/` (README, two
+JSON result files, `run_ablation.py`). It ran outside `tools/evaluate.py`, one
+`Runtime` per process, on `jaxtari-v1` with sticky p = 0: two sweeps of the
+start-up delay, and the run's own 20 held-out seeds (100010296–315), used
+diagnostically. `run_ablation.py` makes the ablated version by setting the offset
+on the loaded policy, so no derived file is needed.
+
+**Matched-protocol cells (C8, C9).** The Baselines record holds 12 cells of 20
+starts on diagnostic seeds 200005001–020 (`jaxtari-v1`, NOOP starts): sticky
+p = 0.25 at a 108k-frame cap for six policies, and p = 0 at a 20k-frame cap for
+six. Its published numbers come from the reference-score records under
+`research/reference-scores/`. ESBM's are from arXiv:2606.07127 v1: Table 2 for
+Seaquest, King Kong and Kangaroo; appendix Table S9, without a stated seed count,
+for Frostbite, Breakout and Asterix.
 
 **Figures.** [figures/FIGURES.md](figures/FIGURES.md) shows the claims as
-Figures 1–7.
+Figures 1–8.
 
 ## C1 Zero-shot programs contain algorithms but score from 0 to the cap
 
@@ -106,9 +123,9 @@ Figures 1–7.
       summary of the transcript.
 - **Limitations.**
   - One run per game.
-  - Whether the measured fact is needed is untested (C11).
-- **Would change it.** The phase ablation (C11) showing that calibration is or is
-  not needed.
+  - Necessity is tested only for the laser phase (C11), where it holds.
+- **Would change it.** A second run per game, showing whether the same facts are
+  found again.
 
 ## C3 Structural revisions after specific failures precede the qualitative jumps
 
@@ -236,6 +253,9 @@ Figures 1–7.
     - adaptive − fixed at 2.0, original: +629.7, adaptive better on 20/20;
     - adaptive − fixed at calibrated, original: +45.9, adaptive better on 13/20;
     - adaptive − fixed at calibrated, snow: −417.9, fixed better on 17/20.
+  - Interaction (R₂ − R₄) − (R₁ − R₃), adaptive against fixed at calibrated:
+    −463.8, negative on 14/20 starts. Exact two-sided sign-flip test over the 20
+    paired starts, computed here: p = 0.012.
   - The estimate is updated at L136 (`self.steer = 0.75 * self.steer + 0.25 * eff`)
     and divides the lane-change cost: `tmove = abs(cp - p_c) / self.steer`
     (L176).
@@ -304,6 +324,27 @@ Figures 1–7.
     frames the others score 4,809.75 (King Kong), 18,327 (Ms. Pac-Man) and
     60,722 (Seaquest); Venture D's evaluation is incomplete (8,956 over the 16
     of 20 episodes without a policy response timeout).
+  - Steady rate, from the held-out episodes: the mean scoring rate after 108k
+    frames divided by the mean rate before is 1.01 for Donkey Kong D, 0.94 for
+    Montezuma's Revenge D and 1.00 for Kangaroo D. Their 800k scores are 5.4,
+    7.0 and 7.4 times their 108k scores; Donkey Kong's episodes end in round 125
+    at about 574k frames. Frostbite D ends in game over, 17 of 20 episodes
+    before 108k frames.
+  - Matched to ESBM at a 20k-frame cap, sticky p = 0 (Baselines record; APF 20
+    starts, ESBM 5 seeds where stated):
+
+    | Game | APF policy | APF | ESBM | Note |
+    |---|---|---:|---:|---|
+    | Frostbite | Frostbite D | 75,778.5 | 3,426 | |
+    | Seaquest | `apf-ab-seaquest-a-20261127-a01`, GPT-6.1-sol A, `e46c3c9b1e31` | 45,728 | 11,716 | |
+    | Breakout | `apf6t-breakout-b-20261204-a01`, DeepSeek B, `5eda9a4729cb` | 621.6 | 206 | |
+    | King Kong | `apf6-kingkong-d-20261207-a01`, `eb292dcaed49` | 2,699.5 | 2,726 | ESBM plays the first level only |
+    | Asterix | `apf6t-asterix-d-20261203-a01`, DeepSeek D, `3ecacda1950b` | 49,980 | 96,600 | |
+    | Kangaroo | Kangaroo D | 21,880 | 104,010 | not the same task: ESBM removes falling coconuts and repeats the first level |
+
+    The record also lists published ALE scores. They come from other
+    simulators, observation spaces and frame budgets, so they are context, not
+    a matched comparison.
 - **Limitations.**
   - Effective sample size (distinct returns of 20 episodes at 108k frames:
     Kangaroo 1, Donkey Kong 2, Montezuma's Revenge 14, Frostbite 20):
@@ -316,72 +357,120 @@ Figures 1–7.
   - JAXtari departs from the ALE in documented ways (GC: Montezuma's reward
     amounts, King Kong's missing rescue bonus). Published ALE scores are
     indicative only.
-- **Would change it.** Baselines on the same simulator and protocol; a second
+- **Would change it.** Agents trained in JAXtari under this protocol; a second
   learner per game.
 
 ## C9 Robustness to sticky actions
 
 - **Type.** Intervention on execution noise.
-- **Status.** Established for these two policies (P1).
-- **Evidence.** 108k frames, 20 starts per cell; percentages are of the held-out
-  108k score:
+- **Status.** Established for these eight policies (P1 for Donkey Kong and
+  Montezuma's Revenge, the Baselines record for the others).
+- **Evidence.** 108k frames, 20 new starts per cell; percentages are of the
+  held-out 108k mean at p = 0. GPT-6.1-sol unless marked:
 
   | Policy | p = 0.05 | p = 0.25 |
   |---|---|---|
+  | Ms. Pac-Man D, `479514ec27d5` | | 16,772 (91.5 % of 18,327) |
+  | Frostbite D | | 263,732.5 (81.3 % of 324,509) |
+  | Seaquest A, `e46c3c9b1e31` | | 153,931 (78.0 % of 197,225.5) |
+  | Breakout B, DeepSeek, `5eda9a4729cb` | | 383.4 (50.0 % of 767.1) |
+  | Asterix D, DeepSeek, `3ecacda1950b` | | 245,240 (44.6 % of 549,870) |
   | Donkey Kong D | 246,550 (96.6 % of 255,305); 16 cap, 4 game over | 72,950 (28.6 %); range 12,100–151,800, all game over |
+  | Kangaroo D | | 21,590 (17.4 % of 123,900) |
   | Montezuma's Revenge D | 11,255 (6.0 % of 188,700); range 600–74,100 | 3,635 (1.9 %); range 0–7,100, 13 game over |
 
+  - The three lowest are the three policies that cycle through their games'
+    screens (C8).
+- **Interpretation.** Their loops depend on exact timing. Read from the
+  Montezuma's Revenge code (fixed action sequences timed to a laser phase), not
+  tested for the other two.
 - **Limitations.**
   - The p = 0 reference is the held-out 108k checkpoint: other starts, and
-    `tools/evaluate.py` instead of the P1 harness.
+    `tools/evaluate.py` instead of a researcher harness.
   - p = 0.25 is the ALE standard (Machado et al. 2018).
+  - Eight policies from two models and three conditions; one per game.
 
-## C10 Phoenix L0 under `fast_player`: identification that improves prediction (pilot)
+## C10 Phoenix L0 under `fast_player`: identification that improves prediction and return
 
 - **Type.** Intervention, 2 games × 2 settings of the estimate.
-- **Status.** Pilot (P1): 4 paired starts per cell, 24k frames.
+- **Status.** Established for this policy at a 24k-frame cap (P1): a four-start
+  pilot, then 16 confirmation starts, 20 paired starts per cell.
 - **Evidence.** `apf6-phoenix-l0-20261207-a01`, `502572c63651`. `fast_player`
   doubles the player's step from 4 to 8 px per decision. The fixed version
   removes L581–582, so `self.speed` stays at its initial 4.0, the original
   game's speed. The estimate is the step of the planner's motion model
   (L343–345).
 
-  | Cell | Mean | Per start | Final estimate | Prediction error | Deaths |
-  |---|---:|---|---:|---:|---:|
-  | adaptive, original | 66,477.5 | 64,470 / 68,570 / 66,490 / 66,380; 4 cap | 4.00 | 0.35 px | 3 |
-  | fixed, original | 67,925 | 69,650 / 67,410 / 69,190 / 65,450; 4 cap | 4.00 | 0.24 px | 2 |
-  | adaptive, `fast_player` | 76,812.5 | 79,290 / 68,750 / 79,540 / 79,670; 3 cap, 1 game over | 8.0 on 3 starts, 4.25 on 1 | 0.70 px | 15 |
-  | fixed, `fast_player` | 63,052.5 | 40,710 / 52,830 / 80,600 / 78,070; 2 cap, 2 game over | 4.00 | 1.82 px | 13 |
+  | Cell | Mean | Median [range] | Reached the cap | Final estimate | Prediction error | Deaths |
+  |---|---:|---|---:|---:|---:|---:|
+  | adaptive, original | 66,333 | 66,435 [56,300–69,200] | 20/20 | 3.98 | 0.34 px | 10 |
+  | fixed, original | 66,504 | 66,540 [63,800–69,650] | 20/20 | 4.00 | 0.24 px | 19 |
+  | adaptive, `fast_player` | 75,577 | 79,670 [38,310–83,460] | 15/20 | 7.27; 8.0 on 14 of 20 | 0.71 px | 55 |
+  | fixed, `fast_player` | 55,474.5 | 51,515 [9,980–80,600] | 7/20 | 4.00 | 1.79 px | 69 |
 
-  - Interaction (R₂ − R₄) − (R₁ − R₃): +15,207.5; per start +43,760, +14,760,
-    +1,640, +670.
-- **Interpretation.** Lead with the prediction error: the return interaction
-  rests on the two starts where the fixed version ended in game over. Against
-  C6, the same kind of mechanism helps here and hurts in Enduro B; the
-  difference is plausibly where the estimate enters the decision.
-- **Limitations.** Four starts and 24k frames; one policy; a different model and
-  condition from C6.
-- **Would change it.** The same cells on 20 starts at 108k frames.
+  - Paired on the same starts: adaptive − fixed is +20,102.5 under
+    `fast_player`, adaptive better on 18/20, and −171 on the original game.
+  - Interaction (R₂ − R₄) − (R₁ − R₃): +20,273.5, positive on 19/20 starts.
+    Exact two-sided sign-flip test, computed here: p < 0.001. The record's
+    bootstrap 95 % interval is [+11,201, +29,828].
+  - Pilot alone (4 starts): +15,207.5; confirmation alone (16 starts):
+    +21,540.
+- **Interpretation.** Against C6, the same kind of mechanism helps here and
+  hurts in Enduro B. The difference is plausibly where the estimate enters the
+  decision: here the step of a forward model, there the divisor of a cost.
+- **Limitations.**
+  - 24k frames, not the 108k of the held-out evaluations.
+  - One policy, from a different model and condition than C6.
+- **Would change it.** The same cells at 108k frames; one program whose estimate
+  can be routed to either use.
 
-## C11 Montezuma's Revenge D laser-phase ablation (pending)
+## C11 Montezuma's Revenge D: the measured laser phase is needed
 
 - **Type.** Intervention.
-- **Status.** Pending. A separate session is running it.
-- **Design.** Fixed offset against offset calibrated from the skull, under
-  varied initial NOOPs. The measure is laser crossings survived.
+- **Status.** Established for this policy (phase-ablation record).
+- **Evidence.** `apf6-montezumarevenge-d-20261207-a01`, `83469650ffdc`. The
+  ablated version fixes `self.offset` at 20 instead of measuring it in L17; 20
+  is the line's own value for a skull at x = 85. Nothing else changes. Measure:
+  whether the first laser gate is crossed without dying.
+
+  | Starts | Frames | Version | Mean | First gate crossed | Laser deaths |
+  |---|---:|---|---:|---:|---:|
+  | start-up delay 0, 1, …, 30 frames (n = 31) | 24k | as learned | 51,500 | 31/31 | 0 |
+  | | | offset fixed | 29,567.7 | 17/31 | 46 |
+  | delay 0, 4, …, 124 frames, one laser period (n = 32) | 24k | as learned | 51,812.5 | 32/32 | 0 |
+  | | | offset fixed | 7,281.2 | 4/32 | 101 |
+  | the run's 20 held-out starts | 108k | as learned | 188,700 | 20/20 | 0 |
+  | | | offset fixed | 139,985 | 15/20 | 15 |
+
+  - With the offset fixed, the program dies at the first gate for delays of
+    0–13 frames and crosses for 14–30; over the whole period it crosses only at
+    16, 20, 24 and 28 frames. The five held-out starts it loses have delays of
+    1, 3, 7, 12 and 12 frames.
+  - Where it crosses, it scores as the original does: 177,900–196,300 on the
+    held-out starts, against 176,900–198,300.
+  - The original's 20 returns equal the held-out evaluation's 108k checkpoint
+    returns, and 4·(90 − x) of the skull's start position recovers the delay
+    to within 3 frames, modulo 128, on every start. Both checked here from the
+    record's rows.
+  - Mechanism, from the record's reading of the JAXtari source: the beams run
+    on a hidden 128-frame cycle, lethal for 92 frames and off for 36. The
+    program waits for phase 64 before every laser sprint (L151–160, L261);
+    with the measured offset that is the start of the off window.
+- **Limitations.**
+  - One policy and one fixed value. By the mechanism, another value would move
+    the window of working delays around the period; not run.
+  - The sweeps' seeds were chosen for their delay.
 
 ## Open work
 
-1. **C10, Phoenix L0 under `fast_player`.** Scale the pilot to 20 starts at 108k
-   frames.
-2. **C11, Montezuma phase ablation.** A separate session is running it.
-3. **C3, before and after each revision.** Approved; deferred until the machine
+1. **C3, before and after each revision.** Approved; deferred until the machine
    is free and a P1-style harness can evaluate candidates (C3).
-4. **Baselines.** Protocol decided: 108k frames primary, sticky actions at
-   p = 0.25 as the robustness check. The reference is open: agents trained in
-   JAXtari, or published ALE numbers with the simulator differences stated.
-5. **Seaquest L1 (GPT-6.1-sol).** Its evaluation has no result yet (Figure 6a).
-6. **P1 derived policies.** RESULTS.json points to policies in another session's
+2. **Baselines.** One matched published baseline so far, ESBM at a 20k-frame cap
+   (C8). Agents trained in JAXtari under this protocol remain open; so does the
+   check of the record's other published numbers against their papers.
+3. **C10 at 108k frames.** The Phoenix cells ran to 24k frames.
+4. **Seaquest L1 (GPT-6.1-sol).** Its evaluation has no result yet (Figure 8a).
+5. **P1 derived policies.** RESULTS.json points to policies in another session's
    scratch space. Commit them, or the diffs, if a reader needs to rerun a cell.
-7. **Optional, C5.** For four or five matched L0/D pairs, tabulate where each
+6. **Optional, C5.** For four or five matched L0/D pairs, tabulate where each
    unknown is resolved. This turns R2 from cases into counts.

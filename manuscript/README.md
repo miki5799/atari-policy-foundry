@@ -7,7 +7,8 @@ last, so that the narrative follows the evidence and not the other way round.
 |---|---|
 | [SKELETON.md](SKELETON.md) | The argument: the contribution in two sentences, operational terms, and each result as Question → Observation → Evidence → Takeaway → Limitation. |
 | [EVIDENCE.md](EVIDENCE.md) | One entry per claim, with run IDs, policy hashes, lines, numbers, sample sizes, type, status and limitations. |
-| [figures/FIGURES.md](figures/FIGURES.md) | Figures 1–7 with captions, and `make_figures.py`, which draws them from the run store and the committed records. |
+| [figures/FIGURES.md](figures/FIGURES.md) | Figures 1–8 with captions, and `make_figures.py`, which draws them from the run store and the committed records. |
+| [index.html](index.html) | The three files above as one page, with the figures where the text first cites them. `build_page.py` generates it; do not edit it by hand. |
 
 ## Order of work
 
