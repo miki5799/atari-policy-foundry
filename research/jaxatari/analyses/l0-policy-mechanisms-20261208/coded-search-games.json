@@ -1,0 +1,431 @@
+[
+ {
+  "file": "mspacman__sol__l0__apf6-mspacman-l0-20261205-a01.py",
+  "mechanisms": [
+   "conditional_rules",
+   "graph_search",
+   "forward_simulation",
+   "threat_or_utility_scoring",
+   "persistent_memory",
+   "online_parameter_estimation",
+   "hierarchical_subpolicies"
+  ],
+  "adaptation_level": "online_learning",
+  "adaptation_evidence": [
+   "L378: self.blocked[key] = self.t + 700 (edge blacklisted when stuck, reopened later via _repair L~456)",
+   "L755: self.speed = 0.93*self.speed + 0.07*amount (own speed estimated)",
+   "L775: self.offset_y = self.offset_y*0.7 + residual*0.3 (sprite-envelope offset learned from corridor motion)",
+   "L347: self.confirmed.add(key) (edges confirmed by observed traversal)",
+   "L267-ish _track_ghosts: ghost velocity from frame pairs (state_estimation)"
+  ],
+  "grounding": {
+   "schema_mismatches": [
+    "Wall rectangles are used as geometry only partially: rects containing pellets are discarded (L~160) and the rest only validate undotted corridors/edges. SCHEMA: 'Wall rectangles describe the currently displayed background, not collision geometry'. The policy hedges by learning confirmed/blocked edges from motion, so it is mostly consistent with the schema rather than contradicting it.",
+    "Reads o['width'],o['height'] (rubric names w,h); assumes obs has those keys, no schema contradiction found.",
+    "Ghost categories treated as threat states: BlueGhost non-lethal, WhiteGhost lethal 'late' warning; SCHEMA says categories are sprite colour, not mode, which fits."
+   ],
+   "prior_constants": [
+    "Defaults sx=8,sy=12 maze lattice spacing (estimated from pellets via _spacing, but defaults and range checks 5..16 / 6..24 are prior); wrap row test lx<=15, rx>=145 (L~290); screen width 160 hard-coded in wrap; power-ghost hunt constants. Pellet geometry in SCHEMA supports lattice inference, not these numbers."
+   ],
+   "action_assumptions": [
+    "FIRE never used; four cardinal actions only (2,3,5,4), direction held, assumes turns buffered at corners (early-turn window 2.2-3.3 px)."
+   ]
+  },
+  "likely_failure": "Hypothesis: strong planner but 3229 frames/1236 mean and min 150 suggests deaths to ghosts; the risk-weighted routing may still commit to dead ends, and a lattice built from pellet centres with learned offsets can mis-snap on levels/after eaten pellets (nodes needing _repair), producing stuck/blocked-edge loops (L378).",
+  "character": "A heavyweight maze-graph planner that infers its own lattice from pellets, learns passable edges and sprite offsets online, and routes by ghost-risk-inflated Dijkstra.",
+  "search_grounding": {
+   "search": "Dijkstra over weighted risk costs (_spread for ghost danger, _routes for goal costs)",
+   "nodes": "lattice nodes (i,j) from pellet centres, spacing estimated from pellets (default 8x12); plus power pellets, spawn node and filled straight gaps",
+   "passability": "pellet-bearing nodes assumed connected; undotted straight segments added only when no Wall rect intersects the segment (_free with margin 2); edges confirmed when player actually moved between nodes, blocked when stuck >=5-10 steps; wrap tunnel edges added for rows near both screen edges",
+   "wall_boxes_meaning": "treated as background, not collision truth: rects enclosing pellets are dropped; mostly consistent with SCHEMA",
+   "consistency": "consistent with SCHEMA; grounded in observation plus online correction. Not hard-coded maze."
+  }
+ },
+ {
+  "file": "mspacman__ds__l0__apf6t-mspacman-l0-s2-20261207-a01.py",
+  "mechanisms": [
+   "conditional_rules",
+   "graph_search",
+   "threat_or_utility_scoring",
+   "persistent_memory",
+   "hierarchical_subpolicies"
+  ],
+  "adaptation_level": "state_estimation",
+  "adaptation_evidence": [
+   "L182-204: ghost_last[cat]=(cell,t); approaching = (target-vector . ghost displacement) > 0 (ghost heading from consecutive frames)",
+   "L143: self.power_known[c]=self.t (power pellets remembered through blink-off, state memory)",
+   "L621: self.walk.update(additions) (accumulated walkable map)"
+  ],
+  "grounding": {
+   "schema_mismatches": [
+    "Treats Wall rects as collision geometry: _blocked() marks a cell blocked if its centre lies inside any Wall rect (L~572) and uses that to fill the walk set. SCHEMA: 'Wall rectangles describe the currently displayed background, not collision geometry' and ordinary pellets are 4x2 so cell centres rarely coincide.",
+    "Ghost tracking is keyed by category name (cat), so two same-category ghosts (e.g. two BlueGhosts, or Sue/Inky colour changes) collapse; SCHEMA says categories reflect current colour, not identity."
+   ],
+   "prior_constants": [
+    "TILE=8.0 square cells on both axes and COLS=20 (160/8) wrap width; Ms Pac-Man pellet rows/columns are not on an 8x8 lattice in y (sol infers ~12 px row spacing, this is hypothesis). SCHEMA gives no tile size.",
+    "Threat distances 2.25/3.8 cells, buffering window 8.5 px, fruit limit 8/15 are prior/hand-tuned."
+   ],
+   "action_assumptions": [
+    "Only the 4 directional actions; assumes the game buffers turn request until next intersection (_can_buffer comment); FIRE not used."
+   ]
+  },
+  "likely_failure": "Hypothesis: nodes are 8x8 cells with gaps filled by 'degree>=2' dilation, so path steps in cells do not align with the true corridor graph; yet it reached 2003 mean (best of the two) with 3745 frames, so deaths to ghosts rather than stalls. The grounding is crude but the simple chase-blue/flee/eat-nearest rules score better than the sol planner.",
+  "character": "A cell-grid BFS/Dijkstra with ghost penalty fields and hand-written priority rules (chase blue ghosts, flee to power pellet, eat nearest pellet), on an assumed 8 px tile lattice.",
+  "search_grounding": {
+   "search": "BFS (_bfs_plain, depth-limited) and Dijkstra with ghost-distance penalties (_dijkstra)",
+   "nodes": "8x8 pixel tiles (cell=(cx//8, cy//8)) containing a pellet/power pellet/fruit/player, plus tiles filled by 3 rounds of dilation if >=2 (>=3 without walls) walk neighbours and not 'blocked' by a Wall rect",
+   "passability": "walk-set membership; Wall rects used as hard obstacles if tile centre falls inside; horizontal wrap modulo 20",
+   "wall_boxes_meaning": "assumed to be collision solids; SCHEMA says they are only displayed background",
+   "consistency": "partially inconsistent: tile size 8 in y is prior, wall semantics contradict SCHEMA; the walk map is inferred largely from pellets, so it works despite this"
+  }
+ },
+ {
+  "file": "bankheist__sol__l0__apf6-bankheist-l0-20261207-a01.py",
+  "mechanisms": [
+   "conditional_rules",
+   "finite_state_machine",
+   "graph_search",
+   "forward_simulation",
+   "threat_or_utility_scoring",
+   "persistent_memory",
+   "online_parameter_estimation",
+   "hierarchical_subpolicies"
+  ],
+  "adaptation_level": "online_learning",
+  "adaptation_evidence": [
+   "L718: self.blocked[(source,d)] = self.t+22 (direction blacklisted at a node when stuck >=2)",
+   "L657: self.can_wait = False (disables dynamite-wait tactic after NOOP movement observed)",
+   "L644: self.speed = .87*self.speed + .13*moved (own speed)",
+   "L696: self.cop_speed = .90*self.cop_speed + .10*mean(speeds) (police speed)",
+   "L707: self.drain = .975*self.drain + .025*delta (fuel drain rate)"
+  ],
+  "grounding": {
+   "schema_mismatches": [
+    "None found: uses Wall rects as the drawn city (non-black pixels) which matches SCHEMA 'Wall boxes are the non-black parts of the city picture', cars drive on black streets. Uses Player/Police orientation as degrees clockwise from up (SCHEMA agrees). Gas_Tank value used as fuel, Life and Bank as given."
+   ],
+   "prior_constants": [
+    "153x203 pixel position grid (screen 160x210 minus 8x8 car), street test area(x+1..x+7) inner 6x6 empty; y band 30..185; city rows >=37; exit = upper-right passage at x=152 and lower rows wrap horizontally; 9 banks per city (robbed>=9 -> exit); initial cop_speed 2.2, speed 4; fuel drain = max_gas/850. SCHEMA supports Wall rects and 8x8 boxes but not the exit location, bank count, wrap, or speeds."
+   ],
+   "action_assumptions": [
+    "FIRE variants = dynamite drop behind the car (assumes dynamite is dropped at current position and kills pursuers); assumes diagonal action composes two cardinal moves along streets; assumes right edge exit leads to next town."
+   ]
+  },
+  "likely_failure": "Hypothesis: 800013 frames with cap_reached and mean 51.5 means it survives indefinitely but rarely robs banks: likely long 'hunt' wandering / exiting loops (self.hunt, exit triggers L~781-795: no_banks>20 and not police, city_age>850) or banks excluded as ineligible when near[q]<15, so it avoids police at the cost of score.",
+  "character": "Pixel-resolution street graph built from rasterised Wall boxes, with BFS distance fields, police risk maps, motion-model estimates and learned stuck-direction blacklists; very cautious.",
+  "search_grounding": {
+   "search": "BFS distance fields (goal_field, police near-field) plus weighted A*-like best-first plan() with risk, turn and blocked-edge costs",
+   "nodes": "every pixel position (x,y) of the 8x8 car top-left in a 153x203 grid within y band",
+   "passability": "pixel valid iff the inner 6x6 square at (x+1..x+7,y+1..y+7) contains no pixel of any rasterised Wall rect (integral image); cost terrain from clearance to walls; horizontal wrap edges added for lower rows; town exit lane separate",
+   "wall_boxes_meaning": "the drawn city blocks and HUD panels as solid, exactly as SCHEMA states",
+   "consistency": "well grounded in SCHEMA; priors only for exit position and wrap."
+  }
+ },
+ {
+  "file": "bankheist__ds__l0__apf6t-bankheist-l0-20261204-a01.py",
+  "mechanisms": [
+   "conditional_rules",
+   "finite_state_machine",
+   "graph_search",
+   "threat_or_utility_scoring",
+   "persistent_memory",
+   "hierarchical_subpolicies"
+  ],
+  "adaptation_level": "online_learning",
+  "adaptation_evidence": [
+   "L865/L1003: self.exit_fail.add(self.current_exit_key) (exit candidates blacklisted after being stuck/unreachable)",
+   "L870: self.detour_until = self.step + 4 (greedy detour mode after no-move)",
+   "L897-900: gas_max/gas_jump used to infer new town"
+  ],
+  "grounding": {
+   "schema_mismatches": [
+    "Uses Wall rects as obstacles inflated by pad=2 on a 2px grid: consistent with SCHEMA, but Player is treated as a point centre (8x8 car, SCHEMA 'native 8 x 8 collision boxes'), so clearance is underestimated by ~2 px per side.",
+    "Reads Player 'orientation' in 8 sectors (22.5 deg) while SCHEMA gives only road-direction degrees (90 steps)."
+   ],
+   "prior_constants": [
+    "2 px grid (80x105); exit candidates: right edge x=164 or top edge, upper rows <135, sorted by corner closeness; patrol points hard-coded ((20,30),(140,30),(20,170),...); rob_count>=9 -> exit; gas fractions 0.18/0.24; nav_walls filter y 12..196. SCHEMA does not state exit or bank count."
+   ],
+   "action_assumptions": [
+    "Dynamite dropped by FIRE-direction when cop is 9-36 px behind; assumes upper-right exit and that leaving at 9 banks is rewarded; assumes the opening at the screen edge is passable (allow_outside only in exit mode)."
+   ]
+  },
+  "likely_failure": "Hypothesis: car modelled as point with pad 2 (< half-car 4), so paths hug corners and the car sticks (no_move_steps>=3 -> detour). Returns 68 mean over 7235 frames: dies relatively fast to police (urgent threshold 16 px, escape step 9 px) and robs few banks.",
+  "character": "A single-step grid A* to the nearest bank with local police/dynamite repulsion and an exit-to-upper-right routine, grounded on inflated Wall rectangles.",
+  "search_grounding": {
+   "search": "A* (4-neighbour, penalty by wall adjacency) on 2px cells; fallback with lower padding",
+   "nodes": "2x2 pixel cells over 160x210 (80x105)",
+   "passability": "cell blocked iff overlaps a Wall rect inflated by pad 2 (and fallback pad 0); penalty = number of blocked neighbours",
+   "wall_boxes_meaning": "solid city blocks, consistent with SCHEMA, but car footprint (8x8) under-modelled as pad 2 point",
+   "consistency": "boxes exist and mean what is assumed; footprint under-inflation is a grounding gap (hypothesis)."
+  }
+ },
+ {
+  "file": "bankheist__ds__l0__apf6t-bankheist-l0-s2-20261206-a01.py",
+  "mechanisms": [
+   "conditional_rules",
+   "finite_state_machine",
+   "graph_search",
+   "threat_or_utility_scoring",
+   "persistent_memory",
+   "hierarchical_subpolicies"
+  ],
+  "adaptation_level": "memory",
+  "adaptation_evidence": [
+   "L710: self.last_player = pbox ; L521-523: self.town_banks += 1 (robbed banks counted from disappearance); L561: self.leaving = True (latched exit mode)"
+  ],
+  "grounding": {
+   "schema_mismatches": [
+    "Wall rects used as obstacles inflated by CAR_HALF=4 on a 4px grid (cell centres at 2 mod 4) with strict inequalities; consistent with SCHEMA 'Wall boxes ... city blocks' and 8x8 car, but a 4 px cell grid with full 4 px inflation may close narrow streets (hypothesis).",
+    "Player/Police 'orientation' used as 4-direction (v+45)//90 which matches SCHEMA."
+   ],
+   "prior_constants": [
+    "4 px grid (40x52); screen border cells blocked for centres <4 or >156 or cy>206; leave target scans column x=154 for the highest wall-free run (upper-right exit prior); leave when 9 banks, gas_frac<0.15 etc; _find_leave_target ymin 18..198. SCHEMA does not give these."
+   ],
+   "action_assumptions": [
+    "Dynamite by FIRE variant when a cop within 5-32 px lies behind (dot < -0.35); assumes up-right opening exits the town."
+   ]
+  },
+  "likely_failure": "Hypothesis: score 0 over 18370 frames: the A* grid with inflated walls on 4 px cells probably marks the 8-px streets blocked (cells at 2,6,10 px vs walls ending off-grid) so start/targets are unreachable and the controller falls back to _choose_direct/_clear_action (box test), reaching no bank; it never robs.",
+  "character": "Same plan as the other ds policy (A* to nearest bank, evade police, dynamite, exit) but with a coarser 4 px grid and stronger wall inflation.",
+  "search_grounding": {
+   "search": "A* with Euclid heuristic on 4px 4-connected cells with danger penalties; best-so-far path when unreachable",
+   "nodes": "4x4 pixel cells (40x52 grid), centres at 4k+2",
+   "passability": "cell blocked if centre +-4 overlaps any Wall rect (strict), plus border cells",
+   "wall_boxes_meaning": "solid, matches SCHEMA; but resolution+inflation may disconnect the street network",
+   "consistency": "semantically consistent; numerically fragile (hypothesis), explaining zero reward."
+  }
+ },
+ {
+  "file": "venture__sol__l0__apf6-venture-l0-20261207-a01.py",
+  "mechanisms": [
+   "conditional_rules",
+   "finite_state_machine",
+   "graph_search",
+   "forward_simulation",
+   "threat_or_utility_scoring",
+   "persistent_memory",
+   "online_parameter_estimation",
+   "hierarchical_subpolicies"
+  ],
+  "adaptation_level": "online_learning",
+  "adaptation_evidence": [
+   "L603: self.failures[self.entry_key] = self.failures.get(...)+1 (door failure counts, avoided later)",
+   "L732: self.door_variant[key] = ... + 1 (approach direction changed after being stuck at a door)",
+   "L673: self.speed[mode][axis] = 0.73*... + 0.27*value (own speed per mode)",
+   "L268: monster velocities tracked (state_estimation); wall motion velocity _wall_motion",
+   "L653: self.completed.add(self.entry_key)"
+  ],
+  "grounding": {
+   "schema_mismatches": [
+    "Wall boxes used as obstacles including moving walls (SCHEMA: 'in the first room of the first world also its four moving walls'): consistent. Door boxes used as doorways with normal inferred from aspect and screen centre (80,105)."
+   ],
+   "prior_constants": [
+    "Grid 80x105 of 2 px; centre (80,105) for door normal; player half-size hx=w/2-0.6; hall vs room by player size relative to first hall size and presence of doors/treasures; fallback hall waypoint (80,96/125); initial speeds 2.4 hall / 3.2 room; vantage distance 31; shot range 8..112; completed reset after 4 rooms. SCHEMA gives box sizes but not these speeds or centre."
+   ],
+   "action_assumptions": [
+    "FIRE variants shoot arrows in 8 directions along grid lines, assuming arrow goes in facing/pressed direction; shooting while moving; push through door by moving along normal; assumes 4 rooms per world."
+   ]
+  },
+  "likely_failure": "Hypothesis: 730 mean, with some runs reaching the 800k cap and others game_over, so it does reach treasure rooms but loses lives to monsters (hall monster pursuit, room hunting at 'vantage' points) or stalls at doors when door normal is wrong, and loops (cap).",
+  "character": "A careful navigation-and-combat controller: inflated-wall A* to doors and treasures, monster threat fields, forward-simulated candidate actions, door-failure learning.",
+  "search_grounding": {
+   "search": "Weighted A* (8-connected, octile heuristic) with risk costs; BFS to find exit",
+   "nodes": "2-pixel grid cells (80x105) centred at 2i+1",
+   "passability": "cell blocked if the player-sized box (half-extents from observed Player w/h minus 0.6, +0.15) overlaps an observed Wall rect, border cells blocked, monsters painted as blocked rects plus risk",
+   "wall_boxes_meaning": "drawn walls, as SCHEMA; moving walls tracked by frame differencing",
+   "consistency": "well grounded: player extents from the observation; door approach derived from Door boxes; priors only for centre/speeds."
+  }
+ },
+ {
+  "file": "venture__ds__l0__apf6t-venture-l0-20261204-a01.py",
+  "mechanisms": [
+   "conditional_rules",
+   "finite_state_machine",
+   "graph_search",
+   "threat_or_utility_scoring",
+   "persistent_memory",
+   "hierarchical_subpolicies"
+  ],
+  "adaptation_level": "memory",
+  "adaptation_evidence": [
+   "L265/L276: self.visited.add(self.current_door_key) (visited door keys, level counter); L219: moving_wall_threats from wall centre displacement (state_estimation of moving walls, last-frame centres at L319)"
+  ],
+  "grounding": {
+   "schema_mismatches": [
+    "Wall boxes treated as point obstacles with margin 1.5 (player size ignored: comment 'The current player object is not needed here'), while SCHEMA says player is a dot in the hall and a larger figure in a room; _classify_screen uses player width>=5 / height>=7 as room indicator, an assumption not given by SCHEMA.",
+    "Door key = rounded centre/8; Door box centre used as target (door is an opening: fine)."
+   ],
+   "prior_constants": [
+    "4 px grid 40x53; exit finder scans y 150..208 for lowest wall-free gap (hard-coded bottom exit, SCHEMA says nothing about exit locations); threat radii 20/24; rooms visited 4 -> new level; avoid distances 10-11. Prior knowledge of Venture layout."
+   ],
+   "action_assumptions": [
+    "Assumes shooting direction by alignment with 8 FIRE variants; assumes bottom of screen is the room exit; moving toward Door box centre enters the room."
+   ]
+  },
+  "likely_failure": "Hypothesis: 0 return over 129687 frames (game_over): point-sized navigation with margin 1.5 lets the room figure/hall dot clip walls, and the exit-by-bottom-gap rule plus nearest-door targeting can loop; the policy stays alive long but never collects, consistent with being stuck at doors/walls.",
+  "character": "Greedy nearest-door/treasure navigation by 4 px A* over point-inflated walls with ad-hoc monster avoidance and shooting.",
+  "search_grounding": {
+   "search": "A* (8-connected octile, 3200 expansion cap) with threat penalties",
+   "nodes": "4x4 pixel cells (40x53), walkable iff cell centre not within 1.5 px of a Wall rect",
+   "passability": "point-in-expanded-rect test, ignoring player size",
+   "wall_boxes_meaning": "solid, consistent with SCHEMA, but footprint ignored",
+   "consistency": "semantic match, geometric under-modelling; fallback to greedy when A* fails."
+  }
+ },
+ {
+  "file": "venture__ds__l0__apf6t-venture-l0-s2-20261206-a01.py",
+  "mechanisms": [
+   "conditional_rules",
+   "finite_state_machine",
+   "graph_search",
+   "threat_or_utility_scoring",
+   "persistent_memory",
+   "open_loop_script",
+   "hierarchical_subpolicies"
+  ],
+  "adaptation_level": "memory",
+  "adaptation_evidence": [
+   "L481: self.used_door_keys.append(key) (doors used); L386: self.walls_moving = sorted(old) != sorted(walls) (detects moving walls); L161/L260: _retry_direction timer scripts"
+  ],
+  "grounding": {
+   "schema_mismatches": [
+    "Wall boxes used as obstacles for A*, with player half-extent from observed Player w/h (consistent with SCHEMA). 'Hallmonster' prefix and 'Collectable' prefix matching OK."
+   ],
+   "prior_constants": [
+    "4 px grid 40x52; refs (80,105) for door normal; fallback (80,180)/(80,120)/(80,190) exit; player room size test h>=11 or (w>=7,h>=9); door key = centre/12; threat radius 11; speed step 4 for blocking test. SCHEMA gives none of these."
+   ],
+   "action_assumptions": [
+    "Assumes pushing in door normal for up to ~8 steps enters a room, then reversing/perpendicular wiggling 'retry' open-loop; assumes exit is bottom (80,190) when no door visible in room."
+   ]
+  },
+  "likely_failure": "Hypothesis: not evaluated (evaluations empty), so no score evidence. Likely weaknesses by code: open-loop door entry timer (entry_timer>12 abandon) and uninflated target cells; cannot be assessed.",
+  "character": "A mode-based hall/enter/room/exit state machine with timer-scripted door pushes and 4 px A* between waypoints.",
+  "search_grounding": {
+   "search": "A* (8-connected, integer octile) on 4px grid, first-step action only",
+   "nodes": "4x4 px cells (40x52), centres at 4k+2",
+   "passability": "cell blocked if centre lies within player half-extent (width/2-0.5+extra) of any Wall rect; extra 1 when walls move",
+   "wall_boxes_meaning": "drawn walls, as SCHEMA",
+   "consistency": "consistent; replans every step on the full wall list (O(cells*walls))."
+  }
+ },
+ {
+  "file": "gravitar__sol__l0__apf6-gravitar-l0-20261207-a01.py",
+  "mechanisms": [
+   "conditional_rules",
+   "finite_state_machine",
+   "graph_search",
+   "forward_simulation",
+   "threat_or_utility_scoring",
+   "persistent_memory",
+   "online_parameter_estimation",
+   "hierarchical_subpolicies"
+  ],
+  "adaptation_level": "online_learning",
+  "adaptation_evidence": [
+   "L168: self.turn_rate = clamp(self.turn_rate*0.87 + ...) (turn rate learned)",
+   "L197: self.power = clamp(self.power*0.91 + estimate*0.09) (thrust power by regression)",
+   "L202: self.gx = self.gx*0.90+gx*0.10 (gravity estimated)",
+   "L650: self.blacklist[self.target] = self.t+170 (target blacklisted after 290 steps without success)",
+   "L591: self.fuel_skip = self.t+180 (fuel pickup retry delay)"
+  ],
+  "grounding": {
+   "schema_mismatches": [
+    "Terrain boxes used as solid rectangles (SCHEMA: 'Terrain boxes outline the landscape'); outline vs filled solid is not defined by SCHEMA, policy treats them as obstacles with margin 6. Orientation 0..15 clockwise from up, as SCHEMA. SpawnMarker/Obstacle used only to pick map scene."
+   ],
+   "prior_constants": [
+    "Playfield bounds x 4..156, y 24..197 (grid 39x44 at 4 px, origin (4,24)); exit at y=17 top; initial power 0.42, gravity 0.075 in planets (then estimated); scene detection thresholds; stage radii 48/62/75 and 30/42/54 for reactor; fuel<4300 refuel. SCHEMA gives screen size but not these."
+   ],
+   "action_assumptions": [
+    "Every action contains FIRE (compose returns 1/10/11/12/13/14/15/16/17), assuming FIRE cost-free; DOWN+FIRE (13) as shield while thrust uses UPFIRE; assumes left/right rotate by one step per press and orientation reflects it; assumes tractor/shield need DOWN."
+   ]
+  },
+  "likely_failure": "Hypothesis: 175 mean over 4390 frames: dies landing/hovering near terrain in planets (lift/aim phases, coast_safe margins) or to bunker fire; map scoring requires entering planet, which it manages, but the returns are small (bunkers 250).",
+  "character": "A physics-aware flyer that identifies thrust, turn rate and gravity online, plans A* stage points around Terrain boxes, and runs a lift/aim/fire phase machine on bunkers.",
+  "search_grounding": {
+   "search": "A* (8-connected, octile heuristic, 2100 expansion cap) on 39x44 grid of 4 px cells",
+   "nodes": "4px lattice at (4+4i, 24+4j)",
+   "passability": "cell blocked if within 6 px margin of any Terrain rect (solids) or map Planet/Obstacle rects; plus line_clear segment tests for waypoints",
+   "wall_boxes_meaning": "Terrain boxes assumed solid; SCHEMA says they 'outline the landscape' (hypothesis: sizes may be thin segments or filled blocks)",
+   "consistency": "mostly consistent: uses only schema categories; used only for waypoints, with online recover/blacklist if stuck."
+  }
+ },
+ {
+  "file": "gravitar__ds__l0__apf6t-gravitar-l0-20261204-a01.py",
+  "mechanisms": [
+   "conditional_rules",
+   "threat_or_utility_scoring",
+   "persistent_memory",
+   "finite_state_machine"
+  ],
+  "adaptation_level": "online_learning",
+  "adaptation_evidence": [
+   "L372-378: offset = 10.0 if ... ; hover_y = 62.0 (after target_time>90/240 without score, tactic changes); L346: self.target_time = 0 when score_gained"
+  ],
+  "grounding": {
+   "schema_mismatches": [
+    "Terrain boxes used as repulsive rects (potential field); SCHEMA defines Terrain as outlines; no path planning. Player orientation 0..15 as SCHEMA."
+   ],
+   "prior_constants": [
+    "Screen bounds 18..142, y 12..198; hover_y 45; altitude limit y>74 then climb; _too_low p[1]>145; solar target (80,35); reactor d<24, 26 steps; fuel<3000. SCHEMA supports none."
+   ],
+   "action_assumptions": [
+    "FIRE in nearly all actions; DOWN (5) = shield/tractor; desired heading rotation by one step per press; thrust only when exactly aligned (diff==0); assumes ship hovering above bunker firing downward is effective."
+   ]
+  },
+  "likely_failure": "Hypothesis: 0 mean (one eval 12.5) with 3142 frames: thrust only if exact heading alignment (abs(diff)==0), gravity pulls ship into terrain during rotation; potential-field to targets without a planner likely crashes on map obstacles/planets (solar view attraction without sun avoidance beyond Obstacle).",
+  "character": "A reactive potential-field flyer that steers toward the nearest planet/bunker and fires continuously, with stall-triggered hover offsets."
+ },
+ {
+  "file": "gravitar__ds__l0__apf6t-gravitar-l0-20261205-a01.py",
+  "mechanisms": [
+   "conditional_rules",
+   "threat_or_utility_scoring",
+   "persistent_memory",
+   "finite_state_machine",
+   "forward_simulation"
+  ],
+  "adaptation_level": "state_estimation",
+  "adaptation_evidence": [
+   "L345: self.vx = 0.55*self.vx + 0.45*dx (velocity estimate); L292/L308: lock_x/lock_y target lock; L79: fire_cd=2 trigger cooldown; ground-crash prediction pred_y = py + vy*8"
+  ],
+  "grounding": {
+   "schema_mismatches": [
+    "Terrain boxes used both as potential-field repulsion and a line-of-sight test (_line_clear uses rect containment); SCHEMA: outlines, so thin/filled uncertain. Reads hud['ReactorTimer'] and uses 'Fuel' consistently."
+   ],
+   "prior_constants": [
+    "Screen 160x210 bounds with margin 14; avoidance radii 18/28; altitude need_up py>168; ground-level 34 px; timer>10 for reactor; fuel<2000. Not in SCHEMA."
+   ],
+   "action_assumptions": [
+    "FIRE toggled (cooldown 2) assuming FIRE is edge triggered; DOWN=shield; rotation one step per press; thrust gated on |delta|<=1."
+   ]
+  },
+  "likely_failure": "Hypothesis: 0 return over 2624 frames: lacks a gravity model and altitude control beyond heuristics; likely crashes into terrain/planet or dies before scoring.",
+  "character": "A potential-field and PD-style flyer with velocity estimation, crash prediction and line-of-sight gating."
+ },
+ {
+  "file": "gravitar__ds__l0__apf6t-gravitar-l0-s2-20261206-a01.py",
+  "mechanisms": [
+   "conditional_rules",
+   "finite_state_machine",
+   "threat_or_utility_scoring",
+   "persistent_memory",
+   "hierarchical_subpolicies"
+  ],
+  "adaptation_level": "online_learning",
+  "adaptation_evidence": [
+   "L414: self.rage_until = self.step + 80 (strategy switch after progress_step>1500 steps without score); L192: self.vx = 0.45*self.vx + 0.55*mdx (velocity)"
+  ],
+  "grounding": {
+   "schema_mismatches": [
+    "Terrain top y used to set hold height (top-30 clamped 12..82), Terrain centres as repulsion points in reactor; SCHEMA: outlines. Hazard at (80,105) 'likely central killer-sun' invented when no Obstacle."
+   ],
+   "prior_constants": [
+    "hold range 12..82; view detection by categories; speeds 2.5/3.0; reactor timer<=8 exit; fuel<2800; centre sun (80,105) hazard radius 50. SCHEMA does not describe a sun."
+   ],
+   "action_assumptions": [
+    "FIRE=heading exact match required (diff==0) to shoot; DOWN (5) to tractor fuel; shields via DOWNFIRE (13) every other step; rotation one step per press."
+   ]
+  },
+  "likely_failure": "Hypothesis: best ds gravitar (580, 5326 frames): hovering above bunkers at a hold height computed from terrain top and firing when aligned works moderately; failures likely crashes while rotating (no gravity model) or fuel exhaustion.",
+  "character": "A hover-above-bunker shooter using terrain top to choose altitude and exact-heading firing, with solar-map attraction and obstacle repulsion."
+ }
+]
