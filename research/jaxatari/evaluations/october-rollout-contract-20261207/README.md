@@ -47,7 +47,7 @@ original score under the October contract.
 | Donkey Kong rollout | 981,900 | – | 49,450 (300) |
 
 - NOOP starts alone leave Ms. Pac-Man scores within noise of October; the
-  simulator change costs three of the four policies about 35–40%.
+  simulator change costs three of the four policies 35–46% (fixed0-free 23%).
 - Seaquest: all 20 episodes reach the 800K cap with 180–27,990 points. The
   policy survives but stops scoring, as fixed0-rollout did on `jaxtari-v1`.
 - Frostbite and Donkey Kong are bimodal: 7/20 Frostbite starts reach
