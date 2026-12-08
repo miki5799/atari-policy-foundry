@@ -32,6 +32,10 @@ intelligence appear when the model chooses them itself.
 - **Static scan, all 65 policies.** Category literals against `SCHEMA.md`, attributes
   that persist across steps, and online estimates of the form
   `x = a*x + b*observation`.
+  *(Follow-up note: this pattern scan under-detects leading-dot decimals, local/dict
+  EMAs, and sliding-window estimators, particularly in feedback-arm policies; see the
+  sensitive source audit and within-run revision verification in
+  [p0-mechanism-verification-20261208](../p0-mechanism-verification-20261208/README.md).)*
 - **Reading by rubric, 24 policies.** Sonnet 5.5 subagents read the policies of eight
   games against [RUBRIC.md](RUBRIC.md):
   - Ms. Pac-Man, Bank Heist, Venture, Gravitar:
