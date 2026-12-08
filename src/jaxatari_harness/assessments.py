@@ -504,8 +504,8 @@ def _sync_queue_state(queue_path, directories=(), *, remote=None, max_parallel=N
             elif item.get('state') == 'active' and _claim_age(item) > 120:
                 # No process watches this Colab session any more; executing again reattaches to it.
                 item.update(state='pending', worker=None)
-        elif item.get('state') == 'active' and st == 'failed' and _claim_age(item) > 120:
-            # Its process ended without the queue seeing it (the queue restarted): try again.
+        elif item.get('state') == 'active' and st in ('failed', 'evaluating') and _claim_age(item) > 120:
+            # Its process ended without the queue seeing it (the queue or the machine restarted): try again.
             item.update(state='pending', worker=None)
         elif item.get('state') == 'active' and st in ('reserved', None):
             # Keep a freshly claimed slot active for up to 120s while its worker initializes.
