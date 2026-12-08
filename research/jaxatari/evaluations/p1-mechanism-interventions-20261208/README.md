@@ -99,3 +99,9 @@ Evaluated on 20 seeds (`200003001–200003020`, `cap_frames=108,000`, `jaxtari-v
 | **Montezuma D** (`83469650ffdc`) | **`0.25`** | **`3,635.0 ± 1,827`** | `4,600 [0..7,100]` | **`1.9%`** | 7 `cap_reached`, 13 `game_over` |
 
 **Finding:** A **16× retention gap at `p=0.05`** (`96.6%` vs. `6.0%`) and **15× gap at `p=0.25`** (`28.6%` vs. `1.9%`) separates Donkey Kong D's closed-loop reactive control from Montezuma D's multi-step open-loop room macros (`self.seq`), while Montezuma D still clears early rooms (`3.6k–11.3k`) rather than collapsing to zero.
+
+---
+
+## 5. Montezuma's Revenge Phase-Calibration Causal Ablation
+
+See [montezuma-phase-ablation-20261208](../montezuma-phase-ablation-20261208/README.md) for the single-line ablation of `apf6-montezumarevenge-d-20261207-a01`'s step-0 Skull-to-laser-clock calibration (`L17`: `self.offset = 4*(90 - sk)` → fixed `c = 20`), showing `31/31` vs. `17/31` clean first `keylaser` crossings across Atari `NOOP[0, 30]` (`51.5k` vs. `29.6k`, 6k dec), `32/32` vs. `4/32` across the full `128`-frame period (`51.8k` vs. `7.3k`, `0` vs. `101` laser deaths), and `188.7k` (`20/20`) vs. `140.0k` (`15/20`) on the 20 held-out 108k-frame evaluation seeds.
