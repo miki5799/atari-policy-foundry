@@ -1,0 +1,76 @@
+# P1 Mechanism-Level Interventions & Robustness Controls (8 December 2026)
+
+**Scope:** Controlled world × mechanism interventions and sticky-action robustness evaluations following [p0-mechanism-verification-20261208](../../analyses/p0-mechanism-verification-20261208/README.md) and Issue #85 (`v0.2`). All researcher-edited derivatives were executed in isolated diagnostic subprocesses (one `Runtime` per process, paired disjoint diagnostic seeds `200000101+`, leaving `.runs/` and `.local/jaxatari/run-registry.json` untouched). Full per-episode metrics are archived in [RESULTS.json](RESULTS.json).
+
+---
+
+## 1. Seaquest 1-Line Predicate Repair (`s1-b1-seaquest-free-20261116-a02`, `ee5d66ed6b4c`)
+
+**Intervention:** Single-clause edit at line 30 replacing `if y <= 46 and oxygen > self.last_oxygen:` with `if y <= 46 and (oxygen > self.last_oxygen or oxygen >= 64):`. Evaluated on 20 paired seeds (`200002001–200002020`, `cap_frames=108,000`, `sticky=0.0`) under both the policy's original training simulator (`jaxatari`) and current `jaxtari-v1`.
+
+| Simulator | Variant | Environment | Mean ± SD | Median `[Min..Max]` | Outcomes | `returning=True` | `y <= 46` |
+|---|---|---|---:|---:|---|---:|---:|
+| `jaxatari` *(orig)* | Original | Base | `177,641.5 ± 26,515` | `183,010 [127,810..211,360]` | 20 `game_over` | 12.1% | 17.1% |
+| `jaxatari` *(orig)* | **1-Line Fix** | Base | **`177,641.5 ± 26,515`** *(20/20 bit-identical)* | `183,010 [127,810..211,360]` | 20 `game_over` | 12.1% | 17.1% |
+| `jaxatari` *(orig)* | Original | `unlimited_oxygen` | **`1,787.0 ± 39.6`** | `1,770 [1,750..1,890]` | **20 `cap_reached`** | **98.5%** | **98.4%** |
+| `jaxatari` *(orig)* | **1-Line Fix** | `unlimited_oxygen` | **`266,892.0 ± 58,253`** *(20/20 wins, **149×**)* | `271,095 [61,480..365,250]` | 20 `game_over` | **2.9%** | **9.5%** |
+| `jaxtari-v1` | Original | Base | `14,340.0 ± 4,796` | `14,145 [6,280..23,540]` | 20 `game_over` | 2.6% | 6.7% |
+| `jaxtari-v1` | **1-Line Fix** | Base | **`14,340.0 ± 4,796`** *(20/20 bit-identical)* | `14,145 [6,280..23,540]` | 20 `game_over` | 2.6% | 6.7% |
+| `jaxtari-v1` | Original | `unlimited_oxygen` | **`1,896.0 ± 10.5`** | `1,900 [1,880..1,920]` | **20 `cap_reached`** | **98.0%** | **98.0%** |
+| `jaxtari-v1` | **1-Line Fix** | `unlimited_oxygen` | **`125,373.0 ± 21,004`** *(20/20 wins, **66×**)* | `124,065 [100,140..188,260]` | 20 `cap_reached` | **0.9%** | **1.1%** |
+
+**Finding:** Eliminating the proxy-signal latch is **bit-identical on 20/20 base seeds** while restoring `unlimited_oxygen` return **149×** on `jaxatari` (`+50.2%` above base) and **66×** on `jaxtari-v1`, cutting `returning=True` lockup from `98.0–98.5%` to `0.9–2.9%`.
+
+---
+
+## 2. Enduro B × `snow` Mechanism-Freezing 2×2 (`apf6t-enduro-b-20261204-a01`, `0d3d6cea18f2`)
+
+**Intervention:** Freeze `self.steer` and `self.drift` EMA updates (`L128–L137`) at (a) dry-road calibrated medians (`steer=5.15, drift=0.09`, measured independently on 5 non-eval calibration seeds `200000101–200000105`, mean `781.0`) and (b) initial prior (`steer=2.00, drift=0.50`). Evaluated on 20 paired seeds (`200001001–200001020`, `cap_frames=800,000`, `jaxtari-v1`).
+
+| Controller | Environment | Mean ± SD | Median `[Min..Max]` | `self.steer` Mean | Spin-Out Rate | Pass Day 2 (`≥1k`) |
+|---|---|---:|---:|---:|---:|---:|
+| **Adaptive** (online `steer`, `drift`) | Original | **`1,095.8 ± 319.6`** | `1,094 [493..1,389]` | `5.15` | 4.03% | 15/20 |
+| **Fixed-Calibrated** (`5.15`, `0.09`) | Original | `1,049.9 ± 279.7` | `1,075 [496..1,383]` | `5.15` | 4.01% | 14/20 |
+| **Fixed-Initial** (`2.00`, `0.50`) | Original | `466.1 ± 8.5` | `469 [443..476]` | `2.00` | 7.35% | 0/20 |
+| **Adaptive** (online `steer`, `drift`) | **`snow`** | **`519.0 ± 134.2`** | `495 [466..1,087]` | **`2.81`** | **5.17%** | **1/20** |
+| **Fixed-Calibrated** (`5.15`, `0.09`) | **`snow`** | **`936.9 ± 265.4`** | `1,083 [483..1,098]` | `5.15` | **4.08%** | **15/20** |
+| **Fixed-Initial** (`2.00`, `0.50`) | **`snow`** | `633.2 ± 268.9` | `489 [466..1,090]` | `2.00` | 5.19% | 5/20 |
+
+- **Paired contrasts (`n=20`):**
+  - *Calibration benefit (Original, Adaptive − Fixed-Initial):* **`+629.7`** (`20/20` wins).
+  - *Original nominal overhead (Original, Adaptive − Fixed-Calibrated):* `+45.9` (`13/20` wins).
+  - *Adaptation reversal under `snow` (Snow, Adaptive − Fixed-Calibrated):* **`−417.9`** (**Fixed-Calibrated wins 17/20 paired seeds**; Adaptive wins 2/20).
+- **Verified mechanism:** `self.steer` accurately tracks slippery snow physics (`5.15 → 2.81`, dipping to `0.80`), **yet hurts control** because `tmove = abs(cp - p_c) / self.steer` (`L176`, with `W_MOVE = 1.0` tuned around dry-road `steer ≈ 5.15`) inflates lateral-dodge cost 2×–6×, causing timid lane changes and higher spin-out rates (`5.17%` vs. `4.08%`). **Accurate online system identification is not sufficient for adaptive competence when downstream heuristic weights are co-tuned to the nominal regime.**
+
+---
+
+## 3. Phoenix L0 × `fast_player` Diagnostic Pilot (`apf6-phoenix-l0-20261207-a01`, `502572c63651`)
+
+**Intervention:** Freeze `self.speed` at its exact base-calibrated initial value `4.0` (removing only `L581–L582`; all other mechanisms unchanged). Evaluated on 4 paired pilot seeds (`200004001–200004004`, `cap_frames=24,000` / 6,000 decisions, `jaxtari-v1`) under Original (`PLAYER_STEP_SIZE=1`, `4 px/dec`) vs. `fast_player` (`PLAYER_STEP_SIZE=2`, `8 px/dec`).
+
+| Controller | Environment | Mean ± SD | Per-Seed Returns | Outcomes | Final `self.speed` | 1-Step Pred Error | Total Deaths |
+|---|---|---:|---|---|---:|---:|---:|
+| **Adaptive** | Original (`4 px/dec`) | `66,477.5 ± 1,675` | `[64,470, 68,570, 66,490, 66,380]` | 4 `cap` | `4.00` | `0.35 px` | 3 |
+| **Fixed `4.0`** | Original (`4 px/dec`) | `67,925.0 ± 1,912` | `[69,650, 67,410, 69,190, 65,450]` | 4 `cap` | `4.00` | `0.24 px` | 2 |
+| **Adaptive** | **`fast_player` (`8 px/dec`)** | **`76,812.5 ± 5,377`** | `[79,290, 68,750, 79,540, 79,670]` | 3 `cap`, 1 `go` | **`7.06`** *(hits `7.9998` by step 18)* | **`0.70 px`** | 15 |
+| **Fixed `4.0`** | **`fast_player` (`8 px/dec`)** | **`63,052.5 ± 19,469`** | `[40,710, 52,830, 80,600, 78,070]` | 2 `cap`, 2 `go` | `4.00` | **`1.82 px`** | 13 |
+
+- **Paired pilot DiD `(R₂ − R₄) − (R₁ − R₃)`:** **`+15,207.5`** (`[+43,760, +14,760, +1,640, +670]`, **positive on 4/4 pilot seeds**; `R₂ − R₄ = +13,760.0` vs. `R₁ − R₃ = −1,447.5`).
+- **Mechanistic contrast with Enduro B:** Because `self.speed` directly parameterizes forward kinematics (`x ± self.speed`) inside Phoenix L0's 18-step DP (`_plan`, `_short_risk`, shot lead), online convergence cuts 1-step prediction error **2.6×** (`1.82 → 0.70 px`) and converts a `−7.2%` speed-shift drop into a `+15.5%` gain. Pilot criteria are met; ready to scale to `n=20` seeds.
+
+---
+
+## 4. Sticky-Action Robustness Controls (`Donkey Kong D` & `Montezuma's Revenge D`)
+
+Evaluated on 20 seeds (`200003001–200003020`, `cap_frames=108,000`, `jaxtari-v1`), compared against each policy's existing `p=0.00` 108k-frame checkpoint mean (`255,305.0` for DK D; `188,700.0` for MR D).
+
+| Policy (`sha256[:12]`) | `p_sticky` | Mean ± SD | Median `[Min..Max]` | Retention vs. `p=0` | Outcomes |
+|---|---:|---:|---:|---:|---|
+| **Donkey Kong D** (`294dc54ecf56`) | `0.00` *(ref)* | `255,305.0` | `255,200 [255,200..255,900]` | `100.0%` | 20 active at 108k |
+| **Donkey Kong D** (`294dc54ecf56`) | **`0.05`** | **`246,550.0 ± 10,161`** | `249,250 [212,100..255,900]` | **`96.6%`** | 16 `cap_reached`, 4 `game_over` |
+| **Donkey Kong D** (`294dc54ecf56`) | **`0.25`** | **`72,950.0 ± 36,882`** | `70,700 [12,100..151,800]` | **`28.6%`** | 20 `game_over` |
+| **Montezuma D** (`83469650ffdc`) | `0.00` *(ref)* | `188,700.0` | `[176,900..198,300]` | `100.0%` | 20 active at 108k |
+| **Montezuma D** (`83469650ffdc`) | **`0.05`** | **`11,255.0 ± 17,651`** | `5,600 [600..74,100]` | **`6.0%`** | 13 `cap_reached`, 7 `game_over` |
+| **Montezuma D** (`83469650ffdc`) | **`0.25`** | **`3,635.0 ± 1,827`** | `4,600 [0..7,100]` | **`1.9%`** | 7 `cap_reached`, 13 `game_over` |
+
+**Finding:** A **16× retention gap at `p=0.05`** (`96.6%` vs. `6.0%`) and **15× gap at `p=0.25`** (`28.6%` vs. `1.9%`) separates Donkey Kong D's closed-loop reactive control from Montezuma D's multi-step open-loop room macros (`self.seq`), while Montezuma D still clears early rooms (`3.6k–11.3k`) rather than collapsing to zero.

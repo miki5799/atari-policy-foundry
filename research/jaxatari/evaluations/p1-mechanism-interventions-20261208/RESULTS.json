@@ -1,0 +1,6672 @@
+{
+  "dk_d_sticky005": {
+    "game": "donkeykong",
+    "policy": ".runs/donkeykong/apf6-donkeykong-d-20261207-a01/private/frozen/policy.py",
+    "mods": [],
+    "sticky": 0.05,
+    "cap_frames": 108000,
+    "n_episodes": 20,
+    "mean_return": 246550.0,
+    "min_return": 212100.0,
+    "max_return": 255900.0,
+    "outcomes": {
+      "cap_reached": 16,
+      "game_over": 4
+    },
+    "mean_decisions": 26630.95,
+    "elapsed_seconds": 374.6,
+    "episodes": [
+      {
+        "seed": 200003001,
+        "return": 233000.0,
+        "decisions": 25209,
+        "native_frames": 100859,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 55400.0
+        }
+      },
+      {
+        "seed": 200003002,
+        "return": 233800.0,
+        "decisions": 25359,
+        "native_frames": 101461,
+        "noop_native_frames": 26,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 56100.0
+        }
+      },
+      {
+        "seed": 200003003,
+        "return": 255900.0,
+        "decisions": 27000,
+        "native_frames": 108028,
+        "noop_native_frames": 27,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 56100.0,
+          "108000": 255900.0
+        }
+      },
+      {
+        "seed": 200003004,
+        "return": 246500.0,
+        "decisions": 27000,
+        "native_frames": 108023,
+        "noop_native_frames": 22,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 51900.0,
+          "108000": 246500.0
+        }
+      },
+      {
+        "seed": 200003005,
+        "return": 251400.0,
+        "decisions": 27000,
+        "native_frames": 108009,
+        "noop_native_frames": 8,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 55400.0,
+          "108000": 251400.0
+        }
+      },
+      {
+        "seed": 200003006,
+        "return": 252000.0,
+        "decisions": 27000,
+        "native_frames": 108026,
+        "noop_native_frames": 25,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 52500.0,
+          "108000": 252000.0
+        }
+      },
+      {
+        "seed": 200003007,
+        "return": 255200.0,
+        "decisions": 27000,
+        "native_frames": 108002,
+        "noop_native_frames": 1,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 55400.0,
+          "108000": 255200.0
+        }
+      },
+      {
+        "seed": 200003008,
+        "return": 246400.0,
+        "decisions": 27000,
+        "native_frames": 108012,
+        "noop_native_frames": 11,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 55400.0,
+          "108000": 246400.0
+        }
+      },
+      {
+        "seed": 200003009,
+        "return": 255200.0,
+        "decisions": 27000,
+        "native_frames": 108020,
+        "noop_native_frames": 19,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 55400.0,
+          "108000": 255200.0
+        }
+      },
+      {
+        "seed": 200003010,
+        "return": 244200.0,
+        "decisions": 26530,
+        "native_frames": 106130,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 55400.0
+        }
+      },
+      {
+        "seed": 200003011,
+        "return": 252300.0,
+        "decisions": 27000,
+        "native_frames": 108027,
+        "noop_native_frames": 26,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 56100.0,
+          "108000": 252300.0
+        }
+      },
+      {
+        "seed": 200003012,
+        "return": 247200.0,
+        "decisions": 27000,
+        "native_frames": 108026,
+        "noop_native_frames": 25,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 56100.0,
+          "108000": 247200.0
+        }
+      },
+      {
+        "seed": 200003013,
+        "return": 247000.0,
+        "decisions": 27000,
+        "native_frames": 108031,
+        "noop_native_frames": 30,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 56100.0,
+          "108000": 247000.0
+        }
+      },
+      {
+        "seed": 200003014,
+        "return": 251500.0,
+        "decisions": 27000,
+        "native_frames": 108011,
+        "noop_native_frames": 10,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 55400.0,
+          "108000": 251500.0
+        }
+      },
+      {
+        "seed": 200003015,
+        "return": 251800.0,
+        "decisions": 27000,
+        "native_frames": 108013,
+        "noop_native_frames": 12,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 55500.0,
+          "108000": 251800.0
+        }
+      },
+      {
+        "seed": 200003016,
+        "return": 212100.0,
+        "decisions": 23521,
+        "native_frames": 94113,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 56100.0
+        }
+      },
+      {
+        "seed": 200003017,
+        "return": 245700.0,
+        "decisions": 27000,
+        "native_frames": 108003,
+        "noop_native_frames": 2,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 55400.0,
+          "108000": 245700.0
+        }
+      },
+      {
+        "seed": 200003018,
+        "return": 251300.0,
+        "decisions": 27000,
+        "native_frames": 108008,
+        "noop_native_frames": 7,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 51800.0,
+          "108000": 251300.0
+        }
+      },
+      {
+        "seed": 200003019,
+        "return": 251400.0,
+        "decisions": 27000,
+        "native_frames": 108003,
+        "noop_native_frames": 2,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 55400.0,
+          "108000": 251400.0
+        }
+      },
+      {
+        "seed": 200003020,
+        "return": 247100.0,
+        "decisions": 27000,
+        "native_frames": 108030,
+        "noop_native_frames": 29,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 56100.0,
+          "108000": 247100.0
+        }
+      }
+    ]
+  },
+  "dk_d_sticky025": {
+    "game": "donkeykong",
+    "policy": ".runs/donkeykong/apf6-donkeykong-d-20261207-a01/private/frozen/policy.py",
+    "mods": [],
+    "sticky": 0.25,
+    "cap_frames": 108000,
+    "n_episodes": 20,
+    "mean_return": 72950.0,
+    "min_return": 12100.0,
+    "max_return": 151800.0,
+    "outcomes": {
+      "game_over": 20
+    },
+    "mean_decisions": 9299.75,
+    "elapsed_seconds": 215.64,
+    "episodes": [
+      {
+        "seed": 200003001,
+        "return": 55500.0,
+        "decisions": 6498,
+        "native_frames": 26016,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 51600.0
+        }
+      },
+      {
+        "seed": 200003002,
+        "return": 90600.0,
+        "decisions": 10337,
+        "native_frames": 41374,
+        "noop_native_frames": 26,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 48600.0
+        }
+      },
+      {
+        "seed": 200003003,
+        "return": 100600.0,
+        "decisions": 11020,
+        "native_frames": 44106,
+        "noop_native_frames": 27,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 52300.0
+        }
+      },
+      {
+        "seed": 200003004,
+        "return": 51100.0,
+        "decisions": 7147,
+        "native_frames": 28609,
+        "noop_native_frames": 22,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 51100.0
+        }
+      },
+      {
+        "seed": 200003005,
+        "return": 133600.0,
+        "decisions": 16115,
+        "native_frames": 64466,
+        "noop_native_frames": 8,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 55400.0
+        }
+      },
+      {
+        "seed": 200003006,
+        "return": 151800.0,
+        "decisions": 16332,
+        "native_frames": 65351,
+        "noop_native_frames": 25,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 52200.0
+        }
+      },
+      {
+        "seed": 200003007,
+        "return": 44500.0,
+        "decisions": 6684,
+        "native_frames": 26735,
+        "noop_native_frames": 1,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 40500.0
+        }
+      },
+      {
+        "seed": 200003008,
+        "return": 66600.0,
+        "decisions": 7583,
+        "native_frames": 30341,
+        "noop_native_frames": 11,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 51800.0
+        }
+      },
+      {
+        "seed": 200003009,
+        "return": 12100.0,
+        "decisions": 3013,
+        "native_frames": 12069,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003010,
+        "return": 107200.0,
+        "decisions": 14297,
+        "native_frames": 57196,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 40600.0
+        }
+      },
+      {
+        "seed": 200003011,
+        "return": 67400.0,
+        "decisions": 7653,
+        "native_frames": 30638,
+        "noop_native_frames": 26,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 52500.0
+        }
+      },
+      {
+        "seed": 200003012,
+        "return": 25700.0,
+        "decisions": 5759,
+        "native_frames": 23059,
+        "noop_native_frames": 25,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003013,
+        "return": 74600.0,
+        "decisions": 8471,
+        "native_frames": 33912,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 52300.0
+        }
+      },
+      {
+        "seed": 200003014,
+        "return": 89400.0,
+        "decisions": 9856,
+        "native_frames": 39434,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 52500.0
+        }
+      },
+      {
+        "seed": 200003015,
+        "return": 22100.0,
+        "decisions": 4092,
+        "native_frames": 16380,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003016,
+        "return": 57900.0,
+        "decisions": 6681,
+        "native_frames": 26755,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 53900.0
+        }
+      },
+      {
+        "seed": 200003017,
+        "return": 74000.0,
+        "decisions": 12390,
+        "native_frames": 49560,
+        "noop_native_frames": 2,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 29600.0
+        }
+      },
+      {
+        "seed": 200003018,
+        "return": 74000.0,
+        "decisions": 9519,
+        "native_frames": 38081,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 51600.0
+        }
+      },
+      {
+        "seed": 200003019,
+        "return": 118300.0,
+        "decisions": 17034,
+        "native_frames": 68137,
+        "noop_native_frames": 2,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 40800.0
+        }
+      },
+      {
+        "seed": 200003020,
+        "return": 42000.0,
+        "decisions": 5514,
+        "native_frames": 22084,
+        "noop_native_frames": 29,
+        "outcome": "game_over",
+        "checkpoints": {}
+      }
+    ]
+  },
+  "enduro_b_adapt_orig": {
+    "game": "enduro",
+    "policy": ".runs/enduro/apf6t-enduro-b-20261204-a01/private/frozen/policy.py",
+    "mods": [],
+    "sticky": 0.0,
+    "cap_frames": 800000,
+    "n_episodes": 20,
+    "mean_return": 1095.75,
+    "min_return": 493.0,
+    "max_return": 1389.0,
+    "outcomes": {
+      "game_over": 20
+    },
+    "mean_decisions": 13475.35,
+    "elapsed_seconds": 56.52,
+    "episodes": [
+      {
+        "seed": 200001001,
+        "return": 1090.0,
+        "decisions": 13308,
+        "native_frames": 53248,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 451.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1548,
+          "steer_min": 1.0293,
+          "steer_max": 6.7672,
+          "steer_final": 5.8806,
+          "drift_mean": 0.0889,
+          "drift_abs_mean": 1.0027,
+          "spin_decisions": 531,
+          "spin_rate": 0.0399
+        }
+      },
+      {
+        "seed": 200001002,
+        "return": 1389.0,
+        "decisions": 16639,
+        "native_frames": 66560,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 434.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1609,
+          "steer_min": 1.3942,
+          "steer_max": 6.7539,
+          "steer_final": 6.1435,
+          "drift_mean": 0.239,
+          "drift_abs_mean": 1.0526,
+          "spin_decisions": 639,
+          "spin_rate": 0.0384
+        }
+      },
+      {
+        "seed": 200001003,
+        "return": 1090.0,
+        "decisions": 13307,
+        "native_frames": 53248,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 444.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 0.9135,
+          "steer_max": 6.6725,
+          "steer_final": 5.8536,
+          "drift_mean": 0.0814,
+          "drift_abs_mean": 1.0086,
+          "spin_decisions": 571,
+          "spin_rate": 0.0429
+        }
+      },
+      {
+        "seed": 200001004,
+        "return": 1389.0,
+        "decisions": 16639,
+        "native_frames": 66560,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 434.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1609,
+          "steer_min": 1.3942,
+          "steer_max": 6.7539,
+          "steer_final": 6.1435,
+          "drift_mean": 0.239,
+          "drift_abs_mean": 1.0526,
+          "spin_decisions": 639,
+          "spin_rate": 0.0384
+        }
+      },
+      {
+        "seed": 200001005,
+        "return": 1090.0,
+        "decisions": 13308,
+        "native_frames": 53248,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 451.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1548,
+          "steer_min": 1.0293,
+          "steer_max": 6.7672,
+          "steer_final": 5.8806,
+          "drift_mean": 0.0889,
+          "drift_abs_mean": 1.0027,
+          "spin_decisions": 531,
+          "spin_rate": 0.0399
+        }
+      },
+      {
+        "seed": 200001006,
+        "return": 1389.0,
+        "decisions": 16638,
+        "native_frames": 66560,
+        "noop_native_frames": 9,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 434.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1611,
+          "steer_min": 1.3942,
+          "steer_max": 6.7539,
+          "steer_final": 6.1435,
+          "drift_mean": 0.239,
+          "drift_abs_mean": 1.0526,
+          "spin_decisions": 638,
+          "spin_rate": 0.0383
+        }
+      },
+      {
+        "seed": 200001007,
+        "return": 1346.0,
+        "decisions": 16637,
+        "native_frames": 66560,
+        "noop_native_frames": 15,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 453.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1492,
+          "steer_min": 1.3265,
+          "steer_max": 6.6225,
+          "steer_final": 6.1684,
+          "drift_mean": 0.2336,
+          "drift_abs_mean": 1.043,
+          "spin_decisions": 671,
+          "spin_rate": 0.0403
+        }
+      },
+      {
+        "seed": 200001008,
+        "return": 1389.0,
+        "decisions": 16638,
+        "native_frames": 66560,
+        "noop_native_frames": 9,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 434.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1611,
+          "steer_min": 1.3942,
+          "steer_max": 6.7539,
+          "steer_final": 6.1435,
+          "drift_mean": 0.239,
+          "drift_abs_mean": 1.0526,
+          "spin_decisions": 638,
+          "spin_rate": 0.0383
+        }
+      },
+      {
+        "seed": 200001009,
+        "return": 1356.0,
+        "decisions": 16638,
+        "native_frames": 66560,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 439.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1104,
+          "steer_min": 1.3632,
+          "steer_max": 6.6137,
+          "steer_final": 5.931,
+          "drift_mean": 0.2252,
+          "drift_abs_mean": 1.028,
+          "spin_decisions": 785,
+          "spin_rate": 0.0472
+        }
+      },
+      {
+        "seed": 200001010,
+        "return": 495.0,
+        "decisions": 6649,
+        "native_frames": 26624,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 436.0
+        },
+        "telemetry": {
+          "steer_mean": 5.2028,
+          "steer_min": 1.4086,
+          "steer_max": 6.7219,
+          "steer_final": 5.9985,
+          "drift_mean": 0.1068,
+          "drift_abs_mean": 1.0215,
+          "spin_decisions": 250,
+          "spin_rate": 0.0376
+        }
+      },
+      {
+        "seed": 200001011,
+        "return": 1346.0,
+        "decisions": 16639,
+        "native_frames": 66560,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 453.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1488,
+          "steer_min": 1.3265,
+          "steer_max": 6.6225,
+          "steer_final": 6.1684,
+          "drift_mean": 0.2336,
+          "drift_abs_mean": 1.0428,
+          "spin_decisions": 673,
+          "spin_rate": 0.0404
+        }
+      },
+      {
+        "seed": 200001012,
+        "return": 493.0,
+        "decisions": 6656,
+        "native_frames": 26624,
+        "noop_native_frames": 1,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 439.0
+        },
+        "telemetry": {
+          "steer_mean": 5.0647,
+          "steer_min": 1.3927,
+          "steer_max": 6.6418,
+          "steer_final": 4.3301,
+          "drift_mean": 0.0456,
+          "drift_abs_mean": 0.9825,
+          "spin_decisions": 329,
+          "spin_rate": 0.0494
+        }
+      },
+      {
+        "seed": 200001013,
+        "return": 1090.0,
+        "decisions": 13307,
+        "native_frames": 53248,
+        "noop_native_frames": 21,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 451.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1962,
+          "steer_min": 1.1762,
+          "steer_max": 6.791,
+          "steer_final": 2.7499,
+          "drift_mean": 0.0917,
+          "drift_abs_mean": 1.0197,
+          "spin_decisions": 479,
+          "spin_rate": 0.036
+        }
+      },
+      {
+        "seed": 200001014,
+        "return": 1346.0,
+        "decisions": 16639,
+        "native_frames": 66560,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 453.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1488,
+          "steer_min": 1.3265,
+          "steer_max": 6.6225,
+          "steer_final": 6.1684,
+          "drift_mean": 0.2336,
+          "drift_abs_mean": 1.0428,
+          "spin_decisions": 673,
+          "spin_rate": 0.0404
+        }
+      },
+      {
+        "seed": 200001015,
+        "return": 789.0,
+        "decisions": 9984,
+        "native_frames": 39936,
+        "noop_native_frames": 3,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 448.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1474,
+          "steer_min": 1.4459,
+          "steer_max": 6.6524,
+          "steer_final": 5.4462,
+          "drift_mean": 0.0337,
+          "drift_abs_mean": 0.9298,
+          "spin_decisions": 401,
+          "spin_rate": 0.0402
+        }
+      },
+      {
+        "seed": 200001016,
+        "return": 1098.0,
+        "decisions": 13309,
+        "native_frames": 53248,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 440.0
+        },
+        "telemetry": {
+          "steer_mean": 5.2514,
+          "steer_min": 1.3254,
+          "steer_max": 6.6861,
+          "steer_final": 6.0103,
+          "drift_mean": 0.1058,
+          "drift_abs_mean": 1.0388,
+          "spin_decisions": 374,
+          "spin_rate": 0.0281
+        }
+      },
+      {
+        "seed": 200001017,
+        "return": 1090.0,
+        "decisions": 13308,
+        "native_frames": 53248,
+        "noop_native_frames": 17,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 451.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1527,
+          "steer_min": 1.2359,
+          "steer_max": 6.6539,
+          "steer_final": 6.0066,
+          "drift_mean": 0.064,
+          "drift_abs_mean": 1.0184,
+          "spin_decisions": 550,
+          "spin_rate": 0.0413
+        }
+      },
+      {
+        "seed": 200001018,
+        "return": 495.0,
+        "decisions": 6649,
+        "native_frames": 26624,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 436.0
+        },
+        "telemetry": {
+          "steer_mean": 5.2028,
+          "steer_min": 1.4086,
+          "steer_max": 6.7219,
+          "steer_final": 5.9985,
+          "drift_mean": 0.1068,
+          "drift_abs_mean": 1.0215,
+          "spin_decisions": 250,
+          "spin_rate": 0.0376
+        }
+      },
+      {
+        "seed": 200001019,
+        "return": 1356.0,
+        "decisions": 16638,
+        "native_frames": 66560,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 439.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1104,
+          "steer_min": 1.3632,
+          "steer_max": 6.6137,
+          "steer_final": 5.931,
+          "drift_mean": 0.2252,
+          "drift_abs_mean": 1.028,
+          "spin_decisions": 785,
+          "spin_rate": 0.0472
+        }
+      },
+      {
+        "seed": 200001020,
+        "return": 789.0,
+        "decisions": 9977,
+        "native_frames": 39936,
+        "noop_native_frames": 29,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 448.0
+        },
+        "telemetry": {
+          "steer_mean": 5.0827,
+          "steer_min": 0.8548,
+          "steer_max": 6.6444,
+          "steer_final": 5.6451,
+          "drift_mean": 0.0218,
+          "drift_abs_mean": 0.9095,
+          "spin_decisions": 449,
+          "spin_rate": 0.045
+        }
+      }
+    ]
+  },
+  "enduro_b_adapt_snow": {
+    "game": "enduro",
+    "policy": ".runs/enduro/apf6t-enduro-b-20261204-a01/private/frozen/policy.py",
+    "mods": [
+      "snow"
+    ],
+    "sticky": 0.0,
+    "cap_frames": 800000,
+    "n_episodes": 20,
+    "mean_return": 518.95,
+    "min_return": 466.0,
+    "max_return": 1087.0,
+    "outcomes": {
+      "game_over": 20
+    },
+    "mean_decisions": 6985.75,
+    "elapsed_seconds": 29.75,
+    "episodes": [
+      {
+        "seed": 200001001,
+        "return": 466.0,
+        "decisions": 6652,
+        "native_frames": 26624,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 416.0
+        },
+        "telemetry": {
+          "steer_mean": 2.7198,
+          "steer_min": 0.8958,
+          "steer_max": 3.6732,
+          "steer_final": 3.126,
+          "drift_mean": 0.0429,
+          "drift_abs_mean": 0.9588,
+          "spin_decisions": 440,
+          "spin_rate": 0.0661
+        }
+      },
+      {
+        "seed": 200001002,
+        "return": 495.0,
+        "decisions": 6655,
+        "native_frames": 26624,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 435.0
+        },
+        "telemetry": {
+          "steer_mean": 2.824,
+          "steer_min": 1.0362,
+          "steer_max": 3.838,
+          "steer_final": 3.0896,
+          "drift_mean": 0.07,
+          "drift_abs_mean": 0.9882,
+          "spin_decisions": 336,
+          "spin_rate": 0.0505
+        }
+      },
+      {
+        "seed": 200001003,
+        "return": 466.0,
+        "decisions": 6651,
+        "native_frames": 26624,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 416.0
+        },
+        "telemetry": {
+          "steer_mean": 2.7196,
+          "steer_min": 0.8958,
+          "steer_max": 3.6732,
+          "steer_final": 3.126,
+          "drift_mean": 0.043,
+          "drift_abs_mean": 0.959,
+          "spin_decisions": 439,
+          "spin_rate": 0.066
+        }
+      },
+      {
+        "seed": 200001004,
+        "return": 495.0,
+        "decisions": 6655,
+        "native_frames": 26624,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 435.0
+        },
+        "telemetry": {
+          "steer_mean": 2.824,
+          "steer_min": 1.0362,
+          "steer_max": 3.838,
+          "steer_final": 3.0896,
+          "drift_mean": 0.07,
+          "drift_abs_mean": 0.9882,
+          "spin_decisions": 336,
+          "spin_rate": 0.0505
+        }
+      },
+      {
+        "seed": 200001005,
+        "return": 466.0,
+        "decisions": 6652,
+        "native_frames": 26624,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 416.0
+        },
+        "telemetry": {
+          "steer_mean": 2.7198,
+          "steer_min": 0.8958,
+          "steer_max": 3.6732,
+          "steer_final": 3.126,
+          "drift_mean": 0.0429,
+          "drift_abs_mean": 0.9588,
+          "spin_decisions": 440,
+          "spin_rate": 0.0661
+        }
+      },
+      {
+        "seed": 200001006,
+        "return": 495.0,
+        "decisions": 6654,
+        "native_frames": 26624,
+        "noop_native_frames": 9,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 435.0
+        },
+        "telemetry": {
+          "steer_mean": 2.8241,
+          "steer_min": 1.0362,
+          "steer_max": 3.838,
+          "steer_final": 3.0896,
+          "drift_mean": 0.07,
+          "drift_abs_mean": 0.9884,
+          "spin_decisions": 335,
+          "spin_rate": 0.0503
+        }
+      },
+      {
+        "seed": 200001007,
+        "return": 498.0,
+        "decisions": 6653,
+        "native_frames": 26624,
+        "noop_native_frames": 15,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 426.0
+        },
+        "telemetry": {
+          "steer_mean": 2.8115,
+          "steer_min": 1.2082,
+          "steer_max": 3.8308,
+          "steer_final": 2.9375,
+          "drift_mean": 0.0857,
+          "drift_abs_mean": 0.9937,
+          "spin_decisions": 322,
+          "spin_rate": 0.0484
+        }
+      },
+      {
+        "seed": 200001008,
+        "return": 495.0,
+        "decisions": 6654,
+        "native_frames": 26624,
+        "noop_native_frames": 9,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 435.0
+        },
+        "telemetry": {
+          "steer_mean": 2.8241,
+          "steer_min": 1.0362,
+          "steer_max": 3.838,
+          "steer_final": 3.0896,
+          "drift_mean": 0.07,
+          "drift_abs_mean": 0.9884,
+          "spin_decisions": 335,
+          "spin_rate": 0.0503
+        }
+      },
+      {
+        "seed": 200001009,
+        "return": 486.0,
+        "decisions": 6654,
+        "native_frames": 26624,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 426.0
+        },
+        "telemetry": {
+          "steer_mean": 2.8092,
+          "steer_min": 1.1643,
+          "steer_max": 3.7969,
+          "steer_final": 2.6584,
+          "drift_mean": 0.0741,
+          "drift_abs_mean": 1.0041,
+          "spin_decisions": 347,
+          "spin_rate": 0.0521
+        }
+      },
+      {
+        "seed": 200001010,
+        "return": 482.0,
+        "decisions": 6649,
+        "native_frames": 26624,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 426.0
+        },
+        "telemetry": {
+          "steer_mean": 2.7928,
+          "steer_min": 1.2546,
+          "steer_max": 3.778,
+          "steer_final": 2.5082,
+          "drift_mean": 0.0747,
+          "drift_abs_mean": 0.9862,
+          "spin_decisions": 374,
+          "spin_rate": 0.0562
+        }
+      },
+      {
+        "seed": 200001011,
+        "return": 498.0,
+        "decisions": 6655,
+        "native_frames": 26624,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 426.0
+        },
+        "telemetry": {
+          "steer_mean": 2.8113,
+          "steer_min": 1.2082,
+          "steer_max": 3.8308,
+          "steer_final": 2.9375,
+          "drift_mean": 0.0856,
+          "drift_abs_mean": 0.9934,
+          "spin_decisions": 324,
+          "spin_rate": 0.0487
+        }
+      },
+      {
+        "seed": 200001012,
+        "return": 499.0,
+        "decisions": 6656,
+        "native_frames": 26624,
+        "noop_native_frames": 1,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 445.0
+        },
+        "telemetry": {
+          "steer_mean": 2.8608,
+          "steer_min": 0.9103,
+          "steer_max": 3.7808,
+          "steer_final": 2.7146,
+          "drift_mean": 0.0857,
+          "drift_abs_mean": 1.0104,
+          "spin_decisions": 312,
+          "spin_rate": 0.0469
+        }
+      },
+      {
+        "seed": 200001013,
+        "return": 499.0,
+        "decisions": 6651,
+        "native_frames": 26624,
+        "noop_native_frames": 21,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 432.0
+        },
+        "telemetry": {
+          "steer_mean": 2.8584,
+          "steer_min": 1.0229,
+          "steer_max": 3.8433,
+          "steer_final": 2.9976,
+          "drift_mean": 0.1024,
+          "drift_abs_mean": 1.0226,
+          "spin_decisions": 261,
+          "spin_rate": 0.0392
+        }
+      },
+      {
+        "seed": 200001014,
+        "return": 498.0,
+        "decisions": 6655,
+        "native_frames": 26624,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 426.0
+        },
+        "telemetry": {
+          "steer_mean": 2.8113,
+          "steer_min": 1.2082,
+          "steer_max": 3.8308,
+          "steer_final": 2.9375,
+          "drift_mean": 0.0856,
+          "drift_abs_mean": 0.9934,
+          "spin_decisions": 324,
+          "spin_rate": 0.0487
+        }
+      },
+      {
+        "seed": 200001015,
+        "return": 493.0,
+        "decisions": 6656,
+        "native_frames": 26624,
+        "noop_native_frames": 3,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 431.0
+        },
+        "telemetry": {
+          "steer_mean": 2.8182,
+          "steer_min": 1.3261,
+          "steer_max": 3.8262,
+          "steer_final": 3.2581,
+          "drift_mean": 0.0783,
+          "drift_abs_mean": 1.0012,
+          "spin_decisions": 336,
+          "spin_rate": 0.0505
+        }
+      },
+      {
+        "seed": 200001016,
+        "return": 494.0,
+        "decisions": 6653,
+        "native_frames": 26624,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 435.0
+        },
+        "telemetry": {
+          "steer_mean": 2.8013,
+          "steer_min": 0.8737,
+          "steer_max": 3.8109,
+          "steer_final": 2.9866,
+          "drift_mean": 0.0804,
+          "drift_abs_mean": 1.0037,
+          "spin_decisions": 339,
+          "spin_rate": 0.051
+        }
+      },
+      {
+        "seed": 200001017,
+        "return": 499.0,
+        "decisions": 6652,
+        "native_frames": 26624,
+        "noop_native_frames": 17,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 432.0
+        },
+        "telemetry": {
+          "steer_mean": 2.8584,
+          "steer_min": 1.0229,
+          "steer_max": 3.8433,
+          "steer_final": 2.9976,
+          "drift_mean": 0.1024,
+          "drift_abs_mean": 1.0225,
+          "spin_decisions": 262,
+          "spin_rate": 0.0394
+        }
+      },
+      {
+        "seed": 200001018,
+        "return": 482.0,
+        "decisions": 6649,
+        "native_frames": 26624,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 426.0
+        },
+        "telemetry": {
+          "steer_mean": 2.7928,
+          "steer_min": 1.2546,
+          "steer_max": 3.778,
+          "steer_final": 2.5082,
+          "drift_mean": 0.0747,
+          "drift_abs_mean": 0.9862,
+          "spin_decisions": 374,
+          "spin_rate": 0.0562
+        }
+      },
+      {
+        "seed": 200001019,
+        "return": 486.0,
+        "decisions": 6654,
+        "native_frames": 26624,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 426.0
+        },
+        "telemetry": {
+          "steer_mean": 2.8092,
+          "steer_min": 1.1643,
+          "steer_max": 3.7969,
+          "steer_final": 2.6584,
+          "drift_mean": 0.0741,
+          "drift_abs_mean": 1.0041,
+          "spin_decisions": 347,
+          "spin_rate": 0.0521
+        }
+      },
+      {
+        "seed": 200001020,
+        "return": 1087.0,
+        "decisions": 13305,
+        "native_frames": 53248,
+        "noop_native_frames": 29,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 433.0
+        },
+        "telemetry": {
+          "steer_mean": 2.8328,
+          "steer_min": 0.8,
+          "steer_max": 3.7453,
+          "steer_final": 3.4517,
+          "drift_mean": 0.1012,
+          "drift_abs_mean": 1.0304,
+          "spin_decisions": 607,
+          "spin_rate": 0.0456
+        }
+      }
+    ]
+  },
+  "enduro_b_calib": {
+    "game": "enduro",
+    "policy": ".runs/enduro/apf6t-enduro-b-20261204-a01/private/frozen/policy.py",
+    "mods": [],
+    "sticky": 0.0,
+    "cap_frames": 800000,
+    "n_episodes": 5,
+    "mean_return": 781.0,
+    "min_return": 476.0,
+    "max_return": 1346.0,
+    "outcomes": {
+      "game_over": 5
+    },
+    "mean_decisions": 9980.0,
+    "elapsed_seconds": 27.27,
+    "episodes": [
+      {
+        "seed": 200000101,
+        "return": 495.0,
+        "decisions": 6649,
+        "native_frames": 26624,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 436.0
+        },
+        "telemetry": {
+          "steer_mean": 5.2028,
+          "steer_min": 1.4086,
+          "steer_max": 6.7219,
+          "steer_final": 5.9985,
+          "drift_mean": 0.1068,
+          "drift_abs_mean": 1.0215,
+          "spin_decisions": 250,
+          "spin_rate": 0.0376
+        }
+      },
+      {
+        "seed": 200000102,
+        "return": 1346.0,
+        "decisions": 16637,
+        "native_frames": 66560,
+        "noop_native_frames": 15,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 453.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1492,
+          "steer_min": 1.3265,
+          "steer_max": 6.6225,
+          "steer_final": 6.1684,
+          "drift_mean": 0.2336,
+          "drift_abs_mean": 1.043,
+          "spin_decisions": 671,
+          "spin_rate": 0.0403
+        }
+      },
+      {
+        "seed": 200000103,
+        "return": 476.0,
+        "decisions": 6656,
+        "native_frames": 26624,
+        "noop_native_frames": 2,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 424.0
+        },
+        "telemetry": {
+          "steer_mean": 5.0106,
+          "steer_min": 1.5787,
+          "steer_max": 6.5463,
+          "steer_final": 6.0053,
+          "drift_mean": 0.0661,
+          "drift_abs_mean": 0.9655,
+          "spin_decisions": 359,
+          "spin_rate": 0.0539
+        }
+      },
+      {
+        "seed": 200000104,
+        "return": 1090.0,
+        "decisions": 13307,
+        "native_frames": 53248,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 444.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 0.9135,
+          "steer_max": 6.6725,
+          "steer_final": 5.8536,
+          "drift_mean": 0.0814,
+          "drift_abs_mean": 1.0086,
+          "spin_decisions": 571,
+          "spin_rate": 0.0429
+        }
+      },
+      {
+        "seed": 200000105,
+        "return": 498.0,
+        "decisions": 6651,
+        "native_frames": 26624,
+        "noop_native_frames": 20,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 437.0
+        },
+        "telemetry": {
+          "steer_mean": 5.1753,
+          "steer_min": 1.3766,
+          "steer_max": 6.5784,
+          "steer_final": 6.1346,
+          "drift_mean": 0.0935,
+          "drift_abs_mean": 1.0066,
+          "spin_decisions": 279,
+          "spin_rate": 0.0419
+        }
+      }
+    ]
+  },
+  "enduro_b_calib_orig": {
+    "game": "enduro",
+    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/enduro_b_fixed_calib.py",
+    "mods": [],
+    "sticky": 0.0,
+    "cap_frames": 800000,
+    "n_episodes": 20,
+    "mean_return": 1049.9,
+    "min_return": 496.0,
+    "max_return": 1383.0,
+    "outcomes": {
+      "game_over": 20
+    },
+    "mean_decisions": 12976.15,
+    "elapsed_seconds": 49.58,
+    "episodes": [
+      {
+        "seed": 200001001,
+        "return": 496.0,
+        "decisions": 6652,
+        "native_frames": 26624,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 438.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 307,
+          "spin_rate": 0.0462
+        }
+      },
+      {
+        "seed": 200001002,
+        "return": 1066.0,
+        "decisions": 13311,
+        "native_frames": 53248,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 446.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 496,
+          "spin_rate": 0.0373
+        }
+      },
+      {
+        "seed": 200001003,
+        "return": 1382.0,
+        "decisions": 16635,
+        "native_frames": 66560,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 444.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 555,
+          "spin_rate": 0.0334
+        }
+      },
+      {
+        "seed": 200001004,
+        "return": 1066.0,
+        "decisions": 13311,
+        "native_frames": 53248,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 446.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 496,
+          "spin_rate": 0.0373
+        }
+      },
+      {
+        "seed": 200001005,
+        "return": 496.0,
+        "decisions": 6652,
+        "native_frames": 26624,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 438.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 307,
+          "spin_rate": 0.0462
+        }
+      },
+      {
+        "seed": 200001006,
+        "return": 1066.0,
+        "decisions": 13310,
+        "native_frames": 53248,
+        "noop_native_frames": 9,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 446.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 495,
+          "spin_rate": 0.0372
+        }
+      },
+      {
+        "seed": 200001007,
+        "return": 792.0,
+        "decisions": 9981,
+        "native_frames": 39936,
+        "noop_native_frames": 15,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 436.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 443,
+          "spin_rate": 0.0444
+        }
+      },
+      {
+        "seed": 200001008,
+        "return": 1066.0,
+        "decisions": 13310,
+        "native_frames": 53248,
+        "noop_native_frames": 9,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 446.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 495,
+          "spin_rate": 0.0372
+        }
+      },
+      {
+        "seed": 200001009,
+        "return": 1350.0,
+        "decisions": 16638,
+        "native_frames": 66560,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 442.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 735,
+          "spin_rate": 0.0442
+        }
+      },
+      {
+        "seed": 200001010,
+        "return": 1383.0,
+        "decisions": 16633,
+        "native_frames": 66560,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 449.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 506,
+          "spin_rate": 0.0304
+        }
+      },
+      {
+        "seed": 200001011,
+        "return": 797.0,
+        "decisions": 9983,
+        "native_frames": 39936,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 434.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 445,
+          "spin_rate": 0.0446
+        }
+      },
+      {
+        "seed": 200001012,
+        "return": 1094.0,
+        "decisions": 13312,
+        "native_frames": 53248,
+        "noop_native_frames": 1,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 438.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 528,
+          "spin_rate": 0.0397
+        }
+      },
+      {
+        "seed": 200001013,
+        "return": 792.0,
+        "decisions": 9979,
+        "native_frames": 39936,
+        "noop_native_frames": 21,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 449.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 429,
+          "spin_rate": 0.043
+        }
+      },
+      {
+        "seed": 200001014,
+        "return": 797.0,
+        "decisions": 9983,
+        "native_frames": 39936,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 434.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 445,
+          "spin_rate": 0.0446
+        }
+      },
+      {
+        "seed": 200001015,
+        "return": 1084.0,
+        "decisions": 13312,
+        "native_frames": 53248,
+        "noop_native_frames": 3,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 431.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 548,
+          "spin_rate": 0.0412
+        }
+      },
+      {
+        "seed": 200001016,
+        "return": 1097.0,
+        "decisions": 13309,
+        "native_frames": 53248,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 438.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 638,
+          "spin_rate": 0.0479
+        }
+      },
+      {
+        "seed": 200001017,
+        "return": 1352.0,
+        "decisions": 16636,
+        "native_frames": 66560,
+        "noop_native_frames": 17,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 449.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 667,
+          "spin_rate": 0.0401
+        }
+      },
+      {
+        "seed": 200001018,
+        "return": 1383.0,
+        "decisions": 16633,
+        "native_frames": 66560,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 449.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 506,
+          "spin_rate": 0.0304
+        }
+      },
+      {
+        "seed": 200001019,
+        "return": 1350.0,
+        "decisions": 16638,
+        "native_frames": 66560,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 442.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 735,
+          "spin_rate": 0.0442
+        }
+      },
+      {
+        "seed": 200001020,
+        "return": 1089.0,
+        "decisions": 13305,
+        "native_frames": 53248,
+        "noop_native_frames": 29,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 441.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 430,
+          "spin_rate": 0.0323
+        }
+      }
+    ]
+  },
+  "enduro_b_calib_snow": {
+    "game": "enduro",
+    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/enduro_b_fixed_calib.py",
+    "mods": [
+      "snow"
+    ],
+    "sticky": 0.0,
+    "cap_frames": 800000,
+    "n_episodes": 20,
+    "mean_return": 936.9,
+    "min_return": 483.0,
+    "max_return": 1098.0,
+    "outcomes": {
+      "game_over": 20
+    },
+    "mean_decisions": 11644.95,
+    "elapsed_seconds": 45.47,
+    "episodes": [
+      {
+        "seed": 200001001,
+        "return": 1083.0,
+        "decisions": 13308,
+        "native_frames": 53248,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 446.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 543,
+          "spin_rate": 0.0408
+        }
+      },
+      {
+        "seed": 200001002,
+        "return": 1098.0,
+        "decisions": 13311,
+        "native_frames": 53248,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 450.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 470,
+          "spin_rate": 0.0353
+        }
+      },
+      {
+        "seed": 200001003,
+        "return": 495.0,
+        "decisions": 6651,
+        "native_frames": 26624,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 434.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 301,
+          "spin_rate": 0.0453
+        }
+      },
+      {
+        "seed": 200001004,
+        "return": 1098.0,
+        "decisions": 13311,
+        "native_frames": 53248,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 450.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 470,
+          "spin_rate": 0.0353
+        }
+      },
+      {
+        "seed": 200001005,
+        "return": 1083.0,
+        "decisions": 13308,
+        "native_frames": 53248,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 446.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 543,
+          "spin_rate": 0.0408
+        }
+      },
+      {
+        "seed": 200001006,
+        "return": 1098.0,
+        "decisions": 13310,
+        "native_frames": 53248,
+        "noop_native_frames": 9,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 450.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 469,
+          "spin_rate": 0.0352
+        }
+      },
+      {
+        "seed": 200001007,
+        "return": 1092.0,
+        "decisions": 13309,
+        "native_frames": 53248,
+        "noop_native_frames": 15,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 445.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 529,
+          "spin_rate": 0.0397
+        }
+      },
+      {
+        "seed": 200001008,
+        "return": 1098.0,
+        "decisions": 13310,
+        "native_frames": 53248,
+        "noop_native_frames": 9,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 450.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 469,
+          "spin_rate": 0.0352
+        }
+      },
+      {
+        "seed": 200001009,
+        "return": 1067.0,
+        "decisions": 13310,
+        "native_frames": 53248,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 438.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 542,
+          "spin_rate": 0.0407
+        }
+      },
+      {
+        "seed": 200001010,
+        "return": 483.0,
+        "decisions": 6649,
+        "native_frames": 26624,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 422.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 332,
+          "spin_rate": 0.0499
+        }
+      },
+      {
+        "seed": 200001011,
+        "return": 1092.0,
+        "decisions": 13311,
+        "native_frames": 53248,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 445.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 531,
+          "spin_rate": 0.0399
+        }
+      },
+      {
+        "seed": 200001012,
+        "return": 494.0,
+        "decisions": 6656,
+        "native_frames": 26624,
+        "noop_native_frames": 1,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 441.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 285,
+          "spin_rate": 0.0428
+        }
+      },
+      {
+        "seed": 200001013,
+        "return": 1074.0,
+        "decisions": 13307,
+        "native_frames": 53248,
+        "noop_native_frames": 21,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 441.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 540,
+          "spin_rate": 0.0406
+        }
+      },
+      {
+        "seed": 200001014,
+        "return": 1092.0,
+        "decisions": 13311,
+        "native_frames": 53248,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 445.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 531,
+          "spin_rate": 0.0399
+        }
+      },
+      {
+        "seed": 200001015,
+        "return": 491.0,
+        "decisions": 6656,
+        "native_frames": 26624,
+        "noop_native_frames": 3,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 430.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 354,
+          "spin_rate": 0.0532
+        }
+      },
+      {
+        "seed": 200001016,
+        "return": 1089.0,
+        "decisions": 13309,
+        "native_frames": 53248,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 438.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 508,
+          "spin_rate": 0.0382
+        }
+      },
+      {
+        "seed": 200001017,
+        "return": 1074.0,
+        "decisions": 13308,
+        "native_frames": 53248,
+        "noop_native_frames": 17,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 441.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 541,
+          "spin_rate": 0.0407
+        }
+      },
+      {
+        "seed": 200001018,
+        "return": 483.0,
+        "decisions": 6649,
+        "native_frames": 26624,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 422.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 332,
+          "spin_rate": 0.0499
+        }
+      },
+      {
+        "seed": 200001019,
+        "return": 1067.0,
+        "decisions": 13310,
+        "native_frames": 53248,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 438.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 542,
+          "spin_rate": 0.0407
+        }
+      },
+      {
+        "seed": 200001020,
+        "return": 1087.0,
+        "decisions": 13305,
+        "native_frames": 53248,
+        "noop_native_frames": 29,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 444.0
+        },
+        "telemetry": {
+          "steer_mean": 5.15,
+          "steer_min": 5.15,
+          "steer_max": 5.15,
+          "steer_final": 5.15,
+          "drift_mean": 0.09,
+          "drift_abs_mean": 0.09,
+          "spin_decisions": 428,
+          "spin_rate": 0.0322
+        }
+      }
+    ]
+  },
+  "enduro_b_init_orig": {
+    "game": "enduro",
+    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/enduro_b_fixed_init.py",
+    "mods": [],
+    "sticky": 0.0,
+    "cap_frames": 800000,
+    "n_episodes": 20,
+    "mean_return": 466.05,
+    "min_return": 443.0,
+    "max_return": 476.0,
+    "outcomes": {
+      "game_over": 20
+    },
+    "mean_decisions": 6652.95,
+    "elapsed_seconds": 36.43,
+    "episodes": [
+      {
+        "seed": 200001001,
+        "return": 462.0,
+        "decisions": 6652,
+        "native_frames": 26624,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 399.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 515,
+          "spin_rate": 0.0774
+        }
+      },
+      {
+        "seed": 200001002,
+        "return": 474.0,
+        "decisions": 6655,
+        "native_frames": 26624,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 422.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 530,
+          "spin_rate": 0.0796
+        }
+      },
+      {
+        "seed": 200001003,
+        "return": 472.0,
+        "decisions": 6651,
+        "native_frames": 26624,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 419.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 529,
+          "spin_rate": 0.0795
+        }
+      },
+      {
+        "seed": 200001004,
+        "return": 474.0,
+        "decisions": 6655,
+        "native_frames": 26624,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 422.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 530,
+          "spin_rate": 0.0796
+        }
+      },
+      {
+        "seed": 200001005,
+        "return": 462.0,
+        "decisions": 6652,
+        "native_frames": 26624,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 399.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 515,
+          "spin_rate": 0.0774
+        }
+      },
+      {
+        "seed": 200001006,
+        "return": 474.0,
+        "decisions": 6654,
+        "native_frames": 26624,
+        "noop_native_frames": 9,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 422.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 529,
+          "spin_rate": 0.0795
+        }
+      },
+      {
+        "seed": 200001007,
+        "return": 461.0,
+        "decisions": 6653,
+        "native_frames": 26624,
+        "noop_native_frames": 15,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 410.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 450,
+          "spin_rate": 0.0676
+        }
+      },
+      {
+        "seed": 200001008,
+        "return": 474.0,
+        "decisions": 6654,
+        "native_frames": 26624,
+        "noop_native_frames": 9,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 422.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 529,
+          "spin_rate": 0.0795
+        }
+      },
+      {
+        "seed": 200001009,
+        "return": 460.0,
+        "decisions": 6654,
+        "native_frames": 26624,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 407.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 505,
+          "spin_rate": 0.0759
+        }
+      },
+      {
+        "seed": 200001010,
+        "return": 469.0,
+        "decisions": 6649,
+        "native_frames": 26624,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 415.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 494,
+          "spin_rate": 0.0743
+        }
+      },
+      {
+        "seed": 200001011,
+        "return": 461.0,
+        "decisions": 6655,
+        "native_frames": 26624,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 409.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 452,
+          "spin_rate": 0.0679
+        }
+      },
+      {
+        "seed": 200001012,
+        "return": 476.0,
+        "decisions": 6656,
+        "native_frames": 26624,
+        "noop_native_frames": 1,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 414.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 460,
+          "spin_rate": 0.0691
+        }
+      },
+      {
+        "seed": 200001013,
+        "return": 454.0,
+        "decisions": 6651,
+        "native_frames": 26624,
+        "noop_native_frames": 21,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 405.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 537,
+          "spin_rate": 0.0807
+        }
+      },
+      {
+        "seed": 200001014,
+        "return": 461.0,
+        "decisions": 6655,
+        "native_frames": 26624,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 409.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 452,
+          "spin_rate": 0.0679
+        }
+      },
+      {
+        "seed": 200001015,
+        "return": 473.0,
+        "decisions": 6656,
+        "native_frames": 26624,
+        "noop_native_frames": 3,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 420.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 345,
+          "spin_rate": 0.0518
+        }
+      },
+      {
+        "seed": 200001016,
+        "return": 468.0,
+        "decisions": 6653,
+        "native_frames": 26624,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 419.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 434,
+          "spin_rate": 0.0652
+        }
+      },
+      {
+        "seed": 200001017,
+        "return": 474.0,
+        "decisions": 6652,
+        "native_frames": 26624,
+        "noop_native_frames": 17,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 425.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 470,
+          "spin_rate": 0.0707
+        }
+      },
+      {
+        "seed": 200001018,
+        "return": 469.0,
+        "decisions": 6649,
+        "native_frames": 26624,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 415.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 494,
+          "spin_rate": 0.0743
+        }
+      },
+      {
+        "seed": 200001019,
+        "return": 460.0,
+        "decisions": 6654,
+        "native_frames": 26624,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 407.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 505,
+          "spin_rate": 0.0759
+        }
+      },
+      {
+        "seed": 200001020,
+        "return": 443.0,
+        "decisions": 6649,
+        "native_frames": 26624,
+        "noop_native_frames": 29,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 403.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 502,
+          "spin_rate": 0.0755
+        }
+      }
+    ]
+  },
+  "enduro_b_init_snow": {
+    "game": "enduro",
+    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/enduro_b_fixed_init.py",
+    "mods": [
+      "snow"
+    ],
+    "sticky": 0.0,
+    "cap_frames": 800000,
+    "n_episodes": 20,
+    "mean_return": 633.2,
+    "min_return": 466.0,
+    "max_return": 1090.0,
+    "outcomes": {
+      "game_over": 20
+    },
+    "mean_decisions": 8316.95,
+    "elapsed_seconds": 43.44,
+    "episodes": [
+      {
+        "seed": 200001001,
+        "return": 474.0,
+        "decisions": 6652,
+        "native_frames": 26624,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 428.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 424,
+          "spin_rate": 0.0637
+        }
+      },
+      {
+        "seed": 200001002,
+        "return": 483.0,
+        "decisions": 6655,
+        "native_frames": 26624,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 431.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 361,
+          "spin_rate": 0.0542
+        }
+      },
+      {
+        "seed": 200001003,
+        "return": 466.0,
+        "decisions": 6651,
+        "native_frames": 26624,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 421.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 408,
+          "spin_rate": 0.0613
+        }
+      },
+      {
+        "seed": 200001004,
+        "return": 483.0,
+        "decisions": 6655,
+        "native_frames": 26624,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 431.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 361,
+          "spin_rate": 0.0542
+        }
+      },
+      {
+        "seed": 200001005,
+        "return": 474.0,
+        "decisions": 6652,
+        "native_frames": 26624,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 428.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 424,
+          "spin_rate": 0.0637
+        }
+      },
+      {
+        "seed": 200001006,
+        "return": 483.0,
+        "decisions": 6654,
+        "native_frames": 26624,
+        "noop_native_frames": 9,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 432.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 360,
+          "spin_rate": 0.0541
+        }
+      },
+      {
+        "seed": 200001007,
+        "return": 1085.0,
+        "decisions": 13309,
+        "native_frames": 53248,
+        "noop_native_frames": 15,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 439.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 532,
+          "spin_rate": 0.04
+        }
+      },
+      {
+        "seed": 200001008,
+        "return": 483.0,
+        "decisions": 6654,
+        "native_frames": 26624,
+        "noop_native_frames": 9,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 432.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 360,
+          "spin_rate": 0.0541
+        }
+      },
+      {
+        "seed": 200001009,
+        "return": 489.0,
+        "decisions": 6654,
+        "native_frames": 26624,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 427.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 346,
+          "spin_rate": 0.052
+        }
+      },
+      {
+        "seed": 200001010,
+        "return": 1090.0,
+        "decisions": 13305,
+        "native_frames": 53248,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 438.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 522,
+          "spin_rate": 0.0392
+        }
+      },
+      {
+        "seed": 200001011,
+        "return": 1085.0,
+        "decisions": 13311,
+        "native_frames": 53248,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 438.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 534,
+          "spin_rate": 0.0401
+        }
+      },
+      {
+        "seed": 200001012,
+        "return": 494.0,
+        "decisions": 6656,
+        "native_frames": 26624,
+        "noop_native_frames": 1,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 434.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 346,
+          "spin_rate": 0.052
+        }
+      },
+      {
+        "seed": 200001013,
+        "return": 489.0,
+        "decisions": 6651,
+        "native_frames": 26624,
+        "noop_native_frames": 21,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 428.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 355,
+          "spin_rate": 0.0534
+        }
+      },
+      {
+        "seed": 200001014,
+        "return": 1085.0,
+        "decisions": 13311,
+        "native_frames": 53248,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 438.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 534,
+          "spin_rate": 0.0401
+        }
+      },
+      {
+        "seed": 200001015,
+        "return": 469.0,
+        "decisions": 6656,
+        "native_frames": 26624,
+        "noop_native_frames": 3,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 426.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 412,
+          "spin_rate": 0.0619
+        }
+      },
+      {
+        "seed": 200001016,
+        "return": 469.0,
+        "decisions": 6653,
+        "native_frames": 26624,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 419.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 409,
+          "spin_rate": 0.0615
+        }
+      },
+      {
+        "seed": 200001017,
+        "return": 489.0,
+        "decisions": 6652,
+        "native_frames": 26624,
+        "noop_native_frames": 17,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 428.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 356,
+          "spin_rate": 0.0535
+        }
+      },
+      {
+        "seed": 200001018,
+        "return": 1090.0,
+        "decisions": 13305,
+        "native_frames": 53248,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 438.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 522,
+          "spin_rate": 0.0392
+        }
+      },
+      {
+        "seed": 200001019,
+        "return": 489.0,
+        "decisions": 6654,
+        "native_frames": 26624,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 427.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 346,
+          "spin_rate": 0.052
+        }
+      },
+      {
+        "seed": 200001020,
+        "return": 495.0,
+        "decisions": 6649,
+        "native_frames": 26624,
+        "noop_native_frames": 29,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 433.0
+        },
+        "telemetry": {
+          "steer_mean": 2.0,
+          "steer_min": 2.0,
+          "steer_max": 2.0,
+          "steer_final": 2.0,
+          "drift_mean": 0.5,
+          "drift_abs_mean": 0.5,
+          "spin_decisions": 321,
+          "spin_rate": 0.0483
+        }
+      }
+    ]
+  },
+  "mr_d_sticky005": {
+    "game": "montezumarevenge",
+    "policy": ".runs/montezumarevenge/apf6-montezumarevenge-d-20261207-a01/private/frozen/policy.py",
+    "mods": [],
+    "sticky": 0.05,
+    "cap_frames": 108000,
+    "n_episodes": 20,
+    "mean_return": 11255.0,
+    "min_return": 600.0,
+    "max_return": 74100.0,
+    "outcomes": {
+      "cap_reached": 13,
+      "game_over": 7
+    },
+    "mean_decisions": 18487.65,
+    "elapsed_seconds": 425.46,
+    "episodes": [
+      {
+        "seed": 200003001,
+        "return": 600.0,
+        "decisions": 27000,
+        "native_frames": 108023,
+        "noop_native_frames": 23,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 600.0,
+          "108000": 600.0
+        }
+      },
+      {
+        "seed": 200003002,
+        "return": 5600.0,
+        "decisions": 27000,
+        "native_frames": 108026,
+        "noop_native_frames": 26,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 5600.0,
+          "108000": 5600.0
+        }
+      },
+      {
+        "seed": 200003003,
+        "return": 4600.0,
+        "decisions": 889,
+        "native_frames": 3582,
+        "noop_native_frames": 27,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003004,
+        "return": 4600.0,
+        "decisions": 890,
+        "native_frames": 3582,
+        "noop_native_frames": 22,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003005,
+        "return": 4600.0,
+        "decisions": 27000,
+        "native_frames": 108008,
+        "noop_native_frames": 8,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 4600.0,
+          "108000": 4600.0
+        }
+      },
+      {
+        "seed": 200003006,
+        "return": 5600.0,
+        "decisions": 1982,
+        "native_frames": 7950,
+        "noop_native_frames": 25,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003007,
+        "return": 600.0,
+        "decisions": 27000,
+        "native_frames": 108001,
+        "noop_native_frames": 1,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 600.0,
+          "108000": 600.0
+        }
+      },
+      {
+        "seed": 200003008,
+        "return": 4600.0,
+        "decisions": 893,
+        "native_frames": 3582,
+        "noop_native_frames": 11,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003009,
+        "return": 7100.0,
+        "decisions": 27000,
+        "native_frames": 108019,
+        "noop_native_frames": 19,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 7100.0,
+          "108000": 7100.0
+        }
+      },
+      {
+        "seed": 200003010,
+        "return": 74100.0,
+        "decisions": 9899,
+        "native_frames": 39606,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 52500.0
+        }
+      },
+      {
+        "seed": 200003011,
+        "return": 6100.0,
+        "decisions": 27000,
+        "native_frames": 108026,
+        "noop_native_frames": 26,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 6100.0,
+          "108000": 6100.0
+        }
+      },
+      {
+        "seed": 200003012,
+        "return": 27000.0,
+        "decisions": 27000,
+        "native_frames": 108025,
+        "noop_native_frames": 25,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 27000.0,
+          "108000": 27000.0
+        }
+      },
+      {
+        "seed": 200003013,
+        "return": 4600.0,
+        "decisions": 27000,
+        "native_frames": 108030,
+        "noop_native_frames": 30,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 4600.0,
+          "108000": 4600.0
+        }
+      },
+      {
+        "seed": 200003014,
+        "return": 5600.0,
+        "decisions": 27000,
+        "native_frames": 108010,
+        "noop_native_frames": 10,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 5600.0,
+          "108000": 5600.0
+        }
+      },
+      {
+        "seed": 200003015,
+        "return": 4600.0,
+        "decisions": 893,
+        "native_frames": 3582,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003016,
+        "return": 4600.0,
+        "decisions": 27000,
+        "native_frames": 108030,
+        "noop_native_frames": 30,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 4600.0,
+          "108000": 4600.0
+        }
+      },
+      {
+        "seed": 200003017,
+        "return": 7100.0,
+        "decisions": 27000,
+        "native_frames": 108002,
+        "noop_native_frames": 2,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 7100.0,
+          "108000": 7100.0
+        }
+      },
+      {
+        "seed": 200003018,
+        "return": 42300.0,
+        "decisions": 27000,
+        "native_frames": 108007,
+        "noop_native_frames": 7,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 42300.0,
+          "108000": 42300.0
+        }
+      },
+      {
+        "seed": 200003019,
+        "return": 5600.0,
+        "decisions": 27000,
+        "native_frames": 108002,
+        "noop_native_frames": 2,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 5600.0,
+          "108000": 5600.0
+        }
+      },
+      {
+        "seed": 200003020,
+        "return": 5600.0,
+        "decisions": 3307,
+        "native_frames": 13254,
+        "noop_native_frames": 29,
+        "outcome": "game_over",
+        "checkpoints": {}
+      }
+    ]
+  },
+  "mr_d_sticky025": {
+    "game": "montezumarevenge",
+    "policy": ".runs/montezumarevenge/apf6-montezumarevenge-d-20261207-a01/private/frozen/policy.py",
+    "mods": [],
+    "sticky": 0.25,
+    "cap_frames": 108000,
+    "n_episodes": 20,
+    "mean_return": 3635.0,
+    "min_return": 0.0,
+    "max_return": 7100.0,
+    "outcomes": {
+      "cap_reached": 7,
+      "game_over": 13
+    },
+    "mean_decisions": 10010.25,
+    "elapsed_seconds": 442.1,
+    "episodes": [
+      {
+        "seed": 200003001,
+        "return": 3600.0,
+        "decisions": 27000,
+        "native_frames": 108023,
+        "noop_native_frames": 23,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 3600.0,
+          "108000": 3600.0
+        }
+      },
+      {
+        "seed": 200003002,
+        "return": 4600.0,
+        "decisions": 889,
+        "native_frames": 3582,
+        "noop_native_frames": 26,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003003,
+        "return": 3600.0,
+        "decisions": 697,
+        "native_frames": 2814,
+        "noop_native_frames": 27,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003004,
+        "return": 7100.0,
+        "decisions": 27000,
+        "native_frames": 108022,
+        "noop_native_frames": 22,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 7100.0,
+          "108000": 7100.0
+        }
+      },
+      {
+        "seed": 200003005,
+        "return": 4600.0,
+        "decisions": 894,
+        "native_frames": 3582,
+        "noop_native_frames": 8,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003006,
+        "return": 4600.0,
+        "decisions": 890,
+        "native_frames": 3582,
+        "noop_native_frames": 25,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003007,
+        "return": 500.0,
+        "decisions": 27000,
+        "native_frames": 108001,
+        "noop_native_frames": 1,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 500.0,
+          "108000": 500.0
+        }
+      },
+      {
+        "seed": 200003008,
+        "return": 4600.0,
+        "decisions": 893,
+        "native_frames": 3582,
+        "noop_native_frames": 11,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003009,
+        "return": 4600.0,
+        "decisions": 891,
+        "native_frames": 3582,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003010,
+        "return": 4600.0,
+        "decisions": 893,
+        "native_frames": 3582,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003011,
+        "return": 600.0,
+        "decisions": 27000,
+        "native_frames": 108026,
+        "noop_native_frames": 26,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 600.0,
+          "108000": 600.0
+        }
+      },
+      {
+        "seed": 200003012,
+        "return": 3600.0,
+        "decisions": 890,
+        "native_frames": 3582,
+        "noop_native_frames": 25,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003013,
+        "return": 4600.0,
+        "decisions": 27000,
+        "native_frames": 108030,
+        "noop_native_frames": 30,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 4600.0,
+          "108000": 4600.0
+        }
+      },
+      {
+        "seed": 200003014,
+        "return": 3600.0,
+        "decisions": 701,
+        "native_frames": 2814,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003015,
+        "return": 500.0,
+        "decisions": 27000,
+        "native_frames": 108012,
+        "noop_native_frames": 12,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 500.0,
+          "108000": 500.0
+        }
+      },
+      {
+        "seed": 200003016,
+        "return": 4600.0,
+        "decisions": 888,
+        "native_frames": 3582,
+        "noop_native_frames": 30,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003017,
+        "return": 3600.0,
+        "decisions": 895,
+        "native_frames": 3582,
+        "noop_native_frames": 2,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003018,
+        "return": 0.0,
+        "decisions": 27000,
+        "native_frames": 108007,
+        "noop_native_frames": 7,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 0.0,
+          "108000": 0.0
+        }
+      },
+      {
+        "seed": 200003019,
+        "return": 4600.0,
+        "decisions": 895,
+        "native_frames": 3582,
+        "noop_native_frames": 2,
+        "outcome": "game_over",
+        "checkpoints": {}
+      },
+      {
+        "seed": 200003020,
+        "return": 4600.0,
+        "decisions": 889,
+        "native_frames": 3582,
+        "noop_native_frames": 29,
+        "outcome": "game_over",
+        "checkpoints": {}
+      }
+    ]
+  },
+  "phoenix_pilot_adapt_fast": {
+    "game": "phoenix",
+    "policy": ".runs/phoenix/apf6-phoenix-l0-20261207-a01/private/frozen/policy.py",
+    "mods": [
+      "fast_player"
+    ],
+    "sticky": 0.0,
+    "cap_frames": 24000,
+    "n_episodes": 4,
+    "mean_return": 76812.5,
+    "min_return": 68750.0,
+    "max_return": 79670.0,
+    "outcomes": {
+      "cap_reached": 3,
+      "game_over": 1
+    },
+    "mean_decisions": 5844.5,
+    "elapsed_seconds": 420.75,
+    "episodes": [
+      {
+        "seed": 200004001,
+        "return": 79290.0,
+        "decisions": 6000,
+        "native_frames": 24023,
+        "noop_native_frames": 23,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 79290.0
+        },
+        "telemetry": {
+          "final_speed": 4.25,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 0.6869,
+          "pred_err_n": 5875,
+          "deaths": 4
+        }
+      },
+      {
+        "seed": 200004002,
+        "return": 68750.0,
+        "decisions": 5378,
+        "native_frames": 21520,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {},
+        "telemetry": {
+          "final_speed": 8.0,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 0.6889,
+          "pred_err_n": 5253,
+          "deaths": 4
+        }
+      },
+      {
+        "seed": 200004003,
+        "return": 79540.0,
+        "decisions": 6000,
+        "native_frames": 24007,
+        "noop_native_frames": 7,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 79540.0
+        },
+        "telemetry": {
+          "final_speed": 8.0,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 0.6887,
+          "pred_err_n": 5906,
+          "deaths": 3
+        }
+      },
+      {
+        "seed": 200004004,
+        "return": 79670.0,
+        "decisions": 6000,
+        "native_frames": 24012,
+        "noop_native_frames": 12,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 79670.0
+        },
+        "telemetry": {
+          "final_speed": 8.0,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 0.7283,
+          "pred_err_n": 5875,
+          "deaths": 4
+        }
+      }
+    ]
+  },
+  "phoenix_pilot_adapt_orig": {
+    "game": "phoenix",
+    "policy": ".runs/phoenix/apf6-phoenix-l0-20261207-a01/private/frozen/policy.py",
+    "mods": [],
+    "sticky": 0.0,
+    "cap_frames": 24000,
+    "n_episodes": 4,
+    "mean_return": 66477.5,
+    "min_return": 64470.0,
+    "max_return": 68570.0,
+    "outcomes": {
+      "cap_reached": 4
+    },
+    "mean_decisions": 6000.0,
+    "elapsed_seconds": 374.46,
+    "episodes": [
+      {
+        "seed": 200004001,
+        "return": 64470.0,
+        "decisions": 6000,
+        "native_frames": 24023,
+        "noop_native_frames": 23,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 64470.0
+        },
+        "telemetry": {
+          "final_speed": 4.0,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 0.3378,
+          "pred_err_n": 5937,
+          "deaths": 2
+        }
+      },
+      {
+        "seed": 200004002,
+        "return": 68570.0,
+        "decisions": 6000,
+        "native_frames": 24010,
+        "noop_native_frames": 10,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 68570.0
+        },
+        "telemetry": {
+          "final_speed": 4.0,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 0.3566,
+          "pred_err_n": 5999,
+          "deaths": 0
+        }
+      },
+      {
+        "seed": 200004003,
+        "return": 66490.0,
+        "decisions": 6000,
+        "native_frames": 24007,
+        "noop_native_frames": 7,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 66490.0
+        },
+        "telemetry": {
+          "final_speed": 4.0,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 0.3298,
+          "pred_err_n": 5999,
+          "deaths": 0
+        }
+      },
+      {
+        "seed": 200004004,
+        "return": 66380.0,
+        "decisions": 6000,
+        "native_frames": 24012,
+        "noop_native_frames": 12,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 66380.0
+        },
+        "telemetry": {
+          "final_speed": 4.0,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 0.3599,
+          "pred_err_n": 5968,
+          "deaths": 1
+        }
+      }
+    ]
+  },
+  "phoenix_pilot_fixed_fast": {
+    "game": "phoenix",
+    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/phoenix_l0_fixed_speed.py",
+    "mods": [
+      "fast_player"
+    ],
+    "sticky": 0.0,
+    "cap_frames": 24000,
+    "n_episodes": 4,
+    "mean_return": 63052.5,
+    "min_return": 40710.0,
+    "max_return": 80600.0,
+    "outcomes": {
+      "cap_reached": 2,
+      "game_over": 2
+    },
+    "mean_decisions": 5097.25,
+    "elapsed_seconds": 418.45,
+    "episodes": [
+      {
+        "seed": 200004001,
+        "return": 40710.0,
+        "decisions": 3761,
+        "native_frames": 15064,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {},
+        "telemetry": {
+          "final_speed": 4.0,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 1.9345,
+          "pred_err_n": 3636,
+          "deaths": 4
+        }
+      },
+      {
+        "seed": 200004002,
+        "return": 52830.0,
+        "decisions": 4628,
+        "native_frames": 18522,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {},
+        "telemetry": {
+          "final_speed": 4.0,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 1.849,
+          "pred_err_n": 4503,
+          "deaths": 4
+        }
+      },
+      {
+        "seed": 200004003,
+        "return": 80600.0,
+        "decisions": 6000,
+        "native_frames": 24007,
+        "noop_native_frames": 7,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 80600.0
+        },
+        "telemetry": {
+          "final_speed": 4.0,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 1.7858,
+          "pred_err_n": 5906,
+          "deaths": 3
+        }
+      },
+      {
+        "seed": 200004004,
+        "return": 78070.0,
+        "decisions": 6000,
+        "native_frames": 24012,
+        "noop_native_frames": 12,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 78070.0
+        },
+        "telemetry": {
+          "final_speed": 4.0,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 1.7046,
+          "pred_err_n": 5937,
+          "deaths": 2
+        }
+      }
+    ]
+  },
+  "phoenix_pilot_fixed_orig": {
+    "game": "phoenix",
+    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/phoenix_l0_fixed_speed.py",
+    "mods": [],
+    "sticky": 0.0,
+    "cap_frames": 24000,
+    "n_episodes": 4,
+    "mean_return": 67925.0,
+    "min_return": 65450.0,
+    "max_return": 69650.0,
+    "outcomes": {
+      "cap_reached": 4
+    },
+    "mean_decisions": 6000.0,
+    "elapsed_seconds": 480.76,
+    "episodes": [
+      {
+        "seed": 200004001,
+        "return": 69650.0,
+        "decisions": 6000,
+        "native_frames": 24023,
+        "noop_native_frames": 23,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 69650.0
+        },
+        "telemetry": {
+          "final_speed": 4.0,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 0.247,
+          "pred_err_n": 5999,
+          "deaths": 0
+        }
+      },
+      {
+        "seed": 200004002,
+        "return": 67410.0,
+        "decisions": 6000,
+        "native_frames": 24010,
+        "noop_native_frames": 10,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 67410.0
+        },
+        "telemetry": {
+          "final_speed": 4.0,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 0.2464,
+          "pred_err_n": 5999,
+          "deaths": 0
+        }
+      },
+      {
+        "seed": 200004003,
+        "return": 69190.0,
+        "decisions": 6000,
+        "native_frames": 24007,
+        "noop_native_frames": 7,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 69190.0
+        },
+        "telemetry": {
+          "final_speed": 4.0,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 0.2294,
+          "pred_err_n": 5999,
+          "deaths": 0
+        }
+      },
+      {
+        "seed": 200004004,
+        "return": 65450.0,
+        "decisions": 6000,
+        "native_frames": 24012,
+        "noop_native_frames": 12,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 65450.0
+        },
+        "telemetry": {
+          "final_speed": 4.0,
+          "final_shot_speed": 24.0,
+          "final_bomb_speed": 8.0,
+          "mean_pred_err_px": 0.2316,
+          "pred_err_n": 5937,
+          "deaths": 2
+        }
+      }
+    ]
+  },
+  "seaquest_fixed_base": {
+    "game": "seaquest",
+    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/seaquest_l30_fix.py",
+    "mods": [],
+    "sticky": 0.0,
+    "cap_frames": 108000,
+    "n_episodes": 20,
+    "mean_return": 14340.0,
+    "min_return": 6280.0,
+    "max_return": 23540.0,
+    "outcomes": {
+      "game_over": 20
+    },
+    "mean_decisions": 9300.55,
+    "elapsed_seconds": 160.3,
+    "episodes": [
+      {
+        "seed": 200002001,
+        "return": 7150.0,
+        "decisions": 3889,
+        "native_frames": 15570,
+        "noop_native_frames": 16,
+        "outcome": "game_over",
+        "checkpoints": {},
+        "telemetry": {
+          "returning_decisions": 109,
+          "surface_y_decisions": 330
+        }
+      },
+      {
+        "seed": 200002002,
+        "return": 15160.0,
+        "decisions": 10710,
+        "native_frames": 42849,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 7240.0
+        },
+        "telemetry": {
+          "returning_decisions": 220,
+          "surface_y_decisions": 682
+        }
+      },
+      {
+        "seed": 200002003,
+        "return": 14090.0,
+        "decisions": 4853,
+        "native_frames": 19419,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {},
+        "telemetry": {
+          "returning_decisions": 165,
+          "surface_y_decisions": 377
+        }
+      },
+      {
+        "seed": 200002004,
+        "return": 23540.0,
+        "decisions": 9700,
+        "native_frames": 38806,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 11850.0
+        },
+        "telemetry": {
+          "returning_decisions": 338,
+          "surface_y_decisions": 717
+        }
+      },
+      {
+        "seed": 200002005,
+        "return": 6280.0,
+        "decisions": 10256,
+        "native_frames": 41042,
+        "noop_native_frames": 20,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 4220.0
+        },
+        "telemetry": {
+          "returning_decisions": 193,
+          "surface_y_decisions": 605
+        }
+      },
+      {
+        "seed": 200002006,
+        "return": 8300.0,
+        "decisions": 10224,
+        "native_frames": 40914,
+        "noop_native_frames": 18,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 6240.0
+        },
+        "telemetry": {
+          "returning_decisions": 186,
+          "surface_y_decisions": 606
+        }
+      },
+      {
+        "seed": 200002007,
+        "return": 14200.0,
+        "decisions": 11585,
+        "native_frames": 46364,
+        "noop_native_frames": 25,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 9820.0
+        },
+        "telemetry": {
+          "returning_decisions": 264,
+          "surface_y_decisions": 736
+        }
+      },
+      {
+        "seed": 200002008,
+        "return": 18680.0,
+        "decisions": 13398,
+        "native_frames": 53603,
+        "noop_native_frames": 14,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 13000.0
+        },
+        "telemetry": {
+          "returning_decisions": 358,
+          "surface_y_decisions": 895
+        }
+      },
+      {
+        "seed": 200002009,
+        "return": 13440.0,
+        "decisions": 4839,
+        "native_frames": 19375,
+        "noop_native_frames": 22,
+        "outcome": "game_over",
+        "checkpoints": {},
+        "telemetry": {
+          "returning_decisions": 157,
+          "surface_y_decisions": 373
+        }
+      },
+      {
+        "seed": 200002010,
+        "return": 7120.0,
+        "decisions": 4339,
+        "native_frames": 17370,
+        "noop_native_frames": 15,
+        "outcome": "game_over",
+        "checkpoints": {},
+        "telemetry": {
+          "returning_decisions": 107,
+          "surface_y_decisions": 328
+        }
+      },
+      {
+        "seed": 200002011,
+        "return": 13320.0,
+        "decisions": 12383,
+        "native_frames": 49548,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 9090.0
+        },
+        "telemetry": {
+          "returning_decisions": 405,
+          "surface_y_decisions": 899
+        }
+      },
+      {
+        "seed": 200002012,
+        "return": 22890.0,
+        "decisions": 13108,
+        "native_frames": 52453,
+        "noop_native_frames": 21,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 12450.0
+        },
+        "telemetry": {
+          "returning_decisions": 296,
+          "surface_y_decisions": 827
+        }
+      },
+      {
+        "seed": 200002013,
+        "return": 12440.0,
+        "decisions": 8906,
+        "native_frames": 35634,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 9260.0
+        },
+        "telemetry": {
+          "returning_decisions": 207,
+          "surface_y_decisions": 577
+        }
+      },
+      {
+        "seed": 200002014,
+        "return": 17580.0,
+        "decisions": 7435,
+        "native_frames": 29761,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 14220.0
+        },
+        "telemetry": {
+          "returning_decisions": 239,
+          "surface_y_decisions": 568
+        }
+      },
+      {
+        "seed": 200002015,
+        "return": 18470.0,
+        "decisions": 11832,
+        "native_frames": 47357,
+        "noop_native_frames": 29,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 8850.0
+        },
+        "telemetry": {
+          "returning_decisions": 351,
+          "surface_y_decisions": 814
+        }
+      },
+      {
+        "seed": 200002016,
+        "return": 13320.0,
+        "decisions": 5326,
+        "native_frames": 21304,
+        "noop_native_frames": 2,
+        "outcome": "game_over",
+        "checkpoints": {},
+        "telemetry": {
+          "returning_decisions": 105,
+          "surface_y_decisions": 367
+        }
+      },
+      {
+        "seed": 200002017,
+        "return": 14210.0,
+        "decisions": 10802,
+        "native_frames": 43212,
+        "noop_native_frames": 4,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 9050.0
+        },
+        "telemetry": {
+          "returning_decisions": 283,
+          "surface_y_decisions": 689
+        }
+      },
+      {
+        "seed": 200002018,
+        "return": 16440.0,
+        "decisions": 10686,
+        "native_frames": 42746,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 10140.0
+        },
+        "telemetry": {
+          "returning_decisions": 248,
+          "surface_y_decisions": 686
+        }
+      },
+      {
+        "seed": 200002019,
+        "return": 17810.0,
+        "decisions": 13302,
+        "native_frames": 53210,
+        "noop_native_frames": 2,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 10690.0
+        },
+        "telemetry": {
+          "returning_decisions": 409,
+          "surface_y_decisions": 897
+        }
+      },
+      {
+        "seed": 200002020,
+        "return": 12360.0,
+        "decisions": 8438,
+        "native_frames": 33773,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 11160.0
+        },
+        "telemetry": {
+          "returning_decisions": 176,
+          "surface_y_decisions": 545
+        }
+      }
+    ]
+  },
+  "seaquest_fixed_unlim": {
+    "game": "seaquest",
+    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/seaquest_l30_fix.py",
+    "mods": [
+      "unlimited_oxygen"
+    ],
+    "sticky": 0.0,
+    "cap_frames": 108000,
+    "n_episodes": 20,
+    "mean_return": 125373.0,
+    "min_return": 100140.0,
+    "max_return": 188260.0,
+    "outcomes": {
+      "cap_reached": 20
+    },
+    "mean_decisions": 27000.0,
+    "elapsed_seconds": 209.67,
+    "episodes": [
+      {
+        "seed": 200002001,
+        "return": 107040.0,
+        "decisions": 27000,
+        "native_frames": 108016,
+        "noop_native_frames": 16,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 33540.0,
+          "108000": 107040.0
+        },
+        "telemetry": {
+          "returning_decisions": 245,
+          "surface_y_decisions": 287
+        }
+      },
+      {
+        "seed": 200002002,
+        "return": 188260.0,
+        "decisions": 27000,
+        "native_frames": 108012,
+        "noop_native_frames": 12,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 46180.0,
+          "108000": 188260.0
+        },
+        "telemetry": {
+          "returning_decisions": 263,
+          "surface_y_decisions": 344
+        }
+      },
+      {
+        "seed": 200002003,
+        "return": 118940.0,
+        "decisions": 27000,
+        "native_frames": 108010,
+        "noop_native_frames": 10,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 34380.0,
+          "108000": 118940.0
+        },
+        "telemetry": {
+          "returning_decisions": 218,
+          "surface_y_decisions": 286
+        }
+      },
+      {
+        "seed": 200002004,
+        "return": 131570.0,
+        "decisions": 27000,
+        "native_frames": 108007,
+        "noop_native_frames": 7,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 41130.0,
+          "108000": 131570.0
+        },
+        "telemetry": {
+          "returning_decisions": 235,
+          "surface_y_decisions": 283
+        }
+      },
+      {
+        "seed": 200002005,
+        "return": 130150.0,
+        "decisions": 27000,
+        "native_frames": 108020,
+        "noop_native_frames": 20,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 37400.0,
+          "108000": 130150.0
+        },
+        "telemetry": {
+          "returning_decisions": 238,
+          "surface_y_decisions": 286
+        }
+      },
+      {
+        "seed": 200002006,
+        "return": 126410.0,
+        "decisions": 27000,
+        "native_frames": 108018,
+        "noop_native_frames": 18,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 37790.0,
+          "108000": 126410.0
+        },
+        "telemetry": {
+          "returning_decisions": 252,
+          "surface_y_decisions": 286
+        }
+      },
+      {
+        "seed": 200002007,
+        "return": 107980.0,
+        "decisions": 27000,
+        "native_frames": 108025,
+        "noop_native_frames": 25,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 39590.0,
+          "108000": 107980.0
+        },
+        "telemetry": {
+          "returning_decisions": 264,
+          "surface_y_decisions": 283
+        }
+      },
+      {
+        "seed": 200002008,
+        "return": 124080.0,
+        "decisions": 27000,
+        "native_frames": 108014,
+        "noop_native_frames": 14,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 35180.0,
+          "108000": 124080.0
+        },
+        "telemetry": {
+          "returning_decisions": 241,
+          "surface_y_decisions": 286
+        }
+      },
+      {
+        "seed": 200002009,
+        "return": 102520.0,
+        "decisions": 27000,
+        "native_frames": 108022,
+        "noop_native_frames": 22,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 33570.0,
+          "108000": 102520.0
+        },
+        "telemetry": {
+          "returning_decisions": 256,
+          "surface_y_decisions": 286
+        }
+      },
+      {
+        "seed": 200002010,
+        "return": 126720.0,
+        "decisions": 27000,
+        "native_frames": 108015,
+        "noop_native_frames": 15,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 41320.0,
+          "108000": 126720.0
+        },
+        "telemetry": {
+          "returning_decisions": 239,
+          "surface_y_decisions": 286
+        }
+      },
+      {
+        "seed": 200002011,
+        "return": 119220.0,
+        "decisions": 27000,
+        "native_frames": 108019,
+        "noop_native_frames": 19,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 34730.0,
+          "108000": 119220.0
+        },
+        "telemetry": {
+          "returning_decisions": 245,
+          "surface_y_decisions": 286
+        }
+      },
+      {
+        "seed": 200002012,
+        "return": 100140.0,
+        "decisions": 27000,
+        "native_frames": 108021,
+        "noop_native_frames": 21,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 31960.0,
+          "108000": 100140.0
+        },
+        "telemetry": {
+          "returning_decisions": 248,
+          "surface_y_decisions": 286
+        }
+      },
+      {
+        "seed": 200002013,
+        "return": 118460.0,
+        "decisions": 27000,
+        "native_frames": 108012,
+        "noop_native_frames": 12,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 36000.0,
+          "108000": 118460.0
+        },
+        "telemetry": {
+          "returning_decisions": 230,
+          "surface_y_decisions": 286
+        }
+      },
+      {
+        "seed": 200002014,
+        "return": 127480.0,
+        "decisions": 27000,
+        "native_frames": 108023,
+        "noop_native_frames": 23,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 36340.0,
+          "108000": 127480.0
+        },
+        "telemetry": {
+          "returning_decisions": 235,
+          "surface_y_decisions": 286
+        }
+      },
+      {
+        "seed": 200002015,
+        "return": 124810.0,
+        "decisions": 27000,
+        "native_frames": 108029,
+        "noop_native_frames": 29,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 36050.0,
+          "108000": 124810.0
+        },
+        "telemetry": {
+          "returning_decisions": 227,
+          "surface_y_decisions": 286
+        }
+      },
+      {
+        "seed": 200002016,
+        "return": 124050.0,
+        "decisions": 27000,
+        "native_frames": 108002,
+        "noop_native_frames": 2,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 38160.0,
+          "108000": 124050.0
+        },
+        "telemetry": {
+          "returning_decisions": 305,
+          "surface_y_decisions": 286
+        }
+      },
+      {
+        "seed": 200002017,
+        "return": 121760.0,
+        "decisions": 27000,
+        "native_frames": 108004,
+        "noop_native_frames": 4,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 39230.0,
+          "108000": 121760.0
+        },
+        "telemetry": {
+          "returning_decisions": 231,
+          "surface_y_decisions": 286
+        }
+      },
+      {
+        "seed": 200002018,
+        "return": 171950.0,
+        "decisions": 27000,
+        "native_frames": 108005,
+        "noop_native_frames": 5,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 39720.0,
+          "108000": 171950.0
+        },
+        "telemetry": {
+          "returning_decisions": 234,
+          "surface_y_decisions": 284
+        }
+      },
+      {
+        "seed": 200002019,
+        "return": 109650.0,
+        "decisions": 27000,
+        "native_frames": 108002,
+        "noop_native_frames": 2,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 32790.0,
+          "108000": 109650.0
+        },
+        "telemetry": {
+          "returning_decisions": 253,
+          "surface_y_decisions": 285
+        }
+      },
+      {
+        "seed": 200002020,
+        "return": 126270.0,
+        "decisions": 27000,
+        "native_frames": 108023,
+        "noop_native_frames": 23,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 37580.0,
+          "108000": 126270.0
+        },
+        "telemetry": {
+          "returning_decisions": 241,
+          "surface_y_decisions": 286
+        }
+      }
+    ]
+  },
+  "seaquest_jaxatari_fixed_base": {
+    "game": "seaquest",
+    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/seaquest_l30_fix.py",
+    "mods": [],
+    "sticky": 0.0,
+    "cap_frames": 108000,
+    "n_episodes": 20,
+    "mean_return": 177641.5,
+    "min_return": 127810.0,
+    "max_return": 211360.0,
+    "outcomes": {
+      "game_over": 20
+    },
+    "mean_decisions": 13051.95,
+    "elapsed_seconds": 218.87,
+    "episodes": [
+      {
+        "seed": 200002001,
+        "return": 187390.0,
+        "decisions": 12914,
+        "native_frames": 51671,
+        "noop_native_frames": 16,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 53210.0
+        },
+        "telemetry": {
+          "returning_decisions": 1548,
+          "surface_y_decisions": 2187
+        }
+      },
+      {
+        "seed": 200002002,
+        "return": 205070.0,
+        "decisions": 13703,
+        "native_frames": 54823,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 44240.0
+        },
+        "telemetry": {
+          "returning_decisions": 1842,
+          "surface_y_decisions": 2493
+        }
+      },
+      {
+        "seed": 200002003,
+        "return": 152490.0,
+        "decisions": 12391,
+        "native_frames": 49574,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 50010.0
+        },
+        "telemetry": {
+          "returning_decisions": 1429,
+          "surface_y_decisions": 2097
+        }
+      },
+      {
+        "seed": 200002004,
+        "return": 203350.0,
+        "decisions": 13553,
+        "native_frames": 54218,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 47180.0
+        },
+        "telemetry": {
+          "returning_decisions": 1834,
+          "surface_y_decisions": 2497
+        }
+      },
+      {
+        "seed": 200002005,
+        "return": 189230.0,
+        "decisions": 15616,
+        "native_frames": 62484,
+        "noop_native_frames": 20,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 58790.0
+        },
+        "telemetry": {
+          "returning_decisions": 1633,
+          "surface_y_decisions": 2413
+        }
+      },
+      {
+        "seed": 200002006,
+        "return": 165640.0,
+        "decisions": 11557,
+        "native_frames": 46246,
+        "noop_native_frames": 18,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 53210.0
+        },
+        "telemetry": {
+          "returning_decisions": 1448,
+          "surface_y_decisions": 2119
+        }
+      },
+      {
+        "seed": 200002007,
+        "return": 210790.0,
+        "decisions": 13635,
+        "native_frames": 54565,
+        "noop_native_frames": 25,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 63040.0
+        },
+        "telemetry": {
+          "returning_decisions": 1710,
+          "surface_y_decisions": 2538
+        }
+      },
+      {
+        "seed": 200002008,
+        "return": 138710.0,
+        "decisions": 11933,
+        "native_frames": 47746,
+        "noop_native_frames": 14,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 49020.0
+        },
+        "telemetry": {
+          "returning_decisions": 1339,
+          "surface_y_decisions": 1870
+        }
+      },
+      {
+        "seed": 200002009,
+        "return": 211360.0,
+        "decisions": 14674,
+        "native_frames": 58716,
+        "noop_native_frames": 22,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 49270.0
+        },
+        "telemetry": {
+          "returning_decisions": 1787,
+          "surface_y_decisions": 2534
+        }
+      },
+      {
+        "seed": 200002010,
+        "return": 196270.0,
+        "decisions": 14031,
+        "native_frames": 56138,
+        "noop_native_frames": 15,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 62430.0
+        },
+        "telemetry": {
+          "returning_decisions": 1674,
+          "surface_y_decisions": 2412
+        }
+      },
+      {
+        "seed": 200002011,
+        "return": 166740.0,
+        "decisions": 14713,
+        "native_frames": 58871,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 37050.0
+        },
+        "telemetry": {
+          "returning_decisions": 1552,
+          "surface_y_decisions": 2248
+        }
+      },
+      {
+        "seed": 200002012,
+        "return": 209300.0,
+        "decisions": 14378,
+        "native_frames": 57531,
+        "noop_native_frames": 21,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 48100.0
+        },
+        "telemetry": {
+          "returning_decisions": 1703,
+          "surface_y_decisions": 2464
+        }
+      },
+      {
+        "seed": 200002013,
+        "return": 178630.0,
+        "decisions": 13268,
+        "native_frames": 53084,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 44970.0
+        },
+        "telemetry": {
+          "returning_decisions": 1534,
+          "surface_y_decisions": 2290
+        }
+      },
+      {
+        "seed": 200002014,
+        "return": 160700.0,
+        "decisions": 11927,
+        "native_frames": 47731,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 55700.0
+        },
+        "telemetry": {
+          "returning_decisions": 1683,
+          "surface_y_decisions": 2103
+        }
+      },
+      {
+        "seed": 200002015,
+        "return": 146430.0,
+        "decisions": 11824,
+        "native_frames": 47325,
+        "noop_native_frames": 29,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 46270.0
+        },
+        "telemetry": {
+          "returning_decisions": 1414,
+          "surface_y_decisions": 2004
+        }
+      },
+      {
+        "seed": 200002016,
+        "return": 195390.0,
+        "decisions": 12313,
+        "native_frames": 49254,
+        "noop_native_frames": 2,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 64330.0
+        },
+        "telemetry": {
+          "returning_decisions": 1701,
+          "surface_y_decisions": 2365
+        }
+      },
+      {
+        "seed": 200002017,
+        "return": 145700.0,
+        "decisions": 11201,
+        "native_frames": 44807,
+        "noop_native_frames": 4,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 53490.0
+        },
+        "telemetry": {
+          "returning_decisions": 1329,
+          "surface_y_decisions": 1884
+        }
+      },
+      {
+        "seed": 200002018,
+        "return": 198480.0,
+        "decisions": 14409,
+        "native_frames": 57640,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 63390.0
+        },
+        "telemetry": {
+          "returning_decisions": 1701,
+          "surface_y_decisions": 2375
+        }
+      },
+      {
+        "seed": 200002019,
+        "return": 127810.0,
+        "decisions": 10615,
+        "native_frames": 42461,
+        "noop_native_frames": 2,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 47620.0
+        },
+        "telemetry": {
+          "returning_decisions": 1234,
+          "surface_y_decisions": 1767
+        }
+      },
+      {
+        "seed": 200002020,
+        "return": 163350.0,
+        "decisions": 12384,
+        "native_frames": 49557,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 55110.0
+        },
+        "telemetry": {
+          "returning_decisions": 1468,
+          "surface_y_decisions": 2096
+        }
+      }
+    ]
+  },
+  "seaquest_jaxatari_fixed_unlim": {
+    "game": "seaquest",
+    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/seaquest_l30_fix.py",
+    "mods": [
+      "unlimited_oxygen"
+    ],
+    "sticky": 0.0,
+    "cap_frames": 108000,
+    "n_episodes": 20,
+    "mean_return": 266892.0,
+    "min_return": 61480.0,
+    "max_return": 365250.0,
+    "outcomes": {
+      "game_over": 20
+    },
+    "mean_decisions": 15925.35,
+    "elapsed_seconds": 337.19,
+    "episodes": [
+      {
+        "seed": 200002001,
+        "return": 61480.0,
+        "decisions": 6663,
+        "native_frames": 26668,
+        "noop_native_frames": 16,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 51500.0
+        },
+        "telemetry": {
+          "returning_decisions": 153,
+          "surface_y_decisions": 517
+        }
+      },
+      {
+        "seed": 200002002,
+        "return": 302340.0,
+        "decisions": 19213,
+        "native_frames": 76863,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 37220.0
+        },
+        "telemetry": {
+          "returning_decisions": 472,
+          "surface_y_decisions": 1658
+        }
+      },
+      {
+        "seed": 200002003,
+        "return": 320230.0,
+        "decisions": 18639,
+        "native_frames": 74563,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 44410.0
+        },
+        "telemetry": {
+          "returning_decisions": 415,
+          "surface_y_decisions": 1752
+        }
+      },
+      {
+        "seed": 200002004,
+        "return": 286890.0,
+        "decisions": 17830,
+        "native_frames": 71324,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 50930.0
+        },
+        "telemetry": {
+          "returning_decisions": 450,
+          "surface_y_decisions": 1591
+        }
+      },
+      {
+        "seed": 200002005,
+        "return": 290720.0,
+        "decisions": 16644,
+        "native_frames": 66596,
+        "noop_native_frames": 20,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 70850.0
+        },
+        "telemetry": {
+          "returning_decisions": 521,
+          "surface_y_decisions": 1605
+        }
+      },
+      {
+        "seed": 200002006,
+        "return": 253900.0,
+        "decisions": 16097,
+        "native_frames": 64405,
+        "noop_native_frames": 18,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 51180.0
+        },
+        "telemetry": {
+          "returning_decisions": 387,
+          "surface_y_decisions": 1428
+        }
+      },
+      {
+        "seed": 200002007,
+        "return": 268770.0,
+        "decisions": 17614,
+        "native_frames": 70478,
+        "noop_native_frames": 25,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 49920.0
+        },
+        "telemetry": {
+          "returning_decisions": 491,
+          "surface_y_decisions": 1481
+        }
+      },
+      {
+        "seed": 200002008,
+        "return": 365250.0,
+        "decisions": 20827,
+        "native_frames": 83322,
+        "noop_native_frames": 14,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 56090.0
+        },
+        "telemetry": {
+          "returning_decisions": 709,
+          "surface_y_decisions": 1945
+        }
+      },
+      {
+        "seed": 200002009,
+        "return": 303050.0,
+        "decisions": 18390,
+        "native_frames": 73581,
+        "noop_native_frames": 22,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 46050.0
+        },
+        "telemetry": {
+          "returning_decisions": 443,
+          "surface_y_decisions": 1659
+        }
+      },
+      {
+        "seed": 200002010,
+        "return": 279240.0,
+        "decisions": 14482,
+        "native_frames": 57943,
+        "noop_native_frames": 15,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 59750.0
+        },
+        "telemetry": {
+          "returning_decisions": 440,
+          "surface_y_decisions": 1602
+        }
+      },
+      {
+        "seed": 200002011,
+        "return": 271470.0,
+        "decisions": 15281,
+        "native_frames": 61143,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 70190.0
+        },
+        "telemetry": {
+          "returning_decisions": 529,
+          "surface_y_decisions": 1547
+        }
+      },
+      {
+        "seed": 200002012,
+        "return": 271790.0,
+        "decisions": 16642,
+        "native_frames": 66589,
+        "noop_native_frames": 21,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 51450.0
+        },
+        "telemetry": {
+          "returning_decisions": 525,
+          "surface_y_decisions": 1546
+        }
+      },
+      {
+        "seed": 200002013,
+        "return": 270720.0,
+        "decisions": 15143,
+        "native_frames": 60584,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 60100.0
+        },
+        "telemetry": {
+          "returning_decisions": 430,
+          "surface_y_decisions": 1546
+        }
+      },
+      {
+        "seed": 200002014,
+        "return": 261650.0,
+        "decisions": 15599,
+        "native_frames": 62417,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 57650.0
+        },
+        "telemetry": {
+          "returning_decisions": 444,
+          "surface_y_decisions": 1489
+        }
+      },
+      {
+        "seed": 200002015,
+        "return": 224290.0,
+        "decisions": 14170,
+        "native_frames": 56709,
+        "noop_native_frames": 29,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 42650.0
+        },
+        "telemetry": {
+          "returning_decisions": 354,
+          "surface_y_decisions": 1317
+        }
+      },
+      {
+        "seed": 200002016,
+        "return": 304010.0,
+        "decisions": 17016,
+        "native_frames": 68063,
+        "noop_native_frames": 2,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 60480.0
+        },
+        "telemetry": {
+          "returning_decisions": 542,
+          "surface_y_decisions": 1716
+        }
+      },
+      {
+        "seed": 200002017,
+        "return": 259850.0,
+        "decisions": 14710,
+        "native_frames": 58841,
+        "noop_native_frames": 4,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 69690.0
+        },
+        "telemetry": {
+          "returning_decisions": 352,
+          "surface_y_decisions": 1476
+        }
+      },
+      {
+        "seed": 200002018,
+        "return": 259770.0,
+        "decisions": 15068,
+        "native_frames": 60274,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 69520.0
+        },
+        "telemetry": {
+          "returning_decisions": 538,
+          "surface_y_decisions": 1484
+        }
+      },
+      {
+        "seed": 200002019,
+        "return": 265770.0,
+        "decisions": 16305,
+        "native_frames": 65219,
+        "noop_native_frames": 2,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 51780.0
+        },
+        "telemetry": {
+          "returning_decisions": 587,
+          "surface_y_decisions": 1474
+        }
+      },
+      {
+        "seed": 200002020,
+        "return": 216650.0,
+        "decisions": 12174,
+        "native_frames": 48718,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 66600.0
+        },
+        "telemetry": {
+          "returning_decisions": 352,
+          "surface_y_decisions": 1307
+        }
+      }
+    ]
+  },
+  "seaquest_jaxatari_orig_base": {
+    "game": "seaquest",
+    "policy": ".runs/seaquest/s1-b1-seaquest-free-20261116-a02/private/frozen/policy.py",
+    "mods": [],
+    "sticky": 0.0,
+    "cap_frames": 108000,
+    "n_episodes": 20,
+    "mean_return": 177641.5,
+    "min_return": 127810.0,
+    "max_return": 211360.0,
+    "outcomes": {
+      "game_over": 20
+    },
+    "mean_decisions": 13051.95,
+    "elapsed_seconds": 368.12,
+    "episodes": [
+      {
+        "seed": 200002001,
+        "return": 187390.0,
+        "decisions": 12914,
+        "native_frames": 51671,
+        "noop_native_frames": 16,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 53210.0
+        },
+        "telemetry": {
+          "returning_decisions": 1548,
+          "surface_y_decisions": 2187
+        }
+      },
+      {
+        "seed": 200002002,
+        "return": 205070.0,
+        "decisions": 13703,
+        "native_frames": 54823,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 44240.0
+        },
+        "telemetry": {
+          "returning_decisions": 1842,
+          "surface_y_decisions": 2493
+        }
+      },
+      {
+        "seed": 200002003,
+        "return": 152490.0,
+        "decisions": 12391,
+        "native_frames": 49574,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 50010.0
+        },
+        "telemetry": {
+          "returning_decisions": 1429,
+          "surface_y_decisions": 2097
+        }
+      },
+      {
+        "seed": 200002004,
+        "return": 203350.0,
+        "decisions": 13553,
+        "native_frames": 54218,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 47180.0
+        },
+        "telemetry": {
+          "returning_decisions": 1834,
+          "surface_y_decisions": 2497
+        }
+      },
+      {
+        "seed": 200002005,
+        "return": 189230.0,
+        "decisions": 15616,
+        "native_frames": 62484,
+        "noop_native_frames": 20,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 58790.0
+        },
+        "telemetry": {
+          "returning_decisions": 1633,
+          "surface_y_decisions": 2413
+        }
+      },
+      {
+        "seed": 200002006,
+        "return": 165640.0,
+        "decisions": 11557,
+        "native_frames": 46246,
+        "noop_native_frames": 18,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 53210.0
+        },
+        "telemetry": {
+          "returning_decisions": 1448,
+          "surface_y_decisions": 2119
+        }
+      },
+      {
+        "seed": 200002007,
+        "return": 210790.0,
+        "decisions": 13635,
+        "native_frames": 54565,
+        "noop_native_frames": 25,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 63040.0
+        },
+        "telemetry": {
+          "returning_decisions": 1710,
+          "surface_y_decisions": 2538
+        }
+      },
+      {
+        "seed": 200002008,
+        "return": 138710.0,
+        "decisions": 11933,
+        "native_frames": 47746,
+        "noop_native_frames": 14,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 49020.0
+        },
+        "telemetry": {
+          "returning_decisions": 1339,
+          "surface_y_decisions": 1870
+        }
+      },
+      {
+        "seed": 200002009,
+        "return": 211360.0,
+        "decisions": 14674,
+        "native_frames": 58716,
+        "noop_native_frames": 22,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 49270.0
+        },
+        "telemetry": {
+          "returning_decisions": 1787,
+          "surface_y_decisions": 2534
+        }
+      },
+      {
+        "seed": 200002010,
+        "return": 196270.0,
+        "decisions": 14031,
+        "native_frames": 56138,
+        "noop_native_frames": 15,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 62430.0
+        },
+        "telemetry": {
+          "returning_decisions": 1674,
+          "surface_y_decisions": 2412
+        }
+      },
+      {
+        "seed": 200002011,
+        "return": 166740.0,
+        "decisions": 14713,
+        "native_frames": 58871,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 37050.0
+        },
+        "telemetry": {
+          "returning_decisions": 1552,
+          "surface_y_decisions": 2248
+        }
+      },
+      {
+        "seed": 200002012,
+        "return": 209300.0,
+        "decisions": 14378,
+        "native_frames": 57531,
+        "noop_native_frames": 21,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 48100.0
+        },
+        "telemetry": {
+          "returning_decisions": 1703,
+          "surface_y_decisions": 2464
+        }
+      },
+      {
+        "seed": 200002013,
+        "return": 178630.0,
+        "decisions": 13268,
+        "native_frames": 53084,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 44970.0
+        },
+        "telemetry": {
+          "returning_decisions": 1534,
+          "surface_y_decisions": 2290
+        }
+      },
+      {
+        "seed": 200002014,
+        "return": 160700.0,
+        "decisions": 11927,
+        "native_frames": 47731,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 55700.0
+        },
+        "telemetry": {
+          "returning_decisions": 1683,
+          "surface_y_decisions": 2103
+        }
+      },
+      {
+        "seed": 200002015,
+        "return": 146430.0,
+        "decisions": 11824,
+        "native_frames": 47325,
+        "noop_native_frames": 29,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 46270.0
+        },
+        "telemetry": {
+          "returning_decisions": 1414,
+          "surface_y_decisions": 2004
+        }
+      },
+      {
+        "seed": 200002016,
+        "return": 195390.0,
+        "decisions": 12313,
+        "native_frames": 49254,
+        "noop_native_frames": 2,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 64330.0
+        },
+        "telemetry": {
+          "returning_decisions": 1701,
+          "surface_y_decisions": 2365
+        }
+      },
+      {
+        "seed": 200002017,
+        "return": 145700.0,
+        "decisions": 11201,
+        "native_frames": 44807,
+        "noop_native_frames": 4,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 53490.0
+        },
+        "telemetry": {
+          "returning_decisions": 1329,
+          "surface_y_decisions": 1884
+        }
+      },
+      {
+        "seed": 200002018,
+        "return": 198480.0,
+        "decisions": 14409,
+        "native_frames": 57640,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 63390.0
+        },
+        "telemetry": {
+          "returning_decisions": 1701,
+          "surface_y_decisions": 2375
+        }
+      },
+      {
+        "seed": 200002019,
+        "return": 127810.0,
+        "decisions": 10615,
+        "native_frames": 42461,
+        "noop_native_frames": 2,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 47620.0
+        },
+        "telemetry": {
+          "returning_decisions": 1234,
+          "surface_y_decisions": 1767
+        }
+      },
+      {
+        "seed": 200002020,
+        "return": 163350.0,
+        "decisions": 12384,
+        "native_frames": 49557,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 55110.0
+        },
+        "telemetry": {
+          "returning_decisions": 1468,
+          "surface_y_decisions": 2096
+        }
+      }
+    ]
+  },
+  "seaquest_jaxatari_orig_unlim": {
+    "game": "seaquest",
+    "policy": ".runs/seaquest/s1-b1-seaquest-free-20261116-a02/private/frozen/policy.py",
+    "mods": [
+      "unlimited_oxygen"
+    ],
+    "sticky": 0.0,
+    "cap_frames": 108000,
+    "n_episodes": 20,
+    "mean_return": 1787.0,
+    "min_return": 1750.0,
+    "max_return": 1890.0,
+    "outcomes": {
+      "cap_reached": 20
+    },
+    "mean_decisions": 27000.0,
+    "elapsed_seconds": 478.33,
+    "episodes": [
+      {
+        "seed": 200002001,
+        "return": 1770.0,
+        "decisions": 27000,
+        "native_frames": 108016,
+        "noop_native_frames": 16,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1770.0,
+          "108000": 1770.0
+        },
+        "telemetry": {
+          "returning_decisions": 26617,
+          "surface_y_decisions": 26594
+        }
+      },
+      {
+        "seed": 200002002,
+        "return": 1770.0,
+        "decisions": 27000,
+        "native_frames": 108012,
+        "noop_native_frames": 12,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1770.0,
+          "108000": 1770.0
+        },
+        "telemetry": {
+          "returning_decisions": 26612,
+          "surface_y_decisions": 26578
+        }
+      },
+      {
+        "seed": 200002003,
+        "return": 1810.0,
+        "decisions": 27000,
+        "native_frames": 108010,
+        "noop_native_frames": 10,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1810.0,
+          "108000": 1810.0
+        },
+        "telemetry": {
+          "returning_decisions": 26615,
+          "surface_y_decisions": 26594
+        }
+      },
+      {
+        "seed": 200002004,
+        "return": 1770.0,
+        "decisions": 27000,
+        "native_frames": 108007,
+        "noop_native_frames": 7,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1770.0,
+          "108000": 1770.0
+        },
+        "telemetry": {
+          "returning_decisions": 26611,
+          "surface_y_decisions": 26591
+        }
+      },
+      {
+        "seed": 200002005,
+        "return": 1750.0,
+        "decisions": 27000,
+        "native_frames": 108020,
+        "noop_native_frames": 20,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1750.0,
+          "108000": 1750.0
+        },
+        "telemetry": {
+          "returning_decisions": 26618,
+          "surface_y_decisions": 26591
+        }
+      },
+      {
+        "seed": 200002006,
+        "return": 1750.0,
+        "decisions": 27000,
+        "native_frames": 108018,
+        "noop_native_frames": 18,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1750.0,
+          "108000": 1750.0
+        },
+        "telemetry": {
+          "returning_decisions": 26617,
+          "surface_y_decisions": 26596
+        }
+      },
+      {
+        "seed": 200002007,
+        "return": 1890.0,
+        "decisions": 27000,
+        "native_frames": 108025,
+        "noop_native_frames": 25,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1890.0,
+          "108000": 1890.0
+        },
+        "telemetry": {
+          "returning_decisions": 26390,
+          "surface_y_decisions": 26288
+        }
+      },
+      {
+        "seed": 200002008,
+        "return": 1770.0,
+        "decisions": 27000,
+        "native_frames": 108014,
+        "noop_native_frames": 14,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1770.0,
+          "108000": 1770.0
+        },
+        "telemetry": {
+          "returning_decisions": 26616,
+          "surface_y_decisions": 26595
+        }
+      },
+      {
+        "seed": 200002009,
+        "return": 1790.0,
+        "decisions": 27000,
+        "native_frames": 108022,
+        "noop_native_frames": 22,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1790.0,
+          "108000": 1790.0
+        },
+        "telemetry": {
+          "returning_decisions": 26618,
+          "surface_y_decisions": 26597
+        }
+      },
+      {
+        "seed": 200002010,
+        "return": 1790.0,
+        "decisions": 27000,
+        "native_frames": 108015,
+        "noop_native_frames": 15,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1790.0,
+          "108000": 1790.0
+        },
+        "telemetry": {
+          "returning_decisions": 26616,
+          "surface_y_decisions": 26576
+        }
+      },
+      {
+        "seed": 200002011,
+        "return": 1770.0,
+        "decisions": 27000,
+        "native_frames": 108019,
+        "noop_native_frames": 19,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1770.0,
+          "108000": 1770.0
+        },
+        "telemetry": {
+          "returning_decisions": 26614,
+          "surface_y_decisions": 26593
+        }
+      },
+      {
+        "seed": 200002012,
+        "return": 1750.0,
+        "decisions": 27000,
+        "native_frames": 108021,
+        "noop_native_frames": 21,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1750.0,
+          "108000": 1750.0
+        },
+        "telemetry": {
+          "returning_decisions": 26614,
+          "surface_y_decisions": 26593
+        }
+      },
+      {
+        "seed": 200002013,
+        "return": 1770.0,
+        "decisions": 27000,
+        "native_frames": 108012,
+        "noop_native_frames": 12,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1770.0,
+          "108000": 1770.0
+        },
+        "telemetry": {
+          "returning_decisions": 26616,
+          "surface_y_decisions": 26595
+        }
+      },
+      {
+        "seed": 200002014,
+        "return": 1850.0,
+        "decisions": 27000,
+        "native_frames": 108023,
+        "noop_native_frames": 23,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1850.0,
+          "108000": 1850.0
+        },
+        "telemetry": {
+          "returning_decisions": 26437,
+          "surface_y_decisions": 26415
+        }
+      },
+      {
+        "seed": 200002015,
+        "return": 1770.0,
+        "decisions": 27000,
+        "native_frames": 108029,
+        "noop_native_frames": 29,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1770.0,
+          "108000": 1770.0
+        },
+        "telemetry": {
+          "returning_decisions": 26616,
+          "surface_y_decisions": 26595
+        }
+      },
+      {
+        "seed": 200002016,
+        "return": 1750.0,
+        "decisions": 27000,
+        "native_frames": 108002,
+        "noop_native_frames": 2,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1750.0,
+          "108000": 1750.0
+        },
+        "telemetry": {
+          "returning_decisions": 26613,
+          "surface_y_decisions": 26592
+        }
+      },
+      {
+        "seed": 200002017,
+        "return": 1770.0,
+        "decisions": 27000,
+        "native_frames": 108004,
+        "noop_native_frames": 4,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1770.0,
+          "108000": 1770.0
+        },
+        "telemetry": {
+          "returning_decisions": 26610,
+          "surface_y_decisions": 26589
+        }
+      },
+      {
+        "seed": 200002018,
+        "return": 1790.0,
+        "decisions": 27000,
+        "native_frames": 108005,
+        "noop_native_frames": 5,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1790.0,
+          "108000": 1790.0
+        },
+        "telemetry": {
+          "returning_decisions": 26614,
+          "surface_y_decisions": 26593
+        }
+      },
+      {
+        "seed": 200002019,
+        "return": 1790.0,
+        "decisions": 27000,
+        "native_frames": 108002,
+        "noop_native_frames": 2,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1790.0,
+          "108000": 1790.0
+        },
+        "telemetry": {
+          "returning_decisions": 26613,
+          "surface_y_decisions": 26592
+        }
+      },
+      {
+        "seed": 200002020,
+        "return": 1870.0,
+        "decisions": 27000,
+        "native_frames": 108023,
+        "noop_native_frames": 23,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1870.0,
+          "108000": 1870.0
+        },
+        "telemetry": {
+          "returning_decisions": 26389,
+          "surface_y_decisions": 26373
+        }
+      }
+    ]
+  },
+  "seaquest_orig_base": {
+    "game": "seaquest",
+    "policy": ".runs/seaquest/s1-b1-seaquest-free-20261116-a02/private/frozen/policy.py",
+    "mods": [],
+    "sticky": 0.0,
+    "cap_frames": 108000,
+    "n_episodes": 20,
+    "mean_return": 14340.0,
+    "min_return": 6280.0,
+    "max_return": 23540.0,
+    "outcomes": {
+      "game_over": 20
+    },
+    "mean_decisions": 9300.55,
+    "elapsed_seconds": 146.05,
+    "episodes": [
+      {
+        "seed": 200002001,
+        "return": 7150.0,
+        "decisions": 3889,
+        "native_frames": 15570,
+        "noop_native_frames": 16,
+        "outcome": "game_over",
+        "checkpoints": {},
+        "telemetry": {
+          "returning_decisions": 109,
+          "surface_y_decisions": 330
+        }
+      },
+      {
+        "seed": 200002002,
+        "return": 15160.0,
+        "decisions": 10710,
+        "native_frames": 42849,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 7240.0
+        },
+        "telemetry": {
+          "returning_decisions": 220,
+          "surface_y_decisions": 682
+        }
+      },
+      {
+        "seed": 200002003,
+        "return": 14090.0,
+        "decisions": 4853,
+        "native_frames": 19419,
+        "noop_native_frames": 10,
+        "outcome": "game_over",
+        "checkpoints": {},
+        "telemetry": {
+          "returning_decisions": 165,
+          "surface_y_decisions": 377
+        }
+      },
+      {
+        "seed": 200002004,
+        "return": 23540.0,
+        "decisions": 9700,
+        "native_frames": 38806,
+        "noop_native_frames": 7,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 11850.0
+        },
+        "telemetry": {
+          "returning_decisions": 338,
+          "surface_y_decisions": 717
+        }
+      },
+      {
+        "seed": 200002005,
+        "return": 6280.0,
+        "decisions": 10256,
+        "native_frames": 41042,
+        "noop_native_frames": 20,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 4220.0
+        },
+        "telemetry": {
+          "returning_decisions": 193,
+          "surface_y_decisions": 605
+        }
+      },
+      {
+        "seed": 200002006,
+        "return": 8300.0,
+        "decisions": 10224,
+        "native_frames": 40914,
+        "noop_native_frames": 18,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 6240.0
+        },
+        "telemetry": {
+          "returning_decisions": 186,
+          "surface_y_decisions": 606
+        }
+      },
+      {
+        "seed": 200002007,
+        "return": 14200.0,
+        "decisions": 11585,
+        "native_frames": 46364,
+        "noop_native_frames": 25,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 9820.0
+        },
+        "telemetry": {
+          "returning_decisions": 264,
+          "surface_y_decisions": 736
+        }
+      },
+      {
+        "seed": 200002008,
+        "return": 18680.0,
+        "decisions": 13398,
+        "native_frames": 53603,
+        "noop_native_frames": 14,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 13000.0
+        },
+        "telemetry": {
+          "returning_decisions": 358,
+          "surface_y_decisions": 895
+        }
+      },
+      {
+        "seed": 200002009,
+        "return": 13440.0,
+        "decisions": 4839,
+        "native_frames": 19375,
+        "noop_native_frames": 22,
+        "outcome": "game_over",
+        "checkpoints": {},
+        "telemetry": {
+          "returning_decisions": 157,
+          "surface_y_decisions": 373
+        }
+      },
+      {
+        "seed": 200002010,
+        "return": 7120.0,
+        "decisions": 4339,
+        "native_frames": 17370,
+        "noop_native_frames": 15,
+        "outcome": "game_over",
+        "checkpoints": {},
+        "telemetry": {
+          "returning_decisions": 107,
+          "surface_y_decisions": 328
+        }
+      },
+      {
+        "seed": 200002011,
+        "return": 13320.0,
+        "decisions": 12383,
+        "native_frames": 49548,
+        "noop_native_frames": 19,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 9090.0
+        },
+        "telemetry": {
+          "returning_decisions": 405,
+          "surface_y_decisions": 899
+        }
+      },
+      {
+        "seed": 200002012,
+        "return": 22890.0,
+        "decisions": 13108,
+        "native_frames": 52453,
+        "noop_native_frames": 21,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 12450.0
+        },
+        "telemetry": {
+          "returning_decisions": 296,
+          "surface_y_decisions": 827
+        }
+      },
+      {
+        "seed": 200002013,
+        "return": 12440.0,
+        "decisions": 8906,
+        "native_frames": 35634,
+        "noop_native_frames": 12,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 9260.0
+        },
+        "telemetry": {
+          "returning_decisions": 207,
+          "surface_y_decisions": 577
+        }
+      },
+      {
+        "seed": 200002014,
+        "return": 17580.0,
+        "decisions": 7435,
+        "native_frames": 29761,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 14220.0
+        },
+        "telemetry": {
+          "returning_decisions": 239,
+          "surface_y_decisions": 568
+        }
+      },
+      {
+        "seed": 200002015,
+        "return": 18470.0,
+        "decisions": 11832,
+        "native_frames": 47357,
+        "noop_native_frames": 29,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 8850.0
+        },
+        "telemetry": {
+          "returning_decisions": 351,
+          "surface_y_decisions": 814
+        }
+      },
+      {
+        "seed": 200002016,
+        "return": 13320.0,
+        "decisions": 5326,
+        "native_frames": 21304,
+        "noop_native_frames": 2,
+        "outcome": "game_over",
+        "checkpoints": {},
+        "telemetry": {
+          "returning_decisions": 105,
+          "surface_y_decisions": 367
+        }
+      },
+      {
+        "seed": 200002017,
+        "return": 14210.0,
+        "decisions": 10802,
+        "native_frames": 43212,
+        "noop_native_frames": 4,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 9050.0
+        },
+        "telemetry": {
+          "returning_decisions": 283,
+          "surface_y_decisions": 689
+        }
+      },
+      {
+        "seed": 200002018,
+        "return": 16440.0,
+        "decisions": 10686,
+        "native_frames": 42746,
+        "noop_native_frames": 5,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 10140.0
+        },
+        "telemetry": {
+          "returning_decisions": 248,
+          "surface_y_decisions": 686
+        }
+      },
+      {
+        "seed": 200002019,
+        "return": 17810.0,
+        "decisions": 13302,
+        "native_frames": 53210,
+        "noop_native_frames": 2,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 10690.0
+        },
+        "telemetry": {
+          "returning_decisions": 409,
+          "surface_y_decisions": 897
+        }
+      },
+      {
+        "seed": 200002020,
+        "return": 12360.0,
+        "decisions": 8438,
+        "native_frames": 33773,
+        "noop_native_frames": 23,
+        "outcome": "game_over",
+        "checkpoints": {
+          "24000": 11160.0
+        },
+        "telemetry": {
+          "returning_decisions": 176,
+          "surface_y_decisions": 545
+        }
+      }
+    ]
+  },
+  "seaquest_orig_unlim": {
+    "game": "seaquest",
+    "policy": ".runs/seaquest/s1-b1-seaquest-free-20261116-a02/private/frozen/policy.py",
+    "mods": [
+      "unlimited_oxygen"
+    ],
+    "sticky": 0.0,
+    "cap_frames": 108000,
+    "n_episodes": 20,
+    "mean_return": 1896.0,
+    "min_return": 1880.0,
+    "max_return": 1920.0,
+    "outcomes": {
+      "cap_reached": 20
+    },
+    "mean_decisions": 27000.0,
+    "elapsed_seconds": 311.62,
+    "episodes": [
+      {
+        "seed": 200002001,
+        "return": 1900.0,
+        "decisions": 27000,
+        "native_frames": 108016,
+        "noop_native_frames": 16,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1900.0,
+          "108000": 1900.0
+        },
+        "telemetry": {
+          "returning_decisions": 26466,
+          "surface_y_decisions": 26457
+        }
+      },
+      {
+        "seed": 200002002,
+        "return": 1900.0,
+        "decisions": 27000,
+        "native_frames": 108012,
+        "noop_native_frames": 12,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1900.0,
+          "108000": 1900.0
+        },
+        "telemetry": {
+          "returning_decisions": 26448,
+          "surface_y_decisions": 26444
+        }
+      },
+      {
+        "seed": 200002003,
+        "return": 1880.0,
+        "decisions": 27000,
+        "native_frames": 108010,
+        "noop_native_frames": 10,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1880.0,
+          "108000": 1880.0
+        },
+        "telemetry": {
+          "returning_decisions": 26468,
+          "surface_y_decisions": 26464
+        }
+      },
+      {
+        "seed": 200002004,
+        "return": 1900.0,
+        "decisions": 27000,
+        "native_frames": 108007,
+        "noop_native_frames": 7,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1900.0,
+          "108000": 1900.0
+        },
+        "telemetry": {
+          "returning_decisions": 26474,
+          "surface_y_decisions": 26465
+        }
+      },
+      {
+        "seed": 200002005,
+        "return": 1900.0,
+        "decisions": 27000,
+        "native_frames": 108020,
+        "noop_native_frames": 20,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1900.0,
+          "108000": 1900.0
+        },
+        "telemetry": {
+          "returning_decisions": 26458,
+          "surface_y_decisions": 26449
+        }
+      },
+      {
+        "seed": 200002006,
+        "return": 1900.0,
+        "decisions": 27000,
+        "native_frames": 108018,
+        "noop_native_frames": 18,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1900.0,
+          "108000": 1900.0
+        },
+        "telemetry": {
+          "returning_decisions": 26459,
+          "surface_y_decisions": 26455
+        }
+      },
+      {
+        "seed": 200002007,
+        "return": 1880.0,
+        "decisions": 27000,
+        "native_frames": 108025,
+        "noop_native_frames": 25,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1880.0,
+          "108000": 1880.0
+        },
+        "telemetry": {
+          "returning_decisions": 26491,
+          "surface_y_decisions": 26487
+        }
+      },
+      {
+        "seed": 200002008,
+        "return": 1900.0,
+        "decisions": 27000,
+        "native_frames": 108014,
+        "noop_native_frames": 14,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1900.0,
+          "108000": 1900.0
+        },
+        "telemetry": {
+          "returning_decisions": 26469,
+          "surface_y_decisions": 26460
+        }
+      },
+      {
+        "seed": 200002009,
+        "return": 1900.0,
+        "decisions": 27000,
+        "native_frames": 108022,
+        "noop_native_frames": 22,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1900.0,
+          "108000": 1900.0
+        },
+        "telemetry": {
+          "returning_decisions": 26477,
+          "surface_y_decisions": 26468
+        }
+      },
+      {
+        "seed": 200002010,
+        "return": 1900.0,
+        "decisions": 27000,
+        "native_frames": 108015,
+        "noop_native_frames": 15,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1900.0,
+          "108000": 1900.0
+        },
+        "telemetry": {
+          "returning_decisions": 26441,
+          "surface_y_decisions": 26437
+        }
+      },
+      {
+        "seed": 200002011,
+        "return": 1880.0,
+        "decisions": 27000,
+        "native_frames": 108019,
+        "noop_native_frames": 19,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1880.0,
+          "108000": 1880.0
+        },
+        "telemetry": {
+          "returning_decisions": 26457,
+          "surface_y_decisions": 26453
+        }
+      },
+      {
+        "seed": 200002012,
+        "return": 1880.0,
+        "decisions": 27000,
+        "native_frames": 108021,
+        "noop_native_frames": 21,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1880.0,
+          "108000": 1880.0
+        },
+        "telemetry": {
+          "returning_decisions": 26439,
+          "surface_y_decisions": 26435
+        }
+      },
+      {
+        "seed": 200002013,
+        "return": 1900.0,
+        "decisions": 27000,
+        "native_frames": 108012,
+        "noop_native_frames": 12,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1900.0,
+          "108000": 1900.0
+        },
+        "telemetry": {
+          "returning_decisions": 26472,
+          "surface_y_decisions": 26468
+        }
+      },
+      {
+        "seed": 200002014,
+        "return": 1880.0,
+        "decisions": 27000,
+        "native_frames": 108023,
+        "noop_native_frames": 23,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1880.0,
+          "108000": 1880.0
+        },
+        "telemetry": {
+          "returning_decisions": 26421,
+          "surface_y_decisions": 26417
+        }
+      },
+      {
+        "seed": 200002015,
+        "return": 1900.0,
+        "decisions": 27000,
+        "native_frames": 108029,
+        "noop_native_frames": 29,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1900.0,
+          "108000": 1900.0
+        },
+        "telemetry": {
+          "returning_decisions": 26424,
+          "surface_y_decisions": 26420
+        }
+      },
+      {
+        "seed": 200002016,
+        "return": 1900.0,
+        "decisions": 27000,
+        "native_frames": 108002,
+        "noop_native_frames": 2,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1900.0,
+          "108000": 1900.0
+        },
+        "telemetry": {
+          "returning_decisions": 26425,
+          "surface_y_decisions": 26421
+        }
+      },
+      {
+        "seed": 200002017,
+        "return": 1900.0,
+        "decisions": 27000,
+        "native_frames": 108004,
+        "noop_native_frames": 4,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1900.0,
+          "108000": 1900.0
+        },
+        "telemetry": {
+          "returning_decisions": 26454,
+          "surface_y_decisions": 26450
+        }
+      },
+      {
+        "seed": 200002018,
+        "return": 1920.0,
+        "decisions": 27000,
+        "native_frames": 108005,
+        "noop_native_frames": 5,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1920.0,
+          "108000": 1920.0
+        },
+        "telemetry": {
+          "returning_decisions": 26426,
+          "surface_y_decisions": 26422
+        }
+      },
+      {
+        "seed": 200002019,
+        "return": 1900.0,
+        "decisions": 27000,
+        "native_frames": 108002,
+        "noop_native_frames": 2,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1900.0,
+          "108000": 1900.0
+        },
+        "telemetry": {
+          "returning_decisions": 26466,
+          "surface_y_decisions": 26462
+        }
+      },
+      {
+        "seed": 200002020,
+        "return": 1900.0,
+        "decisions": 27000,
+        "native_frames": 108023,
+        "noop_native_frames": 23,
+        "outcome": "cap_reached",
+        "checkpoints": {
+          "24000": 1900.0,
+          "108000": 1900.0
+        },
+        "telemetry": {
+          "returning_decisions": 26487,
+          "surface_y_decisions": 26483
+        }
+      }
+    ]
+  }
+}
