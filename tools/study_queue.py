@@ -68,7 +68,8 @@ EVALUATION = {'config': 'eval.json', 'runner': 'colab'}
 STAGGER = 120  # seconds between learner launches
 PROBE_EVERY = 1800  # seconds between usage probes when no reset time is known
 QUOTA_STOPS = {'account_usage_limit', 'account_usage_unavailable'}
-RETRIED = {'quota', 'slept', 'not_started'}  # learner outcomes whose cell is tried again
+RETRIED = {'quota', 'slept', 'interrupted', 'not_started'}  # learner outcomes whose cell is tried again
+# `interrupted` is set by hand for a learner stopped by an operator mistake; like `slept` it is resumed.
 START_TRIES = 3  # a cell whose learner never started (e.g. a busy machine) gets this many attempts
 RESERVE = 15  # percent of the 5-hour window kept back per running learner
 RESET = re.compile(r'try again at (\d{1,2}:\d{2} [AP]M)\.')  # Codex names a later day with its date
@@ -280,7 +281,10 @@ class Queue:
                 self.children[row['run_id']] = (Running(directory), row, Running, cells.get(row['cell']),
                                                 time.time(), time.monotonic())
             elif row['phase'] == 'learn':
-                row['outcome'] = learner_outcome(directory)
+                outcome = learner_outcome(directory)
+                # The records cannot tell a slept or interrupted learner from one without a policy.
+                if not (outcome == 'no_policy' and row['outcome'] in ('slept', 'interrupted')):
+                    row['outcome'] = outcome
             elif row['outcome'] == 'running':
                 row['outcome'] = evaluation_outcome(directory)
         self.last_launch = -STAGGER
@@ -345,7 +349,8 @@ class Queue:
         print(f"{row['started_at']} {phase} {run_id}", flush=True)
         log = (self.state_dir / f'{run_id}.log').open('a')
         process = subprocess.Popen([str(c) for c in command], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
-                                   env=dict(os.environ, JAXATARI_INSTALLATION_ROOT=str(ROOT), JAXATARI_AFTER_RUN='off'))
+                                   env=dict(os.environ, JAXATARI_INSTALLATION_ROOT=str(ROOT), JAXATARI_AFTER_RUN='off'),
+                                   start_new_session=True)  # stopping the launchd job must not stop its learners
         self.children[run_id] = (process, row, log, cell, time.time(), time.monotonic())
 
     def _resumable(self, cell, tries):
