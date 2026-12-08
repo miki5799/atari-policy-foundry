@@ -97,8 +97,11 @@ The main bottlenecks group the games as follows:
 - **Venture:** evaluations are held (`HELD_GAMES`). Slow planning policies survive
   in the hall until the episode timeout.
 - **Ceiling and floor:** GPT-6.1-sol L0 reaches the 800,000-frame cap in Asterix.
-  In Skiing every DeepSeek arm from L1 to D scores between about -3,500 and -3,700.
-  Neither game can tell the arms apart at these budgets.
+  In Asteroids, triggering hyperspace (62 invulnerable frames in JAXtari) on
+  imminent collision crosses the 5,000-point extra-life threshold and runs to the
+  frame cap — a trivial survival hack rather than a learning signal, so we drop
+  Asteroids. In Skiing every DeepSeek arm from L1 to D scores between about -3,500
+  and -3,700. None of these games can tell the arms apart at these budgets.
 
 ## Hypotheses: when each capability should matter
 
@@ -159,8 +162,8 @@ bottleneck, plus the pair that separates the challenge from the starts:
 | Donkey Kong and King Kong | sequential execution, with starts that vary only by NOOPs in one and natively in the other |
 | Venture | hierarchical composition, once its evaluation timeout is decided |
 
-Left out: Asterix (ceiling), Skiing (floor and fixed course), and Asteroids,
-Enduro and Phoenix (reactive control, already represented by Seaquest).
+Left out: Asterix and Asteroids (ceiling/hack), Skiing (floor and fixed course),
+and Enduro and Phoenix (reactive control, already represented by Seaquest).
 
 ## Scores seen so far
 
