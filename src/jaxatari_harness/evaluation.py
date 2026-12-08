@@ -140,12 +140,14 @@ def final_episodes(recipe, source, seeds, output, runtime, *, policy_workers=1):
 
 
 DEFAULT_BATCH = 20
+DEFAULT_LOCAL_POLICY_WORKERS = 2
 
 
 class SubprocessFinalEvaluator:
-    def __init__(self, python=None, batch=DEFAULT_BATCH, policy_workers=1):
+    def __init__(self, python=None, batch=DEFAULT_BATCH, policy_workers=DEFAULT_LOCAL_POLICY_WORKERS):
         """batch: starts played side by side (`final_episodes`); pass 1 for one at a time.
-        policy_workers: maximum policy worker processes running `act` concurrently."""
+        policy_workers: maximum policy worker processes running `act` concurrently (local
+        default is capped at 2 to keep host cores free; remote passes `os.cpu_count()`)."""
         self.python=Path(python) if python else Path(sys.executable)
         self.batch=batch
         self.policy_workers=max(1, int(policy_workers))
