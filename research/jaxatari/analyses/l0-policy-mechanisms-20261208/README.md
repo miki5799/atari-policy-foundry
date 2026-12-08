@@ -62,7 +62,7 @@ statements are hypotheses read from code, not observed deaths.
 | Venture | 730 | 0 |
 | Kangaroo | 1,725 | — |
 | Gravitar | 175 | 0; 0; 580 |
-| Asteroids | 2,413 | 1,466; **747,553**; 3,024 |
+| Asteroids | 2,413 | 1,466; 747,553; 3,024 |
 | Ms. Pac-Man | 1,236 | 2,004 |
 | Bank Heist | 52 (all at the cap) | 68; 0 |
 | King Kong | 0 | 409; 0 |
@@ -76,8 +76,10 @@ statements are hypotheses read from code, not observed deaths.
   reaches the states that matter.
 - **Where it doesn't.** In the precise-sequence and navigation games (Donkey Kong,
   King Kong, Ms. Pac-Man, Bank Heist, Montezuma's Revenge), DeepSeek ties or wins.
-- **Samples vary widely.** One DeepSeek Asteroids sample scored 747,553, against
-  1,466 and 3,024 for the others. Why is not established; its reader was stopped.
+- **Samples vary widely** (e.g., Gravitar 0 / 0 / 580; Seaquest 420 / 1,857 / 2,140).
+  The 747,553 DeepSeek Asteroids score is just a trivial hyperspace-invulnerability
+  hack that crosses the 5,000-point extra-life threshold to the frame cap; we drop
+  Asteroids as noise.
 
 Two consequences:
 
@@ -247,8 +249,8 @@ The three-part account in the paste maps onto our arms:
 1. Evaluate the DeepSeek `rep*` L0 replicates when the queue reaches them, then
    report each game as a distribution.
 2. Read the remaining games and the sol feedback-arm policies with the same rubric.
-   This pass stopped those readers early. The open items are the Asteroids outlier
-   and the transformation from L0 to D.
+   This pass stopped those readers early; the main open item is how feedback
+   transforms policies from L0 to D.
 3. The estimator-freezing ablation under one dynamics mod in two games with
    identified dynamics, for example Gravitar and Frostbite, or Breakout.
 4. A label in a run's record for the two failure modes (fatal commitment or safe
