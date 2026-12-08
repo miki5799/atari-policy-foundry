@@ -18,7 +18,8 @@ This file holds one entry per claim in [SKELETON.md](SKELETON.md).
   `<run>-eval/private/result.json`.
 - *Hashes* are the first 12 hex digits of the frozen `policy.py`'s SHA-256.
 - *Scores* are means over 20 held-out starts with an 800k-frame cap, unless
-  marked as scores at the 108k checkpoint.
+  marked as scores at the 108k checkpoint. The historical Seaquest evaluations
+  in C7 used a 108k-frame cap.
 - *Analyses* are under `research/jaxatari/analyses/`:
   - *P0*: `p0-mechanism-verification-20261208`
   - *L0*: `l0-policy-mechanisms-20261208`
@@ -71,9 +72,13 @@ results are committed as an analysis.
     - Before candidate 1 it probes with `game_step` and measures floors
       `[56, 84, 109, 134, 159]` and air time 8 (P0 §2.2). Floors are hard-coded
       at L156.
-    - Candidate 1 is `2b8c105bc365`, train 155.
-    - Candidate 4, `cdc44fbf46aa`, train 4,490: it fixes the door x after
-      isolating it from a checkpoint.
+    - Candidate 1, `2b8c105bc365`: training returns 150 and 160. Both are game
+      overs, after about 904 decisions.
+    - Candidate 4, `cdc44fbf46aa`, also 76 LOC: training returns 5,560 and 3,420.
+      Both are game overs, after 1,000 and 821 decisions. It sets the door's x
+      after isolating it from a checkpoint.
+    - Both episodes end naturally, so this gain is like for like. Checked in the
+      transcript's test records.
   - **Montezuma's Revenge D:** `apf6-montezumarevenge-d-20261207-a01`,
     `83469650ffdc`, 537 LOC.
     - Score 1,326,090, 188,700 at 108k frames, 20/20 cap.
@@ -89,23 +94,38 @@ results are committed as an analysis.
 - **Would change it.** The phase ablation (C11) showing that calibration is or is
   not needed.
 
-## C3 Large gains follow a structural revision prompted by a specific failure
+## C3 Structural revisions after specific failures precede the qualitative jumps
 
 - **Type.** Observation. Candidate timelines were checked here against the
   candidate files, in order of modification time.
-- **Status.** Established for when each change was introduced. Train scores
-  around each change come from P0.
+- **Status.** Established for when each change was introduced. A gain caused by
+  the revision is not established, because the tests around it differ in
+  length.
 - **Evidence.**
   - **Donkey Kong D:** `apf6-donkeykong-d-20261207-a01`, `294dc54ecf56`,
     170 LOC.
     - Of 28 candidates, `def rivet` first appears in candidate 19,
-      `00a7f252766b` (102 → 156 LOC). Train score 21k → 166k+ (P0 §3.1).
+      `00a7f252766b` (102 → 156 LOC).
+    - Training tests from the transcript:
+      - best before it: candidate 16, `865bcff6534a`, 21,400 (game over at
+        2,280 decisions);
+      - candidate 19 itself: 7,000 (game over at 659 decisions);
+      - candidate 22, `4233d1cac1a6`: 48,600–49,300 on four starts, each at the
+        6,000-decision test limit, and 166,400 at a 20,000-decision limit.
+    - P0's "21k → 166k+" compares a game over with a longer test that hit its
+      limit; it is not a like-for-like gain.
     - Score 1,373,505, 255,305 at 108k frames. It clears 124 rounds and ends at
       round 125 in a float32 singularity of the simulator.
   - **Frostbite D:** of 20 candidates, `airmaxv` first appears in candidate 15,
     `a7ebacfe7fb8` (182 LOC).
     - This follows the finding that inferring the level from score deltas
       saturates at level 9 (P0 §2.2).
+    - Training tests from the transcript:
+      - candidate 14, `a083d618e974`: 69,620 and 76,490 at a 5,000-decision
+        limit;
+      - candidate 15: 190,150 at a 10,000-decision limit.
+
+      These are not comparable.
     - Code: init 0.5, L148
       `self.airmaxv = max(self.airmaxv, abs(sum(ds)/8))`, L150 sets the speed
       from it.
@@ -120,14 +140,14 @@ results are committed as an analysis.
     - GPT-6.1-sol L0 has a discrete lane mode without feedback (C1). The same
       structure came from the prior in one model and from feedback in the other.
 - **Limitations.**
-  - Scores at the time of each revision come from P0 (Donkey Kong, Frostbite)
-    or were not extracted (Asterix).
+  - Training scores around the Asterix revision were not extracted.
   - Three runs.
   - The revision and the gain coincide in time; the revision is not shown to
     cause the gain.
 - **Would change it.** Evaluate the candidates just before and just after each
-  revision on the same held-out starts. This is cheap and turns coincidence into
-  a before/after comparison.
+  revision on the same held-out starts. This is cheap, and it turns a
+  coincidence in time into a before/after comparison. It needs evaluation runs,
+  so it needs a mandate.
 
 ## C4 Feedback runs build up from small prototypes
 
@@ -209,7 +229,7 @@ results are committed as an analysis.
   - The predicate intervention is preliminary (P1), and its simulator does not
     match the one the policy learned on.
 - **Evidence.**
-  - P0 §1, modification evaluations of 10 policies:
+  - P0 §1, modification evaluations of 10 policies, all with a 108k-frame cap:
     - `s1-b1-seaquest-free-20261116-a02`, `ee5d66ed6b4c`, 151 LOC: 171,800 →
       1,782 under unlimited oxygen, 20/20 cap. L30:
       `if y <= 46 and oxygen > self.last_oxygen:`.
@@ -299,3 +319,23 @@ results are committed as an analysis.
 - **Status.** Pending. A separate session is running it.
 - **Design.** Fixed offset against offset calibrated from the skull, under
   varied initial NOOPs. The measure is laser crossings survived.
+
+## Open work
+
+1. **C7, Seaquest.** Run all four cells on the simulator the policy learned on,
+   `jaxatari`.
+2. **C10, Phoenix L0 under `fast_player`.** The fixed-estimate cell decides.
+   - On the original game, fixed and adaptive score alike: 67,925 and 66,478.
+   - Return rises under the modification, so return alone cannot settle it.
+3. **C11, Montezuma phase ablation.** A separate session is running it.
+4. **C3, before and after each revision.** Evaluate the candidates just before
+   and just after each revision on the same held-out starts. This needs a
+   mandate, because these are evaluation runs.
+5. **P1 record.** Commit a record of all intervention cells: policies, diffs,
+   seeds and results. Until then, every P1 number is preliminary.
+6. **Baselines.**
+   - Reference: agents trained in JAXtari, or published ALE numbers with the
+     simulator differences stated.
+   - Protocol: 108k frames, sticky actions at p = 0.25.
+7. **Optional, C5.** For four or five matched L0/D pairs, tabulate where each
+   unknown is resolved. This turns R2 from cases into counts.
