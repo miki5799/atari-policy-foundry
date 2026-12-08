@@ -119,15 +119,15 @@ class PolicyProcess:
             self.close()
             raise
 
-    def _request(self, request, *, timeout=None):
-        if self.process is None:
-            raise PolicyError("Worker is closed")
-        deadline = time.monotonic() + (self.timeout if timeout is None else timeout)
-        payload = json.dumps(request, allow_nan=False, separators=(",", ":")).encode() + b"\n"
-        if len(payload) > 2 * 1024**2:
-            raise ValueError("Oversized policy request")
+    def _send(self, payload, deadline):
+        remaining = memoryview(payload)
+        fd = self.process.stdin.fileno()
         try:
-            remaining = memoryview(payload)
+            sent = os.write(fd, remaining)
+            remaining = remaining[sent:]
+        except BlockingIOError:
+            pass
+        if remaining:
             # Nonblocking writes ensure a policy that stops reading cannot hang
             # the broker even for a large source or observation request.
             with selectors.DefaultSelector() as writable:
@@ -137,10 +137,18 @@ class PolicyProcess:
                     if wait <= 0 or not writable.select(wait):
                         raise PolicyError("Policy response timeout", category="timeout")
                     try:
-                        sent = os.write(self.process.stdin.fileno(), remaining)
+                        sent = os.write(fd, remaining)
                         remaining = remaining[sent:]
                     except BlockingIOError:
                         pass
+
+    def _request(self, request, *, timeout=None):
+        if self.process is None:
+            raise PolicyError("Worker is closed")
+        deadline = time.monotonic() + (self.timeout if timeout is None else timeout)
+        payload = _encode_request(request)
+        try:
+            self._send(payload, deadline)
             while b"\n" not in self.buffer:
                 wait = deadline - time.monotonic()
                 if wait <= 0 or not self.selector.select(wait):
@@ -153,35 +161,13 @@ class PolicyProcess:
                     raise PolicyError("Oversized policy response")
             line, _, rest = self.buffer.partition(b"\n")
             self.buffer = bytearray(rest)
-            response = json.loads(line, parse_constant=lambda _: (_ for _ in ()).throw(ValueError("Nonfinite response")))
-            if isinstance(response, dict) and "error" in response:
-                category = response.get("category")
-                if category not in ("syntax", "interface", "initialization", "reset"):
-                    category = None
-                raise PolicyError("Policy execution failed", category=category,
-                                  error_type=_builtin_error(response["error"]))
-            if not isinstance(response, dict):
-                raise PolicyError("Policy execution failed")
-            if request["op"] == "act":
-                action = response.get("action")
-                if set(response) != {"action"} or type(action) is not int or not 0 <= action <= 17:
-                    raise PolicyError("Invalid policy action response")
-                return action
-            if response != {"ok": True}:
-                raise PolicyError("Invalid worker acknowledgement")
+            return _parse_response(line, request["op"])
         except BaseException:
             self.close()
             raise
 
     def act(self, obs):
-        if not isinstance(obs, dict) or set(obs) != {"objects", "episode_step"}:
-            raise ValueError("Only public objects and episode_step may be transmitted")
-        expected = {"category", "x", "y", "width", "height", "hud", "orientation", "value"}
-        if type(obs["episode_step"]) is not int or obs["episode_step"] < 0 or not isinstance(obs["objects"], list):
-            raise ValueError("Invalid public observation")
-        for item in obs["objects"]:
-            if not isinstance(item, dict) or set(item) != expected:
-                raise ValueError("Unexpected object fields")
+        _validate_observation(obs)
         return self._request({"op": "act", "observation": obs})
 
     def reset(self):
@@ -204,3 +190,121 @@ class PolicyProcess:
 
     def __exit__(self, *args):
         self.close()
+
+
+_EXPECTED_OBJECT_FIELDS = {"category", "x", "y", "width", "height", "hud", "orientation", "value"}
+
+
+def _validate_observation(obs):
+    if not isinstance(obs, dict) or set(obs) != {"objects", "episode_step"}:
+        raise ValueError("Only public objects and episode_step may be transmitted")
+    if type(obs["episode_step"]) is not int or obs["episode_step"] < 0 or not isinstance(obs["objects"], list):
+        raise ValueError("Invalid public observation")
+    for item in obs["objects"]:
+        if not isinstance(item, dict) or set(item) != _EXPECTED_OBJECT_FIELDS:
+            raise ValueError("Unexpected object fields")
+
+
+def _encode_request(request):
+    payload = json.dumps(request, allow_nan=False, separators=(",", ":")).encode() + b"\n"
+    if len(payload) > 2 * 1024**2:
+        raise ValueError("Oversized policy request")
+    return payload
+
+
+def _parse_response(line, op):
+    response = json.loads(line, parse_constant=lambda _: (_ for _ in ()).throw(ValueError("Nonfinite response")))
+    if isinstance(response, dict) and "error" in response:
+        category = response.get("category")
+        if category not in ("syntax", "interface", "initialization", "reset"):
+            category = None
+        raise PolicyError("Policy execution failed", category=category,
+                          error_type=_builtin_error(response["error"]))
+    if not isinstance(response, dict):
+        raise PolicyError("Policy execution failed")
+    if op == "act":
+        action = response.get("action")
+        if set(response) != {"action"} or type(action) is not int or not 0 <= action <= 17:
+            raise PolicyError("Invalid policy action response")
+        return action
+    if response != {"ok": True}:
+        raise PolicyError("Invalid worker acknowledgement")
+
+
+def act_batch(items, *, max_workers=1):
+    """Run `act(obs)` across `(key, worker, obs)` items with at most `max_workers` workers
+    in flight at once. Returns `(actions, errors)` dicts keyed by `key`."""
+    items = list(items)
+    actions, errors = {}, {}
+    if max_workers <= 1 or len(items) <= 1:
+        for key, worker, obs in items:
+            try:
+                actions[key] = worker.act(obs)
+            except Exception as exc:
+                errors[key] = exc
+        return actions, errors
+    pending = list(reversed(items))
+    in_flight = {}  # key -> (worker, deadline)
+    with selectors.DefaultSelector() as readable:
+        def dispatch():
+            while pending and len(in_flight) < max_workers:
+                key, worker, obs = pending.pop()
+                try:
+                    _validate_observation(obs)
+                    if worker.process is None:
+                        raise PolicyError("Worker is closed")
+                    payload = _encode_request({"op": "act", "observation": obs})
+                    deadline = time.monotonic() + worker.timeout
+                    worker._send(payload, deadline)
+                    readable.register(worker.process.stdout, selectors.EVENT_READ, data=key)
+                    in_flight[key] = (worker, deadline)
+                except Exception as exc:
+                    worker.close()
+                    errors[key] = exc
+
+        def fail_flight(key, exc):
+            worker, _ = in_flight.pop(key)
+            if worker.process is not None:
+                try:
+                    readable.unregister(worker.process.stdout)
+                except (KeyError, ValueError):
+                    pass
+            worker.close()
+            errors[key] = exc
+
+        try:
+            dispatch()
+            while in_flight:
+                now = time.monotonic()
+                wait = max(0.0, min(deadline for _, deadline in in_flight.values()) - now)
+                for sel_key, _ in readable.select(wait):
+                    key = sel_key.data
+                    worker, _ = in_flight[key]
+                    try:
+                        block = os.read(worker.process.stdout.fileno(), 65537)
+                        if not block:
+                            raise PolicyError("Sandboxed worker exited or sandbox initialization failed")
+                        worker.buffer.extend(block)
+                        if len(worker.buffer) > 65536:
+                            raise PolicyError("Oversized policy response")
+                        if b"\n" in worker.buffer:
+                            line, _, rest = worker.buffer.partition(b"\n")
+                            worker.buffer = bytearray(rest)
+                            readable.unregister(worker.process.stdout)
+                            in_flight.pop(key)
+                            actions[key] = _parse_response(line, "act")
+                    except Exception as exc:
+                        if key in in_flight:
+                            fail_flight(key, exc)
+                        else:
+                            worker.close()
+                            errors[key] = exc
+                now = time.monotonic()
+                for key in [k for k, (_, deadline) in in_flight.items() if now >= deadline]:
+                    fail_flight(key, PolicyError("Policy response timeout", category="timeout"))
+                dispatch()
+        except BaseException:
+            for worker, _ in in_flight.values():
+                worker.close()
+            raise
+    return actions, errors

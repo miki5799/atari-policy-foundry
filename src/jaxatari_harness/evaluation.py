@@ -85,9 +85,10 @@ def final_episode(recipe, source, seed, output, *, runtime_factory=None, policy_
     return result
 
 
-def final_episodes(recipe, source, seeds, output, runtime):
+def final_episodes(recipe, source, seeds, output, runtime, *, policy_workers=1):
     """The episodes of these starts at once, each with its own policy process, on one
     compiled game (`Runtime.batch`); the same results as `final_episode` per start."""
+    from .policies.policy_process import act_batch
     contract = recipe.contract
     _, make_policy = _setup(contract, None, None)
     targets = [Path(output) / f'seed-{seed}.json' for seed in seeds]
@@ -115,12 +116,14 @@ def final_episodes(recipe, source, seeds, output, runtime):
             fail(i, exc)
     for decision in range(1, contract['final_max_decisions'] + 1):
         actions = [None] * len(seeds)
-        for i, lane in enumerate(lanes):
-            if not lane._done:
-                try:
-                    actions[i] = workers[i].act(observations[i])
-                except Exception as exc:
-                    fail(i, exc)
+        step_actions, step_errors = act_batch(
+            ((i, workers[i], observations[i]) for i, lane in enumerate(lanes) if not lane._done),
+            max_workers=policy_workers,
+        )
+        for i, action in step_actions.items():
+            actions[i] = action
+        for i, exc in step_errors.items():
+            fail(i, exc)
         if all(lane._done for lane in lanes):
             break
         for i, transition in enumerate(batch.step(actions)):
@@ -140,10 +143,12 @@ DEFAULT_BATCH = 20
 
 
 class SubprocessFinalEvaluator:
-    def __init__(self, python=None, batch=DEFAULT_BATCH):
-        """batch: starts played side by side (`final_episodes`); pass 1 for one at a time."""
+    def __init__(self, python=None, batch=DEFAULT_BATCH, policy_workers=1):
+        """batch: starts played side by side (`final_episodes`); pass 1 for one at a time.
+        policy_workers: maximum policy worker processes running `act` concurrently."""
         self.python=Path(python) if python else Path(sys.executable)
         self.batch=batch
+        self.policy_workers=max(1, int(policy_workers))
 
     def evaluate(self, recipe, frozen, seeds, output):
         output=Path(output);output.mkdir(exist_ok=False)
@@ -171,6 +176,7 @@ class SubprocessFinalEvaluator:
         # state and policy process. The cache spares a restarted process the compilation.
         cache = tempfile.mkdtemp(prefix='jax-cache-')
         env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[1]),
+                   APF_POLICY_WORKERS=str(self.policy_workers),
                    JAX_COMPILATION_CACHE_DIR=cache, JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS='0',
                    JAX_PERSISTENT_CACHE_MIN_ENTRY_SIZE_BYTES='0')
 
@@ -244,7 +250,8 @@ class SubprocessFinalEvaluator:
             rows.append(row)
         result = score_panel(rows, seeds, metric=config['metric'], frames=config.get('frames'),
                              cap_frames=config.get('cap_frames'))
-        result['execution'] = {'batch': self.batch or 1, 'restarted_alone': alone}
+        result['execution'] = {'batch': self.batch or 1, 'policy_workers': self.policy_workers,
+                               'restarted_alone': alone}
         return result
 
 
@@ -265,6 +272,7 @@ if __name__=='__main__':
             final_episode(recipe, source, int(seed), Path(output)/f'seed-{seed}.json', runtime_factory=runtime)
     else:
         make_runtime = _setup(recipe.contract, runtime, None)[0]
+        policy_workers = max(1, int(os.environ.get('APF_POLICY_WORKERS', '1')))
         for start in range(0, len(seeds), int(batch)):
             final_episodes(recipe, source, [int(seed) for seed in seeds[start:start + int(batch)]], output,
-                           make_runtime())
+                           make_runtime(), policy_workers=policy_workers)

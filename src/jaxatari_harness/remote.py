@@ -318,7 +318,7 @@ def _play(job, out):
     (out / 'job.json').write_text(json.dumps({'policy_sha256': job['policy_sha256'], 'seeds': job['seeds']}))
     policy = Path(tempfile.mkdtemp()) / 'policy.py'
     policy.write_text(job['policy'])
-    result = SubprocessFinalEvaluator().evaluate(
+    result = SubprocessFinalEvaluator(policy_workers=os.cpu_count() or 1).evaluate(
         ResolvedRecipe(canonical(job['recipe'])),
         FrozenPolicy(str(policy), job['policy_sha256'], job['policy_format']),
         job['seeds'], out / 'episodes')
