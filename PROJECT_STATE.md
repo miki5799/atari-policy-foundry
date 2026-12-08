@@ -206,7 +206,10 @@ that uses each of these qualifies it.
   compute budget. A Venture evaluation config then needs `"game": "venture"`.
   `apf6t-venture-l0-s2` was stopped after 65 min locally (15/20 episodes, 5 still running at
   52k decisions) and is marked `cancelled` with a warning: its slowness is a genuine result,
-  not a failure, so it is not re-run.
+  not a failure, so it is not re-run. Same pattern on Seaquest: `apf6-seaquest-l1-20261207-a01-eval`
+  (6-step beam-48 pure-Python planner, ~2 decisions/s per episode) was stopped after ~40 min locally
+  with all 20 episodes alive at 5,000 decisions (returns 23,340–52,450, mean 34,254; ~25 h projected
+  to the 800k-frame cap) and marked `cancelled` / `blocked` in the evaluation queue.
 - **Known limits carried into the first study.** Results report a mean with
   per-episode returns but no dispersion and no replicate concept; a single
   run's mean is not a condition's score. Feedback is a real axis only for
