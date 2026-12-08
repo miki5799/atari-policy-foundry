@@ -296,6 +296,10 @@ framework and reference its run contracts.
 
 ## Where to look
 
+- [Game challenges](research/jaxatari/analyses/game-challenges-20261208/README.md):
+  the main learning bottleneck of each game, hypotheses about which capability it
+  needs, and a proposed contrast set for the GPT-6.1-sol comparisons (not decided).
+
 - [Lessons from the exploratory runs](research/EXPLORATORY_LESSONS.md).
 - [Results](results/README.md) (exploratory, dated), [JAXAtari studies](research/jaxatari/studies/)
   and [analyses](research/jaxatari/analyses/). Consult only for their question and
