@@ -44,19 +44,44 @@
 
 ---
 
-## 3. Phoenix L0 × `fast_player` Diagnostic Pilot (`apf6-phoenix-l0-20261207-a01`, `502572c63651`)
+## 3. Phoenix L0 × `fast_player` 2×2 Causal Intervention (`apf6-phoenix-l0-20261207-a01`, `502572c63651`)
 
-**Intervention:** Freeze `self.speed` at its exact base-calibrated initial value `4.0` (removing only `L581–L582`; all other mechanisms unchanged). Evaluated on 4 paired pilot seeds (`200004001–200004004`, `cap_frames=24,000` / 6,000 decisions, `jaxtari-v1`) under Original (`PLAYER_STEP_SIZE=1`, `4 px/dec`) vs. `fast_player` (`PLAYER_STEP_SIZE=2`, `8 px/dec`).
+**Intervention:** Freeze `self.speed` at its exact base-calibrated initial value `4.0` (removing only `L581–L582`; all other mechanisms unchanged). Evaluated at `cap_frames=24,000` (6,000 decisions, `jaxtari-v1`, `sticky=0.0`, `noops ∈ [0, 30]`) under Original (`PLAYER_STEP_SIZE=1`, `4 px/dec`) vs. `fast_player` (`PLAYER_STEP_SIZE=2`, `8 px/dec`) in two pre-separated tranches: an initial **4-seed pilot** (`200004001–200004004`) followed by **16 independent confirmation seeds** (`200004005–200004020`), yielding a complete **20-seed (80-episode) paired 2×2 panel**.
 
-| Controller | Environment | Mean ± SD | Per-Seed Returns | Outcomes | Final `self.speed` | 1-Step Pred Error | Total Deaths |
-|---|---|---:|---|---|---:|---:|---:|
-| **Adaptive** | Original (`4 px/dec`) | `66,477.5 ± 1,675` | `[64,470, 68,570, 66,490, 66,380]` | 4 `cap` | `4.00` | `0.35 px` | 3 |
-| **Fixed `4.0`** | Original (`4 px/dec`) | `67,925.0 ± 1,912` | `[69,650, 67,410, 69,190, 65,450]` | 4 `cap` | `4.00` | `0.24 px` | 2 |
-| **Adaptive** | **`fast_player` (`8 px/dec`)** | **`76,812.5 ± 5,377`** | `[79,290, 68,750, 79,540, 79,670]` | 3 `cap`, 1 `go` | **`7.06`** *(hits `7.9998` by step 18)* | **`0.70 px`** | 15 |
-| **Fixed `4.0`** | **`fast_player` (`8 px/dec`)** | **`63,052.5 ± 19,469`** | `[40,710, 52,830, 80,600, 78,070]` | 2 `cap`, 2 `go` | `4.00` | **`1.82 px`** | 13 |
+### 3a. Initial Pilot (`n = 4`, seeds `200004001–200004004`)
 
-- **Paired pilot DiD `(R₂ − R₄) − (R₁ − R₃)`:** **`+15,207.5`** (`[+43,760, +14,760, +1,640, +670]`, **positive on 4/4 pilot seeds**; `R₂ − R₄ = +13,760.0` vs. `R₁ − R₃ = −1,447.5`).
-- **Mechanistic contrast with Enduro B:** Because `self.speed` directly parameterizes forward kinematics (`x ± self.speed`) inside Phoenix L0's 18-step DP (`_plan`, `_short_risk`, shot lead), online convergence cuts 1-step prediction error **2.6×** (`1.82 → 0.70 px`) and converts a `−7.2%` speed-shift drop into a `+15.5%` gain. Pilot criteria are met; ready to scale to `n=20` seeds.
+| Controller | Environment | Mean ± SD | Median `[Min..Max]` | Cap Survival | Final `self.speed` | 1-Step Pred Error | Total Deaths |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **Adaptive** | Original (`4 px/dec`) | `66,477.5 ± 1,675` | `66,435 [64,470..68,570]` | `4/4` | `4.00` | `0.346 px` | 3 |
+| **Fixed `4.0`** | Original (`4 px/dec`) | `67,925.0 ± 1,912` | `68,300 [65,450..69,650]` | `4/4` | `4.00` | `0.239 px` | 2 |
+| **Adaptive** | **`fast_player` (`8 px/dec`)** | **`76,812.5 ± 5,377`** | `79,415 [68,750..79,670]` | **`3/4`** | **`7.06`** *(hits `7.9998` by step 18)* | **`0.698 px`** | 15 |
+| **Fixed `4.0`** | **`fast_player` (`8 px/dec`)** | **`63,052.5 ± 19,469`** | `65,450 [40,710..80,600]` | **`2/4`** | `4.00` | **`1.818 px`** | 13 |
+
+### 3b. Confirmation Panel (`n = 16`, seeds `200004005–200004020`)
+
+| Controller | Environment | Mean ± SD | Median `[Min..Max]` | Cap Survival | Final `self.speed` | 1-Step Pred Error | Total Deaths |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **Adaptive** | Original (`4 px/dec`) | `66,296.9 ± 2,940` | `66,665 [56,300..69,200]` | `16/16` | `3.97` | `0.338 px` | 7 |
+| **Fixed `4.0`** | Original (`4 px/dec`) | `66,148.8 ± 1,187` | `66,270 [63,800..68,040]` | `16/16` | `4.00` | `0.240 px` | 17 |
+| **Adaptive** | **`fast_player` (`8 px/dec`)** | **`75,268.1 ± 12,641`** | `79,695 [38,310..83,460]` | **`12/16`** | **`7.33`** | **`0.718 px`** | **40** |
+| **Fixed `4.0`** | **`fast_player` (`8 px/dec`)** | **`53,580.0 ± 21,173`** | `49,965 [9,980..78,070]` | **`5/16`** | `4.00` | **`1.785 px`** | **56** |
+
+### 3c. Combined Panel (`n = 20`, seeds `200004001–200004020`, 80 episodes) & Paired Contrasts
+
+| Controller | Environment | Mean ± SD | Median `[Min..Max]` | Cap Survival | Final `self.speed` | 1-Step Pred Error | Total Deaths |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **Adaptive** (`R₁`) | Original (`4 px/dec`) | `66,333.0 ± 2,697` | `66,435 [56,300..69,200]` | `20/20` | `3.98` | `0.339 px` | 10 |
+| **Fixed `4.0`** (`R₃`) | Original (`4 px/dec`) | `66,504.0 ± 1,490` | `66,540 [63,800..69,650]` | `20/20` | `4.00` | `0.240 px` | 19 |
+| **Adaptive** (`R₂`) | **`fast_player` (`8 px/dec`)** | **`75,577.0 ± 11,450`** | **`79,670 [38,310..83,460]`** | **`15/20`** | **`7.27`** | **`0.714 px`** | **55** |
+| **Fixed `4.0`** (`R₄`) | **`fast_player` (`8 px/dec`)** | **`55,474.5 ± 20,710`** | **`51,515 [9,980..80,600]`** | **`7/20`** | `4.00` | **`1.791 px`** | **69** |
+
+| Split | `R₁ − R₃` (Normal) | `R₂ − R₄` (`fast_player`) | Causal DiD `(R₂ − R₄) − (R₁ − R₃)` | Bootstrap 95% CI (DiD) | DiD `> 0` | Two-Sided Perm `p` (DiD) |
+|---|---:|---:|---:|---|---:|---:|
+| **Pilot (`n=4`)** | `−1,447.5` (`p=0.500`) | `+13,760.0` (`3/4 > 0`) | **`+15,207.5`** | `[+1,155, +33,230]` | **`4/4`** | `0.12416` |
+| **Confirmation (`n=16`)** | `+148.1` (`p=0.933`) | **`+21,688.1`** (`15/16 > 0`, `p=0.00132`) | **`+21,540.0`** | **`[+10,819, +32,700]`** | **`15/16`** | **`0.00142`** |
+| **Combined (`n=20`)** | `−171.0` (`p=0.846`) | **`+20,102.5`** (`18/20 > 0`, `p=0.00032`) | **`+20,273.5`** | **`[+11,201, +29,828]`** | **`19/20`** | **`0.00034`** |
+
+- **Mechanistic contrast with Enduro B (causal double dissociation):** Because `self.speed` directly parameterizes forward kinematics (`x ± self.speed`) inside Phoenix L0's 18-step DP (`_plan`, `_short_risk`, shot lead), online convergence cuts 1-step prediction error **2.5×** (`1.791 → 0.714 px`), more than doubles 24k-frame survival (`7/20 → 15/20`), and converts a `−16.6%` speed-shift drop into a `+13.9%` gain (`19/20` seeds positive DiD, `p = 0.00034`). Paired with Enduro B × `snow` (`DiD = −463.8`, `p = 0.0118`), this establishes that accurate online system identification is necessary but not sufficient for adaptive competence: it helps when driving a physically grounded forward model and backfires when scaling a nominally co-tuned heuristic penalty.
 
 ---
 
