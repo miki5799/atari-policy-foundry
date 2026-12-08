@@ -20,6 +20,7 @@ program can update its own state during play (Figure 1).
 | **L0** | written in one reply, without tools |
 | **L1** | revised after host-run tests |
 | **D** | as L1, and the learner also plays the game through a shell, with checkpoints |
+| **A–C** | the other cells of a 2×2 with D (shell or native tools × game or not): native tools (A), a shell (B), native tools and the game (C) |
 
 The prompt names no method: "How you approach this is up to you."
 
@@ -42,7 +43,8 @@ the contribution has to lie in the findings.
    - controllers with similar scores can encode different rules;
    - a correctly identified change in dynamics can still lower the score; in a
      pilot on another program, where the estimate drives the planner's motion
-     model, it raised the score.
+     model, tracking the change cut the one-step prediction error from 1.82 to
+     0.70 px.
 
    (C6, C7, C10)
 
@@ -197,9 +199,10 @@ mean little without R0–R4.
       better on all 20 starts.
   - *Contrast, pilot.* Phoenix L0 (GPT-6.1-sol) estimates the player's speed and
     uses it as the step of its planner's motion model. With the player's speed
-    doubled, the estimate converges to the new speed, and the one-step
-    prediction error falls from 1.82 px (frozen) to 0.70 px. Its return
-    interaction is positive on four starts.
+    doubled, the estimate ends at the new speed, 8.0, on 3 of 4 starts, and the
+    one-step prediction error is 0.70 px against 1.82 px frozen. The return
+    interaction is positive on all four starts, but rests on two game overs of
+    the frozen version.
 - **Evidence.** C6: one DeepSeek policy, six cells of 20 shared starts. C10: four
   starts per cell, 24k frames (Figure 4).
 - **Takeaway.** In Enduro the estimator pays off by calibrating a poor initial
@@ -221,13 +224,13 @@ mean little without R0–R4.
 - **Question.** Can comparably competent controllers encode different rules of
   the task?
 - **Observation.** With oxygen pinned by the unlimited-oxygen modification:
-  - One policy falls from 171,800 to 1,782. It leaves the surface only when
-    oxygen rises (`oxygen > self.last_oxygen`, L30).
+  - One policy falls from 171,800 to 1,782 on its held-out starts. It leaves the
+    surface only when oxygen rises (`oxygen > self.last_oxygen`, L30).
   - Another tests depth alone and rises from 209,019 to 463,571.
   - On the simulator the policy learned on (`jaxatari` 0.1.0), a one-line change
     to L30 removes the collapse: 1,787 → 266,892 with oxygen pinned, 50 % above
-    its original-game score of 177,642. Every original-game return stays
-    identical. The share of decisions spent returning to the surface falls from
+    its original-game score on the same diagnostic starts, 177,642. Every
+    original-game return stays identical. The share of decisions spent returning to the surface falls from
     98.5 % to 2.9 %.
   - On `jaxtari-v1` the same patch gives 1,896 → 125,373.
 - **Evidence.** C7: modification evaluations of 10 policies; a 2×2 intervention
@@ -277,7 +280,8 @@ mean little without R0–R4.
 
 - That experience transforms an L0 program. No run starts from one.
 - That runtime adaptation helps under change in general. It lowered Enduro B's
-  score in snow and helped Phoenix L0 with a faster player (pilot, C10).
+  score in snow. In Phoenix L0 with a faster player it improved prediction; its
+  return evidence is two game overs in a four-start pilot (C10).
 - That the programs learn from reward during play.
 - Effects of the model or the condition. There is one learner per cell, and D
   bundles shell, play, checkpoints and budget.

@@ -43,7 +43,9 @@ hashes, not paths.
 
 **a, Learning.** A language model writes `policy.py` and revises it between tests. The
 conditions differ in what the learner may use: L0 replies once without tools, L1 revises
-after host-run tests, D also plays the game through a shell with checkpoints. **b,
+after host-run tests, D also plays the game through a shell with checkpoints. A–C, not
+drawn, are the other cells of a 2 × 2 with D: native tools (A), a shell (B), native tools
+and the game (C). **b,
 Evaluation.** The frozen program plays fresh held-out starts with no model and no tools
 in the loop; it may still update its own state during play. **c, Diagnosis.** Because the
 program is readable code, the game and the program can be changed separately. Every cell

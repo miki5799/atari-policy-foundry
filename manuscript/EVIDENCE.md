@@ -336,7 +336,7 @@ Figures 1–7.
     `tools/evaluate.py` instead of the P1 harness.
   - p = 0.25 is the ALE standard (Machado et al. 2018).
 
-## C10 Phoenix L0 under `fast_player`: identification that helps (pilot)
+## C10 Phoenix L0 under `fast_player`: identification that improves prediction (pilot)
 
 - **Type.** Intervention, 2 games × 2 settings of the estimate.
 - **Status.** Pilot (P1): 4 paired starts per cell, 24k frames.
