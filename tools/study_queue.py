@@ -42,8 +42,9 @@ until a minute after the reset time Codex names, or else until an ephemeral Code
 (in a gated plan: until half of the 5-hour window is left),
 and its cell is retried (resuming the interrupted run in place for radix when a transcript
 exists, or else starting the next attempt number). Any other learner end is recorded and the
-queue moves on; each frozen policy is evaluated in the background, on a GitHub runner by default,
-and each completed run is compressed and uploaded in the background (`maintain_runs.py`).
+queue moves on; each frozen policy is reserved for evaluation and added to the shared evaluation
+queue (`tools/evaluate.py queue --remote colab --open`, which must be running; held games such as
+Venture are refused, see `HELD_GAMES`), and each completed run is compressed and uploaded in the background (`maintain_runs.py`).
 """
 import argparse
 from datetime import datetime, timezone
@@ -356,12 +357,15 @@ class Queue:
         source = settings.get('commit') or read(Path(parent['directory']) / 'reservation.json').get('source_commit')
         commit = ['--commit', source] if source else []
         run_id = parent['run_id'] + '-eval'
-        command = [sys.executable, '-B', ROOT / 'tools/evaluate.py', *commit, 'start',
+        # A remote evaluation is reserved here and queued; the evaluation queue (`tools/evaluate.py queue`)
+        # shares the runner's sessions among all studies. Without a runner it plays locally right away.
+        command = [sys.executable, '-B', ROOT / 'tools/evaluate.py', *commit,
+                   'reserve' if settings.get('runner') else 'start',
                    self.study / settings['config'], '--run', parent['directory'], '--evaluation-id', run_id]
         if settings.get('python'):
             command += ['--python', ROOT / settings['python']]
         if settings.get('runner'):
-            command += ['--remote', settings['runner']]
+            command += ['--enqueue']
         self.start('evaluate', cell, run_id, command, Path(parent['directory']).parent / run_id)
 
     def maintain(self, directory):
@@ -381,6 +385,8 @@ class Queue:
             del self.children[run_id]
             directory = Path(row['directory'])
             row['outcome'] = learner_outcome(directory) if row['phase'] == 'learn' else evaluation_outcome(directory)
+            if row['phase'] == 'evaluate' and code == 0 and row['outcome'] == 'missing_score':
+                row['outcome'] = 'queued'
             slept = round((time.time() - wall) - (time.monotonic() - awake))
             if slept > 60:
                 row['slept_seconds'] = slept

@@ -306,8 +306,30 @@ sprite installation, then `jaxatari_harness.remote` in the background with
 An interrupted controller reattaches to a live session from `private/remote.json`.
 It uses no GitHub Actions minutes; Colab's free CPU runtime is limited by Colab's own
 quotas and idle timeouts. The account ran at most 3 sessions at once (7 December 2026);
-a refused session is retried every 2 minutes for up to 3 hours. Colab is the default evaluation route of `tools/study_queue.py`
-(a plan's `evaluation.runner` can name a GitHub runner instead).
+a refused session is retried every 2 minutes for up to 3 hours. Each CLI call is bounded, so a
+connection lost while the Mac sleeps counts as a missed poll.
+
+Colab is the default evaluation route of `tools/study_queue.py` (a plan's `evaluation.runner` can
+name a GitHub runner instead). The study queue only reserves and enqueues (`reserve … --enqueue`);
+one long-running queue shares the account's sessions among all studies:
+
+```sh
+tools/evaluate.py queue --remote colab --max-parallel 3 --open
+```
+
+It runs one Colab session per evaluation, at most `--max-parallel` at once; a second queue process
+on the same queue file exits at once. A failed evaluation returns to the queue until it has had 3
+attempts. While Colab is unreachable (no CLI or network, or two evaluations failing in setup within
+an hour) the queue evaluates locally for 30 minutes at a time: games with the shortest recent
+evaluations first, one at a time, adding one more after 10 minutes at normal memory pressure
+(`kern.memorystatus_vm_pressure_level`) up to `--max-local` (4), and lowering the limit at critical
+pressure. Local evaluations also share the run slots with learners.
+
+**Held games.** Evaluations of games in `HELD_GAMES` (`configuration.py`; currently Venture) are
+refused by `tools/evaluate.py reserve|start|execute` and skipped by the queue (state `held`). An
+explicit request passes `--allow-held` with an evaluation config written for the game
+(`"game": "venture"`); older configs, which lack that key, are not accepted. The check runs in the
+working tree, so it also covers evaluations pinned to older commits.
 
 A 20-seed panel takes about 3.5 min end to end (session, upload and setup about
 1.5 min); its episodes run about twice as long as on a GitHub `ubuntu-24.04` runner.

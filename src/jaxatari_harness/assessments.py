@@ -91,6 +91,8 @@ def reserve(config, run, evaluation_id, *, python):
         raise ValueError('selected evaluator Python differs from the checked interpreter')
     contract = deepcopy(original['contract'])
     game = contract['game']
+    if config.get('game', game) != game:
+        raise ValueError(f"evaluation config is written for {config['game']}, not {game}")
     # The simulator the parent learned with, unless the evaluation names the other one.
     contract['simulator'] = config.get('simulator') or simulator(contract)
     contract.pop('upstream_commit', None)
@@ -427,6 +429,8 @@ def _queue_file(status_file=None):
 
 from contextlib import contextmanager
 import fcntl
+import os
+import signal
 import subprocess
 
 
@@ -475,6 +479,11 @@ def _local_slot_free():
     return False
 
 
+def _claim_age(item):
+    claimed_at = item.get('claimed_at')
+    return (datetime.now(timezone.utc) - datetime.fromisoformat(claimed_at)).total_seconds() if claimed_at else 999
+
+
 def _sync_queue_state(queue_path, directories=(), *, remote=None, max_parallel=None,
                       local_window=None, max_local=None):
     """Synchronize the persistent queue file with disk state under `_queue_lock`."""
@@ -498,17 +507,19 @@ def _sync_queue_state(queue_path, directories=(), *, remote=None, max_parallel=N
             res = _read(d_path / 'private/result.json')
             item.update(state='completed', primary_mean=res['scoring']['primary_mean'],
                         host=(res.get('host') or {}).get('provider', 'local'))
-        elif st == 'evaluating' and (d_path / 'private/remote.json').is_file() and not (d_path / 'episodes').exists():
-            rem = _read(d_path / 'private/remote.json')
-            item.update(state='active', worker=rem.get('provider', 'github-actions') + ':' + rem.get('runner', ''),
-                        remote=rem)
         elif _lease_held(d_path):
             item.update(state='active', worker=item.get('worker') or 'local')
+        elif st == 'evaluating' and (d_path / 'private/remote.json').is_file() and not (d_path / 'episodes').exists():
+            rem = _read(d_path / 'private/remote.json')
+            if rem.get('provider') != 'colab':
+                item.update(state='active', worker=rem.get('provider', 'github-actions') + ':' + rem.get('runner', ''),
+                            remote=rem)
+            elif item.get('state') == 'active' and _claim_age(item) > 120:
+                # No process watches this Colab session any more; executing again reattaches to it.
+                item.update(state='pending', worker=None)
         elif item.get('state') == 'active' and st in ('reserved', None):
             # Keep a freshly claimed slot active for up to 120s while its worker initializes.
-            claimed_at = item.get('claimed_at')
-            age = (datetime.now(timezone.utc) - datetime.fromisoformat(claimed_at)).total_seconds() if claimed_at else 999
-            if age > 120:
+            if _claim_age(item) > 120:
                 item.update(state='pending', worker=None)
     items = list(items_by_dir.values())
     summary = {
@@ -546,17 +557,46 @@ def enqueue(directories, *, status_file=None, retry_failed=False):
         return state
 
 
-def claim_next(*, worker='local', status_file=None):
-    """Atomically pop and claim the next pending evaluation directory from the shared queue."""
+def _game(directory):
+    path = Path(directory) / 'reservation.json'
+    return _read(path).get('game') if path.is_file() else None
+
+
+def expected_seconds(game, recent=10):
+    """Median duration of the game's last completed evaluation attempts, or None without any."""
+    rows = []
+    for path in (storage.install_root() / '.runs' / str(game)).glob('*-eval/private/attempts.json'):
+        for row in _read(path):
+            if row.get('state') == 'completed' and row.get('finished_at'):
+                rows.append((row['finished_at'], (datetime.fromisoformat(row['finished_at'])
+                                                   - datetime.fromisoformat(row['started_at'])).total_seconds()))
+    durations = sorted(seconds for _, seconds in sorted(rows)[-recent:])
+    return durations[len(durations) // 2] if durations else None
+
+
+def claim_next(*, worker='local', status_file=None, fastest_first=False):
+    """Atomically claim the next pending evaluation from the shared queue (held games are skipped).
+
+    `fastest_first` orders by the game's recent evaluation durations (unknown games last)."""
+    from .configuration import HELD_GAMES
     queue_path = _queue_file(status_file)
     with _queue_lock(queue_path):
         state = _sync_queue_state(queue_path)
-        for item in state['items']:
+        items = state['items']
+        if fastest_first:
+            expected = {g: expected_seconds(g) for g in {_game(i['directory']) for i in items
+                                                          if i.get('state') == 'pending'}}
+            items = sorted(items, key=lambda i: expected.get(_game(i['directory'])) or float('inf'))
+        for item in items:
+            if item.get('state') == 'pending' and _game(item['directory']) in HELD_GAMES:
+                item.update(state='held')
+                continue
             if item.get('state') == 'pending' and not _lease_held(item['directory']):
                 item.update(state='active', worker=worker, claimed_at=_now())
                 storage.atomic_json(queue_path, state)
                 _sync_queue_state(queue_path)
                 return Path(item['directory'])
+        storage.atomic_json(queue_path, state)
         return None
 
 
@@ -610,104 +650,187 @@ def pull(*, remote=None, local_window=None, batch=False, status_file=None):
     return {'worker': worker, 'executed': ran}
 
 
+COLAB_HOST = 'colab.research.google.com'
+TRIES = 3  # attempts per queued evaluation before it is marked failed
+STEP_SECONDS = 600  # local evaluations run this long at normal memory pressure before one more starts
+
+
+def _colab_reachable():
+    """The Colab CLI is installed and Google's Colab endpoint answers."""
+    import socket
+    from .remote import ColabEvaluator
+    if not Path(ColabEvaluator.CLI).is_file():
+        return False
+    try:
+        socket.create_connection((COLAB_HOST, 443), timeout=10).close()
+        return True
+    except OSError:
+        return False
+
+
+def _memory_pressure():
+    """macOS memory pressure level: 1 normal, 2 warning, 4 critical (1 where unavailable)."""
+    try:
+        return int(subprocess.run(['sysctl', '-n', 'kern.memorystatus_vm_pressure_level'],
+                                  capture_output=True, text=True, timeout=10).stdout)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return 1
+
+
+def _spawn(root, directory, remote=None):
+    """Execute one queued evaluation in a child process, keeping the Mac awake while it runs."""
+    log_path = directory / 'private/local-queue.log'
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    with log_path.open('ab') as log_stream:
+        proc = subprocess.Popen(
+            [sys.executable, '-B', str(root / 'tools/evaluate.py'), 'execute', str(directory),
+             *(['--remote', remote] if remote else [])],
+            stdin=subprocess.DEVNULL, stdout=log_stream, stderr=subprocess.STDOUT, cwd=root, start_new_session=True)
+    awake = None
+    if sys.platform == 'darwin' and Path('/usr/bin/caffeinate').is_file():
+        awake = subprocess.Popen(['/usr/bin/caffeinate', '-i', '-w', str(proc.pid)],
+                                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return {'proc': proc, 'awake': awake, 'remote': remote, 'started': time.monotonic()}
+
+
 def queue(directories=(), *, remote=None, max_parallel=4, local_window=None,
-          max_local=1, window_end='finish', status_file=None, poll_seconds=20):
-    """Coordinate dynamic evaluation execution across remote runners and idle local time windows."""
+          max_local=4, window_end='finish', status_file=None, poll_seconds=20, keep_open=False):
+    """Run the shared evaluation queue; one process owns it (a second one returns at once).
+
+    With `remote='colab'` the queue keeps up to `max_parallel` Colab sessions busy, one evaluation
+    each. While Colab is unreachable (no CLI or network, or two evaluations failing in setup within an
+    hour) it evaluates locally instead, fastest games first, starting with one at a time and adding one
+    after every STEP_SECONDS at normal memory pressure, up to `max_local`; critical pressure lowers
+    the limit again. A failed evaluation returns to the queue until it has had TRIES attempts.
+    `local_window` (HH:MM-HH:MM) also allows local evaluations inside that daily window."""
     from .remote import remote_runs
     queue_path = _queue_file(status_file)
+    queue_path.parent.mkdir(parents=True, exist_ok=True)
+    owner = queue_path.with_name(queue_path.name + '.owner').open('a+')
+    try:
+        fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return {'status': f'another queue process owns {queue_path}'}
     with _queue_lock(queue_path):
         state = _sync_queue_state(queue_path, directories, remote=remote, max_parallel=max_parallel,
                                   local_window=local_window, max_local=max_local)
-    local_procs = {}  # d_str -> {'proc': Popen, 'awake': Popen | None, 'log': Path}
+    children = {}  # d_str -> _spawn() record
     root = storage.install_root()
-    use_local = bool(local_window) or not remote
+    colab = remote == 'colab'
+    colab_down_until, setup_failures = 0.0, []
+    local_limit, last_step = 1, time.monotonic()
+
+    def log(message):
+        print(f'{_now()} {message}', file=sys.stderr, flush=True)
 
     while True:
-        with _queue_lock(queue_path):
-            state = _sync_queue_state(queue_path)
-
-        # 1. Reap finished or window-stopped local child subprocesses.
-        for d_str, info in list(local_procs.items()):
-            code = info['proc'].poll()
-            if code is None and local_window and not _in_local_window(local_window) and window_end == 'stop':
-                info['proc'].terminate()
-                try:
-                    info['proc'].wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    info['proc'].kill()
-                if info['awake']:
-                    info['awake'].terminate()
-                del local_procs[d_str]
-                _mark_queue_item(queue_path, d_str, state='pending', worker=None, claimed_at=None)
+        # 1. Reap finished children; a failure goes back to the queue until it has had TRIES attempts.
+        for d_str, child in list(children.items()):
+            code = child['proc'].poll()
+            if (code is None and not child['remote'] and local_window and window_end == 'stop'
+                    and not _in_local_window(local_window) and not (colab and time.monotonic() < colab_down_until)):
+                os.killpg(child['proc'].pid, signal.SIGTERM)
+                child['proc'].wait()
+                code = 'stopped'
+            if code is None:
                 continue
-            if code is not None:
-                if info['awake']:
-                    info['awake'].terminate()
-                del local_procs[d_str]
-                d_path = Path(d_str)
-                st = _read(d_path / 'private/status.json').get('state') if (d_path / 'private/status.json').is_file() else 'failed'
-                _mark_queue_item(queue_path, d_str,
-                                 state='completed' if st == 'completed' else 'failed',
-                                 finished_at=_now(),
-                                 error=None if st == 'completed' else f'local process exited with {code}')
+            if child['awake']:
+                child['awake'].terminate()
+            del children[d_str]
+            d_path = Path(d_str)
+            status = _read(d_path / 'private/status.json') if (d_path / 'private/status.json').is_file() else {}
+            if code == 'stopped':
+                _mark_queue_item(queue_path, d_str, state='pending', worker=None, claimed_at=None)
+            elif status.get('state') == 'completed':
+                _mark_queue_item(queue_path, d_str, state='completed', finished_at=_now())
+                log(f"{d_path.name}: completed on {child['remote'] or 'local'}")
+            else:
+                with _queue_lock(queue_path):
+                    tries = next((i.get('tries', 0) for i in _sync_queue_state(queue_path)['items']
+                                  if i['directory'] == d_str), 0) + 1
+                if child['remote'] == 'colab' and time.monotonic() - child['started'] < 1200:
+                    setup_failures.append(time.monotonic())
+                error = status.get('message') or f'exit {code}'
+                _mark_queue_item(queue_path, d_str, state='pending' if tries < TRIES else 'failed', tries=tries,
+                                 error=str(error)[:500], worker=None, claimed_at=None, finished_at=_now())
+                log(f"{d_path.name}: failed on {child['remote'] or 'local'} (try {tries}/{TRIES}): {str(error)[:200]}")
 
-        # 2. Reconcile completed remote jobs.
-        with _queue_lock(queue_path):
-            state = _sync_queue_state(queue_path)
-        remote_active = [Path(i['directory']) for i in state['items']
-                         if i.get('state') == 'active' and i['directory'] not in local_procs
-                         and (Path(i['directory']) / 'private/remote.json').is_file()]
-        if remote and remote_active:
-            by_id = {r['databaseId']: r for r in remote_runs(50)}
-            for d in list(remote_active):
-                info = _read(d / 'private/remote.json') if (d / 'private/remote.json').is_file() else {}
-                run = by_id.get(info.get('database_id'))
-                if run and run.get('status') == 'completed':
-                    remote_active.remove(d)
-                    try:
-                        res = execute(d, remote=remote)
-                        _mark_queue_item(queue_path, d,
-                                         state='completed' if res.get('status') == 'completed' else 'failed',
-                                         finished_at=_now())
-                    except Exception as exc:
-                        _mark_queue_item(queue_path, d, state='failed', error=str(exc), finished_at=_now())
+        # 2. Colab health: fall back to local evaluation for 30 minutes when it looks unreachable.
+        if colab and time.monotonic() >= colab_down_until:
+            setup_failures = [t for t in setup_failures if time.monotonic() - t < 3600]
+            if len(setup_failures) >= 2 or not _colab_reachable():
+                colab_down_until, setup_failures = time.monotonic() + 1800, []
+                log('Colab unreachable; evaluating locally for 30 min')
+        colab_ok = colab and time.monotonic() >= colab_down_until
 
-        # 3. Dynamically claim and dispatch remote jobs up to max_parallel.
-        while remote and len(remote_active) < max_parallel:
-            d = claim_next(worker=f'remote:{remote}', status_file=queue_path)
+        # 3. GitHub-hosted runners: reconcile finished workflow runs, then dispatch up to max_parallel.
+        if remote and not colab:
+            with _queue_lock(queue_path):
+                state = _sync_queue_state(queue_path)
+            remote_active = [Path(i['directory']) for i in state['items']
+                             if i.get('state') == 'active' and i['directory'] not in children
+                             and (Path(i['directory']) / 'private/remote.json').is_file()]
+            if remote_active:
+                by_id = {r['databaseId']: r for r in remote_runs(50)}
+                for d in list(remote_active):
+                    info = _read(d / 'private/remote.json') if (d / 'private/remote.json').is_file() else {}
+                    run = by_id.get(info.get('database_id'))
+                    if run and run.get('status') == 'completed':
+                        remote_active.remove(d)
+                        try:
+                            res = execute(d, remote=remote)
+                            _mark_queue_item(queue_path, d, finished_at=_now(),
+                                             state='completed' if res.get('status') == 'completed' else 'failed')
+                        except Exception as exc:
+                            _mark_queue_item(queue_path, d, state='failed', error=str(exc), finished_at=_now())
+            while len(remote_active) < max_parallel:
+                d = claim_next(worker=f'remote:{remote}', status_file=queue_path)
+                if d is None:
+                    break
+                try:
+                    res = execute(d, remote=remote, detach=True)
+                    if res.get('status') == 'dispatched':
+                        remote_active.append(d)
+                    else:
+                        _mark_queue_item(queue_path, d, finished_at=_now(), error=str(res.get('status')),
+                                         state='completed' if res.get('status') == 'completed' else 'failed')
+                except Exception as exc:
+                    _mark_queue_item(queue_path, d, state='failed', error=str(exc), finished_at=_now())
+
+        # 4. Colab: one session per evaluation, at most max_parallel at once.
+        sessions = sum(1 for c in children.values() if c['remote'] == 'colab')
+        while colab_ok and sessions < max_parallel:
+            d = claim_next(worker='colab', status_file=queue_path)
             if d is None:
                 break
-            try:
-                res = execute(d, remote=remote, detach=True)
-                if res.get('status') == 'dispatched':
-                    remote_active.append(d)
-                elif res.get('status') == 'completed':
-                    _mark_queue_item(queue_path, d, state='completed', finished_at=_now())
-                else:
-                    _mark_queue_item(queue_path, d, state='failed', error=str(res.get('status')), finished_at=_now())
-            except Exception as exc:
-                _mark_queue_item(queue_path, d, state='failed', error=str(exc), finished_at=_now())
+            children[str(d)] = _spawn(root, d, 'colab')
+            sessions += 1
+            log(f'{d.name}: started on Colab')
 
-        # 4. Dynamically claim and spawn local evaluations inside the approved local window.
-        while use_local and _in_local_window(local_window) and len(local_procs) < max_local and _local_slot_free():
-            d = claim_next(worker='local', status_file=queue_path)
+        # 5. Local: only without a remote, inside the local window, or while Colab is unreachable.
+        local = sum(1 for c in children.values() if not c['remote'])
+        if local:
+            level = _memory_pressure()
+            if level >= 4 and local_limit > 1:
+                local_limit, last_step = max(1, local - 1), time.monotonic()
+                log(f'memory pressure critical; at most {local_limit} local evaluations')
+            elif (level == 1 and local >= local_limit < max_local
+                  and time.monotonic() - last_step >= STEP_SECONDS):
+                local_limit, last_step = local_limit + 1, time.monotonic()
+                log(f'memory pressure normal; trying {local_limit} local evaluations')
+        allowed = (not remote or (colab and not colab_ok)
+                   or (bool(local_window) and _in_local_window(local_window)))
+        while allowed and local < local_limit and _local_slot_free():
+            d = claim_next(worker='local', status_file=queue_path, fastest_first=True)
             if d is None:
                 break
-            log_path = d / 'private/local-queue.log'
-            log_path.parent.mkdir(parents=True, exist_ok=True)
-            with log_path.open('ab') as log_stream:
-                proc = subprocess.Popen(
-                    [sys.executable, '-B', str(root / 'tools/evaluate.py'), 'execute', str(d)],
-                    stdin=subprocess.DEVNULL, stdout=log_stream, stderr=subprocess.STDOUT,
-                    cwd=root, start_new_session=True)
-            awake = None
-            if sys.platform == 'darwin' and Path('/usr/bin/caffeinate').is_file():
-                awake = subprocess.Popen(['/usr/bin/caffeinate', '-i', '-w', str(proc.pid)],
-                                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            local_procs[str(d)] = {'proc': proc, 'awake': awake, 'log': log_path}
+            children[str(d)] = _spawn(root, d)
+            local += 1
+            last_step = time.monotonic()
+            log(f'{d.name}: started locally ({local} of at most {local_limit})')
 
         with _queue_lock(queue_path):
             state = _sync_queue_state(queue_path)
-        if not state['pending'] and not state['active'] and not local_procs:
+        if not keep_open and not state['pending'] and not state['active'] and not children:
             return state
         time.sleep(poll_seconds)

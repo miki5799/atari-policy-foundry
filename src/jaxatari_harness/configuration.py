@@ -33,8 +33,25 @@ def _positive(value, name):
         raise ValueError(name + ' must be a positive integer')
 
 
+# Games whose evaluations wait for a research decision. Only an explicit request (`--allow-held`)
+# with an evaluation config written for the game (`"game": "<game>"`, which older configs lack) runs one.
+HELD_GAMES = {'venture': 'slow policies outlive the per-episode timeout; cap and timeout are undecided'}
+
+
+def check_held(game, config, allow):
+    """Refuse an evaluation of a held game unless explicitly requested with a config naming it."""
+    if game not in HELD_GAMES:
+        return
+    if not allow:
+        raise SystemExit(f'{game} evaluations are held ({HELD_GAMES[game]}); request one explicitly '
+                         f'with --allow-held and a config containing "game": "{game}"')
+    if (config or {}).get('game') != game:
+        raise SystemExit(f'{game} evaluations need a config written for {game} ("game": "{game}"); '
+                         'older configs are not accepted')
+
+
 def validate_evaluation(value):
-    _object(value, {'metric', 'starts', 'frames', 'cap_frames', 'sticky', 'startup', 'mods', 'simulator'},
+    _object(value, {'metric', 'starts', 'frames', 'cap_frames', 'sticky', 'startup', 'mods', 'simulator', 'game'},
             {'metric'}, label='evaluation')
     result = {'starts': {'fresh': 20}, **deepcopy(value)}
     _return({key: result[key] for key in ('metric', 'frames') if key in result}, 'evaluation')
