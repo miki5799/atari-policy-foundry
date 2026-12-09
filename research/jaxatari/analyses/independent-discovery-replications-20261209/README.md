@@ -77,6 +77,22 @@ All four new runs gained zero points after 108,000 frames (`ck108 == final` on 8
 
 **Takeaway:** The Montezuma new-D vs. new-B mean difference (`54,455` vs. `37,650`, +45%, descriptive only) and the `Original D` (`1.33M`) gap are both explained by **search leverage per frame**: checkpoints let `D rep2` reach L3 (one level past `B`), and automated multi-step BFS/DFS over checkpoints let `Original D` close the steady-state L3+ loop with budget to spare.
 
+### 2.3 Experimental Efficiency Breakdown (Frames Spent Reaching Deep States vs. Local Search)
+
+Reconstructing every frame expenditure from `private/status.json` and `private/radix-transcript.jsonl.gz` across all 6 Montezuma runs isolates **reusable state-memoized graph search** (not merely Condition D checkpoint access) as the driver of later-level efficiency:
+
+| Run (Eval Mean) | Charged Frames | Train Full-Ep Tests | Val Folds | Interactive Step-0 Prefix Rollouts | Interactive Local Checkpoints | Frames to Clear L1 | Incremental L2 Cost | Reusable BFS/DFS vs. 1D Sweeps |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **Original D** (`1,326,090`) | `983,025` | `588,877` (59.9%, 20T) | `104,064` (10.6%) | `~30,236` (3.1%) | `~259,848` (26.4%) | **`189,723` (19.0%)** | **`+141.7k`** (L3+: `+35.5k` interactive) | **7/7 solved** via BFS/DFS (`dfs2.py`, `dfs_skull.py`, `dfs_keep.py`) + `run_from.py` |
+| **D rep2** (`64,460`) | `999,955` | `480,121` (48.0%, 28T) | `152,260` (15.2%) | `~27,908` (2.8%) | `~339,666` (34.0%) | `669,614` (67.0%, **3.53×**) | `+234.8k` (1.66×) | 0 BFS/DFS; `110,808` fr wasted on 1 failed 2D grid (`gategrid.py`); `13/19` 1D sweeps |
+| **D rep3** (`44,450`) | `999,936` | `621,419` (62.1%, 28T) | `137,715` (13.8%) | `~30,000` (3.0%) | `~210,000` (21.0%) | `676,530` (67.7%, **3.57×**) | `>323.4k` (incomplete) | 0 BFS/DFS; `~151.5k` fr on 8 one-off 1D sweeps (**2/8** solved) |
+| **B rep1** (`29,400`) | `998,942` | `886,827` (88.8%, ~208T) | `112,115` (11.2%) | `0` | `0` | `783,929` (78.5%, **4.13×**) | `>215.0k` (incomplete) | 4 full-ep sweep scripts + ~204 restarts |
+| **B rep2** (`35,000`) | `999,999` | `865,484` (86.5%, ~134T) | `134,515` (13.5%) | `0` | `0` | `749,937` (75.0%, **3.95×**) | `>250.1k` (incomplete) | 2 full-ep sweep scripts + ~132 restarts |
+| **B rep3** (`40,300`) | `999,833` | `922,969` (92.3%, ~139T) | `76,864` (7.7%) | `0` | `0` | `568,655` (56.9%, **3.00×**) | `>431.2k` (incomplete) | 2 full-ep sweep scripts + ~137 restarts |
+
+- **Direct L2/L3 leverage in `Original D`:** Reusing `dfs2.py` solved the L2 dark laser in `~16.9k` frames, `run_from.py` local replay cleared the remainder of L2 into L3 in `30.5k` frames, and 1-line adaptations (`dfs_skull.py`, `dfs_keep.py`) solved **both** L3 twin-skull crossings plus L3 debugging in **`35.5k` interactive frames total (~17.7k/transition)**.
+- **Checkpoint access without reusable search yields no L1 speedup:** `D rep2` (`670k`) and `D rep3` (`677k`) actually spent *more* frames clearing Level 1 than `B rep3` (`569k`), leaving too little budget to close the L2/L3 steady-state loop.
+
 ---
 
 ## 3. Donkey Kong: Three Independent Computational Routes
