@@ -723,7 +723,7 @@ def queue(directories=(), *, remote=None, max_parallel=4, local_window=None,
     root = storage.install_root()
     colab = remote == 'colab'
     colab_down_until, setup_failures, misses = 0.0, [], 0
-    local_limit, last_step = 1, time.monotonic()
+    local_limit, last_step = min(1, max_local), time.monotonic()  # --max-local 0: never evaluate locally
 
     def log(message):
         print(f'{_now()} {message}', file=sys.stderr, flush=True)

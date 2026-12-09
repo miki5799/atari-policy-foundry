@@ -42,7 +42,7 @@ def main():
     queue_cmd.add_argument('--max-parallel', type=int, default=4)
     queue_cmd.add_argument('--local-window', metavar='HH:MM-HH:MM')
     queue_cmd.add_argument('--max-local', type=int, default=4,
-                           help='Most local evaluations at once; the queue adds one at a time while memory allows')
+                           help='Most local evaluations at once (0: none, also while Colab is down); the queue adds one at a time while memory allows')
     queue_cmd.add_argument('--open', action='store_true', help='Keep waiting for new items when the queue is empty')
     queue_cmd.add_argument('--window-end', choices=('finish', 'stop'), default='finish')
     queue_cmd.add_argument('--status-file', type=Path)
