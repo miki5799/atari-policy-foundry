@@ -66,6 +66,35 @@ def import_remote_bundle(downloaded_dir, output, **host_fields):
     return result
 
 
+def import_partial_timeout_bundle(downloaded_dir, output, recipe, seeds, *, elapsed_seconds, **host_fields):
+    """Import whatever `episodes/` checkpoints exist after a remote outer timeout and write a timeout note."""
+    from .evaluation import finalize_episodes
+    downloaded_dir = Path(downloaded_dir)
+    output = Path(output)
+    episodes_src = downloaded_dir / 'episodes'
+    if episodes_src.is_dir():
+        shutil.move(episodes_src, output)
+    else:
+        output.mkdir(parents=True, exist_ok=True)
+    timed_out = []
+    for seed in seeds:
+        target = output / f'seed-{seed}.json'
+        try:
+            st = json.loads(target.read_text()).get('status')
+        except (FileNotFoundError, ValueError):
+            st = None
+        if st not in ('completed', 'failed'):
+            timed_out.append(seed)
+    contract = recipe.contract
+    result = finalize_episodes(
+        seeds, output, config=contract['evaluation_contract'],
+        timeout_seconds=contract.get('final_timeout_seconds', 7200),
+        elapsed_seconds=elapsed_seconds, timed_out=timed_out,
+    )
+    result['host'] = {'timed_out_remotely': True, **host_fields}
+    return result
+
+
 def parse_remote_spec(spec):
     if ':' in spec:
         provider, target = spec.split(':', 1)
@@ -178,6 +207,21 @@ class GitHubEvaluator:
             except subprocess.CalledProcessError:
                 time.sleep(30)
         if run.get('conclusion') != 'success':
+            if run.get('conclusion') in ('cancelled', 'timed_out'):
+                with tempfile.TemporaryDirectory() as downloaded:
+                    try:
+                        download(run['databaseId'], downloaded, tries=2)
+                    except subprocess.CalledProcessError:
+                        pass
+                    else:
+                        if (Path(downloaded) / 'result.json').is_file():
+                            return import_remote_bundle(downloaded, output, database_id=run['databaseId'], run_url=run['url'])
+                        return import_partial_timeout_bundle(
+                            downloaded, output, recipe, seeds,
+                            elapsed_seconds=recipe.contract.get('final_timeout_seconds', 7200),
+                            provider='github-actions', runner=self.runner,
+                            database_id=run['databaseId'], run_url=run['url'],
+                        )
             raise RuntimeError(f"remote evaluation {run['url']} ended {run.get('status')}/{run.get('conclusion')}")
         with tempfile.TemporaryDirectory() as downloaded:
             download(run['databaseId'], downloaded)
@@ -223,6 +267,15 @@ class ColabEvaluator:
         line = next((l for l in reversed(out.splitlines()) if l.startswith('APF-STATUS ')), None)
         return json.loads(line[len('APF-STATUS '):]) if line else None
 
+    def _abort_and_pack(self, session):
+        """Stop a remote Colab job that outlived the outer timeout and pack any checkpoints."""
+        try:
+            out = self._exec(session, self.BOOTSTRAP.read_text() + '\nabort_and_pack()\n', 180)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            return None
+        line = next((l for l in reversed(out.splitlines()) if l.startswith('APF-ABORTED ')), None)
+        return json.loads(line[len('APF-ABORTED '):]) if line else None
+
     def evaluate(self, recipe, frozen, seeds, output):
         from . import storage
         from .preparation import qualified_source
@@ -234,6 +287,7 @@ class ColabEvaluator:
         remote_path = directory / 'private/remote.json'
         saved = json.loads(remote_path.read_text()) if remote_path.is_file() else {}
         session = saved.get('session') if saved.get('provider') == 'colab' else None
+        started_at = saved.get('started_at') if session else None
         state = self._probe(session) if session else None
         if state is None:
             session = 'apf-' + hashlib.sha256(record['run_id'].encode()).hexdigest()[:10] + '-' + str(int(time.time()))
@@ -252,7 +306,9 @@ class ColabEvaluator:
                     print(f'Colab refused session {session}; retrying in {wait} s', file=sys.stderr, flush=True)
                     time.sleep(wait)
             # Written before bootstrapping: an interrupted local process leaves the session findable.
-            info = {'provider': 'colab', 'runtime': self.runtime, 'session': session, 'commit': commit}
+            started_at = time.time()
+            info = {'provider': 'colab', 'runtime': self.runtime, 'session': session,
+                    'commit': commit, 'started_at': started_at}
             storage.atomic_json(remote_path, info)
             try:
                 with tempfile.TemporaryDirectory() as scratch:
@@ -268,10 +324,21 @@ class ColabEvaluator:
                 self._stop(session)
                 raise
             state = self._probe(session)
+        elif started_at is None:
+            started_at = remote_path.stat().st_mtime if remote_path.is_file() else time.time()
         if self.detach and not (state or {}).get('finished'):
             raise DispatchedRemote({'provider': 'colab', 'runtime': self.runtime, 'session': session})
+        timeout = recipe.contract.get('final_timeout_seconds', 7200)
+        # SubprocessFinalEvaluator enforces `timeout` on the VM; this outer guard caps setup + packaging too.
+        outer_limit = timeout + 900
         misses = 0
+        aborted = None
         while not (state or {}).get('finished'):
+            if time.time() - started_at >= outer_limit:
+                print(f'colab {session}: exceeded outer timeout ({outer_limit}s); stopping and downloading checkpoints',
+                      file=sys.stderr, flush=True)
+                aborted = self._abort_and_pack(session) or {'packed': False, 'result': False}
+                break
             time.sleep(120)
             state = self._probe(session)
             misses = misses + 1 if state is None else 0
@@ -281,6 +348,23 @@ class ColabEvaluator:
                 print(f"colab {session}: {state.get('episodes')} episode rows, alive={state.get('alive')}",
                       file=sys.stderr, flush=True)
         try:
+            if aborted is not None:
+                with tempfile.TemporaryDirectory() as downloaded:
+                    if aborted.get('packed'):
+                        self._colab('download', '-s', session, '/content/out.tar.gz', downloaded + '/out.tar.gz')
+                        subprocess.run(['tar', 'xzf', 'out.tar.gz'], cwd=downloaded, check=True)
+                        out_dir = Path(downloaded) / 'out'
+                        if aborted.get('result') and (out_dir / 'result.json').is_file():
+                            return import_remote_bundle(out_dir, output, provider='colab',
+                                                        runtime=self.runtime, session=session)
+                    else:
+                        out_dir = Path(downloaded) / 'out'
+                        out_dir.mkdir(parents=True, exist_ok=True)
+                    return import_partial_timeout_bundle(
+                        out_dir, output, recipe, seeds,
+                        elapsed_seconds=time.time() - started_at,
+                        provider='colab', runtime=self.runtime, session=session,
+                    )
             if not state.get('result'):
                 raise RuntimeError(f'Colab evaluation ended without a result:\n{state.get("log_tail")}')
             with tempfile.TemporaryDirectory() as downloaded:

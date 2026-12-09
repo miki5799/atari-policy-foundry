@@ -628,7 +628,7 @@ def pull(*, remote=None, local_window=None, batch=False, status_file=None):
         try:
             res = execute(target, remote=remote)
             _mark_queue_item(queue_path, target,
-                             state='completed' if res.get('status') == 'completed' else 'failed',
+                             state='completed' if res.get('status') in ('completed', 'completed_with_limitations') else 'failed',
                              finished_at=_now())
             ran.append({'directory': str(target), 'run_id': target.name, 'status': res.get('status'),
                         'primary_mean': res.get('scoring', {}).get('primary_mean')})
@@ -746,9 +746,9 @@ def queue(directories=(), *, remote=None, max_parallel=4, local_window=None,
             status = _read(d_path / 'private/status.json') if (d_path / 'private/status.json').is_file() else {}
             if code == 'stopped':
                 _mark_queue_item(queue_path, d_str, state='pending', worker=None, claimed_at=None)
-            elif status.get('state') == 'completed':
+            elif status.get('state') in ('completed', 'completed_with_limitations'):
                 _mark_queue_item(queue_path, d_str, state='completed', finished_at=_now())
-                log(f"{d_path.name}: completed on {child['remote'] or 'local'}")
+                log(f"{d_path.name}: {status.get('state')} on {child['remote'] or 'local'}")
             else:
                 with _queue_lock(queue_path):
                     tries = next((i.get('tries', 0) for i in _sync_queue_state(queue_path)['items']
@@ -787,7 +787,7 @@ def queue(directories=(), *, remote=None, max_parallel=4, local_window=None,
                         try:
                             res = execute(d, remote=remote)
                             _mark_queue_item(queue_path, d, finished_at=_now(),
-                                             state='completed' if res.get('status') == 'completed' else 'failed')
+                                             state='completed' if res.get('status') in ('completed', 'completed_with_limitations') else 'failed')
                         except Exception as exc:
                             _mark_queue_item(queue_path, d, state='failed', error=str(exc), finished_at=_now())
             while len(remote_active) < max_parallel:
@@ -800,7 +800,7 @@ def queue(directories=(), *, remote=None, max_parallel=4, local_window=None,
                         remote_active.append(d)
                     else:
                         _mark_queue_item(queue_path, d, finished_at=_now(), error=str(res.get('status')),
-                                         state='completed' if res.get('status') == 'completed' else 'failed')
+                                         state='completed' if res.get('status') in ('completed', 'completed_with_limitations') else 'failed')
                 except Exception as exc:
                     _mark_queue_item(queue_path, d, state='failed', error=str(exc), finished_at=_now())
 

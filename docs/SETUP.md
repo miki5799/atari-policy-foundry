@@ -303,6 +303,11 @@ bundle as GitHub Actions, and runs `colab_bootstrap.py` there: `uv sync --locked
 sprite installation, then `jaxatari_harness.remote` in the background with
 `JAXATARI_INSTALL_ROOT` set (the archive has no `.git`). The controller polls every
 2 minutes, downloads `out/`, imports it like a GitHub artifact and stops the session.
+Evaluations enforce a 2-hour wall-clock timeout (`final_timeout_seconds = 7200`, with a 15-minute
+outer guard for Colab setup and packaging); on a timeout, available per-seed checkpoints are
+preserved and downloaded alongside `result['timeout']` and `episodes/timeout-note.md` (recording
+which seeds timed out and at what state), and the queue marks `completed_with_limitations` finished
+without retrying.
 An interrupted controller reattaches to a live session from `private/remote.json`.
 It uses no GitHub Actions minutes; Colab's free CPU runtime is limited by Colab's own
 quotas and idle timeouts. The account ran at most 3 sessions at once (7 December 2026);
