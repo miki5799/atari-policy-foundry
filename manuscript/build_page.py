@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Build manuscript/index.html, the manuscript as one page.
+"""Build manuscript/index.html, the manuscript as a static project page.
 
     .venv/bin/python manuscript/build_page.py
 
-SKELETON.md becomes the article, with its contribution and a map of results, claims
-and figures at the top. Each figure of figures/FIGURES.md, with its caption, follows
-the section that first cites it. EVIDENCE.md and the rest of FIGURES.md follow as
-appendices. Claim (C1), result (R1) and figure references become links, and each
-claim lists where it is cited. Edit the Markdown and rebuild; never edit the page.
+The page follows the layout of an academic project page (static/css/template.css):
+a header with links, the contribution in the light band where an abstract would
+stand, the argument map of results, claims and figures, a strip of all figures,
+and REPORT.md as cards. SKELETON.md is the article; each figure of
+figures/FIGURES.md, with its caption, follows the section that first cites it.
+EVIDENCE.md and the rest of FIGURES.md follow as appendices. Claim (C1), result
+(R1) and figure references become links, and each claim lists where it is cited.
+The page loads only files next to it, so it opens from disk or any static host.
+Edit the Markdown and rebuild; never edit the page.
 """
 from __future__ import annotations
 
@@ -21,7 +25,7 @@ from markdown_it import MarkdownIt
 
 HERE = Path(__file__).resolve().parent
 MD = MarkdownIt('commonmark').enable('table')
-ANCHOR = {'SKELETON': 'top', 'EVIDENCE': 'evidence', 'FIGURES': 'figure-notes'}
+ANCHOR = {'SKELETON': 'article', 'EVIDENCE': 'evidence', 'FIGURES': 'figure-notes', 'REPORT': 'report'}
 SHORT = {'claims-we-do-not-make': 'Not claimed'}
 SKIP = {'a', 'code', 'pre', 'h1', 'h2', 'h3', 'h4'}
 NUM = r'\d+[a-f]?(?:–[a-f])?'
@@ -99,7 +103,7 @@ def table(m: re.Match) -> str:
 
 def render(md: str, where: tuple[str, str] | None = None, inline: bool = False) -> str:
     h = MD.renderInline(md) if inline else MD.render(md)
-    h = re.sub(r'href="(?:\.\./)?(?:figures/)?(SKELETON|EVIDENCE|FIGURES)\.md"',
+    h = re.sub(r'href="(?:\.\./)?(?:figures/)?(SKELETON|EVIDENCE|FIGURES|REPORT)\.md"',
                lambda m: f'href="#{ANCHOR[m[1]]}"', h)
     out, stack = [], []
     for part in re.split(r'(<[^>]+>)', h):
@@ -122,10 +126,13 @@ def join(items: list[str]) -> str:
     return items[0] if len(items) == 1 else ', '.join(items[:-1]) + ' and ' + items[-1]
 
 
+
+
 def main() -> None:
     skeleton = (HERE / 'SKELETON.md').read_text()
     evidence = (HERE / 'EVIDENCE.md').read_text()
     figures_md = (HERE / 'figures' / 'FIGURES.md').read_text()
+    report_md = (HERE / 'REPORT.md').read_text()
 
     (_, _), (h1, sk_body) = sections(skeleton, 1)
     title = h1.split(':')[0]
@@ -135,6 +142,8 @@ def main() -> None:
     ev = sections(ev_body, 2)
     (_, fig_body), = sections(figures_md, 1)[1:]
     fg = sections(fig_body, 2)
+    (rp_title, rp_body), = sections(report_md, 1)[1:]
+    rp = sections(rp_body, 2)
 
     figs = {}
     for head, body in fg[1:]:
@@ -142,20 +151,26 @@ def main() -> None:
         img = re.search(r'^!\[[^\]]*\]\(([^)]+)\)\s*$', body, re.M)
         figs[int(n)] = (ftitle, img[1], body[:img.start()] + body[img.end():])
 
+    def img(n: int, alt: str = '') -> str:
+        src = figs[n][1]
+        w, h = png_size(HERE / 'figures' / src)
+        return f'<img src="figures/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy">'
+
     def figure(n: int) -> str:
         ftitle, src, caption = figs[n]
         where = (f'fig-{n}', f'Figure {n}')
-        w, h = png_size(HERE / 'figures' / src)
         alt = html.escape(f'Figure {n}. {ftitle}')
-        return (f'<figure class="plate" id="fig-{n}"><a class="zoom" href="figures/{src}" data-t="{alt}">'
-                f'<img src="figures/{src}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></a>'
+        return (f'<figure class="plate" id="fig-{n}"><a class="zoom" href="figures/{src}" data-t="{alt}">{img(n, alt)}</a>'
                 f'<figcaption><p class="ft"><b>Figure {n}.</b> {render(ftitle, where, inline=True)}</p>'
                 f'{render(caption, where)}</figcaption></figure>')
 
     contribution = next(body for head, body in sk if head == 'Contribution')
     band_html = render(contribution, ('contribution', 'Contribution'))
+    date = re.search(r'^Draft, ([^.]+)\.\s*(?:This is the argument[^.]*\.\s*)?', preamble.strip())
+    deck = render(preamble.strip()[date.end():] if date else preamble)   # the date goes to the venue chip
 
-    nav, article, placed, rows = [('contribution', 'Contribution')], [], set(), []
+    # The article: SKELETON.md, each figure after the section that first cites it.
+    nav, article, placed, rows = [], [], set(), []
 
     def section(sid: str, heading: str, body: str, nav_to: str, level: int = 2, lab: bool = False,
                 label: str | None = None) -> None:
@@ -190,6 +205,17 @@ def main() -> None:
     missing = set(figs) - placed
     assert not missing, f'figures never cited in the article: {sorted(missing)}'
 
+    # REPORT.md as cards; its last section ends with the ledger's open work.
+    open_work = next(body for head, body in ev if head == 'Open work')
+    cards = []
+    for head, body in rp[1:]:
+        inner = render(body, ('report', 'Report'))
+        full = head == 'Open'
+        if full:
+            inner += render(open_work) + '<p><a href="#open-work">Open work in the evidence ledger</a></p>'
+        cards.append(f'<div class="card{" full" if full else ""}"><h3>{html.escape(head)}</h3>{inner}</div>')
+
+    # Appendices: EVIDENCE.md, then the rest of FIGURES.md.
     claims, ledger = {}, []
     ev_pre, ev = ev[0][1], ev[1:]
     nav.append(('evidence', 'Evidence'))
@@ -219,9 +245,7 @@ def main() -> None:
                   f'and their sources.</p>{render(fg[0][1])}</section>')
 
     def thumb(n: int) -> str:
-        src = figs[n][1]
-        w, h = png_size(HERE / 'figures' / src)
-        return f'<a href="#fig-{n}"><img src="figures/{src}" alt="" width="{w}" height="{h}">Figure {n}</a>'
+        return f'<a href="#fig-{n}">{img(n)}Figure {n}</a>'
 
     map_rows = ''.join(
         f'<div class="row"><a class="rt" href="#{r}"><span class="rn">{rid}</span> {render(rtitle, inline=True)}</a>'
@@ -230,172 +254,70 @@ def main() -> None:
             f'<p>{render(claims[c][1], inline=True)}</p></li>' for c in cl) + '</ul>'
         f'<div class="th">{"".join(thumb(n) for n in figs_in.get(r, []))}</div></div>'
         for r, rid, rtitle, cl in rows)
-    date = re.search(r'Draft, ([^.]+)\.', preamble)
+    strip = ''.join(
+        f'<a class="item" href="#fig-{n}">{img(n)}<p class="subtitle"><b>Figure {n}.</b> '
+        f'{re.sub(r"</?a[^>]*>", "", render(figs[n][0], inline=True))}</p></a>' for n in sorted(figs))
     page = Template(PAGE).substitute(
-        title=html.escape(title), h1=html.escape(title), deck=render(preamble), contribution=band_html,
-        rows=map_rows, nav=''.join(f'<a href="#{a}">{html.escape(label)}</a>' for a, label in nav),
-        article=''.join(article), ledger=''.join(ledger),
-        date=f', draft of {date[1]}' if date else '')
+        title=html.escape(title), venue=f'Draft manuscript · {date[1]}' if date else 'Draft manuscript',
+        deck=deck, contribution=band_html, rows=map_rows, strip=strip,
+        report_title=html.escape(rp_title), report_lede=render(rp[0][1]), cards=''.join(cards),
+        nav=''.join(f'<a href="#{a}">{html.escape(label)}</a>' for a, label in nav),
+        article=''.join(article), ledger=''.join(ledger))
     (HERE / 'index.html').write_text(page)
     print(f'wrote {HERE / "index.html"}: {len(figs)} figures, {len(claims)} claims, {len(page) // 1024} KiB')
 
 
 PAGE = """<!DOCTYPE html>
-<!-- Generated by manuscript/build_page.py from SKELETON.md, EVIDENCE.md and figures/FIGURES.md.
-     Do not edit by hand; rebuild with: .venv/bin/python manuscript/build_page.py -->
+<!-- Generated by manuscript/build_page.py from SKELETON.md, EVIDENCE.md, REPORT.md and
+     figures/FIGURES.md. Do not edit by hand; rebuild with: .venv/bin/python manuscript/build_page.py -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title</title>
-<meta name="claude:search" content="A draft research manuscript on language-model coding agents that write standalone programs to play Atari games, set as one long page. A deep-blue title band holds the contribution and an argument map of results, claims with their status, and figure thumbnails; the article follows with figure plates where they are first cited, then an evidence ledger and figure notes as appendices. Readers jump between results, claims and figures and open each figure full size. A preprint, paper skeleton or graphical abstract.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-<style>
-/* VOICE work: a research draft, read closely and checked; calm, exact, nothing added
-   IDEA a typeset preprint: figures as plates, every claim linked to its ledger entry and back
-   PICTURE the argument map: results R0-R5, the claims each rests on with their status as written, thumbnails of their figures
-   COLOUR white paper and near-black ink; the figures' deep blue #0e3d7e as title band and links, their blue #257de0 for marks
-   TYPE Source Serif 4 for title and text; Inter for labels, captions, tables and the map
-   LAYOUT laptop: band with title, contribution in two columns and the map across; a 38rem column with labels hanging left and figures breaking out to 68rem. Phone: one column, title, contribution, map, text */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1419);--ink:light-dark(#191919,#e8ebee);--ink2:light-dark(#595959,#a7b0ba);--rule:light-dark(#dcdcdc,#2a323c);--pale:light-dark(#f1f5fb,#17202b);--link:light-dark(#0e3d7e,#9cc7f6);--mark:light-dark(#257de0,#5fa2ec);--band:light-dark(#0e3d7e,#0a1f3d);--panel:light-dark(#fff,#121a24);--serif:"Source Serif 4",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--m:38rem;--g:max(5vw,16px)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip}
-a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
-a:hover{text-decoration-color:currentColor}
-a:focus-visible,button:focus-visible{outline:2px solid var(--mark);outline-offset:2px;border-radius:2px}
-code{font:.85em/1.4 var(--mono);overflow-wrap:anywhere}
-td code{overflow-wrap:normal}
-img{max-width:100%;height:auto}
-p{text-wrap:pretty}
-.band{background:var(--band);color:#fff;padding:clamp(28px,4vw,56px) var(--g) clamp(28px,4vw,48px)}
-.band .in{max-width:1240px;margin:0 auto}
-.band h1{font:600 clamp(32px,5vw,48px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 1rem;text-wrap:balance}
-.deck{font:15px/1.55 var(--sans);color:#d5e4f8;max-width:60rem}
-.deck p{margin:.35rem 0}
-.deck a,.contrib a{color:#fff}
-.band h2{font:600 15px/1.3 var(--sans);color:#d5e4f8;margin:2rem 0 .7rem}
-.contrib{font:17px/1.55 var(--serif)}
-.contrib>ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1rem 3rem;counter-reset:k}
-.contrib>ol>li{counter-increment:k;position:relative;padding-left:1.5em}
-.contrib>ol>li::before{content:counter(k) ".";position:absolute;left:0;font-weight:600}
-.contrib p{margin:0 0 .5rem}
-.contrib ul{margin:.3rem 0 .6rem;padding-left:1.1em}
-.map{margin-top:.2rem;background:var(--panel);color:var(--ink);border-radius:8px;padding:4px 22px;font:15px/1.45 var(--sans)}
-.map .row{display:grid;grid-template-columns:14rem minmax(0,1fr) 14.5rem;gap:10px 28px;padding:16px 0;border-top:1px solid var(--rule)}
-.map .hd{color:var(--ink2);font-size:14px;padding:12px 0 8px;border-top:0}
-.map .hd+.row{border-top:1px solid var(--ink)}
-.rt{font-weight:600;color:var(--ink);text-decoration:none;text-wrap:balance}
-.rt:hover{text-decoration:underline}
-.rn{font-family:var(--sans);font-weight:600;color:var(--link)}
-.cl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.cl a{font-weight:600;color:var(--ink);text-decoration:none}
-.cl a:hover{text-decoration:underline}
-.cl p{margin:3px 0 0;color:var(--ink2);font-size:14px}
-.th{display:flex;flex-wrap:wrap;gap:10px;align-content:start}
-.th a{display:block;width:110px;color:var(--ink2);font-size:13px;text-decoration:none}
-.th img{display:block;width:110px;height:auto;margin-bottom:3px;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:3px}
-.th a:hover{color:var(--link)}
-nav.toc{background:var(--bg);border-bottom:1px solid var(--rule);font:500 14px/1 var(--sans)}
-nav.toc .in{max-width:1240px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:0 var(--g);scrollbar-width:thin}
-nav.toc a{flex:none;padding:15px 9px 13px;color:var(--ink2);text-decoration:none;border-bottom:2px solid transparent}
-nav.toc a:hover{color:var(--ink)}
-nav.toc a[aria-current]{color:var(--ink);border-bottom-color:var(--mark)}
-main{padding:0 var(--g) 4rem}
-main section{max-width:var(--m);margin:0 auto}
-main h2{font:600 clamp(24px,3vw,28px)/1.2 var(--serif);letter-spacing:-.01em;margin:3.2rem 0 1rem;padding-top:1.1rem;border-top:1px solid var(--ink)}
-main h3{font:600 20px/1.3 var(--serif);margin:2.8rem 0 .8rem;text-wrap:balance}
-main ul,main ol{padding-left:1.3em}
-main li{margin:.3rem 0}
-.lab>ul{list-style:none;padding-left:0}
-.lab>ul>li{margin:.75rem 0}
-.lab>ul>li>strong:first-child,.lab>ul>li>p:first-child>strong:first-child{font:600 15px/1 var(--sans)}
-.cited{font:14px/1.5 var(--sans);color:var(--ink2);margin:-.3rem 0 1rem}
-table{border-collapse:collapse;width:100%;font:15px/1.4 var(--sans);font-variant-numeric:tabular-nums}
-th{text-align:left;font-weight:600;border-bottom:1px solid var(--ink);padding:6px 14px 6px 0;vertical-align:bottom}
-td{border-bottom:1px solid var(--rule);padding:7px 14px 7px 0;vertical-align:top}
-.scroll{overflow-x:auto;margin:1rem 0}
-.code{position:relative;margin:1rem 0}
-pre{background:var(--pale);border-radius:6px;padding:14px 16px;overflow-x:auto;margin:0}
-pre code{font-size:13.5px;overflow-wrap:normal}
-.copy,#lb button{font:500 14px/1 var(--sans);min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
-.copy{display:block;margin:0 0 6px auto}
-figure.plate{width:min(68rem,100vw - 2*var(--g));margin:2.6rem 0 2.6rem calc(50% - min(34rem,50vw - var(--g)))}
-.plate a.zoom{display:block;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:clamp(6px,1.4vw,18px);cursor:zoom-in}
-.plate img{display:block;width:100%}
-.plate figcaption{max-width:var(--m);margin:1rem auto 0;font:15px/1.55 var(--sans)}
-.plate figcaption p{margin:.5rem 0}
-.plate .ft{font-weight:600}
-footer{border-top:1px solid var(--rule);padding:1.4rem var(--g) 3rem;font:14px/1.5 var(--sans);color:var(--ink2)}
-footer p{max-width:1240px;margin:0 auto}
-#lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:#191919;overflow:hidden}
-#lb .bar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;border-bottom:1px solid #dcdcdc;font:600 15px/1.3 var(--sans)}
-#lb .bar p{margin:0}
-#lb button{background:#fff;color:#191919;border-color:#c9c9c9;flex:none}
-#lb .pic{overflow:auto;height:calc(100% - 57px)}
-#lb img{display:block;margin:0 auto;max-width:max(100%,1000px)}
-@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}html{scroll-padding-top:64px}}
-@media(min-width:760px){.wide{width:min(56rem,100vw - 2*var(--g));margin-left:calc(50% - min(28rem,50vw - var(--g)))}}
-@media(min-width:1060px){.lab>ul>li{position:relative}.lab>ul>li>strong:first-child,.lab>ul>li>p:first-child>strong:first-child{position:absolute;top:0;right:calc(100% + 1.2rem);width:8rem;text-align:right;line-height:1.81;color:var(--ink2)}.lab>ul>li>p:first-child{margin-top:0}}
-@media(max-width:1099px){.map .row{grid-template-columns:minmax(0,1fr) 14.5rem}.map .rt{grid-column:1/-1}.map .hd{display:none}.map .hd+.row{border-top:0}}
-@media(max-width:600px){body{font-size:16px}.map{padding:4px 14px}.map .row{grid-template-columns:minmax(0,1fr)}.th a,.th img{width:92px}table{font-size:14px}.stack thead{display:none}.stack tr{display:block;padding:8px 0;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em;text-align:left!important}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--ink2)}.stack td:empty{display:none}}
-</style>
+<meta name="description" content="$title: a draft manuscript on language-model coding agents that write standalone programs to play Atari games, with its argument map, figures and evidence ledger.">
+<link rel="stylesheet" href="static/css/bulma.min.css">
+<link rel="stylesheet" href="static/css/template.css">
+<link rel="stylesheet" href="static/css/manuscript.css">
 </head>
 <body id="top">
-<header class="band"><div class="in">
-<h1>$h1</h1>
+<button class="scroll-to-top" type="button" title="Back to the top" aria-label="Back to the top">↑</button>
+<header class="hero publication-header"><div class="hero-body"><div class="container is-max-desktop has-text-centered">
+<p class="publication-venue">$venue</p>
+<h1 class="title is-1 publication-title">$title</h1>
+<p class="publication-authors">Atari Policy Foundry</p>
 <div class="deck">$deck</div>
-<section id="contribution" data-nav="contribution" class="contrib"><h2>Contribution</h2>$contribution</section>
-<h2>Each result, the claims it rests on and their status</h2>
+<nav class="publication-links" aria-label="Parts of the page">
+<a class="button" href="#map">Argument map</a><a class="button" href="#figures">Figures</a><a class="button" href="#report">Report</a><a class="button" href="#article">Article</a><a class="button" href="#evidence">Evidence ledger</a><button class="button is-outlined theme" type="button">Colours: auto</button>
+</nav>
+</div></div></header>
+<section id="contribution" class="hero is-light band"><div class="narrow">
+<h2 class="title is-3 has-text-centered">Contribution</h2>
+<div class="contrib">$contribution</div>
+</div></section>
+<section id="map" class="band"><div class="in">
+<h2 class="title is-3 has-text-centered">Argument map</h2>
+<p class="lede">Each result, the claims it rests on with their status in the evidence ledger, and its figures.</p>
 <div class="map"><div class="row hd"><span>Result</span><span>Claims, with their status in the evidence ledger</span><span>Figures</span></div>$rows</div>
-</div></header>
-<nav class="toc" aria-label="Sections"><div class="in">$nav</div></nav>
-<main>$article$ledger</main>
-<footer><p>Built by <code>manuscript/build_page.py</code> from <code>SKELETON.md</code>, <code>EVIDENCE.md</code> and <code>figures/FIGURES.md</code>$date.</p></footer>
+</div></section>
+<section id="figures" class="hero is-light band"><div class="in">
+<h2 class="title is-3 has-text-centered">Figures</h2>
+<p class="lede">Numbered in the order the text cites them; each stands, with its caption, after the section that first cites it.</p>
+<div class="results-carousel">$strip</div>
+</div></section>
+<section id="report" class="band"><div class="in">
+<h2 class="title is-3 has-text-centered">$report_title</h2>
+<div class="lede">$report_lede</div>
+<div class="report">$cards</div>
+</div></section>
+<nav class="toc" aria-label="Sections of the article"><div class="in">$nav</div></nav>
+<main id="article">$article$ledger</main>
+<footer class="footer">
+<p>Built by <code>manuscript/build_page.py</code> from <code>SKELETON.md</code>, <code>EVIDENCE.md</code>, <code>REPORT.md</code> and <code>figures/FIGURES.md</code>. All runs are exploratory; this is a draft, not peer reviewed.</p>
+<p>Layout adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> by Eliahu Horwitz, itself adapted from the <a href="https://nerfies.github.io">Nerfies</a> project page. The adapted stylesheet, <code>static/css/template.css</code>, is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Styles by <a href="https://bulma.io">Bulma</a> 0.9.1, MIT License.</p>
+</footer>
 <dialog id="lb" aria-label="Figure at full size"><div class="bar"><p></p><button class="x" type="button">Close</button></div><div class="pic"><img alt=""></div></dialog>
-<script>
-{
-const lb = document.getElementById('lb');
-const pic = lb.querySelector('img');
-const cap = lb.querySelector('.bar p');
-document.addEventListener('click', e => {
-  const a = e.target.closest('a.zoom');
-  if (!a || typeof lb.showModal !== 'function') return;
-  e.preventDefault();
-  pic.src = a.getAttribute('href');
-  pic.alt = a.dataset.t;
-  cap.textContent = a.dataset.t;
-  lb.showModal();
-  lb.querySelector('.pic').scrollTo(0, 0);
-});
-lb.addEventListener('click', e => {
-  if (e.target === lb || e.target.classList.contains('pic') || e.target.closest('.x')) lb.close();
-});
-for (const b of document.querySelectorAll('button.copy')) {
-  b.addEventListener('click', () => {
-    const text = b.nextElementSibling.innerText;
-    Promise.resolve().then(() => navigator.clipboard.writeText(text))
-      .then(() => { b.textContent = 'Copied'; }, () => { b.textContent = 'Copy failed: select the text'; });
-  });
-}
-const links = new Map([...document.querySelectorAll('nav.toc a')].map(a => [a.getAttribute('href').slice(1), a]));
-let current = null;
-const spy = new IntersectionObserver(entries => {
-  for (const e of entries) {
-    const a = e.isIntersecting && links.get(e.target.dataset.nav);
-    if (a && a !== current) {
-      if (current) current.removeAttribute('aria-current');
-      a.setAttribute('aria-current', 'location');
-      current = a;
-    }
-  }
-}, { rootMargin: '-30% 0px -65% 0px' });
-for (const s of document.querySelectorAll('[data-nav]')) spy.observe(s);
-}
-</script>
+<script src="static/js/page.js"></script>
 </body>
 </html>
 """

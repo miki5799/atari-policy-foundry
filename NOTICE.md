@@ -8,6 +8,11 @@ released under the [MIT License](LICENSE), with the exceptions below.
   experiments used [OCAtari](https://github.com/k4ntz/OC_Atari) and ALE. None of
   these, Atari ROMs or game sprites are bundled.
 - The vendored Codex installer keeps its [own license](vendor/codex/LICENSE).
+- The manuscript page's stylesheets: `manuscript/static/css/bulma.min.css` is
+  [Bulma](https://bulma.io) 0.9.1 (MIT), and `manuscript/static/css/template.css` is
+  adapted from the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template),
+  itself adapted from the [Nerfies](https://nerfies.github.io) page, under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - The game manuals (`configs/games/*/GAME.md`) are excerpts of the original
   booklets as transcribed by AtariAge. They remain the copyright of their
   publishers and are not covered by the MIT License. Sources are listed in
