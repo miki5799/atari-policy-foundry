@@ -83,9 +83,9 @@ code lines, numbers, type, status and limitations.</li>
 <li><strong>Corrections to v0.2 of the plan (#85),</strong> checked against candidate files,
 transcripts and the JAXtari source:
 <ul>
-<li>the Donkey Kong and Frostbite training-score jumps compared tests of
-different lengths; only the Frostbite door fix (160 → 5,560) is like for
-like (<a href="#c3">C3</a>);</li>
+<li>the training-score jumps quoted for Donkey Kong's <code>rivet()</code> state machine
+and Frostbite's <code>airmaxv</code> estimator compared tests of different lengths;
+the Frostbite door fix (160 → 5,560) is like for like (<a href="#c3">C3</a>);</li>
 <li>Enduro B's estimator identifies the halved steering under snow, yet lowers
 the score (<a href="#c6">C6</a>);</li>
 <li>Phoenix L0's held-out evaluation is incomplete; the earlier mean averaged
@@ -123,10 +123,11 @@ opens from disk or from any static host and loads nothing from the network.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sh">.venv/bin/python manuscript/figures/make_figures.py   # data.json -&gt; figures
 .venv/bin/python manuscript/build_page.py              # Markdown -&gt; index.html
 </code></pre></div>
-<p>A static check of the generated file confirms that every in-page link and every
-image, stylesheet and script path resolves, that ids are unique, that Figures
-<a href="#fig-1">1</a>–<a href="#fig-8">8</a> appear in citation order and that no claim or result reference is left
-unlinked. The page has not been checked in a browser.</p>
+<p>Before this version was committed, a static script outside the repository
+checked the generated file: every in-page link and every image, stylesheet and
+script path resolves, ids are unique, Figures <a href="#fig-1">1</a>–<a href="#fig-8">8</a> appear in citation order and
+no claim or result reference is left unlinked. The page has not been checked in
+a browser.</p>
 </div><div class="card full"><h3>Open</h3><p>The open work of the evidence ledger, as it stands:</p>
 <ol>
 <li><strong><a href="#c3">C3</a>, before and after each revision.</strong> Approved; deferred until the machine

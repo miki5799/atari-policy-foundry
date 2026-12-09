@@ -11,9 +11,9 @@ What the manuscript holds so far, which records went into it, and what is open.
   code lines, numbers, type, status and limitations.
 - **Corrections to v0.2 of the plan (#85),** checked against candidate files,
   transcripts and the JAXtari source:
-  - the Donkey Kong and Frostbite training-score jumps compared tests of
-    different lengths; only the Frostbite door fix (160 → 5,560) is like for
-    like (C3);
+  - the training-score jumps quoted for Donkey Kong's `rivet()` state machine
+    and Frostbite's `airmaxv` estimator compared tests of different lengths;
+    the Frostbite door fix (160 → 5,560) is like for like (C3);
   - Enduro B's estimator identifies the halved steering under snow, yet lowers
     the score (C6);
   - Phoenix L0's held-out evaluation is incomplete; the earlier mean averaged
@@ -56,10 +56,11 @@ opens from disk or from any static host and loads nothing from the network.
 .venv/bin/python manuscript/build_page.py              # Markdown -> index.html
 ```
 
-A static check of the generated file confirms that every in-page link and every
-image, stylesheet and script path resolves, that ids are unique, that Figures
-1–8 appear in citation order and that no claim or result reference is left
-unlinked. The page has not been checked in a browser.
+Before this version was committed, a static script outside the repository
+checked the generated file: every in-page link and every image, stylesheet and
+script path resolves, ids are unique, Figures 1–8 appear in citation order and
+no claim or result reference is left unlinked. The page has not been checked in
+a browser.
 
 ## Open
 
