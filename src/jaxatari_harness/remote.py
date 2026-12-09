@@ -313,7 +313,10 @@ class ColabEvaluator:
             try:
                 with tempfile.TemporaryDirectory() as scratch:
                     archive, job = Path(scratch) / 'apf.tar.gz', Path(scratch) / 'job.b64'
-                    subprocess.run(['git', 'archive', '--format=tar.gz', '-o', str(archive), commit],
+                    # Without the records (docs, research, results, tests): 0.5 MB instead of 6 MB. Uploads
+                    # to the runtime ran at ~65 kB/s on 9 December 2026 and the CLI aborts a write after ~30 s.
+                    subprocess.run(['git', 'archive', '--format=tar.gz', '-o', str(archive), commit, '--', '.',
+                                    *(f':(exclude){d}' for d in ('docs', 'research', 'results', 'tests'))],
                                    cwd=root, check=True)
                     job.write_text(build_job_bundle(recipe, frozen, seeds))
                     self._colab('upload', '-s', session, str(archive), '/content/apf.tar.gz')
