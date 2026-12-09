@@ -157,8 +157,10 @@ der Return bis zur Kappe als vollständiger Episodenwert; die Episode wird als
 108.000 Policyframes, enthält `scoring.checkpoint_means` zusätzlich den
 Mittelwert, den dieselben Episoden mit einer Kappe bei 108.000 erreicht hätten. `horizon_return`
 akzeptiert das natürliche Ende oder den deklarierten Policyhorizont.
-Die technische Zeitgrenze von 7.200 Sekunden pro Episode wird separat als
-`operational_timeout` ausgewiesen.
+Die technische Zeitgrenze von 7.200 Sekunden pro Evaluation wird separat als
+`operational_timeout` ausgewiesen; erreichte Checkpoints bleiben erhalten, und
+`result["timeout"]` sowie `episodes/timeout-note.md` halten fest, welche Seeds
+in welchem Zustand abgebrochen wurden.
 
 | Feld / Begriff | Bedeutung |
 |---|---|

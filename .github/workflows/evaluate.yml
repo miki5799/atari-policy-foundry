@@ -17,7 +17,7 @@ permissions:
 jobs:
   episodes:
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 360
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:

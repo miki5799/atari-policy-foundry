@@ -54,3 +54,25 @@ def status():
         'exit': open(EXIT).read().strip() if finished else None,
         'episodes': len(glob.glob(OUT + '/episodes/seed-*.json')),
         'log_tail': tail if finished else tail[-500:]}), flush=True)
+
+
+def abort_and_pack():
+    """Stop a timed-out remote evaluation and pack any available episode checkpoints."""
+    import time
+    for sig, wait in (('-TERM', 15), ('-KILL', 1)):
+        for pat in ('jaxatari_harness.evaluation', 'jaxatari_harness.remote', 'policy_worker.py'):
+            subprocess.run(['pkill', sig, '-f', pat], capture_output=True)
+        deadline = time.monotonic() + wait
+        while time.monotonic() < deadline:
+            if subprocess.run(['pgrep', '-f', 'jaxatari_harness.remote'], capture_output=True).returncode != 0:
+                break
+            time.sleep(1)
+    packed = False
+    if os.path.isdir(OUT):
+        packed = subprocess.run(['tar', 'czf', '/content/out.tar.gz', '-C', '/content', 'out'],
+                                capture_output=True).returncode == 0
+    print('APF-ABORTED ' + json.dumps({
+        'packed': packed and os.path.exists('/content/out.tar.gz'),
+        'result': os.path.exists(OUT + '/result.json'),
+        'episodes': len(glob.glob(OUT + '/episodes/seed-*.json')),
+    }), flush=True)
