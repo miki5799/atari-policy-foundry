@@ -29,7 +29,9 @@ This file holds one entry per claim in [SKELETON.md](SKELETON.md).
   - *Replications*: `independent-discovery-replications-20261209` (commit
     `e418a996`). Independent GPT-6.1-sol learners on the same recipe as an
     earlier cell (same recipe hash), with no access to earlier policies,
-    transcripts or analyses, each evaluated like the originals. Its scores, ends
+    transcripts or analyses. The feedback replicates and Phoenix L0 rep2 were
+    evaluated like the originals; Asterix L0 rep2 only to 108k frames, and the
+    L0 rep3–4 programs not at all. Its scores, ends
     of episodes and cited code lines enter here; its explanations of the
     differences (search per frame, a taxonomy of games) are readings of n ≤ 3
     and do not.
@@ -399,6 +401,15 @@ Figures 1–8.
       planner, no outer-column sweep), not checked here.
     - A first Donkey Kong B learner, `apf6-donkeykong-b-20261209-rep1-a01`,
       `0532dcd87e3b`, scores 242,360.
+  - All GPT-6.1-sol B and D learners in these three games, held-out means at
+    108k frames: Donkey Kong D 255,305 and 291,705, B 242,360 and 83,800
+    (`apf6t-donkeykong-b-sol-ptc-20261205-a01`); Montezuma's Revenge D 188,700,
+    64,460 and 44,450, B 29,400, 35,000 and 40,300; Frostbite D 324,509, 241,573
+    and 455,214, B 284,809 (`apf-ab-frostbite-b-20261127-a01`, 108k cap). The
+    same model's L1 learners, which revise after host-run tests without a shell
+    or the game, score 8,100 (Donkey Kong), 500 and 2,500 (Montezuma's Revenge)
+    and 86,234.5 (Frostbite); Montezuma's Revenge C scores 9,100 and Frostbite A
+    273,179.5. One or two learners per cell: not a condition comparison.
   - Matched to ESBM at a 20k-frame cap, sticky p = 0 (Baselines record; APF 20
     starts, ESBM 5 seeds where stated):
 

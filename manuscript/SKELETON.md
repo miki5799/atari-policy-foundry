@@ -32,10 +32,11 @@ the contribution has to lie in the findings.
 
 ## Contribution
 
-1. Coding agents that received feedback from tests or play wrote standalone
-   controllers that score far above the same model's zero-shot programs: every
-   learner in Donkey Kong, Montezuma's Revenge and Frostbite, where the zero-shot
-   programs score 0, 0 and 7,721. One learner each in Donkey Kong, Montezuma's
+1. Coding agents with a shell and feedback from tests or play wrote standalone
+   controllers that score far above the same model's zero-shot programs. In
+   Donkey Kong, Montezuma's Revenge and Frostbite, where the zero-shot programs
+   score 0, 0 and 7,721, all fourteen GPT-6.1-sol B and D learners score
+   29,400–455,214 at 108k frames. One learner each in Donkey Kong, Montezuma's
    Revenge and Kangaroo wrote a program that cycles through the entire game; the
    replicate learners in the first two did not. The program changes that came
    before the qualitative jumps encode facts the learner established itself, for
@@ -65,7 +66,7 @@ the contribution has to lie in the findings.
 | Pillar | Verdict |
 |---|---|
 | Language models construct agents rather than act. | The setting, not a claim. |
-| Coding agents produce competent controllers. | An observation for four of the eight GPT-6.1-sol D policies, from nearly deterministic starts. Replicates of three of them score 44k–455k at 108k frames, and only the originals cycle. One matched published baseline so far, at a 20k-frame cap (C8, C9). |
+| Coding agents produce competent controllers. | An observation for four of the eight GPT-6.1-sol D policies, from nearly deterministic starts. Replicates of three of them score 44k–455k at 108k frames; of the originals, Donkey Kong's and Montezuma's Revenge's cycle and their replicates do not. One matched published baseline so far, at a 20k-frame cap (C8, C9). |
 | Experience transforms the mechanisms of competence. | Restate as: experience changes how a program is built, not an existing program (C2–C5). |
 | *Added:* executable policies allow diagnosis at the level of mechanisms. | Four interventions, each on one policy (C6, C7, C10, C11). |
 
@@ -316,7 +317,7 @@ mean little without R0–R4.
     the same in King Kong, and lower in Asterix.
 - **Evidence.** C8, C9 (Figure 8).
 - **Takeaway.**
-  - Every feedback learner in these games scores far above zero shot, but the
+  - Every B and D learner in these games scores far above zero shot, but the
     spread between learners of one recipe is wide (Montezuma's Revenge D:
     44,450–188,700 at 108k frames). Cycling through an entire game is what one
     learner in each of three games achieved; in the two games replicated, the

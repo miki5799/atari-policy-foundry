@@ -67,8 +67,8 @@ opens from disk or from any static host and loads nothing from the network.
 .venv/bin/python manuscript/build_page.py              # Markdown -> index.html
 ```
 
-Before this version was committed, a static script outside the repository
-checked the generated file: every in-page link and every image, stylesheet and
+Before this version was committed, a static script checked the generated
+file: every in-page link and every image, stylesheet and
 script path resolves, ids are unique, Figures 1–8 appear in citation order and
 no claim or result reference is left unlinked. The page has not been checked in
 a browser.

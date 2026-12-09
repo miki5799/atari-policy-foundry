@@ -35,10 +35,11 @@ intervention: P1 (<a href="#c6">C6</a>, <a href="#c7">C7</a>, <a href="#c9">C9</
 <h2 class="title is-3 has-text-centered">Contribution</h2>
 <div class="contrib"><ol>
 <li>
-<p>Coding agents that received feedback from tests or play wrote standalone
-controllers that score far above the same model's zero-shot programs: every
-learner in Donkey Kong, Montezuma's Revenge and Frostbite, where the zero-shot
-programs score 0, 0 and 7,721. One learner each in Donkey Kong, Montezuma's
+<p>Coding agents with a shell and feedback from tests or play wrote standalone
+controllers that score far above the same model's zero-shot programs. In
+Donkey Kong, Montezuma's Revenge and Frostbite, where the zero-shot programs
+score 0, 0 and 7,721, all fourteen GPT-6.1-sol B and D learners score
+29,400–455,214 at 108k frames. One learner each in Donkey Kong, Montezuma's
 Revenge and Kangaroo wrote a program that cycles through the entire game; the
 replicate learners in the first two did not. The program changes that came
 before the qualitative jumps encode facts the learner established itself, for
@@ -147,8 +148,8 @@ opens from disk or from any static host and loads nothing from the network.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sh">.venv/bin/python manuscript/figures/make_figures.py   # data.json -&gt; figures
 .venv/bin/python manuscript/build_page.py              # Markdown -&gt; index.html
 </code></pre></div>
-<p>Before this version was committed, a static script outside the repository
-checked the generated file: every in-page link and every image, stylesheet and
+<p>Before this version was committed, a static script checked the generated
+file: every in-page link and every image, stylesheet and
 script path resolves, ids are unique, Figures <a href="#fig-1">1</a>–<a href="#fig-8">8</a> appear in citation order and
 no claim or result reference is left unlinked. The page has not been checked in
 a browser.</p>
@@ -234,7 +235,7 @@ what the mechanism contributes under the change.</p>
 </tr>
 <tr>
 <td>Coding agents produce competent controllers.</td>
-<td>An observation for four of the eight GPT-6.1-sol D policies, from nearly deterministic starts. Replicates of three of them score 44k–455k at 108k frames, and only the originals cycle. One matched published baseline so far, at a 20k-frame cap (<a href="#c8">C8</a>, <a href="#c9">C9</a>).</td>
+<td>An observation for four of the eight GPT-6.1-sol D policies, from nearly deterministic starts. Replicates of three of them score 44k–455k at 108k frames; of the originals, Donkey Kong's and Montezuma's Revenge's cycle and their replicates do not. One matched published baseline so far, at a 20k-frame cap (<a href="#c8">C8</a>, <a href="#c9">C9</a>).</td>
 </tr>
 <tr>
 <td>Experience transforms the mechanisms of competence.</td>
@@ -708,7 +709,7 @@ the same in King Kong, and lower in Asterix.</p>
 <li><strong>Evidence.</strong> <a href="#c8">C8</a>, <a href="#c9">C9</a> (<a href="#fig-8">Figure 8</a>).</li>
 <li><strong>Takeaway.</strong>
 <ul>
-<li>Every feedback learner in these games scores far above zero shot, but the
+<li>Every B and D learner in these games scores far above zero shot, but the
 spread between learners of one recipe is wide (Montezuma's Revenge D:
 44,450–188,700 at 108k frames). Cycling through an entire game is what one
 learner in each of three games achieved; in the two games replicated, the
@@ -798,7 +799,9 @@ in <a href="#c7">C7</a> used a 108k-frame cap.</li>
 <li><em>Replications</em>: <code>independent-discovery-replications-20261209</code> (commit
 <code>e418a996</code>). Independent GPT-6.1-sol learners on the same recipe as an
 earlier cell (same recipe hash), with no access to earlier policies,
-transcripts or analyses, each evaluated like the originals. Its scores, ends
+transcripts or analyses. The feedback replicates and Phoenix L0 rep2 were
+evaluated like the originals; Asterix L0 rep2 only to 108k frames, and the
+L0 rep3–4 programs not at all. Its scores, ends
 of episodes and cited code lines enter here; its explanations of the
 differences (search per frame, a taxonomy of games) are readings of n ≤ 3
 and do not.</li>
@@ -1601,6 +1604,17 @@ planner, no outer-column sweep), not checked here.</li>
 <li>A first Donkey Kong B learner, <code>apf6-donkeykong-b-20261209-rep1-a01</code>,
 <code>0532dcd87e3b</code>, scores 242,360.</li>
 </ul>
+</li>
+<li>
+<p>All GPT-6.1-sol B and D learners in these three games, held-out means at
+108k frames: Donkey Kong D 255,305 and 291,705, B 242,360 and 83,800
+(<code>apf6t-donkeykong-b-sol-ptc-20261205-a01</code>); Montezuma's Revenge D 188,700,
+64,460 and 44,450, B 29,400, 35,000 and 40,300; Frostbite D 324,509, 241,573
+and 455,214, B 284,809 (<code>apf-ab-frostbite-b-20261127-a01</code>, 108k cap). The
+same model's L1 learners, which revise after host-run tests without a shell
+or the game, score 8,100 (Donkey Kong), 500 and 2,500 (Montezuma's Revenge)
+and 86,234.5 (Frostbite); Montezuma's Revenge C scores 9,100 and Frostbite A
+273,179.5. One or two learners per cell: not a condition comparison.</p>
 </li>
 <li>
 <p>Matched to ESBM at a 20k-frame cap, sticky p = 0 (Baselines record; APF 20
