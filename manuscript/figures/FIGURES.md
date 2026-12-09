@@ -1,7 +1,8 @@
 # Figures
 
 Draft figures for [SKELETON.md](../SKELETON.md); claim IDs refer to
-[EVIDENCE.md](../EVIDENCE.md). All runs are exploratory, with one learner per cell.
+[EVIDENCE.md](../EVIDENCE.md). All runs are exploratory. The figures show the first
+learner of each cell; the replicates of six GPT-6.1-sol cells are in C1, C2 and C8.
 Figures are numbered in the order the skeleton cites them.
 
 ```sh
@@ -197,7 +198,8 @@ that the cause can be diagnosed in code, not a capability of the learner.
 
 ![Competence](competence.png)
 
-**a.** GPT-6.1-sol, one learner per cell: held-out means at 108k frames. The Seaquest L1
+**a.** GPT-6.1-sol, the first learner of each cell: held-out means at 108k frames
+(replicates in C8). The Seaquest L1
 evaluation has no result yet; Venture has no L1 run, and its D evaluation is incomplete
 (16 of 20 episodes reached 108k; the open marker is their mean). **b.** Return against
 frames played for the 20 held-out episodes of four D policies. Lines join the measured
@@ -211,7 +213,8 @@ episode as a percentage of that policy's held-out mean at p = 0, which ran on ot
 starts through `tools/evaluate.py`. Diamonds: the mean at p = 0.05, run only for Donkey
 Kong D and Montezuma's Revenge D. Seaquest A is `apf-ab-seaquest-a-20261127-a01`; the
 DeepSeek-v4.1-flash policies are Breakout B and Asterix D. The three policies that cycle
-through their screens keep the least. **d.** Effective sample size of the held-out
+through their screens keep the least. The replicates of Donkey Kong D and Montezuma's
+Revenge D do not cycle (C8). **d.** Effective sample size of the held-out
 score: the 20 starts grouped by identical 108k return. JAXtari's Donkey Kong ignores the
 start's random key, and Montezuma's Revenge and Kangaroo vary their starts only by NOOPs
 (GC).

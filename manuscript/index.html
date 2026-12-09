@@ -20,7 +20,10 @@
 <div class="deck"><p><a href="#evidence">EVIDENCE.md</a> holds the runs, hashes, numbers, limitations and open
 work behind each claim (<a href="#c1">C1</a>–<a href="#c11">C11</a>). <a href="#figure-notes">figures/FIGURES.md</a> holds
 Figures <a href="#fig-1">1</a>–<a href="#fig-8">8</a> with their captions.</p>
-<p>All runs are exploratory, with one learner per cell. Intervention results come from
+<p>All runs are exploratory. Most cells have one learner. Six GPT-6.1-sol cells now
+have independent learners on the same recipe (Replications record): Montezuma's
+Revenge D and B (three each), Frostbite D (three), Donkey Kong D (two), and Asterix
+and Phoenix L0 (four each, two of them evaluated). Intervention results come from
 committed records of researcher harnesses on diagnostic starts, one policy per
 intervention: P1 (<a href="#c6">C6</a>, <a href="#c7">C7</a>, <a href="#c9">C9</a>, <a href="#c10">C10</a>) and the Montezuma phase ablation (<a href="#c11">C11</a>).</p>
 </div>
@@ -32,15 +35,22 @@ intervention: P1 (<a href="#c6">C6</a>, <a href="#c7">C7</a>, <a href="#c9">C9</
 <h2 class="title is-3 has-text-centered">Contribution</h2>
 <div class="contrib"><ol>
 <li>
-<p>Coding agents that could probe the game wrote standalone controllers that cycle
-through entire games. The program changes that came before their qualitative
-jumps encode facts the learner established itself, for example:</p>
+<p>Coding agents that received feedback from tests or play wrote standalone
+controllers that score far above the same model's zero-shot programs: every
+learner in Donkey Kong, Montezuma's Revenge and Frostbite, where the zero-shot
+programs score 0, 0 and 7,721. One learner each in Donkey Kong, Montezuma's
+Revenge and Kangaroo wrote a program that cycles through the entire game; the
+replicate learners in the first two did not. The program changes that came
+before the qualitative jumps encode facts the learner established itself, for
+example:</p>
 <ul>
 <li>the igloo door's position in Frostbite (three constants; training score
 160 → 5,560 on the same start);</li>
 <li>a hidden laser clock in Montezuma's Revenge, read from the skull's start
-position. With the offset fixed instead, the same program dies at the first
-laser gate on 5 of its 20 held-out starts.</li>
+position. All six learners wrote such a line, with their own constants,
+including the three that only had host-run tests. With the offset fixed
+instead, the original program dies at the first laser gate on 5 of its 20
+held-out starts.</li>
 </ul>
 <p>(<a href="#c2">C2</a>, <a href="#c3">C3</a>, <a href="#c8">C8</a>, <a href="#c11">C11</a>)</p>
 </li>
@@ -63,7 +73,7 @@ on 20 paired starts.</li>
 <section id="map" class="band"><div class="in">
 <h2 class="title is-3 has-text-centered">Argument map</h2>
 <p class="lede">Each result, the claims it rests on with their status in the evidence ledger, and its figures.</p>
-<div class="map"><div class="row hd"><span>Result</span><span>Claims, with their status in the evidence ledger</span><span>Figures</span></div><div class="row"><a class="rt" href="#r0"><span class="rn">R0</span> Zero-shot programs: algorithms without grounding</a><ul class="cl"><li><a href="#c1"><span class="rn">C1</span> Zero-shot programs contain algorithms but score from 0 to the cap</a><p>The scores are established. The explanation (where the needed unknowns can be observed) is a hypothesis.</p></li></ul><div class="th"><a href="#fig-2"><img src="figures/zeroshot.png" alt="" width="1457" height="1107" loading="lazy">Figure 2</a></div></div><div class="row"><a class="rt" href="#r1"><span class="rn">R1</span> Experience-driven grounding</a><ul class="cl"><li><a href="#c2"><span class="rn">C2</span> Feedback learners measure unknowns and write them into the program</a><p>Established for Frostbite D. Montezuma D's test history rests on an agent's summary of its transcript; its candidate order is from the files.</p></li><li><a href="#c3"><span class="rn">C3</span> Structural revisions after specific failures precede the qualitative jumps</a><p>Established for when each change was introduced. A gain caused by the revision is not established, because the tests around it differ in length.</p></li><li><a href="#c11"><span class="rn">C11</span> Montezuma's Revenge D: the measured laser phase is needed</a><p>Established for this policy (phase-ablation record).</p></li></ul><div class="th"><a href="#fig-3"><img src="figures/anatomy.png" alt="" width="1516" height="1068" loading="lazy">Figure 3</a><a href="#fig-4"><img src="figures/strata.png" alt="" width="1639" height="963" loading="lazy">Figure 4</a><a href="#fig-5"><img src="figures/laserclock.png" alt="" width="1351" height="835" loading="lazy">Figure 5</a></div></div><div class="row"><a class="rt" href="#r2"><span class="rn">R2</span> Where unknowns are resolved</a><ul class="cl"><li><a href="#c4"><span class="rn">C4</span> Feedback runs build up from small prototypes</a><p>Established for six runs.</p></li><li><a href="#c5"><span class="rn">C5</span> Where unknowns are resolved differs between zero-shot and feedback programs</a><p>Hypothesis supported by cases.</p></li></ul><div class="th"><a href="#fig-4"><img src="figures/strata.png" alt="" width="1639" height="963" loading="lazy">Figure 4</a></div></div><div class="row"><a class="rt" href="#r3"><span class="rn">R3</span> Same identification, opposite effects: Enduro B and Phoenix L0</a><ul class="cl"><li><a href="#c6"><span class="rn">C6</span> Enduro B under snow: identification without benefit</a><p>Established for this policy (P1).</p></li><li><a href="#c10"><span class="rn">C10</span> Phoenix L0 under <code>fast_player</code>: identification that improves prediction and return</a><p>Established for this policy at a 24k-frame cap (P1): a four-start pilot, then 16 confirmation starts, 20 paired starts per cell.</p></li></ul><div class="th"><a href="#fig-6"><img src="figures/estimates.png" alt="" width="1431" height="992" loading="lazy">Figure 6</a></div></div><div class="row"><a class="rt" href="#r4"><span class="rn">R4</span> Same competence, different rules: Seaquest</a><ul class="cl"><li><a href="#c7"><span class="rn">C7</span> Seaquest: comparable policies encode different exit rules</a><p>The divergence is established. The predicate intervention is established for this policy, on the simulator it learned on and on <code>jaxtari-v1</code> (P1).</p></li></ul><div class="th"><a href="#fig-7"><img src="figures/seaquest.png" alt="" width="1339" height="754" loading="lazy">Figure 7</a></div></div><div class="row"><a class="rt" href="#r5"><span class="rn">R5</span> Competence and robustness</a><ul class="cl"><li><a href="#c8"><span class="rn">C8</span> Competence of the best feedback controllers</a><p>Established for these policies and this protocol.</p></li><li><a href="#c9"><span class="rn">C9</span> Robustness to sticky actions</a><p>Established for these eight policies (P1 for Donkey Kong and Montezuma's Revenge, the Baselines record for the others).</p></li></ul><div class="th"><a href="#fig-8"><img src="figures/competence.png" alt="" width="1513" height="1114" loading="lazy">Figure 8</a></div></div></div>
+<div class="map"><div class="row hd"><span>Result</span><span>Claims, with their status in the evidence ledger</span><span>Figures</span></div><div class="row"><a class="rt" href="#r0"><span class="rn">R0</span> Zero-shot programs: algorithms without grounding</a><ul class="cl"><li><a href="#c1"><span class="rn">C1</span> Zero-shot programs contain algorithms but score from 0 to the cap</a><p>The scores are established. The explanation (where the needed unknowns can be observed) is a hypothesis.</p></li></ul><div class="th"><a href="#fig-2"><img src="figures/zeroshot.png" alt="" width="1457" height="1107" loading="lazy">Figure 2</a></div></div><div class="row"><a class="rt" href="#r1"><span class="rn">R1</span> Experience-driven grounding</a><ul class="cl"><li><a href="#c2"><span class="rn">C2</span> Feedback learners measure unknowns and write them into the program</a><p>Established for Frostbite D. Montezuma D's test history rests on an agent's summary of its transcript; its candidate order is from the files. The laser-phase line in all six Montezuma's Revenge learners is established (Replications §2.1, code lines).</p></li><li><a href="#c3"><span class="rn">C3</span> Structural revisions after specific failures precede the qualitative jumps</a><p>Established for when each change was introduced. A gain caused by the revision is not established, because the tests around it differ in length.</p></li><li><a href="#c11"><span class="rn">C11</span> Montezuma's Revenge D: the measured laser phase is needed</a><p>Established for this policy (phase-ablation record).</p></li></ul><div class="th"><a href="#fig-3"><img src="figures/anatomy.png" alt="" width="1516" height="1068" loading="lazy">Figure 3</a><a href="#fig-4"><img src="figures/strata.png" alt="" width="1639" height="963" loading="lazy">Figure 4</a><a href="#fig-5"><img src="figures/laserclock.png" alt="" width="1351" height="835" loading="lazy">Figure 5</a></div></div><div class="row"><a class="rt" href="#r2"><span class="rn">R2</span> Where unknowns are resolved</a><ul class="cl"><li><a href="#c4"><span class="rn">C4</span> Feedback runs build up from small prototypes</a><p>Established for six runs.</p></li><li><a href="#c5"><span class="rn">C5</span> Where unknowns are resolved differs between zero-shot and feedback programs</a><p>Hypothesis supported by cases.</p></li></ul><div class="th"><a href="#fig-4"><img src="figures/strata.png" alt="" width="1639" height="963" loading="lazy">Figure 4</a></div></div><div class="row"><a class="rt" href="#r3"><span class="rn">R3</span> Same identification, opposite effects: Enduro B and Phoenix L0</a><ul class="cl"><li><a href="#c6"><span class="rn">C6</span> Enduro B under snow: identification without benefit</a><p>Established for this policy (P1).</p></li><li><a href="#c10"><span class="rn">C10</span> Phoenix L0 under <code>fast_player</code>: identification that improves prediction and return</a><p>Established for this policy at a 24k-frame cap (P1): a four-start pilot, then 16 confirmation starts, 20 paired starts per cell.</p></li></ul><div class="th"><a href="#fig-6"><img src="figures/estimates.png" alt="" width="1431" height="992" loading="lazy">Figure 6</a></div></div><div class="row"><a class="rt" href="#r4"><span class="rn">R4</span> Same competence, different rules: Seaquest</a><ul class="cl"><li><a href="#c7"><span class="rn">C7</span> Seaquest: comparable policies encode different exit rules</a><p>The divergence is established. The predicate intervention is established for this policy, on the simulator it learned on and on <code>jaxtari-v1</code> (P1).</p></li></ul><div class="th"><a href="#fig-7"><img src="figures/seaquest.png" alt="" width="1339" height="754" loading="lazy">Figure 7</a></div></div><div class="row"><a class="rt" href="#r5"><span class="rn">R5</span> Competence and robustness</a><ul class="cl"><li><a href="#c8"><span class="rn">C8</span> Competence of the best feedback controllers</a><p>Established for these policies and this protocol. The replicates (established, Replications §1) show that neither the scores nor the cycling are typical of the recipe.</p></li><li><a href="#c9"><span class="rn">C9</span> Robustness to sticky actions</a><p>Established for these eight policies (P1 for Donkey Kong and Montezuma's Revenge, the Baselines record for the others).</p></li></ul><div class="th"><a href="#fig-8"><img src="figures/competence.png" alt="" width="1513" height="1114" loading="lazy">Figure 8</a></div></div></div>
 </div></section>
 <section id="figures" class="hero is-light band"><div class="in">
 <h2 class="title is-3 has-text-centered">Figures</h2>
@@ -104,6 +114,20 @@ on 19 of 20 paired starts (<a href="#c10">C10</a>, <a href="#fig-6">Figure 6</a>
 <li><strong>The laser-phase ablation</strong> (commit <code>5b934106</code>), now <a href="#c11">C11</a>. With the measured
 offset fixed, Montezuma's Revenge D falls from 188,700 to 139,985 on its 20
 held-out starts, losing five at the first laser gate (<a href="#fig-5">Figure 5</a>).</li>
+<li><strong>Replications</strong> (commit <code>e418a996</code>). Independent learners on the same
+recipe: Montezuma's Revenge D and B (three each), Frostbite D (three), Donkey
+Kong D (two), Asterix and Phoenix L0 (four each, two evaluated).
+<ul>
+<li>All six Montezuma's Revenge learners read the laser phase from the skull,
+the three B learners from tests alone (<a href="#c2">C2</a>).</li>
+<li>Only the first learners cycle: Montezuma's Revenge D's replicates score
+64,460 and 44,450, Donkey Kong D's dies at about 208k frames; Frostbite D
+spans 241,573–455,214 (<a href="#c8">C8</a>). Contribution 1, <a href="#r5">R5</a> and the non-claims are
+qualified accordingly; &quot;one learner per cell&quot; is replaced.</li>
+<li>The record's explanations (search per frame, a taxonomy of games) are not
+taken over: each rests on two or three learners.</li>
+</ul>
+</li>
 <li><strong>Matched-protocol baselines</strong> (commit <code>b8867200</code>). One published baseline,
 ESBM, matched at a 20k-frame cap: context for <a href="#c8">C8</a>, not a ranking. The record's
 sticky-action cells enter <a href="#c9">C9</a> (<a href="#fig-8">Figure 8</a>).</li>
@@ -141,6 +165,15 @@ check of the record's other published numbers against their papers.</li>
 scratch space. Commit them, or the diffs, if a reader needs to rerun a cell.</li>
 <li><strong>Optional, <a href="#c5">C5</a>.</strong> For four or five matched L0/D pairs, tabulate where each
 unknown is resolved. This turns <a href="#r2">R2</a> from cases into counts.</li>
+<li><strong>Replicates in the figures.</strong> Figures <a href="#fig-2">2a</a> and <a href="#fig-8">8</a> show the first learner of
+each cell. Re-extract <code>data.json</code> and draw the replicates beside them.</li>
+<li><strong>Frostbite D rep3, closed-form law against a runtime estimate.</strong> A 2 × 2
+with static ice is in the main checkout, not yet committed. Before it enters:
+label the runtime-estimate arm as the researcher's variant, and find out why
+the closed-form arm's floe-velocity error on the original game (0.876 px)
+equals the runtime arm's.</li>
+<li><strong>Asterix L0, calibration removed.</strong> The first intervention on <a href="#r0">R0</a>'s
+hypothesis; running.</li>
 </ol>
 <p><a href="#open-work">Open work in the evidence ledger</a></p></div></div>
 </div></section>
@@ -201,7 +234,7 @@ what the mechanism contributes under the change.</p>
 </tr>
 <tr>
 <td>Coding agents produce competent controllers.</td>
-<td>An observation for four of the eight GPT-6.1-sol D policies, from nearly deterministic starts; one matched published baseline so far, at a 20k-frame cap (<a href="#c8">C8</a>, <a href="#c9">C9</a>).</td>
+<td>An observation for four of the eight GPT-6.1-sol D policies, from nearly deterministic starts. Replicates of three of them score 44k–455k at 108k frames, and only the originals cycle. One matched published baseline so far, at a 20k-frame cap (<a href="#c8">C8</a>, <a href="#c9">C9</a>).</td>
 </tr>
 <tr>
 <td>Experience transforms the mechanisms of competence.</td>
@@ -282,7 +315,10 @@ simulation, state machines or runtime calibration in most games. Their scores:
 </ul>
 </li>
 <li><strong>Evidence.</strong> <a href="#c1">C1</a>: 17 GPT-6.1-sol and 47 DeepSeek L0 policies; 24 read against a
-rubric (<a href="#fig-2">Figure 2</a>).</li>
+rubric (<a href="#fig-2">Figure 2</a>). Three replicate L0 programs each in Asterix and Phoenix,
+read as code, also estimate the player's motion during play; the two evaluated
+score 516,640 (Asterix) and 239,706 (Phoenix) at 108k frames (Replications
+record).</li>
 <li><strong>Takeaway.</strong> Having a suitable algorithm does not predict return. Hypothesis:
 <ul>
 <li>L0 succeeds where the unknowns can be estimated from the first frames of
@@ -330,6 +366,9 @@ and added a runtime speed estimate, <code>airmaxv</code> (candidate 15 of 20).</
 hidden 128-frame laser clock.</li>
 <li>The final program reads the phase from the skull's start position (L17–18,
 first in candidate 7 of 18).</li>
+<li>All five replicate learners on the D and B recipes also read the phase
+from the skull's start position, with their own constants. The three B
+learners never played the game; their tests alone exposed the clock.</li>
 <li>Fixed at 20 instead of measured (intervention), the offset fits only
 start-up delays of 14–30 frames. The program then dies at the first laser
 gate on 14 of the 31 delays the evaluation draws from, and on 5 of its 20
@@ -357,7 +396,8 @@ DeepSeek L0 (n = 8).</li>
 </ul>
 </li>
 <li><strong>Evidence.</strong> <a href="#c2">C2</a>, <a href="#c3">C3</a>: candidate files and the test records in the transcripts
-(Figures <a href="#fig-3">3</a>, <a href="#fig-4">4</a>). <a href="#c11">C11</a>: the phase ablation (<a href="#fig-5">Figure 5</a>).</li>
+(Figures <a href="#fig-3">3</a>, <a href="#fig-4">4</a>). <a href="#c11">C11</a>: the phase ablation (<a href="#fig-5">Figure 5</a>). The replicates' lines: the
+Replications record.</li>
 <li><strong>Takeaway.</strong> Large gains came with facts about specific unknowns, often
 together with a change of representation rather than tuning of the first
 design. The one fact tested by ablation, the laser phase, is needed wherever
@@ -368,7 +408,8 @@ the start differs from the value fixed in its place.</li>
 candidate order comes from the files.</li>
 <li>Test lengths differ around the Frostbite estimator and the Donkey Kong state
 machine, so only the door fix is a like-for-like gain.</li>
-<li>Necessity is tested for one fact, the laser phase (<a href="#c11">C11</a>).</li>
+<li>Necessity is tested for one fact, the laser phase (<a href="#c11">C11</a>), in one of the six
+programs that read it.</li>
 </ul>
 </li>
 </ul>
@@ -607,35 +648,47 @@ that the cause can be diagnosed in code, not a capability of the learner.</p>
 <tr>
 <th>Policy</th>
 <th style="text-align:right">Score</th>
+<th>Replicates, same recipe</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Donkey Kong D</td>
 <td style="text-align:right">255,305</td>
+<td>291,705</td>
 </tr>
 <tr>
 <td>Montezuma's Revenge D</td>
 <td style="text-align:right">188,700</td>
+<td>64,460; 44,450</td>
 </tr>
 <tr>
 <td>Frostbite D</td>
 <td style="text-align:right">324,509</td>
+<td>241,573; 455,214</td>
 </tr>
 <tr>
 <td>Kangaroo D</td>
 <td style="text-align:right">123,900</td>
+<td>none</td>
 </tr>
 </tbody>
 </table></div>
 </li>
 <li>
-<p>Within 800k frames, Donkey Kong D clears 124 rounds, Montezuma's Revenge D
+<p>Within 800k frames, the first learners' programs cycle: Donkey Kong D clears
+124 rounds, Montezuma's Revenge D
 clears the pyramid about 55 times, and Kangaroo D loops through its three
 screens.</p>
 </li>
 <li>
-<p>These three score as fast after 108k frames as before (ratio of rates
+<p>The replicates do not cycle. Donkey Kong D's ends every episode in game over
+at about 208k frames (523,655). Of Montezuma's Revenge D's, one ends every
+episode in game over within 24k frames; the other stalls in the second level
+on 12 starts, scoring nothing more, and ends in game over on 8.</p>
+</li>
+<li>
+<p>The three that cycle score as fast after 108k frames as before (ratio of rates
 0.94–1.01), so their score grows with the frame cap. Frostbite D instead
 ends in game over, 17 of its 20 episodes before 108k frames.</p>
 </li>
@@ -655,7 +708,11 @@ the same in King Kong, and lower in Asterix.</p>
 <li><strong>Evidence.</strong> <a href="#c8">C8</a>, <a href="#c9">C9</a> (<a href="#fig-8">Figure 8</a>).</li>
 <li><strong>Takeaway.</strong>
 <ul>
-<li>These programs cycle through entire games, at a steady rate.</li>
+<li>Every feedback learner in these games scores far above zero shot, but the
+spread between learners of one recipe is wide (Montezuma's Revenge D:
+44,450–188,700 at 108k frames). Cycling through an entire game is what one
+learner in each of three games achieved; in the two games replicated, the
+other learners did not.</li>
 <li>Robustness to execution noise varies widely. Donkey Kong's competence
 survives small noise; Montezuma's depends on exact timing. Interpretation:
 the programs that cycle depend most on timing.</li>
@@ -663,6 +720,7 @@ the programs that cycle depend most on timing.</li>
 </li>
 <li><strong>Limitation.</strong>
 <ul>
+<li>Two or three learners per replicated cell; Kangaroo D has one.</li>
 <li>Nearly deterministic starts: 40 Donkey Kong episodes give 2 distinct returns,
 and Kangaroo's 20 give 1.</li>
 <li>JAXtari departs from the ALE, for example in Montezuma's rewards, so
@@ -674,7 +732,8 @@ Kangaroo and King Kong are not the full game.</li>
 </ul>
 </li>
 </ul>
-</div><figure class="plate" id="fig-8"><a class="zoom" href="figures/competence.png" data-t="Figure 8. Competence and its protocol (R5; C8, C9)"><img src="figures/competence.png" alt="Figure 8. Competence and its protocol (R5; C8, C9)" width="1513" height="1114" loading="lazy"></a><figcaption><p class="ft"><b>Figure 8.</b> Competence and its protocol (<a href="#r5">R5</a>; <a href="#c8">C8</a>, <a href="#c9">C9</a>)</p><p><strong>a.</strong> GPT-6.1-sol, one learner per cell: held-out means at 108k frames. The Seaquest L1
+</div><figure class="plate" id="fig-8"><a class="zoom" href="figures/competence.png" data-t="Figure 8. Competence and its protocol (R5; C8, C9)"><img src="figures/competence.png" alt="Figure 8. Competence and its protocol (R5; C8, C9)" width="1513" height="1114" loading="lazy"></a><figcaption><p class="ft"><b>Figure 8.</b> Competence and its protocol (<a href="#r5">R5</a>; <a href="#c8">C8</a>, <a href="#c9">C9</a>)</p><p><strong>a.</strong> GPT-6.1-sol, the first learner of each cell: held-out means at 108k frames
+(replicates in <a href="#c8">C8</a>). The Seaquest L1
 evaluation has no result yet; Venture has no L1 run, and its D evaluation is incomplete
 (16 of 20 episodes reached 108k; the open marker is their mean). <strong>b.</strong> Return against
 frames played for the 20 held-out episodes of four D policies. Lines join the measured
@@ -688,7 +747,8 @@ episode as a percentage of that policy's held-out mean at p = 0, which ran on ot
 starts through <code>tools/evaluate.py</code>. Diamonds: the mean at p = 0.05, run only for Donkey
 Kong D and Montezuma's Revenge D. Seaquest A is <code>apf-ab-seaquest-a-20261127-a01</code>; the
 DeepSeek-v4.1-flash policies are Breakout B and Asterix D. The three policies that cycle
-through their screens keep the least. <strong>d.</strong> Effective sample size of the held-out
+through their screens keep the least. The replicates of Donkey Kong D and Montezuma's
+Revenge D do not cycle (<a href="#c8">C8</a>). <strong>d.</strong> Effective sample size of the held-out
 score: the 20 starts grouped by identical 108k return. JAXtari's Donkey Kong ignores the
 start's random key, and Montezuma's Revenge and Kangaroo vary their starts only by NOOPs
 (GC).</p>
@@ -698,8 +758,12 @@ start's random key, and Montezuma's Revenge and Kangaroo vary their starts only 
 score in snow and raised Phoenix L0's with a faster player (<a href="#c6">C6</a>, <a href="#c10">C10</a>): two
 programs, from which no general rule follows.</li>
 <li>That the programs learn from reward during play.</li>
-<li>Effects of the model or the condition. There is one learner per cell, and D
-bundles shell, play, checkpoints and budget.</li>
+<li>Effects of the model or the condition. Most cells have one learner, the
+replicated ones two to four, and D bundles shell, play, checkpoints and
+budget. In Montezuma's Revenge, D's three learners score above B's three, a
+difference at n = 3 that this does not test.</li>
+<li>That a recipe reliably yields a program that cycles. One learner in each of
+three games did; replicates in two of them did not.</li>
 <li>Atari state of the art.</li>
 </ul>
 </section><section id="evidence" data-nav="evidence"><h2>Appendix A. Evidence ledger (EVIDENCE.md)</h2><p>This file holds one entry per claim in <a href="#article">SKELETON.md</a>.</p>
@@ -731,6 +795,13 @@ in <a href="#c7">C7</a> used a 108k-frame cap.</li>
 <li><em>L0</em>: <code>l0-policy-mechanisms-20261208</code></li>
 <li><em>GC</em>: <code>game-challenges-20261208</code></li>
 <li><em>Baselines</em>: <code>matched-protocol-baselines-20261208</code></li>
+<li><em>Replications</em>: <code>independent-discovery-replications-20261209</code> (commit
+<code>e418a996</code>). Independent GPT-6.1-sol learners on the same recipe as an
+earlier cell (same recipe hash), with no access to earlier policies,
+transcripts or analyses, each evaluated like the originals. Its scores, ends
+of episodes and cited code lines enter here; its explanations of the
+differences (search per frame, a taxonomy of games) are readings of n ≤ 3
+and do not.</li>
 </ul>
 </li>
 </ul>
@@ -829,36 +900,101 @@ Figures <a href="#fig-1">1</a>–<a href="#fig-8">8</a>.</p>
 </tbody>
 </table></div>
 <ul>
-<li>Phoenix: 4 of 20 episodes stopped at policy response timeouts after
+<li>
+<p>Phoenix: 4 of 20 episodes stopped at policy response timeouts after
 360k–496k points; the scoring reports no primary mean. The earlier figure of
-552,723 averaged their prefixes in.</li>
-<li>The 17 GPT-6.1-sol L0 policies are 429–1,045 lines long, median 722.</li>
-<li>24 policies from eight games were read against the rubric (L0 analysis).</li>
-<li>A static scan of all 64 L0 policies (17 GPT-6.1-sol, 47 DeepSeek) found an
+552,723 averaged their prefixes in.</p>
+</li>
+<li>
+<p>The 17 GPT-6.1-sol L0 policies are 429–1,045 lines long, median 722.</p>
+</li>
+<li>
+<p>24 policies from eight games were read against the rubric (L0 analysis).</p>
+</li>
+<li>
+<p>A static scan of all 64 L0 policies (17 GPT-6.1-sol, 47 DeepSeek) found an
 online parameter estimate in 9 of 17 against 15 of 47. These are pattern
-detections, not mechanisms (PR #87 review); P0 supersedes the scan.</li>
+detections, not mechanisms (PR #87 review); P0 supersedes the scan. It
+predates the replicates below.</p>
+</li>
+<li>
+<p>Replicates (Replications §1, §5), three more GPT-6.1-sol L0 programs each in
+Asterix and Phoenix:</p>
+<div class="scroll wide"><table class="stack">
+<thead>
+<tr>
+<th>Game</th>
+<th>Run</th>
+<th>Policy</th>
+<th style="text-align:right">108k</th>
+<th style="text-align:right">800k</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Game">Asterix</td>
+<td data-l="Run"><code>apf6-asterix-l0-20261209-rep2-a01</code></td>
+<td data-l="Policy"><code>cfdf7039a4f7</code>, 546 LOC</td>
+<td data-l="108k" style="text-align:right">516,640</td>
+<td data-l="800k" style="text-align:right">stopped after 6.5 h, 5 episodes timed out</td>
+</tr>
+<tr>
+<td data-l="Game">Asterix</td>
+<td data-l="Run"><code>…-rep3-a01</code>, <code>…-rep4-a01</code></td>
+<td data-l="Policy"><code>8e3821ef4037</code>, <code>e6e5437c166e</code></td>
+<td data-l="108k" style="text-align:right">not evaluated</td>
+<td data-l="800k" style="text-align:right"></td>
+</tr>
+<tr>
+<td data-l="Game">Phoenix</td>
+<td data-l="Run"><code>apf6-phoenix-l0-20261209-rep2-a01</code></td>
+<td data-l="Policy"><code>ef4fe146599f</code>, 589 LOC</td>
+<td data-l="108k" style="text-align:right">239,706</td>
+<td data-l="800k" style="text-align:right">245,493, 20/20 game over</td>
+</tr>
+<tr>
+<td data-l="Game">Phoenix</td>
+<td data-l="Run"><code>…-rep3-a01</code>, <code>…-rep4-a01</code></td>
+<td data-l="Policy"><code>94df03ae0074</code>, <code>7190e4cfc98b</code></td>
+<td data-l="108k" style="text-align:right">not evaluated</td>
+<td data-l="800k" style="text-align:right"></td>
+</tr>
+</tbody>
+</table></div>
+<p>Read as code, all four programs per game estimate the player's motion
+during play (Asterix: player kinematics and lane velocities; Phoenix:
+<code>self.speed</code> and others). Phoenix rep2's estimate is the median of observed
+steps, clamped to 2–16 (L521), where the original uses an exponential
+average (L581–582). The evaluations of rep3–4 were halted for their running
+time; their reservations remain.</p>
+</li>
 </ul>
 </li>
 <li>
 <p><strong>Limitations.</strong></p>
 <ul>
-<li>One GPT-6.1-sol sample per game.</li>
+<li>One GPT-6.1-sol sample per game, except Asterix and Phoenix (four programs,
+two evaluated).</li>
 <li>Causes of the zero scores are read from code.</li>
 <li>Ms. Pac-Man runs against the grounding explanation.</li>
 </ul>
 </li>
 <li>
-<p><strong>Would change it.</strong> Replicate the GPT-6.1-sol L0 runs in two or three games.
-Six DeepSeek Asterix replicates already show a spread of 268–10,485.</p>
+<p><strong>Would change it.</strong> Replicates of a zero-scoring L0 cell (Donkey Kong or
+Montezuma's Revenge). Six DeepSeek Asterix replicates already show a spread of
+268–10,485.</p>
 </li>
 </ul>
 </div></section><section id="c2" data-nav="evidence"><h3><span class="rn">C2</span> Feedback learners measure unknowns and write them into the program</h3><p class="cited">Cited in <a href="#contribution">Contribution</a>, <a href="#pillars">Pillars</a>, <a href="#r1">R1</a> and <a href="#report">Report</a>; Figures <a href="#fig-3">3</a>, <a href="#fig-4">4</a> and <a href="#fig-5">5</a>.</p><div class="lab"><ul>
 <li><strong>Type.</strong> Observation.</li>
 <li><strong>Status.</strong> Established for Frostbite D. Montezuma D's test history rests on
-an agent's summary of its transcript; its candidate order is from the files.</li>
+an agent's summary of its transcript; its candidate order is from the files.
+The laser-phase line in all six Montezuma's Revenge learners is established
+(Replications §2.1, code lines).</li>
 <li><strong>Evidence.</strong>
 <ul>
-<li><strong>Frostbite D:</strong> <code>apf6-frostbite-d-20261207-a01</code>, <code>35783d46e27a</code>, 216 LOC.
+<li>
+<p><strong>Frostbite D:</strong> <code>apf6-frostbite-d-20261207-a01</code>, <code>35783d46e27a</code>, 216 LOC.</p>
 <ul>
 <li>Score 326,122.5 (sd 72,346), 324,509 at 108k frames, 20/20 game over.</li>
 <li>Before candidate 1 it probes with <code>game_step</code> and measures floors
@@ -877,8 +1013,9 @@ within the test limit, and only the door constants differ. Checked in the
 transcript's test records and the candidate files.</li>
 </ul>
 </li>
-<li><strong>Montezuma's Revenge D:</strong> <code>apf6-montezumarevenge-d-20261207-a01</code>,
-<code>83469650ffdc</code>, 537 LOC.
+<li>
+<p><strong>Montezuma's Revenge D:</strong> <code>apf6-montezumarevenge-d-20261207-a01</code>,
+<code>83469650ffdc</code>, 537 LOC.</p>
 <ul>
 <li>Score 1,326,090, 188,700 at 108k frames, 20/20 cap.</li>
 <li>L17–18: <code>self.offset=4*(90-(sk if sk is not None else 85))</code> and
@@ -890,16 +1027,89 @@ capsule (<code>dfs_laser.py</code>, <code>beforeclock.py</code>, <code>baseline*
 summary of the transcript.</li>
 </ul>
 </li>
+<li>
+<p><strong>Montezuma's Revenge, all six GPT-6.1-sol learners</strong> (Replications §2.1).
+Every final program derives the laser phase from the skull's x position at
+the start, with its own constants:</p>
+<div class="scroll wide"><table class="stack">
+<thead>
+<tr>
+<th>Learner</th>
+<th>Run</th>
+<th>Policy</th>
+<th>Line</th>
+<th style="text-align:right">108k</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Learner">D, original</td>
+<td data-l="Run"><code>apf6-montezumarevenge-d-20261207-a01</code></td>
+<td data-l="Policy"><code>83469650ffdc</code></td>
+<td data-l="Line"><code>offset=4*(90-sk)</code>, L17–18</td>
+<td data-l="108k" style="text-align:right">188,700</td>
+</tr>
+<tr>
+<td data-l="Learner">D rep2</td>
+<td data-l="Run"><code>apf6-montezumarevenge-d-20261209-rep2-a01</code></td>
+<td data-l="Policy"><code>828bc748206a</code></td>
+<td data-l="Line"><code>clockoff=(85-sx)</code>, L19</td>
+<td data-l="108k" style="text-align:right">64,460</td>
+</tr>
+<tr>
+<td data-l="Learner">D rep3</td>
+<td data-l="Run"><code>apf6-montezumarevenge-d-20261209-rep3-a01</code></td>
+<td data-l="Policy"><code>cfa9cbaf7a24</code></td>
+<td data-l="Line"><code>phase=(90-Skull['x'])</code>, L7–8</td>
+<td data-l="108k" style="text-align:right">44,450</td>
+</tr>
+<tr>
+<td data-l="Learner">B rep1</td>
+<td data-l="Run"><code>apf-ab-montezumarevenge-b-20261127-a01</code></td>
+<td data-l="Policy"><code>a74be4ef50c5</code></td>
+<td data-l="Line"><code>startup=4*(90-sk['x'])</code>, L16–18</td>
+<td data-l="108k" style="text-align:right">29,400</td>
+</tr>
+<tr>
+<td data-l="Learner">B rep2</td>
+<td data-l="Run"><code>apf6-montezumarevenge-b-20261209-rep2-a01</code></td>
+<td data-l="Policy"><code>1f6bbf9e2ea5</code></td>
+<td data-l="Line"><code>offset=4*(90-sk['x'])-1.5</code>, L19</td>
+<td data-l="108k" style="text-align:right">35,000</td>
+</tr>
+<tr>
+<td data-l="Learner">B rep3</td>
+<td data-l="Run"><code>apf6-montezumarevenge-b-20261209-rep3-a01</code></td>
+<td data-l="Policy"><code>8c3632749c24</code></td>
+<td data-l="Line"><code>clock=4*(90-sk['x'])</code>, L8–10</td>
+<td data-l="108k" style="text-align:right">40,300</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three D runs share one recipe hash, the three B runs another. B has a
+shell and host-run tests but no game access, so these learners found the
+clock from test feedback alone.</p>
+</li>
+<li>
+<p><strong>Frostbite D, two replicates</strong> (Replications §4): <code>…-rep2-a01</code>,
+<code>2df300a9fd1d</code>, and <code>…-rep3-a01</code>, <code>3f02ad9f63dd</code>, 241,573 and 455,214 at
+108k frames. Both measured the game's motion with their own scripts. Rep3
+writes floe and player speed as a closed-form function of the level
+(L77–80) in place of its earlier runtime estimate.</p>
+</li>
 </ul>
 </li>
 <li><strong>Limitations.</strong>
 <ul>
-<li>One run per game.</li>
-<li>Necessity is tested only for the laser phase (<a href="#c11">C11</a>), where it holds.</li>
+<li>Three learners per recipe in Montezuma's Revenge and Frostbite, one
+elsewhere. Whether the replicates found the door constants of Frostbite D
+is not checked.</li>
+<li>Necessity is tested only for the laser phase (<a href="#c11">C11</a>), in the original
+program, where it holds.</li>
 </ul>
 </li>
-<li><strong>Would change it.</strong> A second run per game, showing whether the same facts are
-found again.</li>
+<li><strong>Would change it.</strong> Replicates in other games, showing whether the same
+facts are found again.</li>
 </ul>
 </div></section><section id="c3" data-nav="evidence"><h3><span class="rn">C3</span> Structural revisions after specific failures precede the qualitative jumps</h3><p class="cited">Cited in <a href="#contribution">Contribution</a>, <a href="#pillars">Pillars</a>, <a href="#r1">R1</a> and <a href="#report">Report</a>; Figures <a href="#fig-3">3</a>, <a href="#fig-4">4</a> and <a href="#fig-8">8</a>.</p><div class="lab"><ul>
 <li><strong>Type.</strong> Observation. Candidate timelines were checked here against the
@@ -1257,7 +1467,9 @@ finds and repairs the predicate itself.</p>
 <p><strong>Type.</strong> Observation.</p>
 </li>
 <li>
-<p><strong>Status.</strong> Established for these policies and this protocol.</p>
+<p><strong>Status.</strong> Established for these policies and this protocol. The replicates
+(established, Replications §1) show that neither the scores nor the cycling
+are typical of the recipe.</p>
 </li>
 <li>
 <p><strong>Evidence.</strong> GPT-6.1-sol D, scores at 108k frames:</p>
@@ -1325,6 +1537,70 @@ Montezuma's Revenge D and 1.00 for Kangaroo D. Their 800k scores are 5.4,
 7.0 and 7.4 times their 108k scores; Donkey Kong's episodes end in round 125
 at about 574k frames. Frostbite D ends in game over, 17 of 20 episodes
 before 108k frames.</p>
+</li>
+<li>
+<p>Replicates of the same recipes (Replications §1), 20 held-out starts each:</p>
+<div class="scroll wide"><table class="stack">
+<thead>
+<tr>
+<th>Policy</th>
+<th>Run</th>
+<th>Hash</th>
+<th style="text-align:right">108k</th>
+<th style="text-align:right">800k</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Policy">Donkey Kong D rep2</td>
+<td data-l="Run"><code>apf6-donkeykong-d-20261209-rep2-a01</code></td>
+<td data-l="Hash"><code>8af8b3b27c99</code></td>
+<td data-l="108k" style="text-align:right">291,705</td>
+<td data-l="800k" style="text-align:right">523,655</td>
+<td data-l="Outcome">20/20 game over at about 208k frames</td>
+</tr>
+<tr>
+<td data-l="Policy">Montezuma's Revenge D rep2</td>
+<td data-l="Run"><code>apf6-montezumarevenge-d-20261209-rep2-a01</code></td>
+<td data-l="Hash"><code>828bc748206a</code></td>
+<td data-l="108k" style="text-align:right">64,460</td>
+<td data-l="800k" style="text-align:right">64,460</td>
+<td data-l="Outcome">20/20 game over, 20.7k–23.7k frames</td>
+</tr>
+<tr>
+<td data-l="Policy">Montezuma's Revenge D rep3</td>
+<td data-l="Run"><code>apf6-montezumarevenge-d-20261209-rep3-a01</code></td>
+<td data-l="Hash"><code>cfa9cbaf7a24</code></td>
+<td data-l="108k" style="text-align:right">44,450</td>
+<td data-l="800k" style="text-align:right">44,450</td>
+<td data-l="Outcome">12 stall in the second level to the cap, 8 game over</td>
+</tr>
+<tr>
+<td data-l="Policy">Frostbite D rep2</td>
+<td data-l="Run"><code>apf6-frostbite-d-20261209-rep2-a01</code></td>
+<td data-l="Hash"><code>2df300a9fd1d</code></td>
+<td data-l="108k" style="text-align:right">241,573</td>
+<td data-l="800k" style="text-align:right">241,573</td>
+<td data-l="Outcome">20/20 game over</td>
+</tr>
+<tr>
+<td data-l="Policy">Frostbite D rep3</td>
+<td data-l="Run"><code>apf6-frostbite-d-20261209-rep3-a01</code></td>
+<td data-l="Hash"><code>3f02ad9f63dd</code></td>
+<td data-l="108k" style="text-align:right">455,214</td>
+<td data-l="800k" style="text-align:right">457,866.5</td>
+<td data-l="Outcome">20/20 game over</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Donkey Kong D rep2 scores above the original at 108k frames but does not
+cycle. The record reads it as a different design (a barrel-reachability
+planner, no outer-column sweep), not checked here.</li>
+<li>A first Donkey Kong B learner, <code>apf6-donkeykong-b-20261209-rep1-a01</code>,
+<code>0532dcd87e3b</code>, scores 242,360.</li>
+</ul>
 </li>
 <li>
 <p>Matched to ESBM at a 20k-frame cap, sticky p = 0 (Baselines record; APF 20
@@ -1403,15 +1679,16 @@ returns.</li>
 distinct returns over 20 episodes at 800k frames.</li>
 </ul>
 </li>
-<li>One learner per game.</li>
+<li>Two or three learners in Donkey Kong, Montezuma's Revenge and Frostbite, one
+in Kangaroo.</li>
 <li>JAXtari departs from the ALE in documented ways (GC: Montezuma's reward
 amounts, King Kong's missing rescue bonus). Published ALE scores are
 indicative only.</li>
 </ul>
 </li>
 <li>
-<p><strong>Would change it.</strong> Agents trained in JAXtari under this protocol; a second
-learner per game.</p>
+<p><strong>Would change it.</strong> Agents trained in JAXtari under this protocol; replicates
+of Kangaroo D.</p>
 </li>
 </ul>
 </div></section><section id="c9" data-nav="evidence"><h3><span class="rn">C9</span> Robustness to sticky actions</h3><p class="cited">Cited in <a href="#pillars">Pillars</a>, <a href="#r5">R5</a> and <a href="#report">Report</a>; Figure <a href="#fig-8">8</a>.</p><div class="lab"><ul>
@@ -1700,9 +1977,19 @@ check of the record's other published numbers against their papers.</li>
 scratch space. Commit them, or the diffs, if a reader needs to rerun a cell.</li>
 <li><strong>Optional, <a href="#c5">C5</a>.</strong> For four or five matched L0/D pairs, tabulate where each
 unknown is resolved. This turns <a href="#r2">R2</a> from cases into counts.</li>
+<li><strong>Replicates in the figures.</strong> Figures <a href="#fig-2">2a</a> and <a href="#fig-8">8</a> show the first learner of
+each cell. Re-extract <code>data.json</code> and draw the replicates beside them.</li>
+<li><strong>Frostbite D rep3, closed-form law against a runtime estimate.</strong> A 2 × 2
+with static ice is in the main checkout, not yet committed. Before it enters:
+label the runtime-estimate arm as the researcher's variant, and find out why
+the closed-form arm's floe-velocity error on the original game (0.876 px)
+equals the runtime arm's.</li>
+<li><strong>Asterix L0, calibration removed.</strong> The first intervention on <a href="#r0">R0</a>'s
+hypothesis; running.</li>
 </ol>
 </section><section id="figure-notes" data-nav="figure-notes"><h2>Appendix B. Figure notes (figures/FIGURES.md)</h2><p>The captions of Figures 1–8 stand with the figures in the text. This appendix holds the rest of the file: how the figures are built, their conventions and their sources.</p><p>Draft figures for <a href="#article">SKELETON.md</a>; claim IDs refer to
-<a href="#evidence">EVIDENCE.md</a>. All runs are exploratory, with one learner per cell.
+<a href="#evidence">EVIDENCE.md</a>. All runs are exploratory. The figures show the first
+learner of each cell; the replicates of six GPT-6.1-sol cells are in <a href="#c1">C1</a>, <a href="#c2">C2</a> and <a href="#c8">C8</a>.
 Figures are numbered in the order the skeleton cites them.</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-sh">.venv/bin/python manuscript/figures/make_figures.py extract   # run store + records -&gt; data.json
 .venv/bin/python manuscript/figures/make_figures.py           # data.json -&gt; *.pdf, *.png

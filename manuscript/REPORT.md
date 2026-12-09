@@ -31,6 +31,17 @@ What the manuscript holds so far, which records went into it, and what is open.
 - **The laser-phase ablation** (commit `5b934106`), now C11. With the measured
   offset fixed, Montezuma's Revenge D falls from 188,700 to 139,985 on its 20
   held-out starts, losing five at the first laser gate (Figure 5).
+- **Replications** (commit `e418a996`). Independent learners on the same
+  recipe: Montezuma's Revenge D and B (three each), Frostbite D (three), Donkey
+  Kong D (two), Asterix and Phoenix L0 (four each, two evaluated).
+  - All six Montezuma's Revenge learners read the laser phase from the skull,
+    the three B learners from tests alone (C2).
+  - Only the first learners cycle: Montezuma's Revenge D's replicates score
+    64,460 and 44,450, Donkey Kong D's dies at about 208k frames; Frostbite D
+    spans 241,573–455,214 (C8). Contribution 1, R5 and the non-claims are
+    qualified accordingly; "one learner per cell" is replaced.
+  - The record's explanations (search per frame, a taxonomy of games) are not
+    taken over: each rests on two or three learners.
 - **Matched-protocol baselines** (commit `b8867200`). One published baseline,
   ESBM, matched at a 20k-frame cap: context for C8, not a ranking. The record's
   sticky-action cells enter C9 (Figure 8).

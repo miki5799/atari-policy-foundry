@@ -5,7 +5,10 @@ Draft, 9 December 2026. This is the argument in one to two pages.
 work behind each claim (C1–C11). [figures/FIGURES.md](figures/FIGURES.md) holds
 Figures 1–8 with their captions.
 
-All runs are exploratory, with one learner per cell. Intervention results come from
+All runs are exploratory. Most cells have one learner. Six GPT-6.1-sol cells now
+have independent learners on the same recipe (Replications record): Montezuma's
+Revenge D and B (three each), Frostbite D (three), Donkey Kong D (two), and Asterix
+and Phoenix L0 (four each, two of them evaluated). Intervention results come from
 committed records of researcher harnesses on diagnostic starts, one policy per
 intervention: P1 (C6, C7, C9, C10) and the Montezuma phase ablation (C11).
 
@@ -29,14 +32,21 @@ the contribution has to lie in the findings.
 
 ## Contribution
 
-1. Coding agents that could probe the game wrote standalone controllers that cycle
-   through entire games. The program changes that came before their qualitative
-   jumps encode facts the learner established itself, for example:
+1. Coding agents that received feedback from tests or play wrote standalone
+   controllers that score far above the same model's zero-shot programs: every
+   learner in Donkey Kong, Montezuma's Revenge and Frostbite, where the zero-shot
+   programs score 0, 0 and 7,721. One learner each in Donkey Kong, Montezuma's
+   Revenge and Kangaroo wrote a program that cycles through the entire game; the
+   replicate learners in the first two did not. The program changes that came
+   before the qualitative jumps encode facts the learner established itself, for
+   example:
    - the igloo door's position in Frostbite (three constants; training score
      160 → 5,560 on the same start);
    - a hidden laser clock in Montezuma's Revenge, read from the skull's start
-     position. With the offset fixed instead, the same program dies at the first
-     laser gate on 5 of its 20 held-out starts.
+     position. All six learners wrote such a line, with their own constants,
+     including the three that only had host-run tests. With the offset fixed
+     instead, the original program dies at the first laser gate on 5 of its 20
+     held-out starts.
 
    (C2, C3, C8, C11)
 2. Because those facts sit in readable code, the game and the program can be
@@ -55,7 +65,7 @@ the contribution has to lie in the findings.
 | Pillar | Verdict |
 |---|---|
 | Language models construct agents rather than act. | The setting, not a claim. |
-| Coding agents produce competent controllers. | An observation for four of the eight GPT-6.1-sol D policies, from nearly deterministic starts; one matched published baseline so far, at a 20k-frame cap (C8, C9). |
+| Coding agents produce competent controllers. | An observation for four of the eight GPT-6.1-sol D policies, from nearly deterministic starts. Replicates of three of them score 44k–455k at 108k frames, and only the originals cycle. One matched published baseline so far, at a 20k-frame cap (C8, C9). |
 | Experience transforms the mechanisms of competence. | Restate as: experience changes how a program is built, not an existing program (C2–C5). |
 | *Added:* executable policies allow diagnosis at the level of mechanisms. | Four interventions, each on one policy (C6, C7, C10, C11). |
 
@@ -111,7 +121,10 @@ mean little without R0–R4.
   - 0 on all starts in Donkey Kong, King Kong and Montezuma's Revenge;
   - the cap in Asterix (4.87M).
 - **Evidence.** C1: 17 GPT-6.1-sol and 47 DeepSeek L0 policies; 24 read against a
-  rubric (Figure 2).
+  rubric (Figure 2). Three replicate L0 programs each in Asterix and Phoenix,
+  read as code, also estimate the player's motion during play; the two evaluated
+  score 516,640 (Asterix) and 239,706 (Phoenix) at 108k frames (Replications
+  record).
 - **Takeaway.** Having a suitable algorithm does not predict return. Hypothesis:
   - L0 succeeds where the unknowns can be estimated from the first frames of
     ordinary play, such as the speeds in Asterix and Phoenix;
@@ -138,6 +151,9 @@ mean little without R0–R4.
       hidden 128-frame laser clock.
     - The final program reads the phase from the skull's start position (L17–18,
       first in candidate 7 of 18).
+    - All five replicate learners on the D and B recipes also read the phase
+      from the skull's start position, with their own constants. The three B
+      learners never played the game; their tests alone exposed the clock.
     - Fixed at 20 instead of measured (intervention), the offset fits only
       start-up delays of 14–30 frames. The program then dies at the first laser
       gate on 14 of the 31 delays the evaluation draws from, and on 5 of its 20
@@ -155,7 +171,8 @@ mean little without R0–R4.
       DeepSeek L0 (n = 8).
     - GPT-6.1-sol's L0 program already had this lane structure, from its prior.
 - **Evidence.** C2, C3: candidate files and the test records in the transcripts
-  (Figures 3, 4). C11: the phase ablation (Figure 5).
+  (Figures 3, 4). C11: the phase ablation (Figure 5). The replicates' lines: the
+  Replications record.
 - **Takeaway.** Large gains came with facts about specific unknowns, often
   together with a change of representation rather than tuning of the first
   design. The one fact tested by ablation, the laser phase, is needed wherever
@@ -165,7 +182,8 @@ mean little without R0–R4.
     candidate order comes from the files.
   - Test lengths differ around the Frostbite estimator and the Donkey Kong state
     machine, so only the door fix is a like-for-like gain.
-  - Necessity is tested for one fact, the laser phase (C11).
+  - Necessity is tested for one fact, the laser phase (C11), in one of the six
+    programs that read it.
 
 ### R2 Where unknowns are resolved
 
@@ -271,17 +289,22 @@ mean little without R0–R4.
 - **Observation.**
   - At 108k frames:
 
-    | Policy | Score |
-    |---|---:|
-    | Donkey Kong D | 255,305 |
-    | Montezuma's Revenge D | 188,700 |
-    | Frostbite D | 324,509 |
-    | Kangaroo D | 123,900 |
+    | Policy | Score | Replicates, same recipe |
+    |---|---:|---|
+    | Donkey Kong D | 255,305 | 291,705 |
+    | Montezuma's Revenge D | 188,700 | 64,460; 44,450 |
+    | Frostbite D | 324,509 | 241,573; 455,214 |
+    | Kangaroo D | 123,900 | none |
 
-  - Within 800k frames, Donkey Kong D clears 124 rounds, Montezuma's Revenge D
+  - Within 800k frames, the first learners' programs cycle: Donkey Kong D clears
+    124 rounds, Montezuma's Revenge D
     clears the pyramid about 55 times, and Kangaroo D loops through its three
     screens.
-  - These three score as fast after 108k frames as before (ratio of rates
+  - The replicates do not cycle. Donkey Kong D's ends every episode in game over
+    at about 208k frames (523,655). Of Montezuma's Revenge D's, one ends every
+    episode in game over within 24k frames; the other stalls in the second level
+    on 12 starts, scoring nothing more, and ends in game over on 8.
+  - The three that cycle score as fast after 108k frames as before (ratio of rates
     0.94–1.01), so their score grows with the frame cap. Frostbite D instead
     ends in game over, 17 of its 20 episodes before 108k frames.
   - With sticky actions at p = 0.25, on 20 new starts, eight policies keep
@@ -293,11 +316,16 @@ mean little without R0–R4.
     the same in King Kong, and lower in Asterix.
 - **Evidence.** C8, C9 (Figure 8).
 - **Takeaway.**
-  - These programs cycle through entire games, at a steady rate.
+  - Every feedback learner in these games scores far above zero shot, but the
+    spread between learners of one recipe is wide (Montezuma's Revenge D:
+    44,450–188,700 at 108k frames). Cycling through an entire game is what one
+    learner in each of three games achieved; in the two games replicated, the
+    other learners did not.
   - Robustness to execution noise varies widely. Donkey Kong's competence
     survives small noise; Montezuma's depends on exact timing. Interpretation:
     the programs that cycle depend most on timing.
 - **Limitation.**
+  - Two or three learners per replicated cell; Kangaroo D has one.
   - Nearly deterministic starts: 40 Donkey Kong episodes give 2 distinct returns,
     and Kangaroo's 20 give 1.
   - JAXtari departs from the ALE, for example in Montezuma's rewards, so
@@ -314,6 +342,10 @@ mean little without R0–R4.
   score in snow and raised Phoenix L0's with a faster player (C6, C10): two
   programs, from which no general rule follows.
 - That the programs learn from reward during play.
-- Effects of the model or the condition. There is one learner per cell, and D
-  bundles shell, play, checkpoints and budget.
+- Effects of the model or the condition. Most cells have one learner, the
+  replicated ones two to four, and D bundles shell, play, checkpoints and
+  budget. In Montezuma's Revenge, D's three learners score above B's three, a
+  difference at n = 3 that this does not test.
+- That a recipe reliably yields a program that cycles. One learner in each of
+  three games did; replicates in two of them did not.
 - Atari state of the art.

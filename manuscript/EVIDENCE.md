@@ -26,6 +26,13 @@ This file holds one entry per claim in [SKELETON.md](SKELETON.md).
   - *L0*: `l0-policy-mechanisms-20261208`
   - *GC*: `game-challenges-20261208`
   - *Baselines*: `matched-protocol-baselines-20261208`
+  - *Replications*: `independent-discovery-replications-20261209` (commit
+    `e418a996`). Independent GPT-6.1-sol learners on the same recipe as an
+    earlier cell (same recipe hash), with no access to earlier policies,
+    transcripts or analyses, each evaluated like the originals. Its scores, ends
+    of episodes and cited code lines enter here; its explanations of the
+    differences (search per frame, a taxonomy of games) are readings of n ≤ 3
+    and do not.
 
 **Intervention cells (P1).** The record is
 `research/jaxatari/evaluations/p1-mechanism-interventions-20261208/` (README and
@@ -81,19 +88,40 @@ Figures 1–8.
   - 24 policies from eight games were read against the rubric (L0 analysis).
   - A static scan of all 64 L0 policies (17 GPT-6.1-sol, 47 DeepSeek) found an
     online parameter estimate in 9 of 17 against 15 of 47. These are pattern
-    detections, not mechanisms (PR #87 review); P0 supersedes the scan.
+    detections, not mechanisms (PR #87 review); P0 supersedes the scan. It
+    predates the replicates below.
+  - Replicates (Replications §1, §5), three more GPT-6.1-sol L0 programs each in
+    Asterix and Phoenix:
+
+    | Game | Run | Policy | 108k | 800k |
+    |---|---|---|---:|---:|
+    | Asterix | `apf6-asterix-l0-20261209-rep2-a01` | `cfdf7039a4f7`, 546 LOC | 516,640 | stopped after 6.5 h, 5 episodes timed out |
+    | Asterix | `…-rep3-a01`, `…-rep4-a01` | `8e3821ef4037`, `e6e5437c166e` | not evaluated | |
+    | Phoenix | `apf6-phoenix-l0-20261209-rep2-a01` | `ef4fe146599f`, 589 LOC | 239,706 | 245,493, 20/20 game over |
+    | Phoenix | `…-rep3-a01`, `…-rep4-a01` | `94df03ae0074`, `7190e4cfc98b` | not evaluated | |
+
+    Read as code, all four programs per game estimate the player's motion
+    during play (Asterix: player kinematics and lane velocities; Phoenix:
+    `self.speed` and others). Phoenix rep2's estimate is the median of observed
+    steps, clamped to 2–16 (L521), where the original uses an exponential
+    average (L581–582). The evaluations of rep3–4 were halted for their running
+    time; their reservations remain.
 - **Limitations.**
-  - One GPT-6.1-sol sample per game.
+  - One GPT-6.1-sol sample per game, except Asterix and Phoenix (four programs,
+    two evaluated).
   - Causes of the zero scores are read from code.
   - Ms. Pac-Man runs against the grounding explanation.
-- **Would change it.** Replicate the GPT-6.1-sol L0 runs in two or three games.
-  Six DeepSeek Asterix replicates already show a spread of 268–10,485.
+- **Would change it.** Replicates of a zero-scoring L0 cell (Donkey Kong or
+  Montezuma's Revenge). Six DeepSeek Asterix replicates already show a spread of
+  268–10,485.
 
 ## C2 Feedback learners measure unknowns and write them into the program
 
 - **Type.** Observation.
 - **Status.** Established for Frostbite D. Montezuma D's test history rests on
   an agent's summary of its transcript; its candidate order is from the files.
+  The laser-phase line in all six Montezuma's Revenge learners is established
+  (Replications §2.1, code lines).
 - **Evidence.**
   - **Frostbite D:** `apf6-frostbite-d-20261207-a01`, `35783d46e27a`, 216 LOC.
     - Score 326,122.5 (sd 72,346), 324,509 at 108k frames, 20/20 game over.
@@ -121,11 +149,35 @@ Figures 1–8.
     - The candidate-level history comes from the learner's work files in the
       capsule (`dfs_laser.py`, `beforeclock.py`, `baseline*.py`) and an agent's
       summary of the transcript.
+  - **Montezuma's Revenge, all six GPT-6.1-sol learners** (Replications §2.1).
+    Every final program derives the laser phase from the skull's x position at
+    the start, with its own constants:
+
+    | Learner | Run | Policy | Line | 108k |
+    |---|---|---|---|---:|
+    | D, original | `apf6-montezumarevenge-d-20261207-a01` | `83469650ffdc` | `offset=4*(90-sk)`, L17–18 | 188,700 |
+    | D rep2 | `apf6-montezumarevenge-d-20261209-rep2-a01` | `828bc748206a` | `clockoff=(85-sx)`, L19 | 64,460 |
+    | D rep3 | `apf6-montezumarevenge-d-20261209-rep3-a01` | `cfa9cbaf7a24` | `phase=(90-Skull['x'])`, L7–8 | 44,450 |
+    | B rep1 | `apf-ab-montezumarevenge-b-20261127-a01` | `a74be4ef50c5` | `startup=4*(90-sk['x'])`, L16–18 | 29,400 |
+    | B rep2 | `apf6-montezumarevenge-b-20261209-rep2-a01` | `1f6bbf9e2ea5` | `offset=4*(90-sk['x'])-1.5`, L19 | 35,000 |
+    | B rep3 | `apf6-montezumarevenge-b-20261209-rep3-a01` | `8c3632749c24` | `clock=4*(90-sk['x'])`, L8–10 | 40,300 |
+
+    The three D runs share one recipe hash, the three B runs another. B has a
+    shell and host-run tests but no game access, so these learners found the
+    clock from test feedback alone.
+  - **Frostbite D, two replicates** (Replications §4): `…-rep2-a01`,
+    `2df300a9fd1d`, and `…-rep3-a01`, `3f02ad9f63dd`, 241,573 and 455,214 at
+    108k frames. Both measured the game's motion with their own scripts. Rep3
+    writes floe and player speed as a closed-form function of the level
+    (L77–80) in place of its earlier runtime estimate.
 - **Limitations.**
-  - One run per game.
-  - Necessity is tested only for the laser phase (C11), where it holds.
-- **Would change it.** A second run per game, showing whether the same facts are
-  found again.
+  - Three learners per recipe in Montezuma's Revenge and Frostbite, one
+    elsewhere. Whether the replicates found the door constants of Frostbite D
+    is not checked.
+  - Necessity is tested only for the laser phase (C11), in the original
+    program, where it holds.
+- **Would change it.** Replicates in other games, showing whether the same
+  facts are found again.
 
 ## C3 Structural revisions after specific failures precede the qualitative jumps
 
@@ -308,7 +360,9 @@ Figures 1–8.
 ## C8 Competence of the best feedback controllers
 
 - **Type.** Observation.
-- **Status.** Established for these policies and this protocol.
+- **Status.** Established for these policies and this protocol. The replicates
+  (established, Replications §1) show that neither the scores nor the cycling
+  are typical of the recipe.
 - **Evidence.** GPT-6.1-sol D, scores at 108k frames:
 
   | Policy | Run | Hash | 108k | 800k | Outcome |
@@ -330,6 +384,21 @@ Figures 1–8.
     7.0 and 7.4 times their 108k scores; Donkey Kong's episodes end in round 125
     at about 574k frames. Frostbite D ends in game over, 17 of 20 episodes
     before 108k frames.
+  - Replicates of the same recipes (Replications §1), 20 held-out starts each:
+
+    | Policy | Run | Hash | 108k | 800k | Outcome |
+    |---|---|---|---:|---:|---|
+    | Donkey Kong D rep2 | `apf6-donkeykong-d-20261209-rep2-a01` | `8af8b3b27c99` | 291,705 | 523,655 | 20/20 game over at about 208k frames |
+    | Montezuma's Revenge D rep2 | `apf6-montezumarevenge-d-20261209-rep2-a01` | `828bc748206a` | 64,460 | 64,460 | 20/20 game over, 20.7k–23.7k frames |
+    | Montezuma's Revenge D rep3 | `apf6-montezumarevenge-d-20261209-rep3-a01` | `cfa9cbaf7a24` | 44,450 | 44,450 | 12 stall in the second level to the cap, 8 game over |
+    | Frostbite D rep2 | `apf6-frostbite-d-20261209-rep2-a01` | `2df300a9fd1d` | 241,573 | 241,573 | 20/20 game over |
+    | Frostbite D rep3 | `apf6-frostbite-d-20261209-rep3-a01` | `3f02ad9f63dd` | 455,214 | 457,866.5 | 20/20 game over |
+
+    - Donkey Kong D rep2 scores above the original at 108k frames but does not
+      cycle. The record reads it as a different design (a barrel-reachability
+      planner, no outer-column sweep), not checked here.
+    - A first Donkey Kong B learner, `apf6-donkeykong-b-20261209-rep1-a01`,
+      `0532dcd87e3b`, scores 242,360.
   - Matched to ESBM at a 20k-frame cap, sticky p = 0 (Baselines record; APF 20
     starts, ESBM 5 seeds where stated):
 
@@ -353,12 +422,13 @@ Figures 1–8.
       returns.
     - Montezuma's Revenge and Kangaroo start from NOOPs only (GC): 15 and 1
       distinct returns over 20 episodes at 800k frames.
-  - One learner per game.
+  - Two or three learners in Donkey Kong, Montezuma's Revenge and Frostbite, one
+    in Kangaroo.
   - JAXtari departs from the ALE in documented ways (GC: Montezuma's reward
     amounts, King Kong's missing rescue bonus). Published ALE scores are
     indicative only.
-- **Would change it.** Agents trained in JAXtari under this protocol; a second
-  learner per game.
+- **Would change it.** Agents trained in JAXtari under this protocol; replicates
+  of Kangaroo D.
 
 ## C9 Robustness to sticky actions
 
@@ -474,3 +544,12 @@ Figures 1–8.
    scratch space. Commit them, or the diffs, if a reader needs to rerun a cell.
 6. **Optional, C5.** For four or five matched L0/D pairs, tabulate where each
    unknown is resolved. This turns R2 from cases into counts.
+7. **Replicates in the figures.** Figures 2a and 8 show the first learner of
+   each cell. Re-extract `data.json` and draw the replicates beside them.
+8. **Frostbite D rep3, closed-form law against a runtime estimate.** A 2 × 2
+   with static ice is in the main checkout, not yet committed. Before it enters:
+   label the runtime-estimate arm as the researcher's variant, and find out why
+   the closed-form arm's floe-velocity error on the original game (0.876 px)
+   equals the runtime arm's.
+9. **Asterix L0, calibration removed.** The first intervention on R0's
+   hypothesis; running.
