@@ -87,10 +87,11 @@ If you use this repository, please cite it (see also [CITATION.cff](CITATION.cff
 
 ```bibtex
 @software{hailu2026atari,
-  author = {Hailu, Mikael},
-  title  = {Atari Policy Foundry},
-  year   = {2026},
-  url    = {https://github.com/miki5799/atari-policy-foundry}
+  author  = {Hailu, Mikael},
+  title   = {Atari Policy Foundry},
+  version = {1.0.0},
+  year    = {2026},
+  url     = {https://github.com/miki5799/atari-policy-foundry}
 }
 ```
 

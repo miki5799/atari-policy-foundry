@@ -2,10 +2,23 @@ cff-version: 1.2.0
 message: If you use this repository, please cite it as below.
 type: software
 title: Atari Policy Foundry
+abstract: >-
+  Atari Policy Foundry is a framework for running experiments in which a coding
+  agent writes an executable Atari game policy as plain Python code on JAXAtari.
+  It studies how tools, information, feedback and budget shape what the agent
+  discovers, and how the resulting policy performs under independent evaluation.
 authors:
   - family-names: Hailu
     given-names: Mikael
     affiliation: Technical University of Darmstadt
-date-released: "2026-11-24"
+version: 1.0.0
+date-released: "2026-12-10"
 license: MIT
 repository-code: https://github.com/miki5799/atari-policy-foundry
+keywords:
+  - coding agents
+  - program synthesis
+  - Atari
+  - JAXAtari
+  - reinforcement learning
+  - large language models
