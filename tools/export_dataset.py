@@ -30,7 +30,16 @@ RULES = [
     (re.compile(HOME + rb'/(?:[^"\s]*/)?' + REPO + rb'/'), b''),
     (re.compile(HOME + rb'/(?:[^"\s]*/)?' + REPO + rb'(?![\w/])'), b'.'),
     (re.compile(HOME + rb'(?![\w])'), b'~'),
+    (re.compile(rb'/Users/[\w.-]+'), b'~'),
+    (re.compile(rb'\b' + re.escape(Path.home().name).encode() + rb'\b'), b'user'),
+    # Credentials that reached a learner's environment (Codex shell snapshots, auth).
+    (re.compile(rb'(?<![\w-])(?:sk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}|hf_[A-Za-z0-9]{30,}|gh[pousr]_[A-Za-z0-9]{30,}'
+                rb'|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}'
+                rb'|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]+)'), b'<redacted>'),
 ]
+SECRET_FILES = {'auth.json', '.env', '.netrc', 'credentials', 'credentials.json'}
+# Codex's own state in a learner's CODEX_HOME: only its session logs are exported.
+CODEX_HOME_KEEP = {'sessions'}
 TEXT = ('.py', '.md', '.json', '.jsonl', '.txt', '.csv', '.toml', '.yaml', '.yml', '.sh', '.patch', '.diff', '.log')
 SKIP_DIRS = {'.python-bin', 'mailbox', 'telemetry-v2', '__pycache__', '.git', '.retention', 'node_modules', '.venv'}
 MAX_FILE = 10_000_000
@@ -108,9 +117,12 @@ def export_run(args):
     with gzip.GzipFile(fileobj=buffer, mode='wb', mtime=0) as gz, tarfile.open(fileobj=gz, mode='w') as tar:
         for root, dirs, files in os.walk(run):
             dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
+            if os.path.basename(root) == 'codex-home':
+                dirs[:] = [d for d in dirs if d in CODEX_HOME_KEEP]
+                files = []
             for f in sorted(files):
                 p = Path(root) / f
-                if p.is_symlink() or f.endswith(('.manifest.json', '.lock')) or 'transcript' in f:
+                if p.is_symlink() or f.endswith(('.manifest.json', '.lock')) or 'transcript' in f or f in SECRET_FILES:
                     continue
                 if not f.endswith(TEXT):
                     continue
