@@ -52,7 +52,7 @@ Donkey Kong and King Kong sensors read level geometry from sprite files.
 JAXtari v1.0.0 needs sprite pack version 2; older jaxtari pins used version 1.
 The two packs share their files byte for byte, and version 2 only adds files. A remote
 runner installs the pack of the evaluated commit, so with version 2 installed locally,
-remote evaluations on commits before `610236ac` stop with `runner sprite assets differ`;
+jaxtari-v1 remote evaluations on commits before `610236ac` stop with `runner sprite assets differ`;
 evaluate those locally. To update, move the old `jaxtari` directory aside first: the
 installer adds to an existing directory and leaves files behind that a fresh runner lacks.
 
