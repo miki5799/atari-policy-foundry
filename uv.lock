@@ -58,7 +58,7 @@ dependencies = [
 requires-dist = [
     { name = "jax" },
     { name = "jaxatari", git = "https://github.com/k4ntz/JAXtari?rev=c805a3db961c9d1a503af5791b320965d337b02c" },
-    { name = "jaxtari", git = "https://github.com/miki5799/JAXAtari?rev=1542a87e3b817fe93b529f4138be50bc63421b61" },
+    { name = "jaxtari", git = "https://github.com/k4ntz/JAXtari?rev=ec21d637af298a99a50eb03985232d7622596114" },
     { name = "matplotlib" },
     { name = "numpy" },
     { name = "platformdirs" },
@@ -352,8 +352,8 @@ wheels = [
 
 [[package]]
 name = "jaxtari"
-version = "0.2.0"
-source = { git = "https://github.com/miki5799/JAXAtari?rev=1542a87e3b817fe93b529f4138be50bc63421b61#1542a87e3b817fe93b529f4138be50bc63421b61" }
+version = "1.0.0"
+source = { git = "https://github.com/k4ntz/JAXtari?rev=ec21d637af298a99a50eb03985232d7622596114#ec21d637af298a99a50eb03985232d7622596114" }
 dependencies = [
     { name = "absl-py" },
     { name = "ale-py" },

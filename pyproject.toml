@@ -6,9 +6,8 @@ requires-python = "==3.12.*"
 dependencies = [
     # Two simulator versions, each pinned to an exact upstream commit. Upstream renamed
     # the package in between, so both fit in one environment. New learners use jaxtari
-    # (upstream dev plus game fixes from the fork); jaxatari evaluates the runs that
-    # learned on it.
-    "jaxtari @ git+https://github.com/miki5799/JAXAtari@1542a87e3b817fe93b529f4138be50bc63421b61",
+    # (release v1.0.0); jaxatari evaluates the runs that learned on it.
+    "jaxtari @ git+https://github.com/k4ntz/JAXtari@ec21d637af298a99a50eb03985232d7622596114",
     "jaxatari @ git+https://github.com/k4ntz/JAXtari@c805a3db961c9d1a503af5791b320965d337b02c",
     "jax",
     "numpy",
