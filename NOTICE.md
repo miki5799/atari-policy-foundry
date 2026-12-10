@@ -11,7 +11,9 @@ released under the [MIT License](LICENSE), with the exceptions below.
 - The game manuals (`configs/games/*/GAME.md`) are excerpts of the original
   booklets as transcribed by AtariAge. They remain the copyright of their
   publishers and are not covered by the MIT License. Sources are listed in
-  [configs/games/README.md](configs/games/README.md).
+  [configs/games/README.md](configs/games/README.md). They are included for
+  research use; their redistribution has not been cleared with the rights
+  holders, and they will be removed on request (open an issue).
 - Images and animations of third-party games are not covered by the MIT License.
   Game names and depicted games belong to their respective rights holders.
 - Material removed from the current tree keeps its original notices at the
