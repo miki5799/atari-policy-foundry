@@ -3,7 +3,7 @@
   "run_id": "kangaroo-mod-transfer-v412-20261027-01",
   "reserved_at": "2026-10-27T13:28:18.372839+00:00",
   "game": "kangaroo",
-  "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/kangaroo-mod-transfer-v412-20261027-01",
+  "path": ".runs/_diagnostics/kangaroo-mod-transfer-v412-20261027-01",
   "authorization": "User requested evaluating the historical 24,846,100-point frozen policy on the same mods at 800K frames and adding a fourth report column.",
   "source_commit": "a539784a1206a65223379bc2c4a2fd57cffe291d",
   "candidates": {

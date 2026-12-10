@@ -682,7 +682,7 @@
     }
   ],
   "installed_upstream": {
-    "root": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/upstream",
+    "root": ".local/jaxatari/upstream",
     "commit": "c805a3db961c9d1a503af5791b320965d337b02c",
     "working_tree_status": "",
     "files": [
@@ -721,17 +721,17 @@
   "installed_packages_metadata": {
     "jax": {
       "version": "0.11.1",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/lib/python3.12/site-packages/jax-0.11.1.dist-info/METADATA",
+      "path": ".local/jaxatari/venv/lib/python3.12/site-packages/jax-0.11.1.dist-info/METADATA",
       "sha256": "3b37ca4250239fb4ec6e35bda52b0a8399fa6fe03821aab93df27acbf9709460"
     },
     "jaxlib": {
       "version": "0.11.1",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/lib/python3.12/site-packages/jaxlib-0.11.1.dist-info/METADATA",
+      "path": ".local/jaxatari/venv/lib/python3.12/site-packages/jaxlib-0.11.1.dist-info/METADATA",
       "sha256": "d39e9d074ea7532d0ba65dd3761059425311e62a734bad1ab3a79f2155cd818d"
     }
   },
   "route_snapshot": {
-    "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/run-storage-routing.json",
+    "path": ".local/jaxatari/run-storage-routing.json",
     "sha256": "baef16495a2effee9a760947e44a9b24dc50a4b9c7b1200922eab61e853a65fe",
     "supported_sources": {
       "standard": {

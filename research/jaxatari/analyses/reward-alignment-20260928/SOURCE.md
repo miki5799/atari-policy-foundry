@@ -6,7 +6,7 @@ Static audit of all 13 games with a manual/game brief imported into a foundry sc
 
 - Used/local checked-out `master`: `c805a3db961c9d1a503af5791b320965d337b02c`. Explicitly pinned by the Montezuma transfer reservation-v2; this is the audit baseline, not a claim that every historical run used that commit.
 - Latest **locally available development ref**: `origin/dev`, `0c2828349be1ac67e945d816865a1f38f2f7dfbc`, committed 2026-09-25 14:51:27 +0200. No fetch; not asserted to be current remote HEAD.
-- Clone `/Users/mikaelhailu/dev/JAXAtari`; origin `https://github.com/miki5799/JAXAtari.git`. No tracked dirty changes; untracked `uv.lock` excluded. SHA256 inventory: `source_versions.json`.
+- Clone `~/dev/JAXAtari`; origin `https://github.com/miki5799/JAXAtari.git`. No tracked dirty changes; untracked `uv.lock` excluded. SHA256 inventory: `source_versions.json`.
 - Default game files unchanged between pins: Frostbite, Kangaroo, Seaquest, Pong, KingKong, BankHeist, Venture. Montezuma, Asterix, MsPacman changed as described below. HERO, Pitfall, PrivateEye have no implementation in either tree.
 
 ## Reward return and wrapper contract

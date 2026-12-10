@@ -1487,7 +1487,7 @@
   },
   "enduro_b_calib_orig": {
     "game": "enduro",
-    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/enduro_b_fixed_calib.py",
+    "policy": "~/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/enduro_b_fixed_calib.py",
     "mods": [],
     "sticky": 0.0,
     "cap_frames": 800000,
@@ -1925,7 +1925,7 @@
   },
   "enduro_b_calib_snow": {
     "game": "enduro",
-    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/enduro_b_fixed_calib.py",
+    "policy": "~/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/enduro_b_fixed_calib.py",
     "mods": [
       "snow"
     ],
@@ -2365,7 +2365,7 @@
   },
   "enduro_b_init_orig": {
     "game": "enduro",
-    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/enduro_b_fixed_init.py",
+    "policy": "~/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/enduro_b_fixed_init.py",
     "mods": [],
     "sticky": 0.0,
     "cap_frames": 800000,
@@ -2803,7 +2803,7 @@
   },
   "enduro_b_init_snow": {
     "game": "enduro",
-    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/enduro_b_fixed_init.py",
+    "policy": "~/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/enduro_b_fixed_init.py",
     "mods": [
       "snow"
     ],
@@ -15490,7 +15490,7 @@
   },
   "phoenix_pilot_fixed_fast": {
     "game": "phoenix",
-    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/phoenix_l0_fixed_speed.py",
+    "policy": "~/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/phoenix_l0_fixed_speed.py",
     "mods": [
       "fast_player"
     ],
@@ -15583,7 +15583,7 @@
   },
   "phoenix_pilot_fixed_orig": {
     "game": "phoenix",
-    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/phoenix_l0_fixed_speed.py",
+    "policy": "~/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/phoenix_l0_fixed_speed.py",
     "mods": [],
     "sticky": 0.0,
     "cap_frames": 24000,
@@ -15677,7 +15677,7 @@
   },
   "seaquest_fixed_base": {
     "game": "seaquest",
-    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/seaquest_l30_fix.py",
+    "policy": "~/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/seaquest_l30_fix.py",
     "mods": [],
     "sticky": 0.0,
     "cap_frames": 108000,
@@ -15985,7 +15985,7 @@
   },
   "seaquest_fixed_unlim": {
     "game": "seaquest",
-    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/seaquest_l30_fix.py",
+    "policy": "~/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/seaquest_l30_fix.py",
     "mods": [
       "unlimited_oxygen"
     ],
@@ -16325,7 +16325,7 @@
   },
   "seaquest_jaxatari_fixed_base": {
     "game": "seaquest",
-    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/seaquest_l30_fix.py",
+    "policy": "~/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/seaquest_l30_fix.py",
     "mods": [],
     "sticky": 0.0,
     "cap_frames": 108000,
@@ -16643,7 +16643,7 @@
   },
   "seaquest_jaxatari_fixed_unlim": {
     "game": "seaquest",
-    "policy": "/Users/mikaelhailu/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/seaquest_l30_fix.py",
+    "policy": "~/.gemini/antigravity-cli/brain/1a52c34a-fa5c-4c7e-b844-adaee8fedf8a/scratch/p1/seaquest_l30_fix.py",
     "mods": [
       "unlimited_oxygen"
     ],

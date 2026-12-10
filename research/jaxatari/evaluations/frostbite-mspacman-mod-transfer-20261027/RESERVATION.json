@@ -2,7 +2,7 @@
   "schema": "paired-frozen-object-mod-transfer-v1",
   "study_id": "frostbite-mspacman-mod-transfer-20261027-01",
   "reserved_at": "2026-10-27T15:14:15.035070+00:00",
-  "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01",
+  "path": ".runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01",
   "source_commit": "1f11535702674d066e8e78b932d3f20206afef4c",
   "authorization": "User authorized scheduling six selected frozen policies per game and explicitly included left_igloo, early_bear, set_maze_1 through set_maze_4 and random_ghost_navigation.",
   "native_frame_cap": 800000,
@@ -114,7 +114,7 @@
       "run_id": "frostbite-mod-transfer-20261027-01",
       "study_id": "frostbite-mspacman-mod-transfer-20261027-01",
       "game": "frostbite",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/frostbite",
+      "path": ".runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/frostbite",
       "reserved_at": "2026-10-27T15:14:15.035070+00:00",
       "source_commit": "1f11535702674d066e8e78b932d3f20206afef4c",
       "conditions": [
@@ -1984,7 +1984,7 @@
       "run_id": "mspacman-mod-transfer-20261027-01",
       "study_id": "frostbite-mspacman-mod-transfer-20261027-01",
       "game": "mspacman",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/mspacman",
+      "path": ".runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/mspacman",
       "reserved_at": "2026-10-27T15:14:15.035070+00:00",
       "source_commit": "1f11535702674d066e8e78b932d3f20206afef4c",
       "conditions": [

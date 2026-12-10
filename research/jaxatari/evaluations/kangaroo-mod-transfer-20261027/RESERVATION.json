@@ -3,7 +3,7 @@
   "run_id": "kangaroo-mod-transfer-20261027-01",
   "game": "kangaroo",
   "reserved_at": "2026-10-27T10:53:56.358608+00:00",
-  "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/kangaroo-mod-transfer-20261027-01",
+  "path": ".runs/_diagnostics/kangaroo-mod-transfer-20261027-01",
   "authorization": "User requested frozen-policy transfer onto nonvisual layout/hazard mods affecting public object perception; user selected recent free, rollout and historical A3.2 at 800K frames.",
   "source_commit": "7864612c54bc45e00f28c8480cd99ac10ca22af2",
   "candidates": {

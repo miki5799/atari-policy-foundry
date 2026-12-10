@@ -9,9 +9,9 @@
     "command": [
       "/usr/bin/caffeinate",
       "-i",
-      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
-      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951/research/jaxatari/studies/fixed-seed0-v1/queue.py",
-      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/fixed-seed0-v1-20261020/plan.json"
+      ".local/jaxatari/venv/bin/python",
+      ".local/jaxatari/sources/c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951/research/jaxatari/studies/fixed-seed0-v1/queue.py",
+      ".runs/_studies/fixed-seed0-v1-20261020/plan.json"
     ],
     "source_commit": "c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951",
     "plan_sha256": "6009e882c77a94f3afa5adc92012461f0fdfdec4feb15ff03d501f05ce095f04",
@@ -29,11 +29,11 @@
         "pid": 47696,
         "started_at": "2026-10-20T17:18:48.642167+00:00",
         "command": [
-          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
-          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/tools/run_scaffold.py",
+          ".local/jaxatari/venv/bin/python",
+          "tools/run_scaffold.py",
           "kingkong-fixed0",
           "execute",
-          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/fixed0-kingkong-free-20261020-01"
+          ".runs/kingkong/fixed0-kingkong-free-20261020-01"
         ]
       },
       {
@@ -42,19 +42,19 @@
         "pid": 47697,
         "started_at": "2026-10-20T17:18:48.647047+00:00",
         "command": [
-          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
-          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/tools/run_scaffold.py",
+          ".local/jaxatari/venv/bin/python",
+          "tools/run_scaffold.py",
           "kingkong-fixed0",
           "execute",
-          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/fixed0-kingkong-rollout-20261020-01"
+          ".runs/kingkong/fixed0-kingkong-rollout-20261020-01"
         ]
       }
     ]
   },
   "plan_sha256": "6009e882c77a94f3afa5adc92012461f0fdfdec4feb15ff03d501f05ce095f04",
   "contract_sha256": "0a37e57a50773bdbcd3e45313f79a9e52ff600a77b8a8bd7ccf094c46d65c154",
-  "study_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/fixed-seed0-v1-20261020",
-  "live_queue_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/fixed-seed0-v1-20261020/queue-status.json",
+  "study_path": ".runs/_studies/fixed-seed0-v1-20261020",
+  "live_queue_status": ".runs/_studies/fixed-seed0-v1-20261020/queue-status.json",
   "runs": {
     "fixed0-kingkong-free-20261020-01": {
       "run_id": "fixed0-kingkong-free-20261020-01",
@@ -62,7 +62,7 @@
       "arm": "free",
       "family": "kingkong-fixed0",
       "profile": "study-experiment-free-kingkong-fixed0-v1",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/fixed0-kingkong-free-20261020-01",
+      "path": ".runs/kingkong/fixed0-kingkong-free-20261020-01",
       "source_commit": "c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951",
       "recipe_sha256": "f66adcb7de56a8f60c81fc7978ed32c9122bb8e6daf5f4cc65c007f48b3ead12",
       "reservation_sha256": "78b2631609549abedfff59e5039917ea6688bb113152a19a40f713d654cb6894",
@@ -98,7 +98,7 @@
       "arm": "rollout",
       "family": "kingkong-fixed0",
       "profile": "study-experiment-rollout-kingkong-fixed0-v1",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/fixed0-kingkong-rollout-20261020-01",
+      "path": ".runs/kingkong/fixed0-kingkong-rollout-20261020-01",
       "source_commit": "c3f0cf8db9939ce89f4cdb3f8105d2f8e122a951",
       "recipe_sha256": "1bb7a701e78c23e077bf027b01ac76977a180ac0b63b589a17430aeea8129ec0",
       "reservation_sha256": "d6ecdf5d2fdc5f5c5b3159f3e73ace36977d32dba07402f9918efd639ebf1584",
@@ -135,7 +135,7 @@
       "family": "donkeykong",
       "profile": "study-experiment-free-donkeykong-deterministic-v1",
       "installed_source": "77d383dc566dc5c9ecf59d5932f362ed4658517a",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/nofolds-donkeykong-free-20261020-01",
+      "path": ".runs/donkeykong/nofolds-donkeykong-free-20261020-01",
       "source_commit": "77d383dc566dc5c9ecf59d5932f362ed4658517a",
       "recipe_sha256": "a5747564c25885ce91b773896bf2993d361818db0184fc2d35b526490450d135",
       "reservation_sha256": "acba1302e54e2252539f0387e134d96652e90e1f30a363a1a89ed44994f145d6",

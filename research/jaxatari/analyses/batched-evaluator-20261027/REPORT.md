@@ -124,7 +124,7 @@ The historical sources and exact file hashes are indexed in
 | 5 October, `analysis/v412-20m-evaluator-20261005`, `REPORT.md` | Long runs on the reported 8-core/8 GiB host were slower than short probes under concurrent activity; each final episode compiled separately | Contention and cold-start costs are relevant, but not causally separated |
 | 6–8 October, same analysis branch, runtime/priority/parallel audit directories | Small host-side optimizations, explicit QoS/load comparisons and IPC/decode audits; detailed qualifications below | Useful bottleneck/resource evidence; no end-to-end batched evaluator measurement |
 
-The September 28 installation was `/Users/mikaelhailu/dev/JAXAtari`, Python 3.11.16,
+The September 28 installation was `~/dev/JAXAtari`, Python 3.11.16,
 JAX 0.10.2, not the shared research Python 3.12/JAX 0.11.1 installation. Native and
 training-wrapper parity does not establish equivalence of our full evaluator or
 long stateful-policy trajectories. In particular, batching is not universally

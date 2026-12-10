@@ -68,9 +68,9 @@
   "entrypoint": "JAXATARI.md",
   "preparation_parent_commit": "7e3d819e4d2dc83de55a1b1937ca270519da4211",
   "run_id": "jaxatari-mspacman-v51-sol-xhigh-20260908-01",
-  "capsule_dir": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.1/.local/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/capsule",
-  "private_dir": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.1/.local/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/private",
-  "reservation_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/worktrees/mspacman-v5.1/research/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/reservation.json",
+  "capsule_dir": ".local/jaxatari/worktrees/mspacman-v5.1/.local/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/capsule",
+  "private_dir": ".local/jaxatari/worktrees/mspacman-v5.1/.local/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/private",
+  "reservation_path": ".local/jaxatari/worktrees/mspacman-v5.1/research/jaxatari/runs/jaxatari-mspacman-v51-sol-xhigh-20260908-01/reservation.json",
   "codex_executable": "/Applications/ChatGPT.app/Contents/Resources/codex",
-  "learner_python": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python"
+  "learner_python": ".local/jaxatari/venv/bin/python"
 }

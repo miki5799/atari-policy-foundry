@@ -9,9 +9,9 @@
     "command": [
       "/usr/bin/caffeinate",
       "-i",
-      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
-      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/sources/982285a531413d42244d3e86e0b4866d99390ea0/research/jaxatari/studies/seedbreadth-access-v1/queue.py",
-      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-v1-20261021/plan.json"
+      ".local/jaxatari/venv/bin/python",
+      ".local/jaxatari/sources/982285a531413d42244d3e86e0b4866d99390ea0/research/jaxatari/studies/seedbreadth-access-v1/queue.py",
+      ".runs/_studies/seedbreadth-access-v1-20261021/plan.json"
     ],
     "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
     "plan_sha256": "30a75ae9cd25c3ac57e2dc83b04e2742f05847ec24e8e5749dce5d13347ac2ab",
@@ -29,11 +29,11 @@
         "pid": 56248,
         "started_at": "2026-10-21T04:52:25.048324+00:00",
         "command": [
-          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
-          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/tools/run_scaffold.py",
+          ".local/jaxatari/venv/bin/python",
+          "tools/run_scaffold.py",
           "seedbreadth-access",
           "execute",
-          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-fixed0-free-20261021-01"
+          ".runs/seaquest/seedaccess-seaquest-fixed0-free-20261021-01"
         ]
       },
       {
@@ -42,11 +42,11 @@
         "pid": 56281,
         "started_at": "2026-10-21T04:52:25.447309+00:00",
         "command": [
-          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
-          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/tools/run_scaffold.py",
+          ".local/jaxatari/venv/bin/python",
+          "tools/run_scaffold.py",
           "seedbreadth-access",
           "execute",
-          "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-fixed0-rollout-20261021-01"
+          ".runs/seaquest/seedaccess-seaquest-fixed0-rollout-20261021-01"
         ]
       }
     ]
@@ -117,7 +117,7 @@
   },
   "plan_sha256": "30a75ae9cd25c3ac57e2dc83b04e2742f05847ec24e8e5749dce5d13347ac2ab",
   "contract_sha256": "b60421b90a32b53148c4c8023108068676798ed403c41777c363a399cd344bcf",
-  "live_queue_status": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/seedbreadth-access-v1-20261021/queue-status.json",
+  "live_queue_status": ".runs/_studies/seedbreadth-access-v1-20261021/queue-status.json",
   "runs": {
     "seedaccess-seaquest-fixed0-free-20261021-01": {
       "run_id": "seedaccess-seaquest-fixed0-free-20261021-01",
@@ -126,7 +126,7 @@
       "game": "seaquest",
       "seed_condition": "fixed0",
       "arm": "free",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-fixed0-free-20261021-01",
+      "path": ".runs/seaquest/seedaccess-seaquest-fixed0-free-20261021-01",
       "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
       "recipe_sha256": "dc42d04f689f53948946a1dfa45849ed4f36a5cc99674ba0c94fcc904b8d2d27",
       "reservation_sha256": "90c0474f8831716c40e017fa4b36f24e1a807e59c5e55c1fa71a8c9d599a6bd1",
@@ -164,7 +164,7 @@
       "game": "seaquest",
       "seed_condition": "fixed0",
       "arm": "rollout",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-fixed0-rollout-20261021-01",
+      "path": ".runs/seaquest/seedaccess-seaquest-fixed0-rollout-20261021-01",
       "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
       "recipe_sha256": "de8344a9ee51ebe7e0b9368d8e4e8e0b25654853a3173566345c92d7893f6024",
       "reservation_sha256": "7cf034f3e4f8085c72eee7a8af9c26591e21f47992b49dea5edd49e5c1ecd888",
@@ -202,7 +202,7 @@
       "game": "seaquest",
       "seed_condition": "broad8",
       "arm": "free",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-broad8-free-20261021-01",
+      "path": ".runs/seaquest/seedaccess-seaquest-broad8-free-20261021-01",
       "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
       "recipe_sha256": "4bfb46a98a59ab36e48af89cce7dd17af24f60bb1db09529c633822e25c6feb0",
       "reservation_sha256": "1235119ff6f475a5a11e5c006f6da7133a30ace89dc4509263d8db7731c2f7be",
@@ -240,7 +240,7 @@
       "game": "seaquest",
       "seed_condition": "broad8",
       "arm": "rollout",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/seaquest/seedaccess-seaquest-broad8-rollout-20261021-01",
+      "path": ".runs/seaquest/seedaccess-seaquest-broad8-rollout-20261021-01",
       "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
       "recipe_sha256": "93b5cc442e2f325c4e2ee7c4a2f393c3f75b877d30481f7154e1fb789db0db86",
       "reservation_sha256": "77933f95267dd05f979b2cd0e6edd43fbf33fdf4f7dc8d18411fae5c6f60cddc",
@@ -278,7 +278,7 @@
       "game": "frostbite",
       "seed_condition": "fixed0",
       "arm": "free",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/seedaccess-frostbite-fixed0-free-20261021-01",
+      "path": ".runs/frostbite/seedaccess-frostbite-fixed0-free-20261021-01",
       "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
       "recipe_sha256": "29083f0beb3e145de93a6ccf923a11b52189d176e9828d233f20cb889cb6894b",
       "reservation_sha256": "02f73fca7a508abdd5bbb541de99c4ec8c339564c3e7a5d1ee26b61527249c74",
@@ -316,7 +316,7 @@
       "game": "frostbite",
       "seed_condition": "fixed0",
       "arm": "rollout",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/seedaccess-frostbite-fixed0-rollout-20261021-01",
+      "path": ".runs/frostbite/seedaccess-frostbite-fixed0-rollout-20261021-01",
       "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
       "recipe_sha256": "78edf0a25498f03653d7e3e48396b493a159c5c7382d94b15a0f27238a3b113c",
       "reservation_sha256": "c8359345f5d0f329efb2fa9f15f75503590bfde85953d581f62ee1887bc12602",
@@ -354,7 +354,7 @@
       "game": "frostbite",
       "seed_condition": "broad8",
       "arm": "free",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/seedaccess-frostbite-broad8-free-20261021-01",
+      "path": ".runs/frostbite/seedaccess-frostbite-broad8-free-20261021-01",
       "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
       "recipe_sha256": "7bf47d66cd22f2dd458e03e7143dbda6f7f3abc082493d42940ad1a9de59258b",
       "reservation_sha256": "4034fe1623c292e550331bc56ff10eb1eb63c2a4354801bc4f9d0e47890d1937",
@@ -392,7 +392,7 @@
       "game": "frostbite",
       "seed_condition": "broad8",
       "arm": "rollout",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/frostbite/seedaccess-frostbite-broad8-rollout-20261021-01",
+      "path": ".runs/frostbite/seedaccess-frostbite-broad8-rollout-20261021-01",
       "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
       "recipe_sha256": "f7759ef2a168e751cd40e1c9475c069e82f78d1a1aec6d663f0d0f177e5b783f",
       "reservation_sha256": "65060b51dc86f0d09357ec5f2a2e43b388cb91f730f19f0fd8d7e50f5d956094",
@@ -430,7 +430,7 @@
       "game": "donkeykong",
       "seed_condition": "fixed0",
       "arm": "free",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/seedaccess-donkeykong-fixed0-free-20261021-01",
+      "path": ".runs/donkeykong/seedaccess-donkeykong-fixed0-free-20261021-01",
       "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
       "recipe_sha256": "419c3cc93c395df3aa4abd229d55964a21465b72ce5b472b8909c6dabf781359",
       "reservation_sha256": "f8536fa1242a508cd8912ebd1f287efc123682d853b3f0a0891abc8c229414c2",
@@ -447,7 +447,7 @@
       "game": "donkeykong",
       "seed_condition": "fixed0",
       "arm": "rollout",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/seedaccess-donkeykong-fixed0-rollout-20261021-01",
+      "path": ".runs/donkeykong/seedaccess-donkeykong-fixed0-rollout-20261021-01",
       "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
       "recipe_sha256": "fb6249635b491a242939abdbe7e9b801bb56b113a7e74aeedb25e328e74cd667",
       "reservation_sha256": "0622e754aae3f29520568713d9875cb3a311827d542d93efc38b58b6cac28811",
@@ -464,7 +464,7 @@
       "game": "donkeykong",
       "seed_condition": "broad8",
       "arm": "free",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/seedaccess-donkeykong-broad8-free-20261021-01",
+      "path": ".runs/donkeykong/seedaccess-donkeykong-broad8-free-20261021-01",
       "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
       "recipe_sha256": "eb6884f2a1f8fb5ebe87eccb675b0c6b7c46424349bc7a394fcc84712c081b71",
       "reservation_sha256": "993229c9d6cd64424165904aaa1cc2603e3529ab75d9b27120aa01dc785b2a54",
@@ -481,7 +481,7 @@
       "game": "donkeykong",
       "seed_condition": "broad8",
       "arm": "rollout",
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/seedaccess-donkeykong-broad8-rollout-20261021-01",
+      "path": ".runs/donkeykong/seedaccess-donkeykong-broad8-rollout-20261021-01",
       "source_commit": "982285a531413d42244d3e86e0b4866d99390ea0",
       "recipe_sha256": "a545c46467ebdad4846de118acf4b1248c89d75450e0a3860f4b0301efd4f67f",
       "reservation_sha256": "2c9642de5b55527d8171197df526c32adfbe210a75dc871d5967f36b313698b5",

@@ -6,13 +6,13 @@
   "launch": {
     "pid": 68248,
     "command": [
-      "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python",
-      "/Users/mikaelhailu/.codex/worktrees/kangaroo-mod-transfer/atari_policy_foundry_mirror/research/jaxatari/evaluations/frostbite-mspacman-mod-transfer-20261027/evaluate.py",
+      ".local/jaxatari/venv/bin/python",
+      "research/jaxatari/evaluations/frostbite-mspacman-mod-transfer-20261027/evaluate.py",
       "supervise"
     ],
-    "cwd": "/Users/mikaelhailu/.codex/worktrees/kangaroo-mod-transfer/atari_policy_foundry_mirror",
+    "cwd": ".",
     "detached": true,
-    "log": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/supervisor.log"
+    "log": ".runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/supervisor.log"
   },
   "queue_snapshot": {
     "study_id": "frostbite-mspacman-mod-transfer-20261027-01",
@@ -67,7 +67,7 @@
         "early_bear": true
       },
       "prefix_scope": "256 native frames per seed/condition at most. False does not establish invariance; left_igloo hidden-goal and set_maze_1 repeated-stage control are explicit exceptions. Native seeded randomness is retained by unmodified RNG code.",
-      "raw_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/frostbite/qualification.json",
+      "raw_path": ".runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/frostbite/qualification.json",
       "raw_sha256": "439f3139e104ff0919fbdf1ea38f3c019050d398b7e78bb0c9ddd414e2af5f5a",
       "checks": [
         {
@@ -257,7 +257,7 @@
         "random_ghost_navigation": true
       },
       "prefix_scope": "256 native frames per seed/condition at most. False does not establish invariance; left_igloo hidden-goal and set_maze_1 repeated-stage control are explicit exceptions. Native seeded randomness is retained by unmodified RNG code.",
-      "raw_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/mspacman/qualification.json",
+      "raw_path": ".runs/_diagnostics/frostbite-mspacman-mod-transfer-20261027-01/mspacman/qualification.json",
       "raw_sha256": "4adb3e1ea787db2d678b6f624f3248dccece30a1d221833d92a4101eceb4758a",
       "checks": [
         {

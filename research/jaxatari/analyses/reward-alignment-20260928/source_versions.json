@@ -1,6 +1,6 @@
 {
   "date": "2026-09-28",
-  "clone": "/Users/mikaelhailu/dev/JAXAtari",
+  "clone": "~/dev/JAXAtari",
   "origin": "https://github.com/miki5799/JAXAtari.git",
   "used": "c805a3db961c9d1a503af5791b320965d337b02c",
   "used_pin_evidence": "research/evaluations/montezuma-jax-transfer-20260924/reservation-v2.json",

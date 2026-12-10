@@ -5,8 +5,8 @@
   "study_id": "experiment-design-v1-20261020",
   "status_scope": "Dated launch snapshot, not live status or scientific results",
   "queue_pid": 27103,
-  "queue_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/experiment-design-v1-20261020/queue-status.json",
-  "plan_path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/experiment-design-v1-20261020/plan.json",
+  "queue_path": ".runs/_studies/experiment-design-v1-20261020/queue-status.json",
+  "plan_path": ".runs/_studies/experiment-design-v1-20261020/plan.json",
   "plan_sha256": "745a1c7f16dc553b9d9090a041cb52357035b367a7d3f08f43876828432b2b73",
   "reserved_starts": 120,
   "reserved_seed_range_inclusive": [
@@ -15,7 +15,7 @@
   ],
   "runs": {
     "expdesign-donkeykong-rollout-20261020-01": {
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/expdesign-donkeykong-rollout-20261020-01",
+      "path": ".runs/donkeykong/expdesign-donkeykong-rollout-20261020-01",
       "profile": "study-experiment-rollout-donkeykong-v1",
       "arm": "rollout",
       "game": "donkeykong",
@@ -56,7 +56,7 @@
       }
     },
     "expdesign-donkeykong-free-20261020-01": {
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/donkeykong/expdesign-donkeykong-free-20261020-01",
+      "path": ".runs/donkeykong/expdesign-donkeykong-free-20261020-01",
       "profile": "study-experiment-free-donkeykong-v1",
       "arm": "free",
       "game": "donkeykong",
@@ -97,7 +97,7 @@
       }
     },
     "expdesign-kangaroo-free-20261020-01": {
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/expdesign-kangaroo-free-20261020-01",
+      "path": ".runs/kangaroo/expdesign-kangaroo-free-20261020-01",
       "profile": "study-experiment-free-kangaroo-v1",
       "arm": "free",
       "game": "kangaroo",
@@ -133,7 +133,7 @@
       "event_type_counts": {}
     },
     "expdesign-kangaroo-rollout-20261020-01": {
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kangaroo/expdesign-kangaroo-rollout-20261020-01",
+      "path": ".runs/kangaroo/expdesign-kangaroo-rollout-20261020-01",
       "profile": "study-experiment-rollout-kangaroo-v1",
       "arm": "rollout",
       "game": "kangaroo",
@@ -169,7 +169,7 @@
       "event_type_counts": {}
     },
     "expdesign-kingkong-rollout-20261020-01": {
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/expdesign-kingkong-rollout-20261020-01",
+      "path": ".runs/kingkong/expdesign-kingkong-rollout-20261020-01",
       "profile": "study-experiment-rollout-kingkong-v1",
       "arm": "rollout",
       "game": "kingkong",
@@ -205,7 +205,7 @@
       "event_type_counts": {}
     },
     "expdesign-kingkong-free-20261020-01": {
-      "path": "/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/kingkong/expdesign-kingkong-free-20261020-01",
+      "path": ".runs/kingkong/expdesign-kingkong-free-20261020-01",
       "profile": "study-experiment-free-kingkong-v1",
       "arm": "free",
       "game": "kingkong",

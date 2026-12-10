@@ -5,7 +5,7 @@
 	<key>EnvironmentVariables</key>
 	<dict>
 		<key>HOME</key>
-		<string>/Users/mikaelhailu</string>
+		<string>~</string>
 		<key>PATH</key>
 		<string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
 	</dict>
@@ -15,18 +15,18 @@
 	<array>
 		<string>/usr/bin/caffeinate</string>
 		<string>-i</string>
-		<string>/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.local/jaxatari/venv/bin/python</string>
+		<string>.local/jaxatari/venv/bin/python</string>
 		<string>-u</string>
 		<string>-B</string>
-		<string>/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/custom-s1-s2-20261118/schedule/scheduler.py</string>
+		<string>.runs/_studies/custom-s1-s2-20261118/schedule/scheduler.py</string>
 	</array>
 	<key>RunAtLoad</key>
 	<true/>
 	<key>StandardErrorPath</key>
-	<string>/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/custom-s1-s2-20261118/launch.error.log</string>
+	<string>.runs/_studies/custom-s1-s2-20261118/launch.error.log</string>
 	<key>StandardOutPath</key>
-	<string>/Users/mikaelhailu/dev/atari_policy_foundry_mirror/.runs/_studies/custom-s1-s2-20261118/launch.log</string>
+	<string>.runs/_studies/custom-s1-s2-20261118/launch.log</string>
 	<key>WorkingDirectory</key>
-	<string>/Users/mikaelhailu/dev/atari_policy_foundry_mirror</string>
+	<string>.</string>
 </dict>
 </plist>
