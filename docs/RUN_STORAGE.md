@@ -116,6 +116,12 @@ queries an uploaded SQLite history by downloading it on demand; other files come
 back with `hf download <repo_id> <remote.path> --revision <remote.revision>
 --repo-type dataset` and `gunzip`. Without that file, archives stay local.
 
+Uploads go only to a private dataset: they are raw records, which can hold
+paths, user names and credentials that reached a learner. The public
+[run-histories dataset](https://huggingface.co/datasets/miki5799/jaxatari-run-histories)
+is a scrubbed copy made with `tools/export_dataset.py`; runs archived before its
+publication point there, newer runs at the private dataset in the configuration.
+
 Optional `.local/jaxatari/operations.json` sets `max_parallel_runs` (learning runs)
 and `max_parallel_evaluations` (local evaluations), each default one. Learning and
 evaluation hold separate slots, so local evaluations never keep a learner waiting. Storage/cache capacities
