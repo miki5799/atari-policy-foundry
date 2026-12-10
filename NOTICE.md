@@ -3,8 +3,8 @@
 The original code, documentation and result summaries in this repository are
 released under the [MIT License](LICENSE), with the exceptions below.
 
-- The environment dependency is [JAXtari](https://github.com/k4ntz/JAXtari), used
-  through the author's fork pinned in `uv.lock`. Historical object-based
+- The environment dependency is [JAXtari](https://github.com/k4ntz/JAXtari), v1.0.0, with
+  one earlier commit for historical runs (see `uv.lock`). Historical object-based
   experiments used [OCAtari](https://github.com/k4ntz/OC_Atari) and ALE. None of
   these, Atari ROMs or game sprites are bundled.
 - The vendored Codex installer keeps its [own license](vendor/codex/LICENSE).

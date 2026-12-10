@@ -4,8 +4,8 @@ Which JAXtari mods are meaningful variants for evaluating our learned policies,
 and why. What each mod does is documented by JAXtari: its
 [README](https://github.com/k4ntz/JAXtari) ("Game modifications"), each game's page
 under `docs/source/introduction/Environments/`, and the plugin classes in
-`src/jaxtari/games/mods/` of our fork at the pinned commit
-(<https://github.com/miki5799/JAXAtari/tree/d48cd0b07f91b110f9788b81541ce46629fed32e>).
+`src/jaxtari/games/mods/` of JAXtari v1.0.0
+(<https://github.com/k4ntz/JAXtari/tree/v1.0.0>).
 Mods that leave the learner's observation unchanged are listed in
 [README.md](README.md#game-modifications) and are not repeated here. Asterix and
 King Kong have no mods.

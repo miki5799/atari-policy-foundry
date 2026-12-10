@@ -8,8 +8,8 @@ policies, and why, is in [configs/games/MODS.md](../../configs/games/MODS.md).
 JAXtari lists each game's mods on its environment pages
 (`docs/source/introduction/Environments/<game>.rst`); the lists are incomplete
 (Donkey Kong's and Seaquest's are empty), and what a mod does is described only in
-its plugin class. The descriptions below follow the plugin code at our pinned fork
-commit, [`src/jaxtari/games/mods/`](https://github.com/miki5799/JAXAtari/tree/d48cd0b07f91b110f9788b81541ce46629fed32e/src/jaxtari/games/mods),
+its plugin class. The descriptions below follow the plugin code of JAXtari v1.0.0,
+[`src/jaxtari/games/mods/`](https://github.com/k4ntz/JAXtari/tree/v1.0.0/src/jaxtari/games/mods),
 and what the learner observes was checked in the harness observation.
 
 **Reading the figures.** Each panel is the same episode (seed 0, the same scripted
@@ -22,7 +22,7 @@ frames, older ones fainter. [`figures.py`](figures.py) renders them:
 
 ## Seaquest
 
-Mods in [`seaquest_mod_plugins.py`](https://github.com/miki5799/JAXAtari/blob/d48cd0b07f91b110f9788b81541ce46629fed32e/src/jaxtari/games/mods/seaquest/seaquest_mod_plugins.py).
+Mods in [`seaquest_mod_plugins.py`](https://github.com/k4ntz/JAXtari/blob/v1.0.0/src/jaxtari/games/mods/seaquest/seaquest_mod_plugins.py).
 The submarine dives and then waits.
 
 ![Seaquest lane mods](seaquest/lanes.png)
@@ -52,7 +52,7 @@ stay lethal.
 
 ## Frostbite
 
-Mods in [`frostbite_mod_plugins.py`](https://github.com/miki5799/JAXAtari/blob/d48cd0b07f91b110f9788b81541ce46629fed32e/src/jaxtari/games/mods/frostbite/frostbite_mod_plugins.py).
+Mods in [`frostbite_mod_plugins.py`](https://github.com/k4ntz/JAXtari/blob/v1.0.0/src/jaxtari/games/mods/frostbite/frostbite_mod_plugins.py).
 
 ![Frostbite igloo](frostbite/igloo.png)
 
@@ -75,7 +75,7 @@ this run loses its three reserve lives to it within 250 decisions.
 
 ## Kangaroo
 
-Mods in [`kangaroo_mod_plugins.py`](https://github.com/miki5799/JAXAtari/blob/d48cd0b07f91b110f9788b81541ce46629fed32e/src/jaxtari/games/mods/kangaroo/kangaroo_mod_plugins.py).
+Mods in [`kangaroo_mod_plugins.py`](https://github.com/k4ntz/JAXtari/blob/v1.0.0/src/jaxtari/games/mods/kangaroo/kangaroo_mod_plugins.py).
 
 ![Kangaroo ladders](kangaroo/ladders.png)
 
@@ -105,7 +105,7 @@ episode without input it produced no difference, so it has no figure.
 
 ## Donkey Kong
 
-Mods in [`donkeykong_mod_plugins.py`](https://github.com/miki5799/JAXAtari/blob/d48cd0b07f91b110f9788b81541ce46629fed32e/src/jaxtari/games/mods/donkeykong/donkeykong_mod_plugins.py).
+Mods in [`donkeykong_mod_plugins.py`](https://github.com/k4ntz/JAXtari/blob/v1.0.0/src/jaxtari/games/mods/donkeykong/donkeykong_mod_plugins.py).
 
 ![Donkey Kong ladders](donkeykong/ladders.png)
 
@@ -127,7 +127,7 @@ the second); in this run a barrel reaches Mario. `no_barrels` turns barrels off.
 
 ## Ms. Pac-Man
 
-Mods in [`mspacman_mod_plugins.py`](https://github.com/miki5799/JAXAtari/blob/d48cd0b07f91b110f9788b81541ce46629fed32e/src/jaxtari/games/mods/mspacman/mspacman_mod_plugins.py).
+Mods in [`mspacman_mod_plugins.py`](https://github.com/k4ntz/JAXtari/blob/v1.0.0/src/jaxtari/games/mods/mspacman/mspacman_mod_plugins.py).
 
 ![Ms. Pac-Man mazes](mspacman/mazes.png)
 
@@ -144,8 +144,8 @@ once. `only_2_ghost` keeps two randomly chosen ghosts and jails the other two.
 
 ## Montezuma's Revenge
 
-Mods in [`montezuma_revenge_mod_plugins.py`](https://github.com/miki5799/JAXAtari/blob/d48cd0b07f91b110f9788b81541ce46629fed32e/src/jaxtari/games/mods/montezuma_revenge/montezuma_revenge_mod_plugins.py)
-and, for custom rooms, [`custom_rooms.py`](https://github.com/miki5799/JAXAtari/blob/d48cd0b07f91b110f9788b81541ce46629fed32e/src/jaxtari/games/mods/montezuma_revenge/custom_rooms.py).
+Mods in [`montezuma_revenge_mod_plugins.py`](https://github.com/k4ntz/JAXtari/blob/v1.0.0/src/jaxtari/games/mods/montezuma_revenge/montezuma_revenge_mod_plugins.py)
+and, for custom rooms, [`custom_rooms.py`](https://github.com/k4ntz/JAXtari/blob/v1.0.0/src/jaxtari/games/mods/montezuma_revenge/custom_rooms.py).
 
 ![Montezuma's Revenge start](montezumarevenge/start.png)
 

@@ -50,7 +50,7 @@ so installing an update is a deliberate act. It can change observations: the
 Donkey Kong and King Kong sensors read level geometry from sprite files.
 
 JAXtari v1.0.0 needs sprite pack version 2; older jaxtari pins used version 1.
-The two packs share their files byte for byte, and version 2 only adds files. A remote
+Files present in both packs are byte-identical; version 2 adds files. A remote
 runner installs the pack of the evaluated commit, so with version 2 installed locally,
 jaxtari-v1 remote evaluations on commits before `610236ac` stop with `runner sprite assets differ`;
 evaluate those locally. To update, move the old `jaxtari` directory aside first: the
@@ -134,10 +134,17 @@ lock exactly, including the installed simulator commits, and refuses otherwise.
 
 Two simulators are installed in one environment, and a run names the one it uses:
 
-| Simulator | Package | Used for |
-|---|---|---|
-| `jaxtari-v1` | `jaxtari` | every new learner; all runs of Kangaroo, Pong, Montezuma's Revenge and the games added with it (Asteroids, Bank Heist, Breakout, Enduro, Gravitar, Phoenix, Skiing, Venture) |
-| `jaxatari` | `jaxatari` | other runs that learned on it |
+| Simulator | Package | Version | Used for |
+|---|---|---|---|
+| `jaxtari-v1` | `jaxtari` | JAXtari v1.0.0 | every new learner; all runs of Kangaroo, Pong, Montezuma's Revenge and the games added with it (Asteroids, Bank Heist, Breakout, Enduro, Gravitar, Phoenix, Skiing, Venture) |
+| `jaxatari` | `jaxatari` | JAXtari commit `c805a3db` | other runs that learned on it |
+
+Before the release, `jaxtari-v1` was pinned to commits on the way to v1.0.0. They
+differ from it only in game fixes that v1.0.0 contains, so we refer to all of them as
+v1.0.0. A few runs predate a fix to their game and stay on the old game: King Kong
+`apf-ab-kingkong-*-20261127`, Gravitar `apf6t-gravitar-*-20261203` and
+`apf6t-gravitar-{l0,l1}-20261204`, Phoenix `apf6t-phoenix-*-20261204`, and Asteroids
+`apf6t-asteroids-*-20261204` and `apf6t-asteroids-*-20261205`.
 
 `uv.lock` pins the upstream commit behind each name. An evaluation uses the
 simulator its policy learned with; `"simulator"` in the evaluation config plays

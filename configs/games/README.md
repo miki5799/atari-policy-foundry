@@ -62,9 +62,8 @@ Caveats:
 JAXtari registers modifications ("mods") for most games; Asterix and King Kong have
 none. JAXtari ([upstream](https://github.com/k4ntz/JAXtari)) documents them in its README ("Game modifications"), its
 contribution guide ("Adding a mod") and each game's page under
-`docs/source/introduction/Environments/`. The mods we run are those of our fork at
-the pinned commit, `src/jaxtari/games/mods/` in
-<https://github.com/miki5799/JAXAtari/tree/d48cd0b07f91b110f9788b81541ce46629fed32e>.
+`docs/source/introduction/Environments/`. The mods we run are those of JAXtari v1.0.0,
+`src/jaxtari/games/mods/` in <https://github.com/k4ntz/JAXtari/tree/v1.0.0>.
 Upstream lists them per game but does not separate visual from gameplay mods.
 
 Our runtime applies mods only in evaluations (`"mods": [...]` in an
@@ -76,7 +75,7 @@ condition for our learners, although it would be one for a pixel agent.
 The mods below are invisible to our learners. Each one only overrides colours,
 sprite files or render code, and three random-action episodes per mod (2,000
 decisions, seeds 0 to 2) gave the same observations and rewards as the unmodified
-game, on `jaxtari-v1` (pin `d48cd0b0`). Every other mod changes dynamics, layout or
+game, on `jaxtari-v1`. Every other mod changes dynamics, layout or
 reward, even where random play did not reach the changed part. JAXtari's internal
 `_`-prefixed building blocks are not listed. Which of the visible mods are meaningful variants for
 our policies is in [MODS.md](MODS.md).
