@@ -89,7 +89,7 @@ If you use this repository, please cite it (see also [CITATION.cff](CITATION.cff
 @software{hailu2026atari,
   author  = {Hailu, Mikael},
   title   = {Atari Policy Foundry},
-  version = {1.0.0},
+  version = {0.1.0},
   year    = {2026},
   url     = {https://github.com/miki5799/atari-policy-foundry}
 }
