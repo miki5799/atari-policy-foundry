@@ -78,7 +78,7 @@ def _execute_directory(directory, *, backend=None, runtime=None, policy_factory=
             runtime=runtime, policy_factory=policy_factory)
     else:
         backend = backend or build_backend(recipe, reservation,
-            [Path(__file__).resolve(), install_root()/'PROJECT_STATE.md', *simulator_sources()])
+            [Path(__file__).resolve(), install_root() / 'README.md', *simulator_sources()])
         if resume:
             from .preparation import qualified_source
             backend.resume = True

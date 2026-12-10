@@ -1,6 +1,6 @@
 # Repository onboarding
 
-Read [PROJECT_STATE.md](PROJECT_STATE.md) first, then only what the task needs.
+Start with the [project overview](README.md), then read what the task needs.
 [CONTRIBUTING.md](CONTRIBUTING.md) covers the development workflow.
 
 ## What this project is
@@ -57,8 +57,6 @@ directions, weigh them against the research goal and say how you decided.
 
 ## Documents and records
 
-- **PROJECT_STATE.md** is working memory: what is open and in progress. Remove an
-  item when it is resolved.
 - **docs/** describes what the system does now, as present-tense fact.
 - Reports, analyses, archives and historical run directories may be edited,
   consolidated, migrated to the current format or deleted. Git history is the log.

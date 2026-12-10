@@ -70,16 +70,13 @@ A completed run is followed by an evaluation on 20 fresh starts. Without
 
 ## Documentation
 
-| | |
+| Reader's question | Guide |
 |---|---|
-| [Framework guide](docs/framework/README.md) (German) | Research conditions, tools, evaluation and code map |
-| [Run storage](docs/RUN_STORAGE.md) | Where runs live and how they end |
-| [Results](results/README.md) | Exploratory results and their qualifications, snapshot of October 2026 |
-| [Project state](PROJECT_STATE.md) | What is open and in progress |
-| [Contributing](CONTRIBUTING.md) | Development workflow |
-
-All results so far are exploratory. They are neither a controlled comparison nor
-Atari benchmark scores.
+| What can a learner do, and how is its policy scored? | [Framework guide](docs/framework/README.md) |
+| How do I configure a machine or run an evaluation remotely? | [Setup](docs/SETUP.md) |
+| Which code and seeds did a run use, and where are its files? | [Run storage](docs/RUN_STORAGE.md) |
+| Where are the study contracts, analyses and exploratory results? | [Research records](research/README.md) and [October results](results/README.md) |
+| Where do I make and test a change? | [Contributing](CONTRIBUTING.md) |
 
 ## Citation
 

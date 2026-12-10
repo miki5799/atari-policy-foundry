@@ -47,9 +47,9 @@ The dispatcher passes its absolute root into a snapshot using the internal
 registry, run store and local dependency root. It is stripped from learner
 environments. It is not a research field and does not select a family route.
 
-The framework normally uses `.venv/bin/python` of the primary checkout, created
-by `uv sync --locked` ([SETUP.md](SETUP.md)); `--python` can explicitly select
-another interpreter, which must match the lock. Learner workspaces and private
+Development uses the checkout's `.venv`. The launcher selects an environment
+from the snapshot's `uv.lock` unless `--python` specifies a matching
+interpreter. [Installation details](SETUP.md#install). Learner workspaces and private
 homes are created inside each run, separate from framework installation.
 Authentication paths are operational launcher options, never capsule inputs.
 
@@ -68,7 +68,7 @@ occupied after failure. Search reserves its private A2/V3 starts; final evaluati
 reserve independently. Fixed development pools are declared by the recipe.
 Fresh learning claims seeds in blocks and records actual issuance in
 `private/learning-starts.json`; unused claims remain occupied. See
-[the start protocol](framework/04-ausfuehrung-und-evidenz.md#starts-und-reservierungen).
+[the start protocol](framework/README.md#starts-and-frame-accounting).
 
 A normal `start` reserves and executes immediately. `reserve` plus `execute`
 is available for deliberate scheduling; it is the same path, not a second run
@@ -83,7 +83,7 @@ ends there: it writes its metadata and `terminal-report.json`, and removes
 copied private Codex/OpenCode authentication after owned writers close.
 Evaluation is a separate step (`tools/evaluate.py`).
 
-When a run started with `tools/run.py start|execute` ends completed, two
+When a run started with `tools/run.py start|execute|resume` ends completed, two
 detached background processes follow it; neither changes the run's state or
 result, and their logs are in `.runs/_control/background/`:
 
@@ -93,7 +93,8 @@ result, and their logs are in `.runs/_control/background/`:
 - **Maintenance** (`tools/maintain_runs.py <run-dir> --retries 3`): compresses
   the run, then uploads it.
 
-The study queue sets `JAXATARI_AFTER_RUN=off` and starts both itself.
+The study queue sets `JAXATARI_AFTER_RUN=off`, starts maintenance itself and
+enqueues the evaluation according to the study plan.
 `tools/maintain_runs.py --pending [--parallel N] [--compress-only]` catches up
 on runs left behind. The `maintenance` field in `terminal-report.json`, also
 published to the run catalog, records the stage (`pending`, `compressed`,
@@ -128,7 +129,7 @@ options. Resource-induced experiment failures remain visible for investigation.
 | Scaffold, broker, adapters, prompts, schemas, configuration | Matching implementation branch | Installed environments and exported capsules |
 | Frozen policies and final episode results | `results/runs/`, identities and source checksums | Development histories, private events and model transcripts |
 | Frozen learner models, memory, learning reports and stop records | `results/learning-notes/`, exact bytes and freeze/source identities | In-progress notes and unbounded conversation/event streams |
-| Reports, manuscripts and explanatory figures | `research/`, `paper/`, `docs/`, indexed archives | Build caches and duplicate exports |
+| Reports, manuscripts and explanatory figures | `research/`, `docs/`, indexed archives | Build caches and duplicate exports |
 | Seed consumption and coordination | Dated read-only registry snapshots; the former consumed-panel ledger remains in Git history | Authoritative `.local/jaxatari/run-registry.json`, locks and process state |
 | Evaluation diagnostics | Topic branch, report and essential trace summaries | Replay dumps, cloned-state blobs and large traces |
 | Selected explanatory media | Small original clips and images under `results/`, with hashes and source report | Unselected recordings and large render/replay stores |
@@ -140,6 +141,13 @@ ROMs, sockets, local credentials and caches stay on the designated machine.
 Record external source changes with exact bases, patches and manifests.
 
 ## Historical reading
+
+Older autonomous learner snapshots probe the installation root's
+`PROJECT_STATE.md` during sandbox preflight. To run one against a checkout
+where that document has been retired, create a local compatibility link in the
+primary checkout with `ln -s README.md PROJECT_STATE.md`. This supplies an
+existing repository file for the same denied-read check. Evaluations of frozen
+policies do not use learner preflight.
 
 `storage.resolve_path`, generated overview files and existing dashboards keep
 reading old records, relocations and compressed archives. SQLite readers use a

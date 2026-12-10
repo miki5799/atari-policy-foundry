@@ -114,8 +114,7 @@ catalog, `gpt-6.1-sol` and `gpt-5.6-sol`, because their instructions and thresho
 from it; on a provider route another model gets gpt-6.1-sol's.
 The study profiles take any `learner.model` the route serves. On the SIWC route,
 `gpt-6.1-sol`, `gpt-6.2-sol`, `gpt-5.6-sol`, `gpt-6-luna` and `gpt-6.1-terra`
-answered a study-shaped request (xhigh, server compaction) on 27 November; only
-`gpt-6.1-sol` has run a full learner.
+answered a study-shaped request (xhigh, server compaction) on 27 November.
 
 ## Requests
 
@@ -395,10 +394,9 @@ Every learner backend ends a run in one of four classes
 Except under the study profiles (above), every run freezes the policy its learner
 saved, whatever the class; a `failed`
 run's freeze has completion reason `learner_failed` and its result is
-`completed_with_limitations`. Whether a policy counts is decided at analysis:
-each evaluation result records the parent's `learner_outcome`
-(`diagnostic_only: true` for `failed`), and `assessments.official_score`, the
-default inclusion rule, returns no score for a `failed` parent.
+`completed_with_limitations`. Each evaluation records the parent's
+`learner_outcome`. The default inclusion rule, `assessments.official_score`,
+treats evaluations of both `failed` and `budget_stop` parents as diagnostic.
 `autonomous.frozen_outcome_class` classifies freeze records, including radix
 runs before 18 November 2026 that recorded unsuccessful stops as
 `learner_interrupted`.

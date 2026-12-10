@@ -3,21 +3,23 @@
 The supported new-start entry is `run.py`; `evaluate.py` handles separate frozen
 policy evaluations. Both select committed local main by default, automatically
 reusing a small immutable source snapshot. See [the developer workflow](../CONTRIBUTING.md),
-[recipes](../docs/framework/02-rezepte.md) and [storage](../docs/RUN_STORAGE.md).
+[recipes](../docs/framework/README.md#define-the-learning-condition) and [storage](../docs/RUN_STORAGE.md).
 Dated one-off launch/recovery scripts are historical evidence, not new start paths.
 Machine setup helpers live in [`scripts/`](../scripts) and vendored third-party code in
 [`vendor/`](../vendor); `tools/` holds research operations and maintenance.
 
 `study_queue.py research/jaxatari/studies/<study> [--launchd]` runs a study's
-learners from the folder's `plan.json` (re-read while running), at most two at
-a time, pauses on the plan's usage limit, evaluates each frozen policy and
-uploads each completed run in the background. Progress and
+learners from the folder's `plan.json` (re-read while running), with parallelism and usage gates set by the plan. By default it enqueues each
+frozen policy for evaluation and starts maintenance in the background. Progress and
 logs go to `.runs/_studies/<study>/`; see its docstring for the plan format. Run
 it from the main checkout.
 
 The maintenance tools below operate on retained files and metadata. They do not
 launch learners or evaluate policies.
 
+- `export_dataset.py .runs OUT_DIR` prepares public dataset files in a separate
+  output directory, including frozen policies, evaluation results and readable
+  transcripts where available.
 - `prepare_results.py` reads the existing central run records to export compact
   result data, game pages and figures. Run it only on the research checkout with
   its local evidence store available; see its CLI help.

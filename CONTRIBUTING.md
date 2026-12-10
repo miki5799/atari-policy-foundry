@@ -1,37 +1,38 @@
-# Working together
+# Contributing
 
-[PROJECT_STATE.md](PROJECT_STATE.md) says what is open. Develop on a short-lived
-branch from `main`.
+Develop on a short-lived branch from `main`. Changes to what a learner can see,
+what it can do, its budget or its evaluation protocol affect the experiment.
+Describe those changes and identify which runs use the new conditions.
 
-## Develop
+## Find the implementation
 
-1. For a new game, add a trusted binding under
-   `src/jaxatari_harness/environments/` and metadata, a public manual and an
-   observation schema under `configs/games/<game>/`.
-2. Describe the experiment with a small run config (`configs/runs/`). Inspect the
-   resolved conditions with `tools/run.py inspect` before starting.
-3. Run the checks relevant to your change and commit. The launcher uses committed
-   local `main`.
+| To change | Start here |
+|---|---|
+| Recipe fields, defaults and valid combinations | [Configuration compiler](src/jaxatari_harness/configuration.py) |
+| Learner access and instructions | [Broker operations](src/jaxatari_harness/tool_offers.py), [capsule generation](src/jaxatari_harness/capsules.py), [study prompts](src/jaxatari_harness/study_prompts.py) |
+| Game observations or actions | [Environment bindings](src/jaxatari_harness/environments/) and [game metadata, public manuals and schemas](configs/games/) |
+| Learner integrations | [Backends](src/jaxatari_harness/backends/) |
+| Frame accounting and test results | [Broker](src/jaxatari_harness/broker.py) and [capabilities](src/jaxatari_harness/capabilities/) |
+| Run lifecycle and evaluation | [Launcher](src/jaxatari_harness/launcher.py), [assessment](src/jaxatari_harness/assessments.py) and [scoring](src/jaxatari_harness/scoring.py) |
 
-The synthetic tests in `tests/consolidation/` guard only behaviour that could
-break silently and costly, such as frame accounting, scoring and what a learner
-may see (the rule is in [AGENTS.md](AGENTS.md)). Run them with the locked
-environment ([setup](docs/SETUP.md)):
-`cd tests/consolidation && PYTHONPATH=../../src:. ../../.venv/bin/python -m unittest discover`.
+## Check a change
 
-New documents are written in English. The German framework guide is not
-translated for now.
+Install the locked development environment with `uv sync --locked`. The
+synthetic suite covers frame accounting, scoring, learner visibility and other
+behaviour that can silently affect research results. From the repository root:
 
-The [framework guide](docs/framework/README.md) explains the research conditions
-and links to the [code map](docs/framework/06-codekarte.md).
-[Run storage](docs/RUN_STORAGE.md) covers source selection and local artifacts.
-The adjacent dashboard repository owns the dashboard.
+```sh
+(cd tests/consolidation && PYTHONPATH=../../src:. ../../.venv/bin/python -m unittest discover)
+```
 
-## Runs
+The launcher uses committed local `main` by default, even from a worktree. To
+inspect a change to the framework on your branch, commit it first, then run:
 
-Runs from before the redesign that were migrated to the current format keep their
-replaced files in `legacy/` inside the run directory.
+```sh
+.venv/bin/python tools/run.py --commit HEAD inspect configs/runs/seaquest-free.json
+```
 
-Evaluation episodes may run on a GitHub-hosted runner with
-`tools/evaluate.py … --remote RUNNER`
-([remote evaluation](docs/SETUP.md#remote-evaluation-github-actions)).
+Write maintained documentation in English. Describe the current method in the
+[framework guide](docs/framework/README.md), installation requirements in
+[setup](docs/SETUP.md) and storage conventions in [run storage](docs/RUN_STORAGE.md).
+Keep study-specific methods and findings with the [research records](research/README.md).
