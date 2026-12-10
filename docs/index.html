@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atari Policy Foundry · Experiment-Driven Program Induction for Autonomous Policy Learning</title>
+  <meta name="author" content="Mikael Hailu">
+  <meta name="description" content="How coding agents write Python programs that play Atari. A bachelor’s thesis by Mikael Hailu at TU Darmstadt, with policy replays, source code and run data.">
+  <link rel="canonical" href="https://miki5799.github.io/atari-policy-foundry/">
+  <link rel="stylesheet" href="assets/project/page.css">
+</head>
+<body>
+  <main id="main">
+    <header>
+      <div class="masthead">
+        <span class="project-name">Atari Policy Foundry</span>
+        <span>Bachelor’s thesis · 2026</span>
+      </div>
+      <h1>Experiment-Driven Program Induction for Autonomous Policy Learning</h1>
+      <p class="byline"><strong>Mikael Hailu</strong> <span>Technical University of Darmstadt</span></p>
+      <nav id="artifacts" aria-label="Project resources">
+        <a href="https://github.com/miki5799/atari-policy-foundry">Source code</a>
+        <a href="https://huggingface.co/datasets/miki5799/jaxatari-run-histories">Run dataset</a>
+        <a href="https://github.com/miki5799/atari-policy-foundry/blob/v0.1.0/CITATION.cff">Cite the software</a>
+      </nav>
+    </header>
+
+    <p id="study" class="overview">
+      A coding agent writes a Python program from a game manual and a description of the objects
+      on screen. Some agents can test ideas in the simulator. Across 293 evaluated runs on
+      16 Atari games, the programs played 20 fresh starts each without a language model.
+    </p>
+
+    <figure>
+      <video controls playsinline preload="metadata" width="480" height="210"
+             poster="assets/project/policy-replays.webp" aria-describedby="replay-caption"
+             aria-label="Three silent game replays. The programs climb girders, jump between ice floes and navigate a maze.">
+        <source src="assets/project/policy-replays.mp4" type="video/mp4">
+        <a href="assets/project/policy-replays.mp4">Download the policy replays</a>
+      </video>
+      <figcaption id="replay-caption">
+        Read the Python programs behind these early replays of
+        <a href="https://huggingface.co/datasets/miki5799/jaxatari-run-histories/blob/9ad0ad9835233e66c58897c5dfee7e2b74db432c/runs/donkeykong/jaxatari-donkeykong-v412-gpt61-sol-xhigh-20261001-01/policy.py">Donkey Kong</a>,
+        <a href="https://huggingface.co/datasets/miki5799/jaxatari-run-histories/blob/9ad0ad9835233e66c58897c5dfee7e2b74db432c/runs/frostbite/jaxatari-frostbite-a3-sol61-xhigh-20261002-01/policy.py">Frostbite</a>
+        and <a href="https://huggingface.co/datasets/miki5799/jaxatari-run-histories/blob/9ad0ad9835233e66c58897c5dfee7e2b74db432c/runs/mspacman/jaxatari-mspacman-v412-gpt61-sol-xhigh-20260930-02/policy.py">Ms. Pac-Man</a>
+        (left to right).
+      </figcaption>
+    </figure>
+
+    <section id="findings" aria-labelledby="finding-title">
+      <h2 id="finding-title">How a skull became a clock</h2>
+      <p>In <em>Montezuma’s Revenge</em>, six independent learners discovered that a skull’s starting
+        position predicts when a laser gate opens in another room. One policy used that cue to cross
+        cleanly on its first attempt at all 32 starting phases tested. With a fixed timing offset,
+        the same policy crossed cleanly at just four.
+        <a href="https://github.com/miki5799/atari-policy-foundry/tree/5b9341066d3e89779e16da83cab487be4ce79291/research/jaxatari/evaluations/montezuma-phase-ablation-20261208">Read the experiment</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Game footage rendered with <a href="https://github.com/k4ntz/JAXtari">JAXtari</a>.</span>
+    <a href="https://github.com/miki5799/atari-policy-foundry/blob/v0.1.0/NOTICE.md">Credits and notices</a>
+  </footer>
+</body>
+</html>

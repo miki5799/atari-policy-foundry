@@ -8,6 +8,9 @@ released under the [MIT License](LICENSE), with the exceptions below.
   experiments used [OCAtari](https://github.com/k4ntz/OC_Atari) and ALE. None of
   these, Atari ROMs or game sprites are bundled.
 - The vendored Codex installer keeps its [own license](vendor/codex/LICENSE).
+- The project page uses [STIX Two Text](docs/assets/project/STIX-Two-Text-LICENSE.txt)
+  and [DM Sans](docs/assets/project/DM-Sans-LICENSE.txt), both under the SIL
+  Open Font License 1.1.
 - The game manuals (`configs/games/*/GAME.md`) are excerpts of the original
   booklets as transcribed by AtariAge. They remain the copyright of their
   publishers and are not covered by the MIT License. Sources are listed in

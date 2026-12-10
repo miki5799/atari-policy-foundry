@@ -1,0 +1,112 @@
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("stix-two-text-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("dm-sans-latin.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #20201e;
+  --muted: #585952;
+  --rule: #d7d8d2;
+  --link: #294c70;
+  --serif: "STIX Two Text", Georgia, serif;
+  background: white;
+  color: var(--ink);
+  font-family: "DM Sans", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  max-width: 53rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1.1rem, 4vw, 2rem) 2rem;
+  font-size: 1.0625rem;
+}
+
+h1, h2, p, figure { margin: 0; }
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.masthead, footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  font-size: .875rem;
+  color: var(--muted);
+}
+
+.masthead {
+  padding-bottom: .8rem;
+  border-bottom: 1px solid var(--rule);
+}
+.project-name { color: var(--ink); font-weight: 650; }
+
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+h1 {
+  margin-block: clamp(1.75rem, 4vw, 3rem) 1.1rem;
+  font-size: clamp(2.25rem, 6vw, 3.1rem);
+}
+h2 {
+  margin-bottom: .65rem;
+  font-size: clamp(1.75rem, 4vw, 2.15rem);
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem 1rem;
+  color: var(--muted);
+}
+.byline strong { color: var(--ink); font-weight: 600; }
+nav { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; margin-top: .55rem; }
+nav a { font-size: .9375rem; }
+
+.overview, section p { max-width: 68ch; }
+.overview { margin-top: 2rem; }
+figure { margin-block: 1.6rem 2.4rem; }
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #101010;
+  image-rendering: pixelated;
+}
+figcaption { margin-top: .55rem; font-size: .875rem; color: var(--muted); }
+
+footer {
+  margin-top: 2.6rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--rule);
+}
+footer a { color: inherit; }
+
+@media (max-width: 32rem) {
+  .byline { flex-direction: column; }
+  .overview { margin-top: 1.5rem; }
+  figure { margin-block: 1.25rem 2rem; }
+}

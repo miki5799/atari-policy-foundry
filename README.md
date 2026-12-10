@@ -4,6 +4,8 @@
 
 **Coding agents write executable game policies. We study what helps them.**
 
+[Thesis project page](https://miki5799.github.io/atari-policy-foundry/) · [Run dataset](https://huggingface.co/datasets/miki5799/jaxatari-run-histories)
+
 <img src="docs/assets/gameplay.gif" width="100%" alt="Learned policies playing five Atari games">
 
 </div>
