@@ -31,7 +31,7 @@ RULES = [
     (re.compile(HOME + rb'/(?:[^"\s]*/)?' + REPO + rb'(?![\w/])'), b'.'),
     (re.compile(HOME + rb'(?![\w])'), b'~'),
     (re.compile(rb'/Users/[\w.-]+'), b'~'),
-    (re.compile(rb'\b' + re.escape(Path.home().name).encode() + rb'\b'), b'user'),
+    (re.compile(re.escape(Path.home().name).encode()), b'user'),
     # Credentials that reached a learner's environment (Codex shell snapshots, auth).
     (re.compile(rb'(?<![\w-])(?:sk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}|hf_[A-Za-z0-9]{30,}|gh[pousr]_[A-Za-z0-9]{30,}'
                 rb'|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}'
