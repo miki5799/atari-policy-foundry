@@ -66,7 +66,7 @@ The provider is reached through Chat Completions (`model_route: "chat-completion
 `POST <base_url>/chat/completions`, streamed, `radix/chat.py`). This is infrastructure, not a
 run setting: the model sees the same prompt as through the Responses API, so learners on either
 endpoint are compared as one condition. Runs recorded before 3 December have no `api` and keep
-the Responses route (`"https-responses-sse-v1"`, `POST <base_url>/responses`) when resumed. TUDA GPT's gateway (LiteLLM) wraps Chat
+the Responses route (`"https-responses-sse-v1"`, `POST <base_url>/responses`) when resumed. Some gateways (for example LiteLLM) wrap Chat
 Completions in its Responses endpoint, which sends nothing until an answer is complete and
 gives up with HTTP 504 after about 10 minutes; Chat Completions streams reasoning, text and
 tool calls token by token.

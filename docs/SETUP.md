@@ -245,7 +245,7 @@ one gzip+base64 `workflow_dispatch` input. GitHub limits all inputs together to
 
 The runner checks out the reserved commit, runs `uv sync --locked` and installs
 the sprites under the operator's ROM-ownership declaration (repository variable
-`JAXATARI_CONFIRM_OWNERSHIP`, set to 1 by the operator on 16 November 2026). It
+`JAXATARI_CONFIRM_OWNERSHIP`, set to 1 by the repository owner). It
 refuses to play unless its sprite digest equals the reserving installation's.
 It runs `scripts/check_isolation.py`, then plays the seeds with the unchanged
 `SubprocessFinalEvaluator` and the sandboxed policy worker and uploads `out/` as artifact `evaluation`.
@@ -320,8 +320,7 @@ which seeds timed out and at what state), and the queue marks `completed_with_li
 without retrying.
 An interrupted controller reattaches to a live session from `private/remote.json`.
 It uses no GitHub Actions minutes; Colab's free CPU runtime is limited by Colab's own
-quotas and idle timeouts. The account ran at most 3 sessions at once (7 December 2026);
-a refused session is retried every 2 minutes for up to 3 hours. Each CLI call is bounded, so a
+quotas and idle timeouts; a refused session is retried every 2 minutes for up to 3 hours. Each CLI call is bounded, so a
 connection lost while the Mac sleeps counts as a missed poll.
 
 Evaluations reserved with `--enqueue` wait in a queue; one long-running queue process shares the

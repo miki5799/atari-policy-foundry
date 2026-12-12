@@ -129,21 +129,3 @@ options. Resource-induced experiment failures remain visible for investigation.
 The `.runs/` tree is ignored by Git and holds the original records. Installed
 environments, ROMs, sockets, local credentials and caches stay on the local
 machine.
-
-## Historical reading
-
-Older autonomous learner snapshots probe the installation root's
-`PROJECT_STATE.md` during sandbox preflight. To run one against a checkout
-where that document has been retired, create a local compatibility link in the
-primary checkout with `ln -s README.md PROJECT_STATE.md`. This supplies an
-existing repository file for the same denied-read check. Evaluations of frozen
-policies do not use learner preflight.
-
-`storage.resolve_path`, generated overview files and existing dashboards keep
-reading old records, relocations and compressed archives. SQLite readers use a
-bounded temporary cache and download uploaded histories; uploaded JSON/JSONL
-is fetched by hand (see above). Historical methods/results keep their original meaning. Dated
-study launch scripts are historical evidence, not supported new start commands.
-Family/game routing files in an existing installation are no longer consulted by
-the new entry. They are retained on disk for existing processes and historical
-inspection; no new starts are dispatched through them.

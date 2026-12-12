@@ -42,8 +42,8 @@ WIRE_SLACK = 32 * 1024
 # connection handshake and the startup prewarm of the codex-0.160 profile. A timed-out connect is a
 # connection failure and is retried as one.
 CONNECT_SECONDS = 15
-# From sending a request to its response headers. TUDA GPT buffers a whole response before its
-# headers (3 December), so this bounds generation: L1 answers of 40,000 tokens take about 5 minutes.
+# From sending a request to its response headers. Some gateways buffer a whole response before their
+# headers, so this bounds generation: L1 answers of 40,000 tokens take about 5 minutes.
 HEADER_SECONDS = 600
 CODE = re.compile(r'[A-Za-z0-9_.-]{1,64}')
 IDLE_POLL = 0.5  # seconds between checks for server pings while no request is in flight
@@ -569,7 +569,7 @@ def _https(link, token, body, response_bytes, deadline, emit, stream_idle, meta,
     try:
         connection.request('POST', path, body, headers)
         sent = time.monotonic()
-        # A provider that accepts the request but never answers (TUDA GPT, 2 December) is retried after HEADER_SECONDS
+        # A provider that accepts the request but never answers is retried after HEADER_SECONDS
         sock.settimeout(max(0.001, min(deadline - time.monotonic(), waited)))
         try:
             answer = connection.getresponse()

@@ -1,7 +1,7 @@
 """OpenAI Chat Completions behind the harness's Responses items.
 
-TUDA GPT's gateway (LiteLLM) wraps Chat Completions in its Responses endpoint, which sends nothing
-until an answer is complete and gives up with HTTP 504 after about 10 minutes (3 December). Its
+Some gateways (for example LiteLLM) wrap Chat Completions in their Responses endpoint, which sends nothing
+until an answer is complete and gives up with HTTP 504 after about 10 minutes. The
 Chat Completions endpoint streams, so a working model is visible from its first token and a stalled
 request is retried within a minute. The learner loop keeps its history as Responses items, as on
 every other route: this module translates a Responses request into the Chat Completions request
