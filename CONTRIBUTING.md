@@ -1,6 +1,7 @@
 # Contributing
 
-Develop on a short-lived branch from `main`. Changes to what a learner can see,
+Develop on `dev`, or on a short-lived branch from it; `main` receives tested merges
+from `dev` for releases. Changes to what a learner can see,
 what it can do, its budget or its evaluation protocol affect the experiment.
 Describe those changes and identify which runs use the new conditions.
 

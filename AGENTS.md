@@ -16,6 +16,8 @@ under independent evaluation. The framework exists for that research question.
   add checks, records or machinery for hypothetical use.
 - Add a test only for behaviour that could break unnoticed and would distort results;
   behaviour exercised in ordinary runs needs none.
+- Work happens on `dev` (or short-lived branches from it); `main` only receives
+  release merges from `dev`.
 - `docs/` describes the current system in present tense.
 - A learner receives only its capsule and assigned conditions, never other runs'
   policies, findings or conversations. Never copy credentials into run records.
