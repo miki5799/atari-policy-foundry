@@ -35,4 +35,3 @@ inspect a change to the framework on your branch, commit it first, then run:
 Write maintained documentation in English. Describe the current method in the
 [framework guide](docs/framework/README.md), installation requirements in
 [setup](docs/SETUP.md) and storage conventions in [run storage](docs/RUN_STORAGE.md).
-Keep study-specific methods and findings with the [research records](research/README.md).

@@ -3,8 +3,8 @@
 Normal new starts use the committed local `main`, regardless of the developer's
 current branch or uncommitted edits. Commit a fix or a new game on main, then
 start normally. No manual package build, installation, route or profile approval
-is involved. An installation executes its own reservations locally, the authors' on
-the designated research machine; learning is qualified on macOS only. Evaluation
+is involved. An installation executes its own reservations locally; learning is qualified
+on macOS only. Evaluation
 episodes may also run on a qualified GitHub-hosted macOS or Linux runner;
 reservation authority stays local (see
 [SETUP.md](SETUP.md#remote-evaluation-github-actions)).
@@ -24,8 +24,7 @@ never enter the snapshot.
 Snapshot contents: `src/jaxatari_harness/`, `configs/games/`,
 `configs/learners/`, `configs/scaffolds/templates/`, `tools/run.py`,
 `tools/evaluate.py`, `tools/siwc.py`, `pyproject.toml` and `uv.lock`.
-Research records, old implementations, study directories, results and development
-checkouts are not exported. The Python environment, sprite assets and learner
+Documentation, tests and development checkouts are not exported. The Python environment, sprite assets and learner
 executables remain installation dependencies; see [SETUP.md](SETUP.md) for what
 runs record about them.
 
@@ -93,8 +92,6 @@ result, and their logs are in `.runs/_control/background/`:
 - **Maintenance** (`tools/maintain_runs.py <run-dir> --retries 3`): compresses
   the run, then uploads it.
 
-The study queue sets `JAXATARI_AFTER_RUN=off`, starts maintenance itself and
-enqueues the evaluation according to the study plan.
 `tools/maintain_runs.py --pending [--parallel N] [--compress-only]` catches up
 on runs left behind. The `maintenance` field in `terminal-report.json`, also
 published to the run catalog, records the stage (`pending`, `compressed`,
@@ -111,8 +108,7 @@ Upload is enabled by `.local/jaxatari/hf-archive.json` (a private Hugging Face
 dataset, with a storage ceiling). It sends the gzip files of all runs a call
 handles together, in as few commits as the `hf` CLI needs (the Hub caps commits
 per repository and hour), except the radix transcript, saves the pinned locator next to each file as
-`<file>.gz.manifest.json` and removes the local gzip. `tools/sqlite_runs.py`
-queries an uploaded SQLite history by downloading it on demand; other files come
+`<file>.gz.manifest.json` and removes the local gzip. Files come
 back with `hf download <repo_id> <remote.path> --revision <remote.revision>
 --repo-type dataset` and `gunzip`. Without that file, archives stay local.
 
@@ -128,38 +124,8 @@ evaluation hold separate slots, so local evaluations never keep a learner waitin
 are generated centrally from the effective frame budget; they are not recipe
 options. Resource-induced experiment failures remain visible for investigation.
 
-## Shared artifacts and retention
+## Shared artifacts
 
-| Material | Shared destination | Local or development-specific material |
-|---|---|---|
-| Scaffold, broker, adapters, prompts, schemas, configuration | Matching implementation branch | Installed environments and exported capsules |
-| Frozen policies and final episode results | `results/runs/`, identities and source checksums | Development histories, private events and model transcripts |
-| Frozen learner models, memory, learning reports and stop records | `results/learning-notes/`, exact bytes and freeze/source identities | In-progress notes and unbounded conversation/event streams |
-| Reports, manuscripts and explanatory figures | `research/`, `docs/`, indexed archives | Build caches and duplicate exports |
-| Seed consumption and coordination | Dated read-only registry snapshots; the former consumed-panel ledger remains in Git history | Authoritative `.local/jaxatari/run-registry.json`, locks and process state |
-| Evaluation diagnostics | Topic branch, report and essential trace summaries | Replay dumps, cloned-state blobs and large traces |
-| Selected explanatory media | Small original clips and images under `results/`, with hashes and source report | Unselected recordings and large render/replay stores |
-| Paper-score analyses | Authored scripts, reference metadata, selected tables | Downloaded papers and inspection caches; earlier collections remain in history |
-
-The shared `.runs/` tree is ignored by Git and holds original evidence. Keep
-retention ZIPs together with `.retention/manifest.json`. Installed environments,
-ROMs, sockets, local credentials and caches stay on the designated machine.
-Record external source changes with exact bases, patches and manifests.
-
-## Historical reading
-
-Older autonomous learner snapshots probe the installation root's
-`PROJECT_STATE.md` during sandbox preflight. To run one against a checkout
-where that document has been retired, create a local compatibility link in the
-primary checkout with `ln -s README.md PROJECT_STATE.md`. This supplies an
-existing repository file for the same denied-read check. Evaluations of frozen
-policies do not use learner preflight.
-
-`storage.resolve_path`, generated overview files and existing dashboards keep
-reading old records, relocations and compressed archives. SQLite readers use a
-bounded temporary cache and download uploaded histories; uploaded JSON/JSONL
-is fetched by hand (see above). Historical methods/results keep their original meaning. Dated
-study launch scripts are historical evidence, not supported new start commands.
-Family/game routing files in an existing installation are no longer consulted by
-the new entry. They are retained on disk for existing processes and historical
-inspection; no new starts are dispatched through them.
+The `.runs/` tree is ignored by Git and holds the original records. Installed
+environments, ROMs, sockets, local credentials and caches stay on the local
+machine.

@@ -11,16 +11,11 @@ __pycache__/
 !.env.example
 node_modules/
 .codex/
-# Downloaded papers and inspection caches; sources and hashes stay tracked.
-research/reference-scores/atari-paper-scores-*/tmp/
-research/reference-scores/atari-paper-scores-*/references/raw/*.pdf
-research/reference-scores/atari-paper-scores-*/references/raw/*.png
 outputs/
 .slop/
 *.rom
 *.a26
 
-# Review views are generated from retained metadata, never fresh gameplay.
 *.tmp
 
 # Private research runs are separate from source and curated Git exports.

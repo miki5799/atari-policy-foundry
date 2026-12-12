@@ -52,16 +52,21 @@ the capsule environment, and `credential_echo` aborts if the token ever appears 
 stream. On this route a stream retry also follows a transient HTTP 429, and every stream
 retry waits longer than Codex's: at most 7 per request, 1 s doubling to 64 s (about
 2 minutes in all), or the server's suggested delay, so a gateway model that answers 503 for
-a while does not end the run. See
-[seaquest-radix-tudagpt.json](../../configs/runs/seaquest-radix-tudagpt.json) for an example
-configuration. Without `learner.provider`, `codex-0.160` and `codex-0.160-direct` continue
+a while does not end the run. Example learner block:
+
+```json
+"learner": {"backend": "radix", "model": "<provider-model-id>", "reasoning": "medium",
+            "profile": "codex-0.160-direct",
+            "provider": {"base_url": "https://<gateway>/v1", "env_key": "PROVIDER_API_KEY"}}
+```
+ Without `learner.provider`, `codex-0.160` and `codex-0.160-direct` continue
 to use the SIWC route unchanged.
 
 The provider is reached through Chat Completions (`model_route: "chat-completions-v1"`,
 `POST <base_url>/chat/completions`, streamed, `radix/chat.py`). This is infrastructure, not a
 run setting: the model sees the same prompt as through the Responses API, so learners on either
 endpoint are compared as one condition. Runs recorded before 3 December have no `api` and keep
-the Responses route (`"https-responses-sse-v1"`, `POST <base_url>/responses`) when resumed. TUDA GPT's gateway (LiteLLM) wraps Chat
+the Responses route (`"https-responses-sse-v1"`, `POST <base_url>/responses`) when resumed. Some gateways (for example LiteLLM) wrap Chat
 Completions in its Responses endpoint, which sends nothing until an answer is complete and
 gives up with HTTP 504 after about 10 minutes; Chat Completions streams reasoning, text and
 tool calls token by token.

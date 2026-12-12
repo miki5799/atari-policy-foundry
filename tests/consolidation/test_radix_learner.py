@@ -254,7 +254,7 @@ class RadixLifecycle(unittest.TestCase):
 
     def test_https_provider_key_reaches_only_the_provider(self):
         provider = {'base_url': 'https://gateway.example.invalid/openai', 'env_key': 'TEST_RADIX_PROVIDER_KEY'}
-        recipe = compile_run(config(learner={'backend': 'radix', 'model': 'gwdg/glm-5.3-flash', 'reasoning': 'medium',
+        recipe = compile_run(config(learner={'backend': 'radix', 'model': 'gateway/example-model', 'reasoning': 'medium',
                                              'profile': 'codex-0.160-direct', 'provider': provider}))
         storage.atomic_json(self.root / '.local/jaxatari/run-registry.json', {'next_seed': 100_000_000, 'runs': {}})
         storage.atomic_json(self.root / '.runs/index.json', {'schema': 'foundry-run-index-v1', 'records': []})
@@ -285,7 +285,7 @@ class RadixLifecycle(unittest.TestCase):
                 item = {'type': 'function_call', 'id': 'fc_1', 'call_id': 'call-1', 'name': 'exec_command',
                         'status': 'completed', 'arguments': json.dumps({'cmd': finish, 'login': False})}
                 chunk = b'data: ' + context.wire({'type': 'response.completed', 'response': {
-                    'id': 'resp_1', 'status': 'completed', 'model': 'gwdg/glm-5.3-flash', 'output': [item],
+                    'id': 'resp_1', 'status': 'completed', 'model': 'gateway/example-model', 'output': [item],
                     'usage': {'input_tokens': 50, 'output_tokens': 10, 'total_tokens': 60}}}) + b'\n\n'
                 self.send_response(200)
                 self.send_header('Content-Type', 'text/event-stream')

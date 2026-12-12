@@ -1,7 +1,0 @@
-{
-  "reason": "Selected the highest observed complete-episode mean among tested matched candidates after a 24-seed comparison and an isolated final-entry check. About 50,550 native frames remain, below the roughly 50,000–70,000 frames needed for even one broad 24-seed candidate run plus its matched incumbent, so another selection cycle is unlikely to be reliable. Further work could test tunnel wrap, ghost-motion prediction, power-timer memory, fruit routing, and later-maze behavior; broad expiry memory and ghost-motion lead already underperformed locally.",
-  "selected_policy": "policy.py",
-  "development_mean_return": 4921.666666666667,
-  "paired_seed_count": 24,
-  "native_game_over_pairs": 24
-}

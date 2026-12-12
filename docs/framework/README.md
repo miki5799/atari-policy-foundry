@@ -142,4 +142,3 @@ Twenty episodes evaluate one policy. To estimate the effect of a learning
 condition, repeat the learning run independently and report how many attempts
 produced eligible policies. Use each run's recorded contract, policy hash,
 evaluation panel and simulator when interpreting historical results.
-[Research records](../../research/README.md).

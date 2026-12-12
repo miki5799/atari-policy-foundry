@@ -129,7 +129,7 @@ def parse_provider(value):
     """Validate a provider block: `base_url`, `env_key`, optionally `api` and, for Gemini,
     `service_tier` (`flex`, the default: half price, slower and sheddable, retried like an overload;
     or `standard`). Without `api` an OpenAI-compatible provider is reached through Chat Completions,
-    an infrastructure choice rather than a setting: gateways such as TUDA GPT stream only there and
+    an infrastructure choice rather than a setting: some gateways stream only there and
     send the model the same prompt. A recorded provider without `api` (runs before 3 December) keeps
     the Responses route when resumed."""
     if not isinstance(value, dict) or set(value) - {'api', 'service_tier'} != {'base_url', 'env_key'}:
@@ -284,7 +284,7 @@ def next_actions(response, used_call_ids, codex=True, standard=False, allowed_to
 
 
 def allowed_model(value):
-    # OpenAI Responses IDs (`gpt-6.1-sol`) or provider-prefixed gateway IDs (`gwdg/glm-5.3-flash`).
+    # OpenAI Responses IDs (`gpt-6.1-sol`) or provider-prefixed gateway IDs (`provider/model-name`).
     # Model access and reasoning compatibility are checked by a separately authorized live qualification.
     return (isinstance(value, str)
             and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}', value) is not None
