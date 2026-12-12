@@ -84,11 +84,7 @@ Sign in with the pinned binary (credentials live in `CODEX_HOME`, default
 .local/codex/packages/standalone/releases/0.160.0-aarch64-apple-darwin/bin/codex login
 ```
 
-Native Codex learners use this login directly, and `tools/study_queue.py`
-queries the same binary's `account/rateLimits/read` for Plus usage-window
-gating (for gated Radix queues, sign both Codex and
-[SIWC](framework/07-radix-learner.md#access-on-the-host-machine) into the same
-account).
+Native Codex learners use this login directly.
 
 ## Run registry
 
@@ -328,9 +324,8 @@ quotas and idle timeouts. The account ran at most 3 sessions at once (7 December
 a refused session is retried every 2 minutes for up to 3 hours. Each CLI call is bounded, so a
 connection lost while the Mac sleeps counts as a missed poll.
 
-Colab is the default evaluation route of `tools/study_queue.py` (a plan's `evaluation.runner` can
-name a GitHub runner instead). The study queue only reserves and enqueues (`reserve … --enqueue`);
-one long-running queue shares the account's sessions among all studies:
+Evaluations reserved with `--enqueue` wait in a queue; one long-running queue process shares the
+account's sessions among them:
 
 ```sh
 tools/evaluate.py queue --remote colab --max-parallel 3 --open

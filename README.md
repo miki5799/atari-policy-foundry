@@ -77,7 +77,7 @@ A completed run is followed by an evaluation on 20 fresh starts. Without
 | What can a learner do, and how is its policy scored? | [Framework guide](docs/framework/README.md) |
 | How do I configure a machine or run an evaluation remotely? | [Setup](docs/SETUP.md) |
 | Which code and seeds did a run use, and where are its files? | [Run storage](docs/RUN_STORAGE.md) |
-| Where are the study contracts, analyses and exploratory results? | [Research records](research/README.md) and [October results](results/README.md) |
+| Where are the thesis-era study records and results? | [Release v0.1.0](https://github.com/miki5799/atari-policy-foundry/tree/v0.1.0) |
 | Where do I make and test a change? | [Contributing](CONTRIBUTING.md) |
 
 ## Citation

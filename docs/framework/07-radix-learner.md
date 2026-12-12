@@ -52,9 +52,14 @@ the capsule environment, and `credential_echo` aborts if the token ever appears 
 stream. On this route a stream retry also follows a transient HTTP 429, and every stream
 retry waits longer than Codex's: at most 7 per request, 1 s doubling to 64 s (about
 2 minutes in all), or the server's suggested delay, so a gateway model that answers 503 for
-a while does not end the run. See
-[seaquest-radix-tudagpt.json](../../configs/runs/seaquest-radix-tudagpt.json) for an example
-configuration. Without `learner.provider`, `codex-0.160` and `codex-0.160-direct` continue
+a while does not end the run. Example learner block:
+
+```json
+"learner": {"backend": "radix", "model": "<provider-model-id>", "reasoning": "medium",
+            "profile": "codex-0.160-direct",
+            "provider": {"base_url": "https://<gateway>/v1", "env_key": "PROVIDER_API_KEY"}}
+```
+ Without `learner.provider`, `codex-0.160` and `codex-0.160-direct` continue
 to use the SIWC route unchanged.
 
 The provider is reached through Chat Completions (`model_route: "chat-completions-v1"`,
